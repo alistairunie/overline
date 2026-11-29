@@ -632,6 +632,38 @@ table.mk td small{display:block;color:var(--muted);font-size:11.5px}
 .pf .pr .price{font:800 20px/1 var(--num);font-variant-numeric:tabular-nums}
 .pf .iconbtn{width:34px;height:34px;font-size:20px;font-weight:700;color:var(--text)}
 .pf .iconbtn.on{background:rgba(47,224,138,.14);color:var(--green);font-size:15px}
+/* TD chance: each NFL game in a block, its players under it */
+.tdg{margin:0 0 18px}
+.tdgh{display:flex;align-items:center;gap:10px;width:100%;padding:2px 2px 6px;text-align:left}
+.tdgh .grow{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tdgh b{font-size:16.5px;line-height:1.2}
+.tdgh .tlogo{width:30px;height:30px;flex:none}
+.tdpts{margin:0 2px 8px}
+.tdg .card{margin-bottom:6px}
+.tdg .pf + .pf{border-top:1px solid var(--line)}
+.tdg .pf .pr .price{font-size:19px}
+.tdfoot{display:flex;justify-content:space-between;gap:12px;padding:0 4px}
+.tdfoot .linkbtn{padding:4px 0}
+/* combo sheet */
+.cbseg{margin:12px 0 10px}
+.cbteam{font-size:12.5px;color:var(--muted);margin:12px 2px 4px}
+.cbp{display:flex;align-items:center;gap:11px;width:100%;padding:8px 2px;text-align:left;border-top:1px solid var(--line)}
+.cbp .av{width:34px;height:34px}
+.cbp .av .mono{font-size:12px}
+.cbp .grow{min-width:0}
+.cbp .nm{font-weight:600}
+.cbp .pc{font:700 15px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted)}
+.cbp .tick{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line2,var(--line));display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:13px;color:#fff}
+.cbp.on .tick{background:var(--green);box-shadow:none;color:#06210f}
+.cbp.out{opacity:.55}
+.cbsum{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--card2)}
+.cbsum .big{font:800 26px/1.1 var(--num)}
+.cblist{max-height:46vh;overflow-y:auto;margin:0 -2px;padding:0 2px}
+/* a combo pick: two faces, one behind the other */
+.av.combo .face{width:32px;height:32px;inset:auto;top:0;left:0;box-shadow:0 0 0 2px var(--card)}
+.av.combo .face + .face{top:12px;left:12px}
+.av.combo .face .mono{font-size:11px}
+.av.combo .more{position:absolute;right:-6px;top:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--card2);box-shadow:0 0 0 2px var(--card);font:700 10.5px/18px var(--ui);text-align:center;color:var(--muted)}
 .showall{display:block;width:100%;padding:9px 0 2px;color:var(--accent2);font-weight:650;font-size:13.5px;text-align:center}
 @media (min-width:700px){.wrap{padding-top:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1062,7 +1094,7 @@ const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.p
             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 S.filter = LS.get("filter", "all");
 S.picksSeg = ["picks","slips","results"].includes(LS.get("picksSeg", "picks")) ? LS.get("picksSeg", "picks") : "picks";
-S.playsSeg = ["tips","matchups","multi","check","ladder","screener","pickem","perfect"].includes(LS.get("playsSeg", "tips")) ? LS.get("playsSeg", "tips") : "tips";
+S.playsSeg = ["tips","tds","matchups","multi","check","ladder","screener","pickem","perfect"].includes(LS.get("playsSeg", "tips")) ? LS.get("playsSeg", "tips") : "tips";
 S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
@@ -1366,6 +1398,16 @@ function logoHtml(logo, color, label, flag){
 function teamLogo(t, sport){ return logoHtml(t.logo, t.color, sport === "tennis" ? initials(t.name) : t.abbr, sport === "tennis"); }
 function avatarHtml(p){
   const g = p.game || {}, tennis = (p.sport || g.sport) === "tennis";
+  if (isComboPick(p)){
+    const lg = p.league || String(p.game_id || "").split(":")[0];
+    const faces = (p.group || []).slice(0, 2).map(m => {
+      const side = m.team && m.team === g.home ? "home" : m.team && m.team === g.away ? "away" : "", col = side ? g[side + "_color"] : "";
+      const fi = faceInner(lg, p.sport || g.sport || sportOf(lg), m.id, m.name, 96, col, ""), st = col ? tint(col) : "";
+      return '<span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + (st ? ' style="--tc:' + st + '"' : '') + '>' + fi.html + '</span>';
+    }).join("");
+    const more = (p.group || []).length - 2;
+    return '<span class="av combo">' + faces + (more > 0 ? '<span class="more">+' + more + '</span>' : '') + '</span>';
+  }
   if (p.athlete_id === "match") return '<span class="av pair">' + logoHtml(g.home_logo, g.home_color, tennis ? initials(g.home_name) : g.home, tennis) + logoHtml(g.away_logo, g.away_color, tennis ? initials(g.away_name) : g.away, tennis) + '</span>';
   const side = p.team && p.team === g.home ? "home" : p.team && p.team === g.away ? "away" : "";
   const logo = side ? small(g[side + "_logo"], tennis ? 80 : 48) : "", st = side ? tint(g[side + "_color"]) : "", raw = side ? g[side + "_logo"] : "";
@@ -1618,8 +1660,15 @@ function pickChip(p){
   return '<span class="chip ' + esc(p.status) + '">' + esc(map[p.status] || p.status) + '</span>';
 }
 function shortName(p){ return p.short || p.name || ""; }
+function isComboPick(p){ return String(p.athlete_id || "").startsWith("grp:"); }
+function comboWhat(p){
+  const needs = Math.round((+p.line || 0.5) + 0.5), n = (p.group || []).length, tries = p.sport === "league";
+  if (needs === 1) return (n > 2 ? "Any of them" : "Either") + " to score a " + (tries ? "try" : "TD");
+  return needs + "+ " + (tries ? "tries" : "TDs") + " between them";
+}
 function pickWhat(p){
   const at = p.odds ? ' <span class="price">@ ' + money(p.odds) + '</span>' : '';
+  if (isComboPick(p)) return esc(comboWhat(p)) + at;
   if (isWin(p)) return esc(p.stat_name).replace(" to win", p.side === "more" ? " to win" : " not to win") + at;
   if (isCap(p) && p.line != null) return esc(capText(p)) + at;
   if (p.stat === "DRAW") return (p.side === "more" ? "Draw" : "No draw") + at;
@@ -1666,11 +1715,12 @@ function pickCard(p){
   if (!p.final && !S.selecting) foot.push('<button class="linkbtn" data-pprice="' + esc(p.id) + '">' + (p.odds ? "Change price" : "Add price") + '</button>');
   if (p.sub_on != null && !p.sub && !p.final && !S.selecting) foot.push('<button class="linkbtn' + (p.sub_on ? " subon" : "") + '" data-psub="' + esc(p.id) + '">' + (p.sub_on ? "&#10003; Sub on, play on" : "No sub cover") + '</button>');
   if (p.sub && p.sub_split && p.sub_split[1] != null) foot.push('<span>' + esc(shortName(p)) + ' ' + fmt(p.sub_split[0]) + ' + ' + esc(p.sub.short) + ' ' + fmt(p.sub_split[1]) + '</span>');
+  if (isComboPick(p) && p.by && g.state !== "pre") foot.push('<span>' + (p.group || []).map(m => esc(String(m.short || m.name).split(" ").pop()) + ' ' + fmt(p.by[m.id] || 0)).join(" · ") + '</span>');
   const sel = S.selecting && !p.final;
   const who = p.athlete_id === "match" ? (String(p.name || "").includes(" v ") ? p.name : "Match") : p.name;
   const prev = S.prevVals[p.id], bump = prev != null && prev !== p.value && p.value > prev && !p.final ? " bump" : "";
   const was = (S.prevStatus || {})[p.id], landed = was != null && was !== p.status && (p.status === "hit" || p.status === "won") ? " landed" : "";
-  const of = p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of">/ ' + fmt(p.line) + '</span>' : '';
+  const of = isComboPick(p) ? '<span class="of">of ' + Math.round(+p.line + 0.5) + '</span>' : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of">/ ' + fmt(p.line) + '</span>' : '';
   return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
@@ -1795,7 +1845,7 @@ function renderPicks(){
 // Tapping a player in a pick, slip or check opens his game, on the players list with him in view.
 async function openPlayerGame(gid, aid){
   if (!gid) return;
-  const player = aid && aid !== "match" ? String(aid) : "";
+  const player = aid && aid !== "match" && !String(aid).startsWith("grp:") ? String(aid) : "";
   S.gameId = gid; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.likelyAgain = null;
   S.gview = player ? "players" : "tips"; S.focusPlayer = player; S.keepOpen = player;
   $("gamepanel").classList.add("show");
@@ -2265,6 +2315,7 @@ function renderLadder(){
   if (FEAT().screener && S.playsSeg === "screener") return renderScreener(el);
   if (FEAT().screener && S.playsSeg === "pickem") return renderPickem(el);
   if (FEAT().perfect && S.playsSeg === "perfect") return renderPerfect(el);
+  if (FEAT().tds && S.playsSeg === "tds") return renderTds(el);
   S.ladSig = ladSig();
   const L = S.ladder, top = playsTop();
   S.lplays = {};
@@ -2721,6 +2772,7 @@ function renderResults(el, top){
 function playsList(){
   const list = [];
   if (FEAT().feed) list.push(["tips", "Tips"]);
+  if (FEAT().tds) list.push(["tds", "TD chance"]);
   if (FEAT().matchups) list.push(["matchups", "Matchups"]);
   if (FEAT().multi) list.push(["multi", "Multi"]);
   if (FEAT().check) list.push(["check", "Check"]);
@@ -2893,6 +2945,204 @@ function pfRow(r, t, i){
     '<div class="pr"><span class="price">' + money(r.price) + '</span>' +
     (tracked ? '<span class="iconbtn on" aria-label="Tracking">&#10003;</span>' : '<button class="iconbtn" data-pft="' + i + '" aria-label="Track ' + esc(r.name) + '">+</button>') + '</div></div>';
 }
+/* ---------- TD chance: every NFL game this week, each player's touchdown chances ---------- */
+async function loadTds(force){
+  if (S.tdsLoading) return;
+  S.tdsLoading = true; S.tdsErr = "";
+  try{
+    S.tds = await api("/api/touchdowns" + (force ? "?refresh=1" : ""));
+    S.tdsAt = Date.now();
+  }catch(e){ S.tdsErr = e.message; }
+  S.tdsLoading = false;
+  clearTimeout(S.tdsTimer);
+  const D = S.tds;
+  // keep asking while the box scores or the games are being read (a game that won't read gets three more goes)
+  if (D && !D.building && !D.waiting) S.tdsRetry = 0;
+  if (D && (D.building || (D.waiting > 0 && (S.tdsRetry = (S.tdsRetry || 0) + 1) <= 3)))
+    S.tdsTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "tds") loadTds(false); }, D.building ? 3000 : 6000);
+  if (S.tab === "ladder" && S.playsSeg === "tds" && !busyTyping()) renderLadder();
+}
+function tdRow(gm, r){
+  const t = {game_id:gm.game_id, athlete_id:r.id, name:r.name, team:r.team, stat:"ATD", side:"more", line:0.5, price:r.price || null};
+  const tracked = legTracked(t), key = S.tdsKeys.push(t) - 1;
+  const bits = ['2+ ' + pct(r.p_two), 'first TD ' + pct(r.p_first)];
+  if (r.price) bits.push((r.edge >= 0.15 ? '<b class="pos">Value</b> ' : '') + 'DraftKings ' + money(r.price));
+  else if (r.fair) bits.push('fair price ' + money(r.fair));
+  return '<div class="pf" data-tdp="' + esc(gm.game_id) + '" data-tdpid="' + esc(r.id) + '">' + faceHtml(r.name, "nfl", r.id, r.home ? gm.home_color : gm.away_color) +
+    '<div class="grow"><div class="l1">' + esc(r.name) + ' <span class="muted small">' + esc(r.team) + '</span></div><div class="l3">' + bits.map(b => '<span>' + b + '</span>').join("") + '</div></div>' +
+    '<div class="pr"><span class="price">' + pct(r.p) + '</span>' +
+    (tracked ? '<span class="iconbtn on" aria-label="Tracking">&#10003;</span>' : '<button class="iconbtn" data-tdadd="' + key + '" aria-label="Track ' + esc(r.name) + ' to score">+</button>') + '</div></div>';
+}
+function tdGameHtml(gm){
+  const ps = gm.players || [], all = !!S.tdsOpen[gm.game_id], show = all ? ps : ps.slice(0, 6), T = gm.teams || {};
+  const side = k => esc(gm[k]) + ' ' + fmt(T[k].points) + ' pts, about ' + (Math.round(T[k].tds * 10) / 10).toFixed(1) + ' TDs';
+  let h = '<div class="tdg"><button class="tdgh" data-tdgo="' + esc(gm.game_id) + '">' + logoHtml(gm.home_logo, gm.home_color, gm.home) +
+    '<span class="grow"><b>' + esc(gm.home_name || gm.home) + ' v ' + esc(gm.away_name || gm.away) + '</b><span class="small muted">' + esc(startText(gm.start)) + '</span></span>' +
+    logoHtml(gm.away_logo, gm.away_color, gm.away) + '</button>';
+  h += '<div class="small muted tdpts">' + side("home") + ' · ' + side("away") + (gm.from_line ? '' : ' (no line yet, so from form)') + '</div>';
+  h += '<div class="card" style="padding:0">' + show.map(r => tdRow(gm, r)).join("") + '</div>';
+  h += '<div class="tdfoot"><button class="linkbtn" data-tdcombo="' + esc(gm.game_id) + '">Combo: put players together</button>' +
+    (ps.length > 6 ? '<button class="linkbtn" data-tdall="' + esc(gm.game_id) + '">' + (all ? 'Top 6' : 'Show all ' + ps.length) + '</button>' : '') + '</div></div>';
+  return h;
+}
+function renderTds(el){
+  const top = playsTop(), D = S.tds;
+  S.tdsOpen = S.tdsOpen || {}; S.tdsKeys = [];
+  if ((!D || Date.now() - S.tdsAt > 5 * 60e3) && !S.tdsLoading && !S.tdsErr) loadTds(false);
+  let h = top + '<div class="small muted" style="margin:2px 2px 14px">Every NFL game this week with each player\'s chance of an anytime touchdown, two or more, and the first of the game, from 20,000 simulated games. Tap + to track one, or Combo to back two or more players between them.</div>';
+  if (!D){
+    h += S.tdsErr ? '<div class="empty"><b>Couldn\'t load the touchdown chances</b>' + esc(S.tdsErr) + '</div><button class="btn block" id="tdsretry">Try again</button>' : skelPicks(4);
+  } else if (!D.nfl_on){
+    h += '<div class="empty"><b>NFL is off</b>Plays is reading just the leagues on your Games tab. Add NFL there, or switch Plays to every sport above.</div>';
+  } else if (!D.games_total){
+    h += '<div class="empty"><b>No NFL games coming up</b>The week\'s games show here once they\'re on the board.</div>';
+  } else {
+    if (!D.store.ready){
+      const done = D.store.total ? Math.round(D.store.done / D.store.total * 100) : 4;
+      h += '<div class="card"><div class="small muted">Reading the last six weeks of NFL box scores' + (D.store.total ? ' (' + D.store.done + ' of ' + D.store.total + ')' : '') + '. The chances show here once that\'s done.</div><div class="prog" style="margin-top:10px"><i style="width:' + done + '%"></i></div></div>';
+    }
+    (D.games || []).forEach(gm => h += tdGameHtml(gm));
+    if (D.store.ready && D.waiting > 0 && D.building) h += '<div class="small muted" style="margin:0 2px 12px">Working out ' + D.waiting + ' more ' + (D.waiting === 1 ? 'game' : 'games') + '.</div>' + (D.games.length ? '' : skelPicks(3));
+    if ((D.missing || []).length) h += '<div class="small muted" style="margin:0 2px 12px">No numbers yet for ' + D.missing.map(m => esc(m.home + ' v ' + m.away)).join(", ") + ': not enough to go on, usually because there\'s no betting line yet.</div>';
+    if (D.games.length) h += '<div style="text-align:center;margin:6px 0 4px"><button class="linkbtn" id="tdsref">' + (S.tdsLoading ? "Reading again" : "Read the lines and prices again") + '</button></div>';
+  }
+  el.innerHTML = h;
+  bindSegs(el, "ps", setPlaysSeg);
+  const rt = $("tdsretry"); if (rt) rt.onclick = () => { S.tdsErr = ""; loadTds(false); renderLadder(); };
+  const rf = $("tdsref"); if (rf) rf.onclick = () => { loadTds(true); };
+  el.querySelectorAll("[data-tdall]").forEach(b => b.onclick = () => { const k = b.dataset.tdall; S.tdsOpen[k] = !S.tdsOpen[k]; renderLadder(); });
+  el.querySelectorAll("[data-tdgo]").forEach(b => b.onclick = () => { S.gview = "tips"; openGame(b.dataset.tdgo); });
+  el.querySelectorAll("[data-tdp]").forEach(r => r.onclick = e => {
+    if (e.target.closest("button")) return;
+    openPlayerGame(r.dataset.tdp, r.dataset.tdpid);
+  });
+  el.querySelectorAll("[data-tdadd]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    const t = S.tdsKeys[+b.dataset.tdadd];
+    const pk = await trackTip(Object.assign({}, t), b);
+    if (!pk) return;
+    await loadState();
+    toast({kind:"event", title:"Tracking it", body:t.name + " anytime TD" + (t.price ? " @ " + money(t.price) : "")});
+    renderLadder();
+  });
+  el.querySelectorAll("[data-tdcombo]").forEach(b => b.onclick = () => {
+    const gm = (S.tds.games || []).find(x => x.game_id === b.dataset.tdcombo);
+    if (!gm) return;
+    openCombo({gid:gm.game_id, sport:"football", league:"nfl", title:(gm.home_name || gm.home) + " v " + (gm.away_name || gm.away),
+      home:{abbr:gm.home, name:gm.home_name, color:gm.home_color}, away:{abbr:gm.away, name:gm.away_name, color:gm.away_color},
+      players:(gm.players || []).map(r => ({id:r.id, name:r.name, short:r.short, team:r.team, home:r.home, p:r.p}))});
+  });
+}
+
+/* ---------- combos: two to six players from one game, their touchdowns or tries between them ---------- */
+const COMBO_POS = {football:["QB", "RB", "FB", "WR", "TE"]};
+function comboFromGame(g){
+  const tips = S.tips[g.id] && S.tips[g.id].data, td = tips && tips.touchdowns && tips.touchdowns.ok ? tips.touchdowns.players : [];
+  const chance = {}; td.forEach(r => chance[r.id] = r.p);
+  const keep = COMBO_POS[g.sport];
+  const players = [];
+  (S.game.teams || []).forEach(t => t.players.forEach(p => {
+    if (keep && !keep.includes(String(p.pos || "").toUpperCase()) && chance[p.id] == null) return;
+    players.push({id:p.id, name:p.name, short:p.short, team:p.team || t.abbr, home:t.side === "home", p:chance[p.id], out:p.group === "Out" || p.inj === "Out" || p.dnp});
+  }));
+  if (td.length) players.sort((a, b) => (b.p || 0) - (a.p || 0));
+  return {gid:g.id, sport:g.sport, league:g.league, title:g.home.name + " v " + g.away.name,
+    home:{abbr:g.home.abbr, name:g.home.name, color:g.home.color}, away:{abbr:g.away.abbr, name:g.away.name, color:g.away.color}, players};
+}
+function openCombo(cfg){
+  S.combo = Object.assign({needs:1, sel:[], q:"", odds:"", chance:null, asked:""}, cfg);
+  S.sheet = {combo:true};
+  renderCombo();
+  openSheetPanel();
+}
+function comboWords(sport, needs, n){
+  const tries = sport === "league", one = tries ? "try" : "touchdown", many = tries ? "tries" : "touchdowns";
+  if (needs === 1) return (n === 2 ? "either of them" : "any of them") + " scores a " + one;
+  return "they score " + needs + " or more " + many + " between them";
+}
+function renderCombo(){
+  const C = S.combo; if (!C) return;
+  const tries = C.sport === "league", q = norm(C.q.trim()), n = C.sel.length;
+  const nameOf = id => { const p = C.players.find(x => x.id === id); return p ? (p.short || p.name) : ""; };
+  let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">' + (tries ? "Try" : "Touchdown") + ' combo</div>' +
+    '<div class="small muted" style="margin-top:4px">' + esc(C.title) + '. Pick two to six players: it lands when ' + comboWords(C.sport, C.needs, Math.max(2, n)) + '. If one of them doesn\'t play, it\'s void.</div>';
+  h += '<div class="cbseg">' + segs([["1", n > 2 ? "Any of them" : "Either"], ["2", "2+"], ["3", "3+"], ["4", "4+"]], String(C.needs), "cbn") + '</div>';
+  h += '<input class="search" id="cbq" type="search" placeholder="Search players" value="' + esc(C.q) + '">';
+  h += '<div class="cblist">';
+  ["home", "away"].forEach(sd => {
+    const t = C[sd], list = C.players.filter(p => p.home === (sd === "home") && (!q || norm(p.name).includes(q) || C.sel.includes(p.id)));
+    if (!list.length) return;
+    h += '<div class="cbteam">' + esc(t.name || t.abbr) + '</div>';
+    h += list.map(p => {
+      const on = C.sel.includes(p.id);
+      return '<button class="cbp' + (on ? " on" : "") + (p.out ? " out" : "") + '" data-cbp="' + esc(p.id) + '">' + faceHtml(p.name, C.league, p.id, t.color) +
+        '<span class="grow"><span class="nm">' + esc(p.name) + '</span>' + (p.out ? ' <span class="small muted">out</span>' : '') + '</span>' +
+        (p.p != null ? '<span class="pc">' + pct(p.p) + '</span>' : '') + '<span class="tick">' + (on ? "&#10003;" : "") + '</span></button>';
+    }).join("");
+  });
+  h += '</div>';
+  const ch = C.chance, want = C.sel.slice().sort().join(",") + "|" + C.needs;
+  let sum;
+  if (n < 2) sum = '<div class="small muted">Tap two or more players.</div>';
+  else {
+    const names = C.sel.map(nameOf).join(C.needs === 1 ? " or " : " + ");
+    let chance = "";
+    if (C.sport === "football" && C.league === "nfl"){
+      if (ch && ch.key === C.sel.slice().sort().join(",") && ch.ok) chance = '<div class="big">' + pct(ch.at_least[C.needs - 1]) + '</div><div class="small muted">Chance, from 20,000 simulated games' +
+        ((ch.unknown || []).length ? '. ' + ch.unknown.map(nameOf).join(", ") + ' hasn\'t had the ball lately, so counts as none' : '') + '. Fair price ' + money(1 / Math.max(0.01, ch.at_least[C.needs - 1])) + '.</div>';
+      else if (ch && ch.key === C.sel.slice().sort().join(",") && !ch.ok) chance = '<div class="small muted">' + (ch.building ? "Still reading the box scores for the chance." : "No chance for this one yet.") + '</div>';
+      else chance = '<div class="small muted">Working out the chance.</div>';
+    }
+    sum = '<div style="font-weight:650">' + esc(names) + '</div>' + chance;
+  }
+  h += '<div class="cbsum">' + sum + '</div>';
+  h += '<div class="label">Price (optional)</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="cbodds" type="number" inputmode="decimal" step="0.01" min="1.01" placeholder="Price at your bookie" value="' + esc(C.odds) + '"></div>';
+  h += '<div id="cberr" class="err" style="margin-top:8px"></div>';
+  h += '<div class="row" style="margin-top:14px;gap:8px"><button class="btn" id="cbcancel">Cancel</button><button class="btn primary grow" id="cbgo"' + (n >= 2 ? '' : ' disabled') + '>Track combo</button></div>';
+  $("sheetin").innerHTML = h;
+  $("cbcancel").onclick = closeSheet;
+  $("cbq").oninput = e => { C.q = e.target.value; renderCombo(); const i = $("cbq"); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
+  $("cbodds").oninput = e => { C.odds = e.target.value; };
+  $("sheetin").querySelectorAll("[data-cbn]").forEach(b => b.onclick = () => { C.needs = +b.dataset.cbn; renderCombo(); });
+  $("sheetin").querySelectorAll("[data-cbp]").forEach(b => b.onclick = () => {
+    const id = b.dataset.cbp, i = C.sel.indexOf(id);
+    if (i >= 0) C.sel.splice(i, 1);
+    else if (C.sel.length < 6) C.sel.push(id);
+    else { $("cberr").textContent = "Six players at most."; return; }
+    renderCombo();
+    comboChance();
+  });
+  $("cbgo").onclick = trackCombo;
+  if (n >= 2 && C.sport === "football" && C.league === "nfl" && (!ch || ch.key !== C.sel.slice().sort().join(","))) comboChance();
+}
+async function comboChance(){
+  const C = S.combo;
+  if (!C || C.sel.length < 2 || C.league !== "nfl") return;
+  const key = C.sel.slice().sort().join(",");
+  if (C.asked === key) return;
+  C.asked = key;
+  try{
+    const r = await api("/api/combo?game=" + encodeURIComponent(C.gid) + "&ids=" + encodeURIComponent(key));
+    if (S.combo !== C) return;
+    C.chance = Object.assign({key}, r);
+  }catch(e){ if (S.combo === C) C.chance = {key, ok:false}; }
+  if (S.combo === C && C.sel.slice().sort().join(",") === key && !busyTyping()) renderCombo();
+  if (S.combo === C && C.chance && !C.chance.ok && C.chance.building) setTimeout(() => { if (S.combo === C){ C.asked = ""; comboChance(); } }, 5000);
+}
+async function trackCombo(){
+  const C = S.combo; if (!C || C.sel.length < 2) return;
+  const odds = parseFloat(C.odds);
+  const b = $("cbgo"); b.disabled = true;
+  try{
+    await api("/api/picks", {game_id:C.gid, group:C.sel, needs:C.needs, odds:odds > 1 ? odds : null});
+    closeSheet();
+    await loadState();
+    toast({kind:"event", title:"Tracking the combo", body:C.sel.map(id => { const p = C.players.find(x => x.id === id); return p ? (p.short || p.name) : ""; }).join(C.needs === 1 ? " or " : " + ") + (C.needs === 1 ? "" : ", " + C.needs + "+ between them")});
+    if (S.tab === "ladder") renderLadder();
+    if (S.gameId === C.gid && S.game) rerenderGame();
+  }catch(e){ b.disabled = false; $("cberr").textContent = e.message; }
+}
+
 function renderPerfect(el){
   const top = playsTop(), R = S.perfect;
   if ((!R || R.k !== S.pfK) && !S.perfectLoading && !S.perfectErr) loadPerfect(false);
@@ -4461,6 +4711,8 @@ function renderGame(keepSearch){
     const nMatch = mine.filter(m => m.athlete_id === "match").length;
     h += '<div class="small muted" style="margin-top:10px">Match bets' + (nMatch ? ' <span class="tracked">' + nMatch + ' tracked</span>' : '') + '</div><div class="mprops">' + mp.map(pr => '<button data-mp="' + esc(pr.key) + '">' + esc(pr.short) + '<small>' + (pre ? matchHint(pr) : esc(matchNow(pr))) + '</small></button>').join("") + '</div>';
   }
+  if (!g.demo && (g.sport === "football" || g.sport === "league") && g.state !== "post" && (S.game.teams || []).some(t => t.players.length))
+    h += '<div style="text-align:center;margin-top:10px"><button class="btn small" id="gcombo">' + (g.sport === "league" ? "Try" : "Touchdown") + ' combo: either player, or 2+ between them</button></div>';
   if (!g.demo) h += '<div class="toggle" style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div><b>Score alerts</b><div class="small muted">' + followText(g.sport) + '</div></div><button class="switch' + (g.followed ? " on" : "") + '" id="follow"></button></div>';
   h += '</div>';
   const showTips = tipsOn(g);
@@ -4566,6 +4818,7 @@ function bindGameTop(g){
   const f = $("follow"); if (f) f.onclick = async () => { await api("/api/follow", {game_id:g.id, on:!g.followed}); await refreshGame(); loadState(); };
   w.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => openSheet(matchEntity(), g, b.dataset.mp));
   w.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => { S.gview = b.dataset.gv; renderGame(); if (S.gview === "tips") loadTips(g.id); });
+  const gc = $("gcombo"); if (gc) gc.onclick = () => openCombo(comboFromGame(g));
 }
 /* ---------- tips: the calls, the best bets and a same game multi for one game ---------- */
 function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo); }
@@ -5538,7 +5791,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.1";
+    s.src = "engine.js?v=7.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
