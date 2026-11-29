@@ -704,6 +704,8 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .sheet .label{margin-top:16px}
 .pcard{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:16px 18px;min-height:250px;color:var(--pc-ink,#fff);background:var(--pc-bg);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -20px var(--pc-glow,rgba(0,0,0,.7))}
+.pcard.t-elite{--pc-bg:linear-gradient(150deg,#fff3c4 0%,#f2c94c 38%,#c4931c 74%,#7a5208 100%);--pc-glow:rgba(242,201,76,.62);--pc-ink:#241a00;--pc-glass:rgba(255,255,255,.32);--pc-band:rgba(255,248,222,.38);--pc-rule:rgba(36,26,0,.18)}
+.pcard.t-elite::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);animation:sheen 6s ease-in-out infinite}
 .pcard.t-great{--pc-bg:linear-gradient(150deg,#ffbe5c 0%,#ff7a1a 46%,#c84a0b 100%);--pc-glow:rgba(255,122,26,.65);--pc-ink:#1c0b00;--pc-glass:rgba(255,255,255,.26);--pc-band:rgba(255,236,214,.34);--pc-rule:rgba(28,11,0,.18)}
 .pcard.t-good{--pc-bg:linear-gradient(150deg,#52e8bd 0%,#16b088 48%,#0b5f55 100%);--pc-glow:rgba(40,210,160,.5);--pc-ink:#03201a;--pc-glass:rgba(255,255,255,.24);--pc-band:rgba(225,255,244,.3);--pc-rule:rgba(3,32,26,.18)}
 .pcard.t-even{--pc-bg:linear-gradient(150deg,#6378a8 0%,#36486f 52%,#1c2845 100%);--pc-glow:rgba(80,110,170,.5)}
@@ -799,6 +801,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .mcard{padding:14px 16px}
 .mgrade{display:flex;gap:12px;align-items:flex-start}
 .mgrade > b{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font:800 30px/1 var(--num);background:var(--card2)}
+.mgrade.t-elite > b{background:linear-gradient(150deg,#f7dd85,#d9a92f);color:#2a1f05;font-size:26px}
 .mgrade.t-great > b{background:linear-gradient(150deg,#ffbe5c,#ff7a1a);color:#1c0b00}
 .mgrade.t-good > b{background:linear-gradient(150deg,#52e8bd,#16b088);color:#03201a}
 .mgrade.t-tough > b{background:linear-gradient(150deg,#ff7a8d,#cc3550)}
@@ -904,7 +907,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 @keyframes landfade{0%{opacity:1}100%{opacity:0}}
 .skelrow{display:flex;align-items:center;gap:12px;padding:14px}
 .list > .skelrow + .skelrow{border-top:1px solid var(--line)}
-@media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.skel .sk{animation:none}.gauge .fg{transition:none}}
+@media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.pcard.t-elite::after,.skel .sk{animation:none}.gauge .fg{transition:none}}
 .mudays{margin-bottom:8px}
 .mudate{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap;flex:none}
 .mudate.on{background:var(--text);color:var(--bg)}
@@ -4863,7 +4866,7 @@ async function loadForm(p, g, wo){
 }
 /* ---------- 5.0: the player card ---------- */
 // The card up top, then the graph with the line to play with, then the last five, the matchup and the bet.
-const GRADE = {great:"A", good:"B", even:"C", tough:"D"};
+const GRADE = {elite:"A+", great:"A", good:"B", even:"C", tough:"D"};
 const STREAK_MIN = 4;
 const ordn = n => { n = +n || 0; const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 // Games in a row it's landed, most recent back. Games come newest first.
@@ -5379,7 +5382,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.0";
+    s.src = "engine.js?v=7.0.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
