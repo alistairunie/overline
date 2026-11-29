@@ -928,6 +928,24 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .skelrow{display:flex;align-items:center;gap:12px;padding:14px}
 .list > .skelrow + .skelrow{border-top:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.pcard.t-elite::after,.pcard.t-elite::before,.pcard.t-elite.pull,.mgrade.t-elite > b::after,.skel .sk{animation:none}.pc-glint,.pc-flash{display:none}.pcard.t-elite{transform:none}.gauge .fg{transition:none}}
+/* first basket and touchdowns */
+.fbc{padding:14px 16px 12px}
+.fbtip{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fbtip > div{min-width:0}
+.fbtip b{display:block;font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtip small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.fbtip .r{text-align:right}
+.fbv{display:flex;align-items:baseline;gap:6px;flex:none}
+.fbv span{font-size:11px;color:var(--muted);font-weight:700;align-self:center}
+.fbv b{font:800 22px/1 var(--num);font-variant-numeric:tabular-nums}
+.fbv i{font-style:normal;color:var(--muted);font-size:12px}
+.fbsplit{height:8px;border-radius:4px;background:rgba(148,170,210,.18);margin:14px 0 6px;overflow:hidden}
+.fbsplit span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fbteams{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.fbteams b{color:var(--text);font-weight:750}
+.tdc{display:flex;flex-direction:column;gap:6px;padding:12px 16px}
+.tdc b{font-weight:750;margin-right:6px}
+.tdc small{font-size:12.5px;color:var(--muted)}
 .mudays{margin-bottom:8px}
 .mudate{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap;flex:none}
 .mudate.on{background:var(--text);color:var(--bg)}
@@ -1605,7 +1623,7 @@ function pickWhat(p){
   if (isWin(p)) return esc(p.stat_name).replace(" to win", p.side === "more" ? " to win" : " not to win") + at;
   if (isCap(p) && p.line != null) return esc(capText(p)) + at;
   if (p.stat === "DRAW") return (p.side === "more" ? "Draw" : "No draw") + at;
-  if (p.yesno) return esc(p.stat_name) + ": " + (p.side === "more" ? "Yes" : "No") + at;
+  if (p.yesno) return esc(p.stat_name) + (p.stat === "FB" && p.fb_ft ? " (free throws count)" : "") + ": " + (p.side === "more" ? "Yes" : "No") + at;
   if (p.line == null) return "Tracking " + esc(p.stat_name);
   return (p.side === "more" ? "More " : "Less ") + fmt(p.line) + " " + esc(p.stat_name) + at;
 }
@@ -4060,6 +4078,8 @@ function extraSettings(s){
       '<div class="rule"><span>Until</span><input id="qto" type="time" value="' + esc(s.quiet_to || "06:00") + '"></div>';
     h += '</div>';
   }
+  h += '<h2>Basketball</h2><div class="card">' +
+    tog("fbft", "First basket: free throws count", "Off, the first basket is the game's first field goal, the way DraftKings settles it. Some bookies count free throws instead, so check yours and turn this on if it does.", !!s.fb_ft) + '</div>';
   if (FEAT().subs) h += '<h2>Soccer</h2><div class="card">' +
     tog("subon", "Sub on, play on", "If your player comes off, the bet moves to the player who replaced him and both their numbers count, like bet365's offer. It moves once. Turn this off if your bookie doesn't do it. You can also change it on each pick.", s.sub_on !== false) + '</div>';
   if (FEAT().discord){
@@ -4081,6 +4101,7 @@ function bindExtraSettings(s){
     catch(err){ toast({kind:"bust", title:"Couldn't save that", body:err.message}); }
   }; });
   const so = $("subon"); if (so) so.onclick = async () => { await api("/api/settings", {sub_on: s.sub_on === false}); await loadState(); renderSettings(); };
+  const fbt = $("fbft"); if (fbt) fbt.onclick = async () => { await api("/api/settings", {fb_ft: !s.fb_ft}); await loadState(); renderSettings(); };
   const ds = $("dsave");
   if (ds) ds.onclick = async () => {
     const v = $("dhook").value.trim();
@@ -4556,6 +4577,8 @@ async function loadTips(id, force){
   try{ const d = await api("/api/insights?id=" + encodeURIComponent(id) + (force ? "&refresh=1" : "")); S.tips[id] = {data:d, at:Date.now()}; }
   catch(e){ S.tips[id] = {err:e.message, at:Date.now(), data:c && c.data}; }
   if (S.gameId === id) rerenderGame();
+  // a player card open on this game picks up the first basket or touchdown chance
+  if (S.sheet && S.sheet.g && S.sheet.g.id === id) updateFormBox();
 }
 // Re-render without losing the player search box mid-word.
 function rerenderGame(){
@@ -4717,6 +4740,7 @@ function tipsHtml(g){
   if (val.length) h += '<h3>Worth a look at the price</h3><div class="list">' + val.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   const dd = d.doubles || [];
   if (dd.length) h += '<h3>Double and triple doubles</h3><div class="list">' + dd.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  h += fbCard(d, g) + tdCard(d, g);
   h += gameMatchups(g);
   const sg = d.sgm || [];
   if (sg.length) h += '<h3>Same game multi</h3>' + sg.map(sgmCard).join("") + '<div class="basis">' + (sg[0].joint ? "The chance counts how the legs move together. " : "Legs in one game often move together, so the real chance can sit either side of these. ") +
@@ -4725,6 +4749,79 @@ function tipsHtml(g){
   const notes = (d.notes || []).concat(d.basis ? [d.basis] : []);
   if (notes.length) h += '<div class="basis">' + notes.map(esc).join(" ") + ' Chances are estimates, not promises.</div>';
   return h;
+}
+/* ---------- the first basket and touchdown models ---------- */
+const fbFt = () => !!((S.state || {}).settings || {}).fb_ft;
+// One of the models' player rows, in the shape the tip rows and their + button take.
+function modelTip(g, r, stat, label, p, why){
+  return {game_id: g.id, athlete_id: r.id, name: r.name, team: r.team, stat, side: "more", line: 0.5, p, price: r.price || null, book: r.book || null,
+          fair: p > 0.005 ? Math.round(100 / p) / 100 : null, label, why};
+}
+function modelNote(title, M){
+  if (!M || M.ok) return "";
+  return M.building ? '<h3>' + title + '</h3><div class="small muted" style="margin:0 4px 12px">' + esc(M.note) + '</div>' : "";
+}
+function fbChance(r){ return fbFt() ? r.p_pts : r.p; }
+function fbCard(d, g){
+  const F = d.first_basket;
+  if (!F) return "";
+  if (!F.ok) return modelNote("First basket", F);
+  const tip = F.tip || {}, H = g.home, A = g.away;
+  const ph = fbFt() ? F.players.filter(r => r.home).reduce((a, r) => a + r.p_pts, 0) : +F.first_team.home;
+  const jump = (j, team) => j ? '<b>' + esc(j.short || j.name) + '</b><small>' + (j.jumps >= 1 ? 'won ' + Math.round(j.won) + ' of ' + Math.round(j.jumps) + ' tips' : 'no tips on record') + '</small>' : '<b>' + esc(team.abbr) + '</b>';
+  let h = '<h3>First basket</h3><div class="card fbc">' +
+    '<div class="fbtip"><div>' + jump(tip.home, H) + '</div><div class="fbv"><span>Tip</span><b>' + pct(tip.p_home) + '</b><i>v</i><b>' + pct(1 - tip.p_home) + '</b></div><div class="r">' + jump(tip.away, A) + '</div></div>' +
+    '<div class="fbsplit" role="img" aria-label="' + esc(H.abbr) + ' score first ' + pct(ph) + '"><span style="width:' + (ph * 100).toFixed(1) + '%"></span></div>' +
+    '<div class="fbteams"><span>' + esc(H.abbr) + ' score first <b>' + pct(ph) + '</b></span><span><b>' + pct(1 - ph) + '</b> ' + esc(A.abbr) + '</span></div></div>';
+  const rows = F.players.map(r => modelTip(g, r, "FB", fbFt() ? "First basket (free throws count)" : "First basket", fbChance(r), fbWhy(r)));
+  rows.sort((a, b) => b.p - a.p);
+  h += '<div class="list">' + rows.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  h += '<div class="basis">' + (F.starters === "named" ? "The starting fives as named. " : "Likely starters until the line-ups are out. ") +
+    "From each starter's recent starts and the tip-off, then " + Number(F.sims).toLocaleString("en-AU") + " simulated openings. " +
+    (fbFt() ? "Free throws count, as set in Settings. " : "The first field goal, the way DraftKings settles it. Settings has the switch if your bookie counts free throws. ") +
+    (F.priced && !fbFt() ? "A quarter of DraftKings' chance is mixed in. " : "") + 'Tested on this season\'s games so far: about level with DraftKings\' prices on its own, and a touch sharper mixed with them.</div>';
+  return h;
+}
+function fbWhy(r){
+  const bits = [Math.round(r.share * 100) + "% of his five's first quarter shots", Math.round(r.fg_pct * 100) + "% from the field", pct(r.p_team) + " to score his side's first"];
+  if (r.jumper) bits.push("takes the tip");
+  const p = fbChance(r);
+  if (r.price && p * r.price >= 1.15) bits.unshift("Value: " + Math.round((p * r.price - 1) * 100) + "% over the price");
+  return bits.join(" · ");
+}
+function tdCard(d, g){
+  const T = d.touchdowns;
+  if (!T) return "";
+  if (!T.ok) return modelNote("Touchdowns", T);
+  const tm = T.teams || {};
+  const side = (team, x) => x ? '<div><b>' + esc(team.abbr) + '</b><small>' + fmt(x.points) + ' points on the line, about ' + (+x.tds).toFixed(1) + ' touchdowns</small></div>' : '';
+  let h = '<h3>Touchdowns</h3><div class="card tdc">' + side(g.home, tm.home) + side(g.away, tm.away) + '</div>';
+  const all = T.players.map(r => modelTip(g, r, "ATD", "Anytime touchdown", r.p, tdWhy(r)));
+  const shown = S.tdAll === g.id ? all : all.slice(0, 10);
+  h += '<div class="list">' + shown.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  if (all.length > 10 && S.tdAll !== g.id) h += '<button class="btn small block" id="tdmore" style="margin:-4px 0 12px">Show all ' + all.length + '</button>';
+  h += '<div class="basis">Each side\'s touchdowns from its points on the ' + (T.from_line ? "betting line" : "projected score") + ', shared out by each player\'s recent targets, carries and red zone looks, then ' +
+    Number(T.sims).toLocaleString("en-AU") + ' simulated games. Where DraftKings has a price it\'s mixed in half and half. Tested on this season so far, it said 20.5% of players would score and 19.9% did.</div>';
+  return h;
+}
+function tdWhy(r){
+  const bits = ["Two or more " + pct(r.p_two), "first of the game " + pct(r.p_first)];
+  if (r.price && r.p * r.price >= 1.1) bits.unshift("Value: " + Math.round((r.p * r.price - 1) * 100) + "% over the price");
+  return bits.join(" · ");
+}
+// The model's chance for a player on his card, when the game's tips have it (first basket, anytime touchdown).
+function modelChance(x, key){
+  const d = (S.tips[x.g.id] || {}).data;
+  if (!d) return null;
+  if (key === "FB" && d.first_basket && d.first_basket.ok) {
+    const r = d.first_basket.players.find(y => y.id === x.p.id);
+    return r ? {p: fbChance(r), price: r.price, sub: pct(r.p_team) + " to score his side's first · " + Math.round(r.share * 100) + "% of his five's first quarter shots", lab: "Chance he scores the first basket"} : null;
+  }
+  if (key === "ATD" && d.touchdowns && d.touchdowns.ok) {
+    const r = d.touchdowns.players.find(y => y.id === x.p.id);
+    return r ? {p: r.p, price: r.price, sub: "Two or more " + pct(r.p_two) + " · first of the game " + pct(r.p_first), lab: "Chance he scores a touchdown"} : null;
+  }
+  return null;
 }
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
 function gameMatchups(g){
@@ -4747,6 +4844,7 @@ async function trackTip(t, btn){
 }
 function bindTips(w, g){
   const rt = $("tipretry"); if (rt) rt.onclick = () => loadTips(g.id, true);
+  const tm = $("tdmore"); if (tm) tm.onclick = () => { S.tdAll = g.id; renderGame(); };
   w.querySelectorAll("[data-tadd]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const t = S.tipMap[b.dataset.tadd];
@@ -4935,7 +5033,13 @@ function cardInner(x, pr){
   const avg = a => a.reduce((t, v) => t + v, 0) / (a.length || 1);
   const last10 = games.slice(0, 10).map(gm => +gm.v[key]);
   let big = "", lab = "", sub = "", good = null;
-  if (m && m.chance != null){
+  // the first basket and touchdown models have their own chance, ahead of the matchup's
+  const mc = more ? modelChance(x, key) : null;
+  if (mc){
+    big = pct(mc.p); lab = mc.lab;
+    sub = (mc.price ? "Price " + money(mc.price) + " · fair " + money(1 / mc.p) : "Fair " + money(1 / mc.p)) + " · " + mc.sub;
+    good = mc.price ? mc.p * mc.price > 1.05 : null;
+  } else if (m && m.chance != null){
     big = pct(m.chance); lab = "Chance of one or more"; sub = "Projects " + pjf(m.proj) + (hasLine ? " · line " + fmt(line) : "");
     good = more ? m.chance >= 0.5 : m.chance < 0.5;
   } else if (m && m.proj != null && hasLine){
@@ -4990,7 +5094,7 @@ function cardInner(x, pr){
       : '<svg class="pc-mark" viewBox="0 0 40 63" aria-hidden="true"><use href="#i-mark"/></svg>') +
     '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") + '</div>' +
     '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
-    '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol"></span><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span>' + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
+    '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol"></span><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short && !mc ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span>' + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
     (foot.length ? '<div class="pc-foot">' + foot.join("") + '</div>' : '') +
     (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
     '</div>';
@@ -5276,6 +5380,8 @@ function openSheet(p, g, stat){
   setStat(st);
   renderSheet();
   loadPeriods(S.sheet);
+  // NBA and NFL games before the start: the tips carry the first basket and touchdown chances for the card
+  if (!p.isMatch && g.state === "pre" && (g.league === "nba" || g.league === "nfl")) loadTips(g.id);
   if (!p.isMatch && FEAT().form && !g.demo && sport !== "tennis") loadForm(p, g);
   $("sheetbg").classList.add("show"); $("sheet").classList.add("show");
 }
@@ -5432,7 +5538,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.0.2";
+    s.src = "engine.js?v=7.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
