@@ -705,7 +705,25 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pcard{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:16px 18px;min-height:250px;color:var(--pc-ink,#fff);background:var(--pc-bg);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -20px var(--pc-glow,rgba(0,0,0,.7))}
 .pcard.t-elite{--pc-bg:linear-gradient(150deg,#fff3c4 0%,#f2c94c 38%,#c4931c 74%,#7a5208 100%);--pc-glow:rgba(242,201,76,.62);--pc-ink:#241a00;--pc-glass:rgba(255,255,255,.32);--pc-band:rgba(255,248,222,.38);--pc-rule:rgba(36,26,0,.18)}
-.pcard.t-elite::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);animation:sheen 6s ease-in-out infinite}
+/* an elite card is the holo rare: it flips in the first time, the foil drifts, it glints and it tilts under your finger */
+.pcard.t-elite{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.pcard.t-elite.tilting{transition:transform .08s linear}
+.pcard.t-elite{touch-action:pan-y}
+.pcard.t-elite.pull{animation:pcpull 1.15s cubic-bezier(.2,.85,.25,1.1) backwards}
+@keyframes pcpull{0%{transform:perspective(900px) rotateX(0deg) rotateY(-80deg) scale(.84);filter:brightness(1.7) saturate(1.2)}55%{transform:perspective(900px) rotateX(0deg) rotateY(9deg) scale(1.015);filter:brightness(1.2)}100%{transform:perspective(900px) rotateX(0deg) rotateY(0deg) scale(1);filter:none}}
+.pcard.t-elite::before{content:"";position:absolute;top:-40%;bottom:-40%;left:-100%;right:-100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.55) 43%,rgba(255,228,150,.45) 46.5%,rgba(160,255,222,.38) 50%,rgba(255,176,226,.36) 53.5%,rgba(255,255,255,.4) 56%,transparent 63%);
+  mix-blend-mode:soft-light;animation:pcholo 5.5s ease-in-out infinite alternate}
+@keyframes pcholo{from{transform:translateX(-24%)}to{transform:translateX(24%)}}
+.pcard.t-elite::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:sheen 4.5s ease-in-out infinite}
+.pc-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.7),rgba(255,255,255,0) 46%);mix-blend-mode:soft-light;opacity:0;transition:opacity .45s}
+.pcard.t-elite.tilting .pc-glare{opacity:1}
+.pc-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(255,240,190,.45) 34%,rgba(255,240,190,0) 70%);animation:pcflash 1s ease-out both}
+@keyframes pcflash{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
+.pc-glint{position:absolute;width:20px;height:20px;pointer-events:none;opacity:0;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 8px rgba(255,236,170,.85));animation:pcglint 3.6s ease-in-out infinite}
+.pc-glint::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.pc-glint.g1{top:13%;right:24%}.pc-glint.g2{top:44%;right:8%;animation-delay:1.2s;width:14px;height:14px}.pc-glint.g3{top:63%;right:33%;animation-delay:2.4s;width:16px;height:16px}
+@keyframes pcglint{0%,100%{opacity:0;transform:scale(.3) rotate(-20deg)}11%{opacity:1;transform:scale(1) rotate(0deg)}22%{opacity:0;transform:scale(.3) rotate(20deg)}}
 .pcard.t-great{--pc-bg:linear-gradient(150deg,#ffbe5c 0%,#ff7a1a 46%,#c84a0b 100%);--pc-glow:rgba(255,122,26,.65);--pc-ink:#1c0b00;--pc-glass:rgba(255,255,255,.26);--pc-band:rgba(255,236,214,.34);--pc-rule:rgba(28,11,0,.18)}
 .pcard.t-good{--pc-bg:linear-gradient(150deg,#52e8bd 0%,#16b088 48%,#0b5f55 100%);--pc-glow:rgba(40,210,160,.5);--pc-ink:#03201a;--pc-glass:rgba(255,255,255,.24);--pc-band:rgba(225,255,244,.3);--pc-rule:rgba(3,32,26,.18)}
 .pcard.t-even{--pc-bg:linear-gradient(150deg,#6378a8 0%,#36486f 52%,#1c2845 100%);--pc-glow:rgba(80,110,170,.5)}
@@ -720,6 +738,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pc-name{margin-top:10px;max-width:64%}
 .pc-name small{display:block;font:650 15px/1.15 var(--ui);opacity:.88}
 .pc-name b{display:block;font:800 44px/.92 var(--num);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.pc-name b.m{font-size:37px}.pc-name b.l{font-size:32px}.pc-name b.xl{font-size:27px}
 .pc-hero{margin-top:16px;max-width:64%}
 .pc-ol{display:block;width:30px;height:5px;border-radius:3px;background:currentColor;margin-bottom:7px;opacity:.95}
 .pc-hero b{display:block;font:800 66px/.84 var(--num);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -801,7 +820,8 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .mcard{padding:14px 16px}
 .mgrade{display:flex;gap:12px;align-items:flex-start}
 .mgrade > b{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font:800 30px/1 var(--num);background:var(--card2)}
-.mgrade.t-elite > b{background:linear-gradient(150deg,#f7dd85,#d9a92f);color:#2a1f05;font-size:26px}
+.mgrade.t-elite > b{background:linear-gradient(150deg,#f7dd85,#d9a92f);color:#2a1f05;font-size:26px;position:relative;overflow:hidden}
+.mgrade.t-elite > b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:sheen 4.5s ease-in-out .6s infinite}
 .mgrade.t-great > b{background:linear-gradient(150deg,#ffbe5c,#ff7a1a);color:#1c0b00}
 .mgrade.t-good > b{background:linear-gradient(150deg,#52e8bd,#16b088);color:#03201a}
 .mgrade.t-tough > b{background:linear-gradient(150deg,#ff7a8d,#cc3550)}
@@ -907,7 +927,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 @keyframes landfade{0%{opacity:1}100%{opacity:0}}
 .skelrow{display:flex;align-items:center;gap:12px;padding:14px}
 .list > .skelrow + .skelrow{border-top:1px solid var(--line)}
-@media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.pcard.t-elite::after,.skel .sk{animation:none}.gauge .fg{transition:none}}
+@media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.pcard.t-elite::after,.pcard.t-elite::before,.pcard.t-elite.pull,.mgrade.t-elite > b::after,.skel .sk{animation:none}.pc-glint,.pc-flash{display:none}.pcard.t-elite{transform:none}.gauge .fg{transition:none}}
 .mudays{margin-bottom:8px}
 .mudate{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap;flex:none}
 .mudate.on{background:var(--text);color:var(--bg)}
@@ -4952,7 +4972,16 @@ function cardInner(x, pr){
     (D && D.span ? '<span class="pc-win">' + esc(String(D.span).replace(/weeks?$/, w => w === "week" ? "wk" : "wks")) + '</span>' : '') + '</div>');
   if (hits != null && last10.length) foot.push('<div class="pc-g"><b>' + hits + '<small>/' + last10.length + '</small></b><span>last ' + last10.length + '</span></div>');
   else if (last10.length) foot.push('<div class="pc-g"><b>' + fmt(+avg(last10).toFixed(1)) + '</b><span>avg last ' + last10.length + '</span></div>');
-  return '<div class="pcard t-' + esc(tier || "none") + '">' +
+  // elite: the first time he shows as elite on this sheet the card flips in. A redraw part way through
+  // carries the flip on from where it was rather than starting it again.
+  let fx = "", pull = "";
+  if (tier === "elite"){
+    if (!x.pullAt) x.pullAt = Date.now();
+    const since = Date.now() - x.pullAt, on = since < 1200;
+    if (on) pull = ' pull" style="animation-delay:-' + since + 'ms';
+    fx = (on ? '<i class="pc-flash" style="animation-delay:-' + since + 'ms"></i>' : '') + '<i class="pc-glare"></i><i class="pc-glint g1"></i><i class="pc-glint g2"></i><i class="pc-glint g3"></i>';
+  }
+  return '<div class="pcard t-' + esc(tier || "none") + pull + '">' + fx +
     '<div class="pc-art"' + (ph.fk ? ' data-fk="' + esc(ph.fk) + '"' : '') + '>' +
       (ph.u && ph.kind === "cut" ? '<img class="pc-face" src="' + esc(ph.u) + '" alt="" onerror="faceErr(this)" data-nm="' + esc(p.name) + '" data-sp="' + esc(g.sport) + '">'
         : ph.u ? '<figure class="pc-photo"><img src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.remove()"></figure>'
@@ -4960,12 +4989,33 @@ function cardInner(x, pr){
     (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">Photo: Wikipedia</a>' : '<span class="pc-cred">Photo: Wikipedia</span>')
       : '<svg class="pc-mark" viewBox="0 0 40 63" aria-hidden="true"><use href="#i-mark"/></svg>') +
     '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") + '</div>' +
-    '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b>' + esc(last) + '</b></div>' +
+    '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
     '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol"></span><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span>' + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
     (foot.length ? '<div class="pc-foot">' + foot.join("") + '</div>' : '') +
     (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
     '</div>';
 }
+
+// Tilt an elite card under your finger (or the mouse), with the light following.
+(() => {
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cardOf = e => e.target && e.target.closest ? e.target.closest(".pcard.t-elite") : null;
+  const tilt = (c, e) => {
+    const r = c.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    c.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
+    c.style.setProperty("--ry", ((px - 0.5) * 14).toFixed(2) + "deg");
+    c.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+    c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+    c.classList.add("tilting");
+  };
+  const settle = c => { c.classList.remove("tilting"); ["--rx", "--ry"].forEach(k => c.style.removeProperty(k)); };
+  document.addEventListener("pointerdown", e => { const c = cardOf(e); if (c && !still()) tilt(c, e); }, {passive: true});
+  document.addEventListener("pointermove", e => { const c = cardOf(e); if (c && !still() && (e.pointerType === "mouse" || e.buttons)) tilt(c, e); }, {passive: true});
+  ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, () => document.querySelectorAll(".pcard.t-elite.tilting").forEach(settle), {passive: true}));
+  document.addEventListener("pointerout", e => { const c = cardOf(e); if (c && !c.contains(e.relatedTarget)) settle(c); }, {passive: true});
+})();
 
 // The graph: each game a bar against the line, newest on the right, minutes as a line across the top.
 function chartSvg(games, key, line, more, sport){
@@ -5382,7 +5432,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.0.1";
+    s.src = "engine.js?v=7.0.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
