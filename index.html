@@ -17,7 +17,7 @@
   Colour means status: green landed, red bust, amber live or at risk, blue finished.
 */
 :root{
-  --bg:#0c1424;--card:#141e33;--card2:#1c2843;--sunk:#0f1829;
+  --bg:#0a111e;--card:#121b2e;--card2:#1a2440;--sunk:#0d1526;--gold:#f2c94c;
   --line:rgba(148,170,210,.13);--line2:rgba(148,170,210,.24);
   --text:#eef3fa;--muted:#8d9ab2;--faint:#5d6a83;
   --accent:#ff7a1a;--accent2:#ff9d57;--green:#2fe08a;--red:#ff4d63;--amber:#ffc53d;--blue:#5ca8ff;
@@ -43,7 +43,7 @@ header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:1
 
 h2{font:700 17px/1.25 var(--ui);color:var(--text);margin:24px 2px 10px;letter-spacing:0}
 h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
-.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line)}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .row{display:flex;align-items:center;gap:10px}
@@ -60,7 +60,8 @@ h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* grouped lists: one surface, rows divided, instead of a box per item */
-.list{background:var(--card);border-radius:var(--r2);overflow:hidden;margin-bottom:10px}
+.list{background:var(--card);border-radius:var(--r2);overflow:hidden;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line)}
+.list > .card{box-shadow:none}
 .list > .card{background:transparent;border-radius:0;margin:0}
 .list > .card + .card{border-top:1px solid var(--line)}
 
@@ -102,7 +103,7 @@ select{background:var(--card2);border:0;border-radius:12px;padding:9px 12px}
 a{color:var(--accent2);font-weight:650}
 
 /* bottom bar: a floating dock */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);z-index:20;background:linear-gradient(to top,var(--bg) 62%,rgba(12,20,36,0))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);z-index:20;background:linear-gradient(to top,var(--bg) 62%,rgba(10,17,30,0))}
 nav.tabs .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(23,34,58,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:6px;box-shadow:0 10px 30px rgba(3,7,16,.55)}
 nav.tabs .in.five{grid-template-columns:repeat(5,1fr)}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;color:var(--muted);font-size:11px;font-weight:650;position:relative;border-radius:18px}
@@ -857,6 +858,74 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 
 /* 6.1 leg prices on the screenshot review */
 .pxbox{display:inline-flex;align-items:center;gap:2px;padding:0 8px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+/* top plays, up front on the Games tab */
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 2px;padding:4px 16px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tp{position:relative;flex:none;width:236px;scroll-snap-align:start;border-radius:20px;padding:14px 14px 12px;background:linear-gradient(160deg,#18243d,#111a2c 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px var(--line);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.tp:first-child{width:262px}
+.tp .who{display:flex;align-items:center;gap:10px;min-width:0}
+.tp .who .av{width:40px;height:40px}
+.tp .nm{font-weight:750;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp .gm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp .bet{font:700 22px/1.05 var(--num);letter-spacing:.005em;min-height:23px}
+.tp .low{display:flex;align-items:center;gap:12px}
+.tp .why{font-size:12px;color:var(--muted);line-height:1.35;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tp .add{position:absolute;top:12px;right:12px}
+.gauge{position:relative;width:62px;height:62px;flex:none}
+.gauge svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:6}
+.gauge .bg{stroke:rgba(148,170,210,.14)}
+.gauge .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.gauge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 19px/1 var(--num);font-variant-numeric:tabular-nums}
+.gauge small{position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+.tp .px{font-size:12.5px;color:var(--muted);margin-top:16px}
+.tp .px b{color:var(--text);font-weight:700}
+.tp.elite{background:linear-gradient(160deg,rgba(242,201,76,.16),rgba(242,201,76,.02) 55%),#121b2e;box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.8),0 8px 26px rgba(242,201,76,.08)}
+.tp .stamp{display:inline-flex;align-items:center;gap:5px;font:800 11px/1 var(--ui);letter-spacing:.02em;color:#2a1d00;background:var(--gold);padding:4px 8px;border-radius:999px;align-self:flex-start}
+.tp .stamp.plain{background:rgba(255,122,26,.14);color:var(--accent2);letter-spacing:0;font-weight:700}
+.railh{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 8px}
+.railh h2{margin:0}
+.railh button{color:var(--accent2);font-weight:650;font-size:13px}
+.tp.skel{cursor:default}
+.skel .sk{background:linear-gradient(90deg,rgba(148,170,210,.08),rgba(148,170,210,.16),rgba(148,170,210,.08));background-size:200% 100%;animation:skel 1.4s linear infinite;border-radius:8px}
+@keyframes skel{0%{background-position:100% 0}100%{background-position:-100% 0}}
+/* one sweep of light across elite spots, to catch the eye without nagging */
+.tp.elite::after,.tip.mu-elite::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,236,170,.14),transparent);transform:skewX(-18deg);animation:sheen 7s ease-in-out infinite}
+.tip.mu-elite{position:relative;overflow:hidden}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+/* the first time the rail shows on a visit, the cards come in one after another */
+.rail.enter .tp{animation:tpin .55s cubic-bezier(.2,.8,.2,1) both}
+.rail.enter .tp:nth-child(2){animation-delay:.07s}.rail.enter .tp:nth-child(3){animation-delay:.14s}.rail.enter .tp:nth-child(4){animation-delay:.21s}.rail.enter .tp:nth-child(n+5){animation-delay:.28s}
+@keyframes tpin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+/* a pick that just landed: one flash of green across it */
+.pick.landed{animation:landed 1.6s ease-out 1}
+.pick.landed::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 15% 50%,rgba(47,224,138,.28),transparent 60%);animation:landfade 1.8s ease-out 1 both}
+@keyframes landed{0%{box-shadow:0 0 0 2px rgba(47,224,138,.9),0 0 34px rgba(47,224,138,.35)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line)}}
+@keyframes landfade{0%{opacity:1}100%{opacity:0}}
+.skelrow{display:flex;align-items:center;gap:12px;padding:14px}
+.list > .skelrow + .skelrow{border-top:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){.rail.enter .tp,.pick.landed,.pick.landed::before{animation:none}.tp.elite::after,.tip.mu-elite::after,.skel .sk{animation:none}.gauge .fg{transition:none}}
+.mudays{margin-bottom:8px}
+.mudate{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap;flex:none}
+.mudate.on{background:var(--text);color:var(--bg)}
+.mudate input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.mures{font:700 12px/1 var(--ui);margin-top:4px;padding:3px 7px;border-radius:999px}
+.mures.won{background:rgba(47,224,138,.14);color:var(--green)}
+.mures.lost{background:rgba(255,77,99,.13);color:var(--red)}
+.qsplit{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;background:var(--card);border-radius:var(--r);padding:12px 12px 10px}
+.qsplit .q{display:flex;flex-direction:column;align-items:center;gap:4px}
+.qsplit .qbar{width:100%;max-width:44px;height:46px;border-radius:8px;background:var(--sunk);display:flex;align-items:flex-end;overflow:hidden}
+.qsplit .qbar i{display:block;width:100%;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:8px 8px 0 0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.qsplit .q.now .qbar{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.qsplit b{font:800 20px/1 var(--num);font-variant-numeric:tabular-nums}
+.qsplit span{font-size:11.5px;color:var(--muted);font-weight:650;display:flex;align-items:center;gap:4px}
+.qlive{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:qpulse 1.6s ease-in-out infinite}
+@keyframes qpulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.qlive{animation:none}.qsplit .qbar i{transition:none}}
+.addlegs{margin-top:6px}
+.addleg{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}
+.addleg span:first-of-type{flex:1;min-width:0}
+.addleg input{width:18px;height:18px;accent-color:var(--accent)}
 .pxbox input{width:58px;padding:7px 0;border:0;background:transparent;text-align:center;font-weight:700;color:var(--text)}
 .pxbox input::placeholder{font-weight:600}
 .fprops button{font-weight:650}
@@ -953,7 +1022,7 @@ const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.p
 S.filter = LS.get("filter", "all");
 S.picksSeg = ["picks","slips","results"].includes(LS.get("picksSeg", "picks")) ? LS.get("picksSeg", "picks") : "picks";
 S.playsSeg = ["tips","matchups","multi","check","ladder","screener","pickem","perfect"].includes(LS.get("playsSeg", "tips")) ? LS.get("playsSeg", "tips") : "tips";
-S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}));
+S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
 S.mQ = Object.assign({legs:3, target:3, sport:""}, LS.get("mQ", {}));
@@ -1326,9 +1395,113 @@ function filterGames(){
   if (q) gs = gs.filter(g => norm([g.home.name, g.away.name, g.home.abbr, g.away.abbr, g.league_short, g.event || ""].join(" ")).includes(q));
   return gs;
 }
+/* placeholders in the shape of what's coming, while a tab loads */
+function skelGames(n){
+  const team = w => '<div class="team"><div class="sk" style="width:26px;height:26px;border-radius:50%;flex:none"></div><div class="sk" style="height:14px;width:' + w + '%"></div></div>';
+  const row = '<div class="game skel"><div class="sk" style="height:11px;width:34%;margin-bottom:10px"></div>' + team(46) + team(38) + '</div>';
+  return '<div class="skel"><div class="sk" style="height:40px;border-radius:14px;margin:4px 0 16px"></div></div><div class="list skel">' + Array(n).fill(row).join("") + '</div>';
+}
+function skelPicks(n){
+  const c = '<div class="card skel" style="display:flex;gap:12px;align-items:center"><div class="sk" style="width:44px;height:44px;border-radius:50%;flex:none"></div><div style="flex:1"><div class="sk" style="height:14px;width:55%"></div><div class="sk" style="height:12px;width:35%;margin-top:7px"></div><div class="sk" style="height:8px;margin-top:12px;border-radius:4px"></div></div></div>';
+  return Array(n).fill(c).join("");
+}
+/* ---------- top plays ---------- */
+// The top plays from the tips feed, up front on the Games tab: best bets with a real chance, elite
+// matchups first, one a player, games that haven't started. The feed keeps building in the background.
+// Ranked on the chance, the edge over the price and the matchup grade (elite spots landed about 65%
+// in the backtests), then spread out: one a game and three a league first, so it isn't eight NHL unders.
+const TOP_TIER = {elite:0.3, great:0.1, good:0.03};
+function topPlays(){
+  const F = S.feed;
+  if (!F || !F.tips) return [];
+  const now = Date.now(), p = t => +t.p || 0;
+  const edge = t => t.price ? Math.max(0, p(t) * t.price - 1) : 0;
+  const score = t => p(t) + 0.8 * edge(t) + ((t.mu && TOP_TIER[t.mu.tier]) || 0);
+  const pool = F.tips.filter(t => (t.kind_tip === "best" || t.kind_tip === "value" || t.kind_tip === "dd") && t.athlete_id !== "match")
+    .filter(t => p(t) >= (t.kind_tip === "dd" ? 0.45 : 0.55) && !(Date.parse(t.start) < now))
+    .sort((a, b) => score(b) - score(a));
+  const out = [], seen = new Set(), perGame = {}, perLeague = {};
+  const take = t => { seen.add(t.game_id + "|" + t.athlete_id); perGame[t.game_id] = (perGame[t.game_id] || 0) + 1; perLeague[t.league] = (perLeague[t.league] || 0) + 1; out.push(t); };
+  for (const t of pool){
+    if (out.length >= 8) break;
+    if (!seen.has(t.game_id + "|" + t.athlete_id) && !perGame[t.game_id] && (perLeague[t.league] || 0) < 3) take(t);
+  }
+  for (const t of pool){
+    if (out.length >= 8) break;
+    if (!seen.has(t.game_id + "|" + t.athlete_id)) take(t);
+  }
+  return out.sort((a, b) => score(b) - score(a));
+}
+function gaugeHtml(p, label){
+  const r = 26, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, +p || 0));
+  const col = f >= 0.7 ? "var(--green)" : f >= 0.55 ? "#7be3b0" : "var(--amber)";
+  return '<div class="gauge"><svg viewBox="0 0 62 62" aria-hidden="true"><circle class="bg" cx="31" cy="31" r="' + r + '"/><circle class="fg" cx="31" cy="31" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '" style="stroke:' + col + '"/></svg><b>' + pct(p) + '</b>' + (label ? '<small>' + esc(label) + '</small>' : '') + '</div>';
+}
+function topCard(t, k){
+  const elite = t.mu && t.mu.tier === "elite", done = legTracked(t);
+  const lab = t.label && t.name && t.label.indexOf(t.name) === 0 ? t.label.slice(t.name.length).trim() : t.label;
+  const stamp = elite ? '<span class="stamp">&#9733; Elite matchup</span>' : t.kind_tip === "dd" ? '<span class="stamp plain">' + (t.stat === "TD" ? "Triple double" : "Double double") + '</span>' : t.kind_tip === "value" ? '<span class="stamp plain">Value</span>' : '<span class="stamp plain">Best bet</span>';
+  return '<div class="tp' + (elite ? " elite" : "") + '" data-top="' + k + '">' + stamp +
+    '<button class="iconbtn add' + (done ? " on" : "") + '" data-topadd="' + k + '" aria-label="' + (done ? "Tracking" : "Track this") + '">' + (done ? "&#10003;" : "+") + '</button>' +
+    '<div class="who">' + avatarHtml(feedPick(t)) + '<div style="min-width:0"><div class="nm">' + esc(t.name) + '</div><div class="gm">' + esc(feedGame(t)) + '</div></div></div>' +
+    '<div class="bet">' + esc(lab || "") + '</div>' +
+    '<div class="low">' + gaugeHtml(t.p, "chance") + '<div style="min-width:0;flex:1"><div class="why">' + esc((t.mu && elite ? t.mu.text : "") || t.why || "") + '</div>' +
+    '<div class="px">' + (t.price ? '<b>' + money(t.price) + '</b>' + (t.book ? ' ' + esc(t.book) : '') : 'fair ' + money(1 / Math.max(0.01, t.p))) + '</div></div></div></div>';
+}
+function topRail(){
+  const F = S.feed;
+  const list = topPlays();
+  if (!list.length){
+    if (F && !F.building) return "";
+    // still reading the games: two placeholder cards rather than a spinner on the home screen
+    const sk = '<div class="tp skel"><div class="sk" style="width:96px;height:18px"></div><div class="who"><div class="sk" style="width:40px;height:40px;border-radius:50%"></div><div style="flex:1"><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:11px;width:50%;margin-top:6px"></div></div></div><div class="sk" style="height:22px;width:60%"></div><div class="low"><div class="sk" style="width:62px;height:62px;border-radius:50%"></div><div style="flex:1"><div class="sk" style="height:11px"></div><div class="sk" style="height:11px;width:70%;margin-top:6px"></div></div></div></div>';
+    return '<div class="railh"><h2>Top plays</h2></div><div class="rail">' + sk + sk + '</div>';
+  }
+  S.topMap = {};
+  const enter = !S.railShown ? " enter" : "";
+  S.railShown = true;
+  return '<div class="railh"><h2>Top plays</h2><button id="topall">See all</button></div><div class="rail' + enter + '">' + list.map((t, i) => { S.topMap["t" + i] = t; return topCard(t, "t" + i); }).join("") + '</div>';
+}
+function topSig(){ return (S.feed && S.feed.building ? "b" : "") + topPlays().map(t => t.game_id + t.athlete_id + t.stat + t.p).join("|"); }
+// Called on every Games redraw, so it only fetches when there's nothing yet, the list is still
+// building (and no poll is already waiting) or it's gone stale.
+function wantTop(){
+  if (S.topLoading || S.feedLoading || S.topTimer) return;
+  if (S.feed && !S.feed.building && Date.now() - (S.feedAt || 0) < 10 * 60e3) return;
+  loadTop();
+}
+async function loadTop(){
+  S.topLoading = true;
+  try{ S.feed = await api("/api/tips?hours=36"); S.feedErr = ""; S.feedAt = Date.now(); }catch(e){}
+  S.topLoading = false;
+  // set the next poll before redrawing, so the redraw doesn't start another fetch straight away
+  clearTimeout(S.topTimer); S.topTimer = 0;
+  if (S.feed && S.feed.building) S.topTimer = setTimeout(() => { S.topTimer = 0; if (S.tab === "games" || feedHere()) loadTop(); }, 3000);
+  if (S.tab === "games" && !S.gameId && !busyTyping() && topSig() !== S.topDrawn) renderGames();
+  if (feedHere() && feedSig() !== S.feedDrawn && !busyTyping()) renderLadder();
+}
+function bindTop(el){
+  el.querySelectorAll("[data-top]").forEach(r => r.onclick = e => {
+    if (e.target.closest("button")) return;
+    const t = S.topMap[r.dataset.top];
+    if (t){ S.gview = "tips"; openGame(t.game_id); }
+  });
+  el.querySelectorAll("[data-topadd]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    const t = S.topMap[b.dataset.topadd];
+    if (!t) return;
+    if (legTracked(t)) { setTab("picks"); return; }
+    const pk = await trackTip(t, b);
+    if (!pk) return;
+    await loadState();
+    toast({kind:"event", title:"Tracking it", body:tipText(t) + (t.price ? " @ " + money(t.price) : "")});
+    renderGames();
+  });
+  const all = $("topall"); if (all) all.onclick = () => { S.playsSeg = "tips"; LS.set("playsSeg", "tips"); setTab("ladder"); };
+}
 function renderGames(){
   const el = $("tab-games");
-  if (!S.games){ el.innerHTML = S.gamesErr ? '<div class="empty"><b>Couldn\'t load games</b>' + esc(S.gamesErr) + '</div>' : '<div class="spin"></div>'; return; }
+  if (!S.games){ el.innerHTML = S.gamesErr ? '<div class="empty"><b>Couldn\'t load games</b>' + esc(S.gamesErr) + '</div>' : skelGames(4); return; }
   const on = (S.state && S.state.settings.leagues) || [];
   const chipsList = [["all", "All"]];
   ["nbl","nba","wnba","nfl","nhl","afl","nrl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
@@ -1347,6 +1520,8 @@ function renderGames(){
   // soccer splits by league and tennis by tournament when that filter is on
   const subOf = g => S.filter === "soccer" && g.sport === "soccer" ? leagueName(g.league) : S.filter === "tennis" && g.sport === "tennis" ? (g.event || leagueName(g.league)) : "";
   const grouped = list => { let out = "", last = null, buf = []; list.forEach(g => { const k = subOf(g); if (k !== last && buf.length){ out += block(buf); buf = []; } if (k && k !== last) out += '<h3>' + esc(k) + '</h3>'; last = k; buf.push(g); }); return out + block(buf); };
+  const showTop = !S.search && S.filter === "all" && FEAT().tips !== false;
+  if (showTop){ h += topRail(); S.topDrawn = topSig(); }
   if (live.length) h += '<h2>Live now</h2>' + grouped(live);
   let lastDay = null, day = [];
   up.forEach(g => {
@@ -1357,7 +1532,11 @@ function renderGames(){
   if (day.length) h += grouped(day);
   if (done.length) h += '<h2>Finished</h2>' + grouped(done);
   if (!gs.length) h += '<div class="empty"><b>' + (S.search ? "No teams match that" : "No games in the next few days") + '</b>' + (S.search ? "" : "Turn on more leagues in Settings, or try the demo game.") + '</div>';
+  const oldRail = el.querySelector(".rail"), railX = oldRail ? oldRail.scrollLeft : 0;
   el.innerHTML = h;
+  const newRail = el.querySelector(".rail"); if (newRail && railX) newRail.scrollLeft = railX;
+  bindTop(el);
+  if (showTop) wantTop();
   el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.filter = b.dataset.f; LS.set("filter", S.filter); renderGames(); });
   const onChip = el.querySelector(".chip-btn.on"), row = onChip && onChip.parentNode;
   if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, onChip.getBoundingClientRect().left - row.getBoundingClientRect().left - 40);
@@ -1449,13 +1628,14 @@ function pickCard(p){
   const sel = S.selecting && !p.final;
   const who = p.athlete_id === "match" ? (String(p.name || "").includes(" v ") ? p.name : "Match") : p.name;
   const prev = S.prevVals[p.id], bump = prev != null && prev !== p.value && p.value > prev && !p.final ? " bump" : "";
+  const was = (S.prevStatus || {})[p.id], landed = was != null && was !== p.status && (p.status === "hit" || p.status === "won") ? " landed" : "";
   const of = p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of">/ ' + fmt(p.line) + '</span>' : '';
-  return '<div class="card pick ' + esc(p.status) + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
+  return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
     '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : '') + '</div>' +
     '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div></div>' +
-    '<div class="numrow"><span class="val' + bump + '">' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + pickChip(p) + '</div>' +
+    '<div class="numrow"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + pickChip(p) + '</div>' +
     (trackHtml(p) || '<div style="height:10px"></div>') + paceHtml(p) +
     '<div class="foot">' + foot.join("") + '</div></div>';
 }
@@ -1466,9 +1646,24 @@ function pickBadges(p){
   if (!p.final){ const f = flameHtml(p.streak); if (f) b.push(f); }
   return b.length ? '<div class="badges">' + b.join("") + '</div>' : "";
 }
+// A live number that went up counts up to its new value, so a jump reads at a glance.
+function countUp(root){
+  if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.querySelectorAll("[data-from][data-to]").forEach(el => {
+    const a = parseFloat(el.dataset.from), b = parseFloat(el.dataset.to);
+    if (isNaN(a) || isNaN(b) || b <= a || b - a > 60) return;
+    const t0 = performance.now(), dur = Math.min(900, 250 + (b - a) * 90), dec = String(el.dataset.to).includes(".");
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), v = a + (b - a) * (1 - Math.pow(1 - k, 3));
+      el.textContent = dec ? fmt(Math.round(v * 10) / 10) : String(Math.round(v));
+      if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(b);
+    };
+    requestAnimationFrame(step);
+  });
+}
 function renderPicks(){
   const el = $("tab-picks");
-  if (!S.state){ el.innerHTML = '<div class="spin"></div>'; return; }
+  if (!S.state){ el.innerHTML = skelPicks(3); return; }
   const picks = S.state.picks;
   const top = picksTop();
   if (top && S.picksSeg === "slips") return renderSlips(el, top);
@@ -1522,6 +1717,9 @@ function renderPicks(){
   if (fin.length && !S.selecting) h += '<button class="btn block" id="clearfin" style="margin-top:6px">Clear finished picks</button>';
   if (S.selecting) h += '<div style="height:70px"></div>';
   picks.forEach(p => { S.prevVals[p.id] = p.value; });
+  S.prevStatus = S.prevStatus || {};
+  picks.forEach(p => { S.prevStatus[p.id] = p.status; });
+  countUp(document.getElementById("tab-picks"));
   el.innerHTML = h;
   bindSegs(el, "ks", setPicksSeg);
   const mk = $("mkslip"); if (mk) mk.onclick = () => { S.selecting = !S.selecting; S.sel = {}; renderPicks(); };
@@ -1716,8 +1914,65 @@ function isStandalone(){ try{ return matchMedia("(display-mode: standalone)").ma
 window.__ptAlert = function(kind, title, body, tag){
   if (!WEB || notifPerm() !== "granted") return;
   if (document.visibilityState === "visible" && kind !== "info") return;
+  // with alerts switched on for when it's closed, the server sends these, so this device doesn't double up
+  if (LS.get("pushOn", false) && PUSHED_KINDS.includes(kind)) return;
   try{ navigator.serviceWorker.ready.then(r => r.showNotification(title, {body:body || "", tag:tag || undefined, renotify:!!tag, icon:"icon-192.png", badge:"badge-96.png"})).catch(() => {}); }catch(e){}
 };
+/* ---------- alerts with Overline closed (web push) ---------- */
+// A browser can't track with the page shut (an iPhone stops it the moment it's off screen), so the
+// alerts server does: it reads the picks saved to your account and sends pick, slip and result alerts.
+const PUSHED_KINDS = ["hit", "bust", "final", "slip", "ladder"];
+function pushSupported(){ try{ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }catch(e){ return false; } }
+function b64uBytes(s){ const t = s.replace(/-/g, "+").replace(/_/g, "/"); const b = atob(t + "===".slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function pushSub(){ try{ const r = await navigator.serviceWorker.ready; return await r.pushManager.getSubscription(); }catch(e){ return null; } }
+async function pushTurnOn(){
+  const a = acctState();
+  if (!a.signed_in || !a.alerts_url) throw new Error("Sign in first, so the alerts know which picks are yours.");
+  if (Notification.permission !== "granted") await Notification.requestPermission();
+  if (Notification.permission !== "granted") throw new Error("Notifications are blocked for this site. Allow them in your settings, then try again.");
+  const k = await (await fetch(a.alerts_url + "?key=1")).json();
+  if (!k.key) throw new Error("The alerts server didn't answer. Try again in a minute.");
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uBytes(k.key)});
+  const j = sub.toJSON();
+  const r = await api("/api/account/push", {endpoint: j.endpoint, keys: j.keys, offset: -new Date().getTimezoneOffset(),
+    device: (/iPhone|iPad/.test(navigator.userAgent) ? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "Computer") + " web"});
+  if (r && r.error) throw new Error(r.error);
+  LS.set("pushOn", true);
+}
+async function pushTurnOff(){
+  const sub = await pushSub();
+  if (sub) { try{ await api("/api/account/push/off", {endpoint: sub.endpoint}); }catch(e){} try{ await sub.unsubscribe(); }catch(e){} }
+  LS.set("pushOn", false);
+}
+function pushCard(){
+  const a = acctState(), ios = /iPhone|iPad|iPod/.test(navigator.userAgent), on = LS.get("pushOn", false);
+  let say, btn = "";
+  if (!pushSupported()) say = ios && !isStandalone() ? "On iPhone, put Overline on your home screen first (below) and open it from there. Then switch this on." : "This browser can't get alerts with the page closed.";
+  else if (!a.signed_in) say = "Sign in (Account, above) and you can get pick, slip and result alerts with Overline closed.";
+  else if (on) { say = "On. You'll hear when a pick lands or busts, when a slip is one leg away and how your games finish, with Overline shut."; btn = '<button class="btn small" id="pushoff">Switch off</button>'; }
+  else { say = "Pick, slip and result alerts with Overline shut, even on an iPhone. Live stat updates still need it open."; btn = '<button class="btn small primary" id="pushgo">Switch on</button>'; }
+  return '<div class="toggle" style="margin-top:12px"><div><b>Alerts with Overline closed</b><div class="small muted" id="pushsay">' + say + '</div></div>' + btn + '</div>';
+}
+function bindPush(){
+  const go = $("pushgo"), off = $("pushoff");
+  if (go) go.onclick = async () => {
+    go.disabled = true; go.textContent = "Switching on";
+    try{ await pushTurnOn(); toast({kind: "info", title: "Alerts with Overline closed are on", body: "Close it and they'll still come through."}); }
+    catch(e){ const p = $("pushsay"); if (p) { p.textContent = e.message || String(e); p.className = "small err"; } }
+    renderSettings();
+  };
+  if (off) off.onclick = async () => { off.disabled = true; await pushTurnOff(); renderSettings(); };
+}
+// tapping an alert opens its game: the page that's open gets a message, a fresh one the address
+function openFromAlert(gid){
+  if (!gid) return;
+  const go = () => { if (S.games) { setTab("games"); openGame(gid); } else setTimeout(go, 500); };
+  go();
+}
+try{ if (WEB && "serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.open_game) openFromAlert(e.data.open_game); }); }catch(e){}
+try{ const m = /^#game=([^&]+)$/.exec(location.hash); if (m) { history.replaceState(null, "", location.pathname); openFromAlert(decodeURIComponent(m[1])); } }catch(e){}
 /* ---------- account ---------- */
 // Sign in with a code sent to your email. Your picks, slips, results, ladder and most settings are
 // then kept in your account by the engine, so every device you sign in on has the same ones.
@@ -1749,7 +2004,7 @@ function accountCard(){
       '<div class="small muted" style="margin-top:12px">Your picks, slips, results, ladder and most settings are saved to your account, so they show up wherever you sign in. Your Discord webhook and price keys stay on this device. ' + privacyLink("Accounts and privacy") + '</div>' +
       '<button class="linkbtn acdel" id="acdel">Delete my account</button>';
   } else if (step === "code" && email){
-    h += '<b>Check your email</b><div class="small muted" style="margin-top:4px">We sent a code to <b>' + esc(email) + '</b>. It can take a minute to arrive, so check your spam folder too.</div>' +
+    h += '<b>Check your email</b><div class="small muted" style="margin-top:4px">We sent a code to <b>' + esc(email) + '</b>. It can take a minute to arrive.</div><div class="small" style="margin-top:6px;color:var(--amber)">Not there? Look in your junk or spam folder, and mark it as not spam so the next one comes straight to your inbox.</div>' +
       '<input class="inp accode" id="accode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Code" aria-label="The code from the email">' +
       '<button class="btn primary block" id="acverify">Sign in</button><div class="err" id="acerr"></div>' +
       '<div class="row acmore"><button class="linkbtn" id="acresend">Send a new code</button><button class="linkbtn" id="acother">Use a different email</button></div>';
@@ -1809,6 +2064,8 @@ function bindAccount(){
   const out = $("acout");
   if (out) out.onclick = async () => {
     busy(out, true, "Signing out");
+    // alerts with it closed belong to the account, so they stop on this phone when it signs out
+    if (WEB && LS.get("pushOn", false)) { try{ await pushTurnOff(); }catch(e){} }
     try{ await api("/api/account/signout", {}); }catch(e){}
     S.acct = {step: "email"};
     await loadState(); renderSettings();
@@ -1839,8 +2096,9 @@ function webSettings(){
     : "Get a notification when a pick moves, while this page is open.";
   let h = '<h2>Alerts</h2><div class="card"><div class="toggle"><div><b>Notifications</b><div class="small muted">' + say + '</div></div>' +
     (perm === "default" ? '<button class="btn small primary" id="webnotif2">Turn on</button>' : perm === "granted" ? '<span class="chip won">On</span>' : '') + '</div>' +
+    pushCard() +
     '<div class="row" style="gap:8px;margin-top:12px"><button class="btn small" id="testpush">Send test alert</button></div>' +
-    '<div class="small muted" style="margin-top:10px">The web version only tracks while this page is open, so leave it open in a tab during games. The Android app keeps going with your phone locked' + (ios ? '' : ': <a href="Overline.apk">get the app</a>') + '.</div></div>';
+    '<div class="small muted" style="margin-top:10px">' + (LS.get("pushOn", false) ? 'Live stat updates come while this page is open. The Android app does those with your phone locked too' : 'The web version only tracks while this page is open, so leave it open in a tab during games. The Android app keeps going with your phone locked') + (ios ? '' : ': <a href="Overline.apk">get the app</a>') + '.</div></div>';
   if (!isStandalone()) h += '<h2>Put it on your home screen</h2><div class="card small muted">' + (ios
       ? 'In Safari tap the Share button, then Add to Home Screen. It opens full screen like an app.'
       : 'Open your browser\'s menu and tap Install app or Add to Home screen. It opens full screen like an app.') + '</div>';
@@ -1848,6 +2106,7 @@ function webSettings(){
 }
 function bindWebSettings(){
   const n = $("webnotif2"); if (n) n.onclick = async () => { await askNotif(); renderSettings(); };
+  bindPush();
   const t = $("testpush");
   if (t) t.onclick = async () => { t.disabled = true; t.textContent = "Sent"; await api("/api/test", {}); setTimeout(async () => { await loadState(); const b = $("testpush"); if (b) { b.disabled = false; b.textContent = "Send test alert"; } }, 2500); };
 }
@@ -2118,6 +2377,10 @@ function openSlipSheet(ids, slip, focus){
   const isVoid = l => vset.has(l.pick) || (!l.hand && (l.state === "void" || l.state === "push"));
   let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">' + (slip ? "Edit slip" : legs.length === 1 ? "New single" : "New " + legs.length + "-leg slip") + '</div>';
   h += '<div class="vlegs" id="vlegs"></div><div class="small muted" id="vhint" style="margin-top:6px"></div>';
+  // picks you're tracking that aren't on this slip yet, to add as legs
+  const addable = slip && slip.status === "open" ? picks.filter(p => !p.final && !slip.legs.some(l => l.pick === p.id) && p.game_id !== "demo") : [];
+  const adding = new Set();
+  if (addable.length) h += '<button class="btn small" id="addlegs" style="margin-top:10px">+ Add legs</button><div class="addlegs" id="addlist" hidden></div>';
   h += '<div class="label">Stake</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="sstake" type="number" inputmode="decimal" step="1" min="0.5" value="' + (slip ? slip.stake : LS.get("lastStake", 10)) + '"></div>';
   h += '<div class="label" id="splbl">Price</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="sprice" type="number" inputmode="decimal" step="0.01" min="1" placeholder="Price on your slip" value="' + (slip ? (+slip.price).toFixed(2) : prod ? (Math.round(prod * 100) / 100).toFixed(2) : "") + '"></div>';
   if (!slip && legs.length > 1) h += '<div class="small muted" style="margin-top:6px" id="prodnote">' + (prod && !sgm ? "That's the legs multiplied together. " : "") + 'Bookies price same game multis lower, so put in the price on your slip.</div>';
@@ -2174,6 +2437,22 @@ function openSlipSheet(ids, slip, focus){
       : legs.some(l => l.can) ? "Bookie voided a leg? Tap Void on it. You can put in or change each leg's price too." : "You can put in or change each leg's price.";
   };
   drawLegs();
+  const al = $("addlegs");
+  if (al) al.onclick = () => {
+    const box = $("addlist");
+    box.hidden = !box.hidden;
+    box.innerHTML = '<div class="small muted" style="margin:8px 0 4px">Tick the picks to add. Picks from the same game make it a same game multi, which your bookie prices, so put in the new price.</div>' +
+      addable.map(p => '<label class="addleg"><input type="checkbox" data-addleg="' + esc(p.id) + '"' + (adding.has(p.id) ? " checked" : "") + '><span>' + esc(shortName(p) + " " + plainWhat(p)) + '</span>' + (p.odds ? '<span class="muted small">$' + (+p.odds).toFixed(2) + '</span>' : '') + '</label>').join("");
+    box.querySelectorAll("[data-addleg]").forEach(c => c.onchange = () => {
+      const p = addable.find(x => x.id === c.dataset.addleg), cur = parseFloat($("sprice").value);
+      if (c.checked) adding.add(p.id); else adding.delete(p.id);
+      // a multi across games takes the new leg's price; a same game multi waits for the bookie's
+      const sameGame = slip.legs.some(l => (picks.find(q => q.id === l.pick) || {}).game_id === p.game_id) || slip.kind === "sgm";
+      if (p.odds > 1 && cur > 1 && !sameGame) $("sprice").value = (Math.round((c.checked ? cur * p.odds : cur / p.odds) * 100) / 100).toFixed(2);
+      $("vhint").textContent = adding.size ? adding.size + (adding.size === 1 ? " leg" : " legs") + " to add. Check the price matches your bookie's slip." : "";
+      ret();
+    });
+  };
   $("sstake").oninput = ret; $("sprice").oninput = ret; ret();
   $("scancel").onclick = () => { closeSheet(); updateSlipBar(); };
   $("ssave").onclick = async () => {
@@ -2188,7 +2467,7 @@ function openSlipSheet(ids, slip, focus){
     const typed = Object.keys(odds).length ? {odds} : {};
     $("ssave").disabled = true;
     try{
-      if (slip) await api("/api/slips/update", Object.assign({id:slip.id, stake, name, void:[...vset]}, price >= 1 ? {price} : {}, typed));
+      if (slip) await api("/api/slips/update", Object.assign({id:slip.id, stake, name, void:[...vset]}, price >= 1 ? {price} : {}, typed, adding.size ? {add:[...adding]} : {}));
       else { await api("/api/slips", Object.assign({legs:ids, stake, price, name}, typed)); LS.set("lastStake", stake); }
       closeSheet(); S.selecting = false; S.sel = {};
       await loadState();
@@ -2765,7 +3044,7 @@ function feedRow(t){
   const done = legTracked(t), hi = t.p >= 0.6;
   const lab = t.title && t.label.indexOf(t.title + ": ") === 0 ? t.label.slice(t.title.length + 2) : t.label;
   const own = t.athlete_id === "match" || lab.indexOf(t.name) === 0;
-  const tag = t.kind_tip === "call" ? t.title : t.kind_tip === "value" ? "Value at the price" : "";
+  const tag = t.kind_tip === "call" ? t.title : t.kind_tip === "value" ? "Value at the price" : t.kind_tip === "dd" ? (t.stat === "TD" ? "Triple double" : "Double double") : "";
   const why = t.why || t.note || "";
   return '<div class="tip' + muClass(t) + '" data-ftip="' + k + '">' + avatarHtml(feedPick(t)) + '<div class="grow">' + (tag ? '<div class="tk">' + esc(tag) + '</div>' : '') +
     '<div class="t1">' + (own ? esc(lab) : esc(t.name) + injBadge(t.injury)) + flameHtml(t.form && t.form.streak) + '</div>' + (own ? '' : '<div class="t2">' + esc(lab) + '</div>') +
@@ -2806,7 +3085,7 @@ function renderFeed(el){
     props.map(m => '<button data-fp="' + esc(m) + '" class="' + (q.prop === m ? "on" : "") + '">' + esc(m) + '</button>').join("") + '</div>';
   h += '<div class="filters"><select id="fd_sort">' + fopt("picks", "Best picks", q.sort) + fopt("chance", "Best chance", q.sort) + fopt("value", "Best value", q.sort) + fopt("soon", "Starting soonest", q.sort) + '</select>' +
     '<select id="fd_min" aria-label="Lowest price">' + [[0, "Any price"], [1.3, "$1.30+"], [1.5, "$1.50+"], [2, "$2.00+"]].map(([v, l]) => fopt(v, l, +q.min)).join("") + '</select>' +
-    '<select id="fd_kind">' + fopt("", "All tips", q.kind) + fopt("best", "Best bets", q.kind) + fopt("call", "The calls", q.kind) + fopt("value", "Value picks", q.kind) + '</select></div>';
+    '<select id="fd_kind">' + fopt("", "All tips", q.kind) + fopt("best", "Best bets", q.kind) + fopt("call", "The calls", q.kind) + fopt("value", "Value picks", q.kind) + fopt("dd", "Double doubles", q.kind) + '</select></div>';
   h += recordCard();
   if (F.building) h += readingHtml(F, "Reading games: ");
   else h += '<div class="feedhead"><span class="small muted">' + (F.total ? F.total + (F.total === 1 ? " game" : " games") + " in the next 36 hours" : "No games in the next 36 hours") + (F.at ? ", checked " + esc(clockText(F.at)) : "") + '</span>' +
@@ -2846,14 +3125,32 @@ function renderFeed(el){
 }
 
 /* matchups: what each team gives up to each position, and the best spots in the next day and a half */
-function muQuery(){ const q = S.muQ; return ["league", "prop", "pos"].filter(k => q[k]).map(k => k + "=" + encodeURIComponent(q[k])).join("&"); }
+function muQuery(){
+  const q = S.muQ, parts = ["league", "prop", "pos"].filter(k => q[k]).map(k => k + "=" + encodeURIComponent(q[k]));
+  // a picked day runs midnight to midnight here
+  if (q.day){ const d = new Date(q.day + "T00:00:00"); if (!isNaN(d)) parts.push("from=" + d.getTime(), "to=" + (d.getTime() + 86400000)); }
+  return parts.join("&");
+}
+function isoDay(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+// Next day and a half, or a day: yesterday, today, the next few, or any date.
+function muDays(){
+  const q = S.muQ, now = new Date(), cur = q.day || "";
+  const opts = [["", "Next 36h"]];
+  for (const o of [-1, 0, 1, 2]){ const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + o); opts.push([isoDay(d), o === -1 ? "Yesterday" : o === 0 ? "Today" : o === 1 ? "Tomorrow" : d.toLocaleDateString("en-AU", {weekday: "short"})]); }
+  const known = opts.some(o => o[0] === cur);
+  return '<div class="fchips mudays">' + opts.map(([k, l]) => '<button data-muday="' + esc(k) + '" class="' + (cur === k ? "on" : "") + '">' + esc(l) + '</button>').join("") +
+    '<label class="mudate' + (cur && !known ? " on" : "") + '"><input type="date" id="mudate" value="' + esc(cur && !known ? cur : "") + '" aria-label="Pick a day">' + (cur && !known ? esc(new Date(cur + "T00:00:00").toLocaleDateString("en-AU", {day: "numeric", month: "short"})) : "Pick a day") + '</label></div>';
+}
 async function loadMatchups(){
   if (S.muLoading){ S.muAgain = true; return; }
   S.muLoading = true;
-  try{ S.mu = await api("/api/matchups?" + muQuery()); S.muErr = ""; S.muAt = Date.now(); }
-  catch(e){ S.muErr = e.message; }
+  const q = muQuery();
+  let got = null, err = "";
+  try{ got = await api("/api/matchups?" + q); }catch(e){ err = e.message; }
   S.muLoading = false;
-  if (S.muAgain){ S.muAgain = false; return loadMatchups(); }
+  // the day or a filter changed while this was loading: what came back is for the old one, so ask again
+  if (S.muAgain || q !== muQuery()){ S.muAgain = false; return loadMatchups(); }
+  if (got){ S.mu = got; S.muErr = ""; S.muAt = Date.now(); } else S.muErr = err;
   clearTimeout(S.muTimer);
   if (S.mu && S.mu.building) S.muTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "matchups" && S.muView === "board") loadMatchups(); }, 2500);
   if (S.tab === "ladder" && S.playsSeg === "matchups" && (S.muView || "today") === "board" && !busyTyping()) renderLadder();
@@ -2878,7 +3175,8 @@ function muRow(x, i, attr, inGame){
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start)) + '</div>') +
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div></div>' +
-    '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub + '</div></div>';
+    '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
+    (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
 function muTable(T){
   const max = Math.max(...T.rows.map(r => r.allowed), 0.1);
@@ -3036,17 +3334,25 @@ function renderMatchups(el){
   if (view === "record") return renderMuRecord(el);
   const top = playsTop() + muViewSegs(), R = S.mu, q = S.muQ;
   if (!S.muLoading && !S.muErr && (!R || (!R.building && Date.now() - (S.muAt || 0) > 10 * 60e3))) loadMatchups();
-  let h = top;
+  let h = top + muDays();
+  const bindDays = () => {
+    el.querySelectorAll("[data-muday]").forEach(b => b.onclick = () => { S.muQ.day = b.dataset.muday; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); });
+    const di = $("mudate"); if (di) di.onchange = () => { S.muQ.day = di.value; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); };
+  };
   if (!R){
     el.innerHTML = h + (S.muErr ? '<div class="empty"><b>Couldn\'t load matchups</b>' + esc(S.muErr) + '</div><button class="btn block" id="muretry">Try again</button>' : '<div class="spin"></div>');
-    bindMu(el);
+    bindMu(el); bindDays();
     const rt = $("muretry"); if (rt) rt.onclick = () => { S.muErr = ""; loadMatchups(); renderLadder(); };
     return;
   }
   if (R.none){
     el.innerHTML = h + '<div class="empty"><b>No matchups to read</b>' + esc(R.none) + '</div>';
-    bindMu(el);
+    bindMu(el); bindDays();
     return;
+  }
+  if (R.past){
+    const done = (R.spots || []).filter(x => x.landed != null), won = done.filter(x => x.landed).length;
+    if (done.length) h += '<div class="card small" style="margin-bottom:10px"><b>How that day went:</b> ' + won + ' of ' + done.length + ' landed. Graded the way it looked that morning, then marked against the line, or his average where there wasn\'t one.</div>';
   }
   if (R.leagues.length > 1) h += '<div class="fchips">' + R.leagues.map(l => '<button data-mul="' + esc(l.key) + '" class="' + (R.league === l.key ? "on" : "") + '">' + esc(l.short) + ' <span style="opacity:.6">' + l.games + '</span></button>').join("") + '</div>';
   // the team view always shows one position and one stat: the ones picked, or the first
@@ -3073,7 +3379,7 @@ function renderMatchups(el){
       (R.sport === "soccer" ? ", from his starts" : "") + '. Elite means both are near the top. The big number is the projection: his average, moved by how much this defence gives up. Green line means he projects over it. Tap one to pick a line.</div>';
   }
   el.innerHTML = h;
-  bindMu(el);
+  bindMu(el); bindDays();
   const save = () => { LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); };
   el.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => { S.muQ.league = b.dataset.mul; S.muQ.prop = ""; S.muQ.pos = ""; S.mu = null; save(); });
   const vw = $("mu_view"); if (vw) vw.onchange = () => { S.muQ.view = vw.value; save(); };
@@ -4079,6 +4385,8 @@ async function refreshGame(){
   try{ S.game = await api("/api/game?id=" + encodeURIComponent(id)); S.gameErr = ""; }
   catch(e){ S.gameErr = e.message; }
   if (S.gameId) renderGame();
+  // an open card on a live game keeps its quarter by quarter numbers fresh
+  if (S.sheet && S.sheet.g && S.sheet.g.id === id && S.game && S.game.game && S.game.game.state === "in") loadPeriods(S.sheet);
   // team lists still being sorted by the last game: look again soon rather than at the next 10 second refresh
   const g = S.game && S.game.game;
   if (g && S.gameId === id && g.roster_only && !g.likely && !g.demo && S.likelyAgain !== id){ S.likelyAgain = id; setTimeout(() => { if (S.gameId === id && !S.sheet) refreshGame(); }, 3000); }
@@ -4187,16 +4495,16 @@ function renderGame(keepSearch){
   });
 }
 // Groups on the team list that fold away once they're longer than this.
-const FOLD = {"Defence and others":8, "Rest of the squad":4, "Rest of the list":4, "Didn't play last game":5};
+const FOLD = {"Defence and others":8, "Rest of the squad":4, "Rest of the list":4, "Didn't play last game":5, "Didn't play lately":3, "Not in a recent squad":0};
 // What the team lists show before the line-ups are out.
 function rosterNote(g){
   const start = g.sport === "basketball" ? "tip-off" : g.sport === "hockey" ? "puck drop" : g.sport === "aussie" ? "the first bounce" : "kick-off";
   let t;
   if (g.likely){
     const how = "players are grouped by what they did last game, with anyone ruled out at the bottom.";
-    if (g.sport === "soccer") t = "Line-ups aren't out yet, so players are grouped by what they did last game. The real line-ups show here about an hour before kick-off.";
+    if (g.sport === "soccer") t = "Line-ups aren't out yet, so this is the likely XI from each side's last three games, with anyone ruled out at the bottom. The real line-ups show here about an hour before kick-off.";
     else if (g.sport === "football") t = "Players are grouped by position, busiest last game first, with anyone ruled out at the bottom.";
-    else if (g.sport === "basketball") t = "Starting fives aren't out yet, so " + how;
+    else if (g.sport === "basketball") t = "Starting fives aren't out yet, so these are the likely starters from each side's last three games, with anyone ruled out at the bottom.";
     else if (g.sport === "aussie" || g.sport === "league") t = "Teams aren't named yet, so " + how;
     else t = "Line-ups aren't out yet, so " + how;
   }
@@ -4384,6 +4692,8 @@ function tipsHtml(g){
   if (best.length) h += '<h3>' + (best[0].tag === "form" ? "Lines they keep clearing" : "Best bets") + '</h3><div class="list">' + best.map(t => tipRow(t, "", [t.why, t.matchup_text])).join("") + '</div>';
   const val = d.value || [];
   if (val.length) h += '<h3>Worth a look at the price</h3><div class="list">' + val.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  const dd = d.doubles || [];
+  if (dd.length) h += '<h3>Double and triple doubles</h3><div class="list">' + dd.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   h += gameMatchups(g);
   const sg = d.sgm || [];
   if (sg.length) h += '<h3>Same game multi</h3>' + sg.map(sgmCard).join("") + '<div class="basis">' + (sg[0].joint ? "The chance counts how the legs move together. " : "Legs in one game often move together, so the real chance can sit either side of these. ") +
@@ -4814,11 +5124,45 @@ function updateFormBox(){
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
   set("pcardbox", cardInner(x, pr));
   set("formbox", formInner(x, pr));
-  const l5 = last5Inner(x), mu = matchupInner(x, pr);
-  set("l5box", l5); set("mubox2", mu);
-  const l5w = $("l5wrap"), muw = $("muwrap");
+  const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr);
+  set("l5box", l5); set("mubox2", mu); set("qbox", qs);
+  const l5w = $("l5wrap"), muw = $("muwrap"), qw = $("qwrap");
   if (l5w) l5w.hidden = !l5;
   if (muw) muw.hidden = !mu;
+  if (qw) qw.hidden = !qs;
+}
+
+/* ---------- this game, quarter by quarter (or half by half) ---------- */
+// From the play-by-play, for a game that's on or finished. Shots in basketball drift a little, so the
+// stats shown are the ones it places reliably; a combo (PRA and the like) adds them up.
+function periodsTitle(x){ return x.g.sport === "soccer" ? "This game, half by half" : "This game, quarter by quarter"; }
+async function loadPeriods(x){
+  const g = x.g;
+  if (!g || g.state === "pre" || g.roster_only || !(g.sport === "basketball" || g.sport === "soccer") || x.p.isMatch) return;
+  try{
+    const r = await api("/api/periods?game=" + encodeURIComponent(g.id) + "&id=" + encodeURIComponent(x.p.id));
+    if (S.sheet === x && r && r.ok) { x.periods = r; updateFormBox(); }
+  }catch(e){}
+}
+function periodsInner(x, pr){
+  const P = x.periods;
+  if (!P || !P.periods || !P.periods.length || !pr || !pr.comps) return "";
+  const keys = P.keys || [];
+  if (!pr.comps.every(c => keys.includes(c))) return "";
+  const val = st => pr.comps.reduce((a, c) => a + (+st[c] || 0), 0);
+  const rows = P.periods.map(q => ({label: q.label, v: val(q.stats), now: q.now}));
+  const placed = rows.reduce((a, r) => a + r.v, 0), total = val(P.totals || {});
+  const top = Math.max(1, ...rows.map(r => r.v));
+  const line = parseFloat(x.line);
+  let h = '<div class="qsplit" style="--n:' + rows.length + '">' + rows.map(r => '<div class="q' + (r.now ? " now" : "") + '">' +
+    '<div class="qbar"><i style="height:' + Math.round(100 * r.v / top) + '%"></i></div><b>' + fmt(r.v) + '</b><span>' + esc(r.label) + (r.now ? '<em class="qlive"></em>' : '') + '</span></div>').join("") + '</div>';
+  const bits = [esc(fmt(total)) + " " + esc(pr.short || pr.name) + (P.state === "post" ? " in all" : " so far")];
+  if (!isNaN(line) && P.state !== "post") {
+    const need = Math.max(0, Math.floor(line) + 1 - total);
+    if (x.side !== "less") bits.push(need > 0 ? need + " more to clear " + fmt(line) : "over " + fmt(line));
+  }
+  if (total > placed) bits.push(fmt(total - placed) + " not placed in a " + (x.g.sport === "soccer" ? "half" : "quarter") + " yet");
+  return h + '<div class="small muted" style="margin-top:6px">' + bits.join(" · ") + '</div>';
 }
 
 // Hit rate tiles: last 5, last 10, the season and against tonight's side (this season and last). Averages when there's no line.
@@ -4878,6 +5222,7 @@ function openSheet(p, g, stat){
   S.sheet = {p, g, list, stat:st, side:last.side || "more", alerts:null, line:null, odds:null, market:null, chips:[], ff:"all", wo:"", n:10};
   setStat(st);
   renderSheet();
+  loadPeriods(S.sheet);
   if (!p.isMatch && FEAT().form && !g.demo && sport !== "tennis") loadForm(p, g);
   $("sheetbg").classList.add("show"); $("sheet").classList.add("show");
 }
@@ -4941,11 +5286,15 @@ function renderSheet(){
   if (cardOn){
     h += '<div class="cpanel"><div id="formbox">' + formInner(x, pr) + '</div><div class="cctl">' + ctl + '</div>' + (!pr.yesno ? '<div class="small muted cnote">Clear the line to just get alerts with no target.</div>' : '') + '</div>';
     h += chips;
-    const l5 = last5Inner(x), mu = matchupInner(x, pr);
+    const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr);
+    h += '<div id="qwrap"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
     h += '<div id="l5wrap"' + (l5 ? '' : ' hidden') + '><h4 class="sh">Last five</h4><div id="l5box">' + l5 + '</div></div>';
     h += '<div id="muwrap"' + (mu ? '' : ' hidden') + '><h4 class="sh">Matchup</h4><div id="mubox2" class="card mcard">' + mu + '</div></div>';
   } else {
     h += chips + '<div class="label">' + (pr.yesno ? esc(pr.name) : 'Line') + '</div>' + ctl + (!pr.yesno ? '<div class="small muted" style="margin-top:6px">Clear the line to just get alerts with no target.</div>' : '');
+    // the demo game has no past games for a card, but it does have its quarters
+    const qs = periodsInner(x, pr);
+    h += '<div id="qwrap" style="margin-top:14px"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
   }
   const subOk = FEAT().subs && g.sport === "soccer" && !p.isMatch && x.side === "more";
   if (subOk){
@@ -5030,7 +5379,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=6.1";
+    s.src = "engine.js?v=7.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
