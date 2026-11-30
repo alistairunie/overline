@@ -3477,17 +3477,19 @@ function muPick(x){
       home_name:x.home_name || x.home_abbr, away_name:x.away_name || x.away_abbr, sport:x.sport}};
 }
 // One graded spot: who, why, and on the right the grade with what he projects to against the line (or his average).
-function muRow(x, i, attr, inGame){
+function muRow(x, i, attr, inGame, lg){
   const once = x.chance != null, conf = x.tier === "elite" && x.conf != null;
   let sub;
-  if (conf) sub = '<span class="pl">' + esc(x.line != null ? "over " + fmt(x.line) : "confidence") + '</span>';
+  // elite: the confidence, and the bookie's line it's on with where he projects
+  if (conf) sub = '<span class="pl">confidence</span>' + (x.line != null ? '<span class="pl ' + (x.proj > x.line ? "up" : x.proj < x.line ? "down" : "") + '">line ' + fmt(x.line) +
+    (x.proj != null ? ' · proj ' + pjf(x.proj) : '') + '</span>' : '');
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
   else sub = '<span class="pl">avg ' + fmt(x.avg) + '</span>';
   return '<div class="tip mu-' + esc(x.tier) + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
-    (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start)) + '</div>') +
+    (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.miss && MU_MISS[x.miss] ? '<div class="t3 muted">' + esc(MU_MISS[x.miss]) + '</div>' : '') + '</div>' +
     '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
@@ -3545,7 +3547,8 @@ function muDayRow(x, i){
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.team) + '</span></div>' +
     '<div class="t3">' + esc(mark + " · " + (x.home ? "v " : "@ ") + x.opp + " · " + x.league_short) + '</div>' +
     (x.why ? '<div class="t3">' + esc(x.why) + '</div>' : '') + '</div>' +
-    '<div class="mupj">' + chip + '<span class="pj">' + big + '</span>' + (under ? '<span class="pl">' + esc(under) + '</span>' : '') + '</div></div>';
+    '<div class="mupj">' + chip + '<span class="pj">' + big + '</span>' + (under ? '<span class="pl">' + esc(under) + '</span>' : '') +
+    (x.status === "upcoming" && x.conf != null && !x.yes && x.mark != null ? '<span class="pl ' + (x.proj > x.mark ? "up" : "") + '">line ' + esc(fmt(x.mark)) + '</span>' : '') + '</div></div>';
 }
 function dayTally(T){
   const bits = [];
@@ -3681,7 +3684,26 @@ function renderMatchups(el){
     const done = (R.spots || []).filter(x => x.landed != null), won = done.filter(x => x.landed).length;
     if (done.length) h += '<div class="card small" style="margin-bottom:10px"><b>How that day went:</b> ' + won + ' of ' + done.length + ' landed. Graded the way it looked that morning, then marked against the line, or his average where there wasn\'t one.</div>';
   }
-  if (R.leagues.length > 1) h += '<div class="fchips">' + R.leagues.map(l => '<button data-mul="' + esc(l.key) + '" class="' + (R.league === l.key ? "on" : "") + '">' + esc(l.short) + ' <span style="opacity:.6">' + l.games + '</span></button>').join("") + '</div>';
+  const all = R.league === "all";
+  if (R.leagues.length > 1) h += '<div class="fchips"><button data-mul="all" class="' + (all ? "on" : "") + '">All sports <span style="opacity:.6">' + R.leagues.reduce((n, l) => n + (l.games || 0), 0) + '</span></button>' +
+    R.leagues.map(l => '<button data-mul="' + esc(l.key) + '" class="' + (R.league === l.key ? "on" : "") + '">' + esc(l.short) + ' <span style="opacity:.6">' + l.games + '</span></button>').join("") + '</div>';
+  if (all){
+    // every sport at once: elite first, the likeliest of those first, then great and good
+    const rd = R.reading || [], spots = R.spots || [], C = R.counts || {};
+    S.muList = spots;
+    h += muKey();
+    if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots join the list when that\'s done.</div>';
+    if (spots.length) h += '<div class="small muted" style="margin:0 4px 8px">' + esc((C.elite ? C.elite + " elite, " : "No elite spots, ") + (C.great || 0) + " great and " + (C.good || 0) + " good across every sport. Elite first, most confident first.") + '</div>' +
+      '<div class="list">' + spots.map((x, i) => muRow(x, i, null, false, true)).join("") + '</div>';
+    else if (!rd.length) h += '<div class="empty"><b>Nothing stands out</b>No player has a soft spot in this slate.</div>';
+    else h += '<div class="spin"></div>';
+    h += '<div class="card small muted" style="margin-top:12px">Every graded sport in one list, each from its last few weeks of box scores. Tap a league to see just its spots, filter by position and stat, or see every team. Tap a spot to pick a line.</div>';
+    el.innerHTML = h;
+    bindMu(el); bindDays();
+    el.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => { S.muQ.league = b.dataset.mul; S.muQ.prop = ""; S.muQ.pos = ""; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); });
+    el.querySelectorAll("[data-mu]").forEach(r => r.onclick = () => { const x = (S.muList || [])[+r.dataset.mu]; if (x) openMatchup(x); });
+    return;
+  }
   // the team view always shows one position and one stat: the ones picked, or the first
   const teams = q.view === "teams" && R.table;
   const pos = teams && !q.pos ? R.table.bucket : q.pos, prop = teams && !q.prop ? R.table.stat : q.prop;
@@ -5830,7 +5852,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.1";
+    s.src = "engine.js?v=7.4.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
