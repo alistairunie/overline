@@ -1492,8 +1492,9 @@ function skelPicks(n){
 /* ---------- top plays ---------- */
 // The top plays from the tips feed, up front on the Games tab: best bets with a real chance, elite
 // matchups first, one a player, games that haven't started. The feed keeps building in the background.
-// Ranked on the chance, the edge over the price and the matchup grade (elite spots landed about 65%
+// Ranked on the chance, the edge over the price and the grade (elite spots beat the line about 70%
 // in the backtests), then spread out: one a game and three a league first, so it isn't eight NHL unders.
+// Elite head to heads count too, two at most, so the short favourites don't fill it.
 const TOP_TIER = {elite:0.3, great:0.1, good:0.03};
 function topPlays(){
   const F = S.feed;
@@ -1501,18 +1502,21 @@ function topPlays(){
   const now = Date.now(), p = t => +t.p || 0;
   const edge = t => t.price ? Math.max(0, p(t) * t.price - 1) : 0;
   const score = t => p(t) + 0.8 * edge(t) + ((t.mu && TOP_TIER[t.mu.tier]) || 0);
-  const pool = F.tips.filter(t => (t.kind_tip === "best" || t.kind_tip === "value" || t.kind_tip === "dd") && t.athlete_id !== "match")
+  const teamElite = t => t.kind_tip === "call" && t.mu && t.mu.team && t.mu.tier === "elite";
+  const pool = F.tips.filter(t => ((t.kind_tip === "best" || t.kind_tip === "value" || t.kind_tip === "dd") && t.athlete_id !== "match") || teamElite(t))
     .filter(t => p(t) >= (t.kind_tip === "dd" ? 0.45 : 0.55) && !(Date.parse(t.start) < now))
     .sort((a, b) => score(b) - score(a));
   const out = [], seen = new Set(), perGame = {}, perLeague = {};
-  const take = t => { seen.add(t.game_id + "|" + t.athlete_id); perGame[t.game_id] = (perGame[t.game_id] || 0) + 1; perLeague[t.league] = (perLeague[t.league] || 0) + 1; out.push(t); };
+  let teams = 0;
+  const take = t => { seen.add(t.game_id + "|" + t.athlete_id); perGame[t.game_id] = (perGame[t.game_id] || 0) + 1; perLeague[t.league] = (perLeague[t.league] || 0) + 1; if (teamElite(t)) teams++; out.push(t); };
+  const room = t => !teamElite(t) || teams < 2;
   for (const t of pool){
     if (out.length >= 8) break;
-    if (!seen.has(t.game_id + "|" + t.athlete_id) && !perGame[t.game_id] && (perLeague[t.league] || 0) < 3) take(t);
+    if (!seen.has(t.game_id + "|" + t.athlete_id) && !perGame[t.game_id] && (perLeague[t.league] || 0) < 3 && room(t)) take(t);
   }
   for (const t of pool){
     if (out.length >= 8) break;
-    if (!seen.has(t.game_id + "|" + t.athlete_id)) take(t);
+    if (!seen.has(t.game_id + "|" + t.athlete_id) && room(t)) take(t);
   }
   return out.sort((a, b) => score(b) - score(a));
 }
@@ -1522,12 +1526,12 @@ function gaugeHtml(p, label){
   return '<div class="gauge"><svg viewBox="0 0 62 62" aria-hidden="true"><circle class="bg" cx="31" cy="31" r="' + r + '"/><circle class="fg" cx="31" cy="31" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '" style="stroke:' + col + '"/></svg><b>' + pct(p) + '</b>' + (label ? '<small>' + esc(label) + '</small>' : '') + '</div>';
 }
 function topCard(t, k){
-  const elite = t.mu && t.mu.tier === "elite", done = legTracked(t);
-  const lab = t.label && t.name && t.label.indexOf(t.name) === 0 ? t.label.slice(t.name.length).trim() : t.label;
-  const stamp = elite ? '<span class="stamp">&#9733; Elite matchup</span>' : t.kind_tip === "dd" ? '<span class="stamp plain">' + (t.stat === "TD" ? "Triple double" : "Double double") + '</span>' : t.kind_tip === "value" ? '<span class="stamp plain">Value</span>' : '<span class="stamp plain">Best bet</span>';
+  const elite = t.mu && t.mu.tier === "elite", done = legTracked(t), match = t.athlete_id === "match";
+  const lab = match ? "Head to head" : t.label && t.name && t.label.indexOf(t.name) === 0 ? t.label.slice(t.name.length).trim() : t.label;
+  const stamp = elite ? '<span class="stamp">&#9733; Elite ' + (match ? "pick" : "matchup") + '</span>' : t.kind_tip === "dd" ? '<span class="stamp plain">' + (t.stat === "TD" ? "Triple double" : "Double double") + '</span>' : t.kind_tip === "value" ? '<span class="stamp plain">Value</span>' : '<span class="stamp plain">Best bet</span>';
   return '<div class="tp' + (elite ? " elite" : "") + '" data-top="' + k + '">' + stamp +
     '<button class="iconbtn add' + (done ? " on" : "") + '" data-topadd="' + k + '" aria-label="' + (done ? "Tracking" : "Track this") + '">' + (done ? "&#10003;" : "+") + '</button>' +
-    '<div class="who">' + avatarHtml(feedPick(t)) + '<div style="min-width:0"><div class="nm">' + esc(t.name) + '</div><div class="gm">' + esc(feedGame(t)) + '</div></div></div>' +
+    '<div class="who">' + avatarHtml(feedPick(t)) + '<div style="min-width:0"><div class="nm">' + esc(match ? t.label : t.name) + '</div><div class="gm">' + esc(feedGame(t)) + '</div></div></div>' +
     '<div class="bet">' + esc(lab || "") + '</div>' +
     '<div class="low">' + gaugeHtml(t.p, "chance") + '<div style="min-width:0;flex:1"><div class="why">' + esc([((t.mu && elite ? t.mu.text : "") || t.why || "").replace(/\.$/, ""), wxLine(t)].filter(Boolean).join(". ")) + '</div>' +
     '<div class="px">' + (t.price ? '<b>' + money(t.price) + '</b>' + (t.book ? ' ' + esc(t.book) : '') : 'fair ' + money(1 / Math.max(0.01, t.p))) + '</div></div></div></div>';
@@ -3330,16 +3334,20 @@ const pjf = v => { v = +v || 0; return v < 3 ? String(+v.toFixed(2)) : fmt(v); }
 // What a graded spot projects to, against the line where there is one.
 function muProj(m, line){
   if (!m || m.proj == null) return "";
-  if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more";
+  const conf = m.tier === "elite" && m.conf != null ? ". Confidence " + pct(m.conf) : "";
+  if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more" + conf;
   const ln = parseFloat(line);
-  if (isNaN(ln)) return "Projects " + pjf(m.proj);
+  if (isNaN(ln)) return "Projects " + pjf(m.proj) + conf;
   const gap = +(m.proj - ln).toFixed(1);
-  return "Projects " + pjf(m.proj) + ", " + (gap === 0 ? "right on" : fmt(Math.abs(gap)) + (gap > 0 ? " over" : " under")) + " the line of " + fmt(ln);
+  return "Projects " + pjf(m.proj) + ", " + (gap === 0 ? "right on" : fmt(Math.abs(gap)) + (gap > 0 ? " over" : " under")) + " the line of " + fmt(ln) + conf;
 }
+// why a spot that grades elite on the matchup shows as great
+const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the over as a long shot"};
 function muLine(t){
   const m = t.mu;
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
   const pj = muProj(m, t.line);
+  if (m.team) return '<div class="t3 mut elite"><b>Elite pick.</b> ' + esc(m.text) + '</div>';
   return '<div class="t3 mut ' + m.tier + '"><b>' + TIER_NAME[m.tier] + ' matchup.</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
 }
 function feedRow(t){
@@ -3460,26 +3468,28 @@ async function loadMatchups(){
   if (S.tab === "ladder" && S.playsSeg === "matchups" && (S.muView || "today") === "board" && !busyTyping()) renderLadder();
 }
 function muKey(){
-  return '<div class="mukey">' + [["elite", "Elite: soft defence and a top player at the spot"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
+  return '<div class="mukey">' + [["elite", "Elite: soft defence, a top player, and a line under his season average"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
     .map(([k, l]) => '<span><i style="background:var(--mu-' + k + ')"></i>' + esc(l) + '</span>').join("") + '</div>';
 }
 function muPick(x){
   return {athlete_id:x.athlete_id, name:x.name, team:x.team, league:x.league, sport:x.sport,
-    game:{home:x.home_abbr, away:x.away_abbr, home_logo:x.home_logo, away_logo:x.away_logo, home_color:x.home_color, away_color:x.away_color, sport:x.sport}};
+    game:{home:x.home_abbr, away:x.away_abbr, home_logo:x.home_logo, away_logo:x.away_logo, home_color:x.home_color, away_color:x.away_color,
+      home_name:x.home_name || x.home_abbr, away_name:x.away_name || x.away_abbr, sport:x.sport}};
 }
 // One graded spot: who, why, and on the right the grade with what he projects to against the line (or his average).
 function muRow(x, i, attr, inGame){
-  const once = x.chance != null;
+  const once = x.chance != null, conf = x.tier === "elite" && x.conf != null;
   let sub;
-  if (once) sub = '<span class="pl">chance of 1+</span>';
+  if (conf) sub = '<span class="pl">' + esc(x.line != null ? "over " + fmt(x.line) : "confidence") + '</span>';
+  else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
   else sub = '<span class="pl">avg ' + fmt(x.avg) + '</span>';
   return '<div class="tip mu-' + esc(x.tier) + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start)) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div></div>' +
-    '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
+    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.miss && MU_MISS[x.miss] ? '<div class="t3 muted">' + esc(MU_MISS[x.miss]) + '</div>' : '') + '</div>' +
+    '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
 function muTable(T){
@@ -3511,12 +3521,25 @@ async function loadMuDay(){
   if (here() && !busyTyping() && !S.sheet) renderLadder();
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
+function muDayTeam(x, i){
+  const st = DAY_STATUS[x.status] || DAY_STATUS.upcoming;
+  const chip = '<span class="dchip ' + st[1] + '">' + esc(x.status === "upcoming" ? startText(x.start) : st[0]) + '</span>';
+  const big = x.status === "upcoming" || !x.score ? pct(x.conf != null ? x.conf : x.chance) : esc(x.score);
+  const under = x.status === "upcoming" || !x.score ? "confidence" : x.status === "live" ? (x.detail || "live") : "final";
+  return '<div class="tip mu-elite dayrow ' + esc(st[1]) + '" data-mud="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
+    '<div class="tk">Head to head</div>' +
+    '<div class="t1">' + esc(x.name + " to win") + '</div>' +
+    '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + x.league_short) + '</div>' +
+    (x.why ? '<div class="t3">' + esc(x.why) + '</div>' : '') + '</div>' +
+    '<div class="mupj">' + chip + '<span class="pj">' + big + '</span><span class="pl">' + esc(under) + '</span></div></div>';
+}
 function muDayRow(x, i){
+  if (x.athlete_id === "match") return muDayTeam(x, i);
   const st = DAY_STATUS[x.status] || DAY_STATUS.upcoming;
   const mark = x.yes ? x.stat_name : "Over " + fmt(x.mark);
   const chip = '<span class="dchip ' + st[1] + '">' + esc(x.status === "upcoming" ? startText(x.start) : st[0]) + '</span>';
-  const big = x.status === "upcoming" ? (x.chance != null ? pct(x.chance) : pjf(x.proj)) : fmt(+x.value || 0);
-  const under = x.status === "upcoming" ? (x.chance != null ? "chance of 1+" : (x.src === "line" ? "line " : "mark ") + fmt(x.mark)) : (x.yes ? "" : "of " + fmt(x.mark));
+  const big = x.status === "upcoming" ? (x.conf != null ? pct(x.conf) : x.chance != null ? pct(x.chance) : pjf(x.proj)) : fmt(+x.value || 0);
+  const under = x.status === "upcoming" ? (x.conf != null ? "confidence" : x.chance != null ? "chance of 1+" : (x.src === "line" ? "line " : "mark ") + fmt(x.mark)) : (x.yes ? "" : "of " + fmt(x.mark));
   return '<div class="tip mu-elite dayrow ' + esc(st[1]) + '" data-mud="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.team) + '</span></div>' +
@@ -3546,9 +3569,9 @@ function renderMuToday(el){
   }
   const T = D.tally || {}, rows = D.rows || [], done = (T.won || 0) + (T.lost || 0);
   S.muDayList = rows;
-  h += '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite matchups today</div><div class="small muted">' + esc(D.title) + '</div>' +
+  h += '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks today</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div>' +
     (rows.length ? '<div class="small" style="margin-top:6px">' + esc(dayTally(T)) + '</div>' : '') + '</div>' +
-    (rows.length ? '<div class="daybig"><b>' + (done ? T.won + "/" + done : rows.length) + '</b><small>' + (done ? "landed so far" : rows.length === 1 ? "spot" : "spots") + '</small></div>' : '') + '</div>';
+    (rows.length ? '<div class="daybig"><b>' + (done ? T.won + "/" + done : rows.length) + '</b><small>' + (done ? "landed so far" : rows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
   const rd = D.reading || [];
   if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
   if (rows.length) h += '<div class="list">' + rows.map(muDayRow).join("") + '</div>';
@@ -3566,14 +3589,14 @@ function renderMuToday(el){
       if (!list.length) return "";
       return '<div class="recg"><div class="small muted" style="margin:10px 0 2px">' + esc(title) + '</div>' + list.map(x => '<div class="murr"><span class="res ' + esc(k === "upcoming" || k === "live" ? "" : k) + '">' + esc(k === "won" ? "Hit" : k === "lost" ? "Miss" : k === "void" ? "Void" : "Open") + '</span>' +
         '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name.toLowerCase() : "over " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
-        '<span class="v">' + (x.value == null ? "-" : fmt(x.value)) + '</span></div>').join("") + '</div>';
+        '<span class="v">' + (x.score ? esc(x.score) : x.value == null ? "-" : fmt(x.value)) + '</span></div>').join("") + '</div>';
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once. The mark is the bookie\'s line where there is one, otherwise the x.5 just under his average. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs a soft defence, a top player, his season average over the line and the bookie giving the over at least 45%. Confidence is the bookie\'s chance plus what Elite spots in that sport have beaten it by. Tap a spot to pick a line.</div>';
   el.innerHTML = h;
   bindMu(el);
-  el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) openMatchup(x); });
+  el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
 }
 
 /* how the elite spots have gone over time */
@@ -3622,12 +3645,12 @@ function renderMuRecord(el){
   if ((H.leagues || []).length) h += '<h2>By league</h2><div class="card">' + recRows(H.leagues, "short") + '</div>';
   if ((H.stats || []).length) h += '<h2>By stat</h2><div class="card">' + recRows(H.stats, "name") + '</div>';
   const M = H.marks || {};
-  if ((M.line && M.line.n) || (M.avg && M.avg.n)) h += '<h2>By mark</h2><div class="card">' + recRows([Object.assign({name:"Bookie's line"}, M.line || {n:0, won:0}), Object.assign({name:"His average"}, M.avg || {n:0, won:0})].filter(x => x.n), "name") + '</div>';
+  if ((M.line && M.line.n) || (M.avg && M.avg.n) || (M.team && M.team.n)) h += '<h2>By mark</h2><div class="card">' + recRows([Object.assign({name:"Bookie's line"}, M.line || {n:0, won:0}), Object.assign({name:"His average"}, M.avg || {n:0, won:0}), Object.assign({name:"Head to head"}, M.team || {n:0, won:0})].filter(x => x.n), "name") + '</div>';
   const rec = H.recent || [];
   if (rec.length) h += '<h2>Latest</h2><div class="card">' + rec.map(x => '<div class="murr"><span class="res ' + esc(x.result) + '">' + (x.result === "won" ? "Hit" : x.result === "lost" ? "Miss" : "Void") + '</span>' +
     '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name : "over " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc(TIER_NAME[x.tier] + ", " + x.game) + '</span></span>' +
-    '<span class="v">' + (x.v == null ? "-" : fmt(x.v)) + '</span></div>').join("") + '</div>';
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, saved before the start and marked after it. The mark is the bookie\'s line where there was one, otherwise the x.5 just under his average.</div>';
+    '<span class="v">' + (x.score ? esc(x.score) : x.v == null ? "-" : fmt(x.v)) + '</span></div>').join("") + '</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, saved before the start and marked after it, on the bookie\'s line. Before 7.4 a spot with no line was judged on the x.5 just under his average; those show as His average.</div>';
   el.innerHTML = h;
   bindMu(el);
 }
@@ -4053,7 +4076,7 @@ function chkLegCard(l, i){
     '<div><small>Value</small><b id="ckev' + i + '" class="' + (v.ev == null ? '' : v.ev >= 0 ? 'pos' : 'neg') + '">' + (v.ev == null ? '-' : evText(v.ev)) + '</b></div></div>' +
     '<div class="small muted ckbest" id="ckbest' + i + '">' + best + '</div>';
   const m = l.mu, mu = m && TIER_NAME[m.tier] ? '<div class="ckmu"><span class="mutier ' + esc(m.tier) + '">' + esc(TIER_NAME[m.tier]) + '</span><span>' +
-    esc(m.text + ". " + (muProj(m, l.line) || m.me) + ".") + '</span></div>' : '';
+    esc(m.team ? m.text : m.text + ". " + (muProj(m, l.line) || m.me) + ".") + '</span></div>' : '';
   return '<div class="card ckleg' + (m && ["elite", "great", "good", "tough"].includes(m.tier) ? " mu-" + m.tier : "") + '">' + '<div class="row" style="gap:10px;align-items:flex-start" data-gopen="' + esc(l.game_id || "") + '" data-aid="' + esc(l.athlete_id || "") + '">' + avatarHtml(feedPick(l)) +
     '<div class="grow" style="min-width:0"><div class="t1">' + esc(l.athlete_id === "match" ? l.label : l.name) + '</div>' + (l.athlete_id === "match" ? '' : '<div class="t2">' + esc(l.label) + '</div>') +
     '<div class="t3">' + esc([l.matchup, l.start ? startText(l.start) : "", l.league_short].filter(Boolean).join(" · ")) + '</div></div><span id="ckv' + i + '">' + vchip(v.verdict) + '</span></div>' + stats + mu +
@@ -5807,7 +5830,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.3.3";
+    s.src = "engine.js?v=7.4";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
