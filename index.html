@@ -54,6 +54,7 @@ h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
 .badge.demo{background:rgba(92,168,255,.14);color:var(--blue)}
 .badge.lg{background:transparent;color:var(--faint);padding:5px 2px}
 .badge.ladder{background:rgba(47,224,138,.13);color:var(--green)}
+.badge.bonus{background:rgba(242,201,76,.14);color:#f2c94c}
 .badge.best{background:rgba(255,122,26,.15);color:var(--accent2)}
 .badge.inj{background:rgba(255,77,99,.14);color:var(--red)}
 .badge.q{background:rgba(255,197,61,.13);color:var(--amber)}
@@ -2474,6 +2475,10 @@ function openSlipSheet(ids, slip, focus){
   const adding = new Set();
   if (addable.length) h += '<button class="btn small" id="addlegs" style="margin-top:10px">+ Add legs</button><div class="addlegs" id="addlist" hidden></div>';
   h += '<div class="label">Stake</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="sstake" type="number" inputmode="decimal" step="1" min="0.5" value="' + (slip ? slip.stake : LS.get("lastStake", 10)) + '"></div>';
+  // a bonus bet: the bookie's bonus cash, so a win pays the winnings only
+  const canBonus = !(slip && (slip.ladder || slip.status !== "open"));
+  let bonusOn = !!(slip && slip.bonus);
+  if (canBonus) h += '<div style="margin-top:10px">' + tog("sbonus", "Bonus bet", "Placed with bonus cash. A win pays the winnings only, a loss costs you nothing, and it doesn't count toward your weekly limit.", bonusOn) + '</div>';
   h += '<div class="label" id="splbl">Price</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="sprice" type="number" inputmode="decimal" step="0.01" min="1" placeholder="Price on your slip" value="' + (slip ? (+slip.price).toFixed(2) : prod ? (Math.round(prod * 100) / 100).toFixed(2) : "") + '"></div>';
   if (!slip && legs.length > 1) h += '<div class="small muted" style="margin-top:6px" id="prodnote">' + (prod && !sgm ? "That's the legs multiplied together. " : "") + 'Bookies price same game multis lower, so put in the price on your slip.</div>';
   h += '<div class="label">Name (optional)</div><input class="inp" id="sname" maxlength="40" placeholder="Saturday NBA multi" value="' + esc(slip ? slip.name : "") + '">';
@@ -2481,9 +2486,10 @@ function openSlipSheet(ids, slip, focus){
   h += '<div class="row" style="margin-top:14px;gap:8px"><button class="btn" id="scancel">Cancel</button><button class="btn primary grow" id="ssave">' + (slip ? "Save" : "Add slip") + '</button></div>';
   $("sheetin").innerHTML = h;
   const ret = () => {
-    const s = parseFloat($("sstake").value), p = parseFloat($("sprice").value), ov = s > 0 ? overLimit(s, slip) : 0;
+    const s = parseFloat($("sstake").value), p = parseFloat($("sprice").value), ov = s > 0 && !bonusOn ? overLimit(s, slip) : 0;
     const allVoid = slip && legs.every(isVoid);
-    $("sret").textContent = allVoid ? "Every leg is void, so your stake comes back." : s > 0 && p > 1 ? "Returns " + money(s * p) + " if it lands" : "";
+    $("sret").textContent = allVoid ? (bonusOn ? "Every leg is void, so you get the bonus bet back." : "Every leg is void, so your stake comes back.")
+      : s > 0 && p > 1 ? (bonusOn ? "Pays " + money(s * (p - 1)) + " if it lands. It's a bonus bet, so that's the winnings only." : "Returns " + money(s * p) + " if it lands") : "";
     $("swarn").textContent = ov > 0.004 ? "That takes you " + money(ov) + " past your " + money(S.state.weekly.limit) + " weekly limit." : "";
     if (S.sheet) S.sheet.okOver = false;
     $("ssave").textContent = slip ? "Save" : "Add slip";
@@ -2545,28 +2551,32 @@ function openSlipSheet(ids, slip, focus){
       ret();
     });
   };
-  $("sstake").oninput = ret; $("sprice").oninput = ret; ret();
+  $("sstake").oninput = ret; $("sprice").oninput = ret;
+  const sb = $("sbonus");
+  if (sb) sb.onclick = () => { bonusOn = !bonusOn; sb.classList.toggle("on", bonusOn); ret(); };
+  ret();
   $("scancel").onclick = () => { closeSheet(); updateSlipBar(); };
   $("ssave").onclick = async () => {
     const stake = parseFloat($("sstake").value), price = parseFloat($("sprice").value), name = $("sname").value.trim();
     const allVoid = slip && legs.every(isVoid);
     if (!(stake > 0)) { $("sheeterr").textContent = "Put in your stake."; return; }
     if (!allVoid && !(price >= (slip ? 1 : 1.01))) { $("sheeterr").textContent = "Put in the price on your slip."; return; }
-    if (overLimit(stake, slip) > 0.004 && S.sheet && !S.sheet.okOver){ S.sheet.okOver = true; $("ssave").textContent = slip ? "Save anyway" : "Add anyway"; return; }
+    if (!bonusOn && overLimit(stake, slip) > 0.004 && S.sheet && !S.sheet.okOver){ S.sheet.okOver = true; $("ssave").textContent = slip ? "Save anyway" : "Add anyway"; return; }
     // the legs whose price was typed in or changed
     const odds = {};
     legs.forEach(l => { if (!l.out && (+l.odds || 0) !== (+l.was || 0)) odds[l.pick] = +l.odds > 1 ? +l.odds : 0; });
     const typed = Object.keys(odds).length ? {odds} : {};
     $("ssave").disabled = true;
     try{
-      if (slip) await api("/api/slips/update", Object.assign({id:slip.id, stake, name, void:[...vset]}, price >= 1 ? {price} : {}, typed, adding.size ? {add:[...adding]} : {}));
-      else { await api("/api/slips", Object.assign({legs:ids, stake, price, name}, typed)); LS.set("lastStake", stake); }
+      const bon = canBonus ? {bonus:bonusOn} : {};
+      if (slip) await api("/api/slips/update", Object.assign({id:slip.id, stake, name, void:[...vset]}, price >= 1 ? {price} : {}, typed, adding.size ? {add:[...adding]} : {}, bon));
+      else { await api("/api/slips", Object.assign({legs:ids, stake, price, name}, typed, bon)); LS.set("lastStake", stake); }
       closeSheet(); S.selecting = false; S.sel = {};
       await loadState();
       setPicksSeg("slips");
       const now = slip && (S.state.slips || []).find(x => x.id === slip.id);
       // a slip that settled just now gets its own alert
-      if (!slip || (now && now.status === "open")) toast({kind:"event", title:slip ? "Slip saved" : "Slip added", body:"Returns " + money(stake * price) + " if it lands"});
+      if (!slip || (now && now.status === "open")) toast({kind:"event", title:slip ? "Slip saved" : bonusOn ? "Bonus bet added" : "Slip added", body:bonusOn ? "Pays " + money(stake * (price - 1)) + " if it lands" : "Returns " + money(stake * price) + " if it lands"});
     }catch(e){ $("sheeterr").textContent = e.message; $("ssave").disabled = false; }
   };
   openSheetPanel();
@@ -2604,9 +2614,9 @@ function openPriceSheet(p){
 }
 function openSettleSheet(s){
   S.sheet = {slip:true};
-  let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">Settle this slip</div><div class="small muted">' + esc(slipName(s)) + ' · ' + money(s.stake) + ' @ ' + (+s.price).toFixed(2) + '</div>';
+  let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">Settle this slip</div><div class="small muted">' + esc(slipName(s)) + ' · ' + money(s.stake) + (s.bonus ? " bonus bet" : "") + ' @ ' + (+s.price).toFixed(2) + '</div>';
   h += '<div class="small muted" style="margin-top:8px">The app settles slips by itself when the games finish. Use this for a cash out, or a leg it can\'t settle.</div>';
-  h += '<div class="lgrid" style="margin-top:12px"><button data-res="won">Landed</button><button data-res="lost">Lost</button><button data-res="void">Void, stake back</button><button data-res="cashout">Cashed out</button></div>';
+  h += '<div class="lgrid" style="margin-top:12px"><button data-res="won">Landed</button><button data-res="lost">Lost</button><button data-res="void">' + (s.bonus ? "Void, bonus bet back" : "Void, stake back") + '</button><button data-res="cashout">Cashed out</button></div>';
   if (s.legs.some(l => l.can_void)) h += '<button class="btn small block" id="svoid" style="margin-top:10px">Just one leg voided? Void that leg instead</button>';
   h += '<div id="cobox" hidden><div class="label">Cash out amount</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="coamt" type="number" inputmode="decimal" step="0.01" min="0"></div><button class="btn primary block" id="cosave" style="margin-top:10px">Save cash out</button></div>';
   h += '<div id="sheeterr" class="err" style="margin-top:8px"></div><button class="btn block" id="scancel" style="margin-top:12px">Cancel</button>';
@@ -2642,13 +2652,15 @@ function slipCard(s){
   const tally = bits.join(", ");
   const kind = s.name ? '<div class="small muted">' + esc(slipKind(s)) + '</div>' : '';
   let h = '<div class="card slip ' + esc(open ? "" : s.status) + '">';
-  h += '<div class="row"><div class="grow"><div style="font-weight:700;font-size:16px">' + esc(slipName(s)) + (s.ladder ? ' <span class="badge ladder">Ladder</span>' : '') + '</div>' + kind + '</div>' +
+  h += '<div class="row"><div class="grow"><div style="font-weight:700;font-size:16px">' + esc(slipName(s)) + (s.ladder ? ' <span class="badge ladder">Ladder</span>' : '') + (s.bonus ? ' <span class="badge bonus">Bonus bet</span>' : '') + '</div>' + kind + '</div>' +
        '<span class="chip ' + (open ? "open" : esc(s.status)) + '">' + esc(open ? (held ? "Price needed" : oneToGo ? "One to go" : "Open") : SLIP_STATUS[s.status] || s.status) + '</span></div>';
   const paid = s.status === "won" || s.status === "cashout";
-  h += '<div class="money"><div><small>Stake</small><b>' + money(s.stake) + '</b></div><div><small>Price</small><b>' + (+s.price).toFixed(2) + '</b></div>' +
-       (open ? '<div><small>Returns</small><b>' + money(s.returns) + '</b></div>'
+  const bon = !!s.bonus;
+  h += '<div class="money"><div><small>' + (bon ? "Bonus stake" : "Stake") + '</small><b>' + money(s.stake) + '</b></div><div><small>Price</small><b>' + (+s.price).toFixed(2) + '</b></div>' +
+       (open ? '<div><small>' + (bon ? "Pays" : "Returns") + '</small><b>' + money(s.returns) + '</b></div>'
         : paid ? '<div><small>Paid</small><b class="pos">' + money(s.ret) + '</b></div>'
-        : s.status === "void" ? '<div><small>Back</small><b>' + money(s.stake) + '</b></div>' : '<div><small>Lost</small><b class="neg">' + money(s.stake) + '</b></div>') + '</div>';
+        : s.status === "void" ? '<div><small>Back</small><b>' + (bon ? "Bonus bet" : money(s.stake)) + '</b></div>'
+        : '<div><small>Lost</small><b' + (bon ? '' : ' class="neg"') + '>' + money(bon ? 0 : s.stake) + '</b></div>') + '</div>';
   if (s.price_was && (open || paid)) h += '<div class="was">Placed at ' + (+s.price_was).toFixed(2) + ', now ' + (+s.price).toFixed(2) + ' with the void leg out.</div>';
   if (open && s.price_check) h += '<div class="reprice"><div class="grow">' + (held ? "It landed with a leg void. Type in the price your slip paid at and it settles." : "A leg went void. Check the new price on your bookie\'s slip and type it in.") + '</div><button class="btn small primary" data-sprice="' + esc(s.id) + '">Type it in</button></div>';
   if (tally) h += '<div class="tally" style="margin-top:8px">' + esc(tally[0].toUpperCase() + tally.slice(1)) + '</div>';
@@ -2729,7 +2741,8 @@ function renderResults(el, top){
         '<div><small>Profit</small><span class="big2 ' + (sl.profit >= 0 ? "pos" : "neg") + '">' + smoney(sl.profit) + '</span></div>' +
         '<div><small>Return on stake</small><span class="big2">' + (sl.roi == null ? "-" : (sl.roi > 0 ? "+" : "") + sl.roi + "%") + '</span></div>' +
         '<div><small>Landed</small><span class="big2">' + sl.won + '/' + sl.n + '</span></div></div>' +
-        '<div class="small muted" style="margin-top:8px">' + money(sl.staked) + ' staked, ' + money(sl.returned) + ' back. Voids left out.</div>';
+        '<div class="small muted" style="margin-top:8px">' + money(sl.staked) + ' staked, ' + money(sl.returned) + ' back. Voids left out.' +
+        (sl.bonus ? ' ' + sl.bonus.n + (sl.bonus.n === 1 ? " bonus bet" : " bonus bets") + ' in there, ' + sl.bonus.won + ' landed for ' + money(sl.bonus.returned) + '. Their stakes aren\'t counted as money staked.' : '') + '</div>';
       const KN = {single:"Singles", multi:"Multis", sgm:"Same game multis", ladder:"Ladder steps"};
       if (R.kinds.length > 1) h += '<table class="mk" style="margin-top:10px"><tr><th>Type</th><th>Slips</th><th>Landed</th><th>Profit</th></tr>' +
         R.kinds.map(k => '<tr><td>' + esc(KN[k.kind] || k.kind) + '</td><td>' + k.n + '</td><td>' + k.won + '</td><td class="' + (k.profit >= 0 ? "pos" : "neg") + '">' + smoney(k.profit) + '</td></tr>').join("") + '</table>';
@@ -2753,7 +2766,7 @@ function renderResults(el, top){
         (L.runs || []).map(r => '<div class="mini" style="padding:8px 0;border-top:1px solid var(--line);margin-top:8px"><div class="t">' + (r.result === "target" ? "Hit the target" : r.result === "lost" ? "Lost" : "Started again") + ' after ' + r.steps + (r.steps === 1 ? " step" : " steps") + '</div><div class="small muted">best ' + money(r.best) + '</div></div>').join("") + '</div>';
     }
     if ((R.recent || []).length){
-      h += '<h2>Recent slips</h2><div class="card" style="padding:4px 14px">' + R.recent.slice(0, 20).map(s => '<div class="mini" style="padding:8px 0;border-top:1px solid var(--line)"><div style="min-width:0"><div class="t">' + esc(slipName(s)) + '</div><div class="small muted">' + esc(new Date(s.settled * 1000).toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ' · ' + money(s.stake) + ' @ ' + (+s.price).toFixed(2) + '</div></div><div class="' + (s.profit >= 0 ? "pos" : "neg") + '" style="font-weight:700;text-align:right">' + (s.status === "void" ? '<span class="muted">Void</span>' : smoney(s.profit)) + '</div></div>').join("").replace('border-top:1px solid var(--line)', 'border-top:0') + '</div>';
+      h += '<h2>Recent slips</h2><div class="card" style="padding:4px 14px">' + R.recent.slice(0, 20).map(s => '<div class="mini" style="padding:8px 0;border-top:1px solid var(--line)"><div style="min-width:0"><div class="t">' + esc(slipName(s)) + '</div><div class="small muted">' + esc(new Date(s.settled * 1000).toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ' · ' + money(s.stake) + (s.bonus ? " bonus" : "") + ' @ ' + (+s.price).toFixed(2) + '</div></div><div class="' + (s.profit >= 0 ? "pos" : "neg") + '" style="font-weight:700;text-align:right">' + (s.status === "void" ? '<span class="muted">Void</span>' : smoney(s.profit)) + '</div></div>').join("").replace('border-top:1px solid var(--line)', 'border-top:0') + '</div>';
     }
     const armed = S.armed === "results";
     h += '<button class="btn block" id="resclear" style="margin-top:6px' + (armed ? ';color:var(--red)' : '') + '">' + (armed ? "Tap again to clear all results" : "Clear results") + '</button>';
@@ -5794,7 +5807,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.3.2";
+    s.src = "engine.js?v=7.3.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
