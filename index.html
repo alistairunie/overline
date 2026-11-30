@@ -1099,7 +1099,7 @@ S.playsSeg = ["tips","tds","matchups","multi","check","ladder","screener","picke
 S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
-S.mQ = Object.assign({legs:3, target:3, sport:""}, LS.get("mQ", {}));
+S.mQ = Object.assign({legs:3, target:3, sport:"", kind:""}, LS.get("mQ", {}));
 S.scoreQ = Object.assign({days:30, sport:"all"}, LS.get("scoreQ", {}));
 S.pfK = [5, 10, 15].includes(LS.get("pfK", 10)) ? LS.get("pfK", 10) : 10;
 S.pfLeague = LS.get("pfLeague", ""); S.pfMin = LS.get("pfMin", 0);
@@ -1958,6 +1958,7 @@ function renderSettings(){
   $("demo").onclick = async () => { $("demo").disabled = true; await api("/api/demo", {}); await loadGames(); openGame("demo"); };
   if ($("qr") && !APP && !WEB) drawQR(S.state.phone_url, 0);
 }
+const LADDER_KINDS = [["", "All bets"], ["match", "H2H and lines"], ["props", "Player props"]];
 function ladderRules(s){
   const v = (k, d) => s[k] != null ? s[k] : d;
   const row = (label, id, val, unit, step) => '<div class="rule"><span>' + label + '</span><span class="row" style="gap:6px">' + (unit === "$" ? '<span class="muted">$</span>' : '') +
@@ -2336,6 +2337,7 @@ function renderLadder(){
   const r = L.rules;
   let h = top + card + '<div class="gamehead" style="margin-top:6px"><span class="t" style="font-size:18px">' + (FEAT().slips ? "Best plays" : "$2 ladder") + '</span><button class="btn small" id="lref"' + (S.ladderLoading ? " disabled" : "") + '>' + (S.ladderLoading ? "Checking..." : "Refresh") + '</button></div>';
   h += '<div class="small muted" style="margin:-4px 2px 12px">Games starting in the next ' + r.hours + ' hours · checked ' + esc(clockText(L.updated)) + '</div>';
+  h += '<div class="fchips">' + LADDER_KINDS.map(([k, l]) => '<button data-lk="' + k + '" class="' + ((r.kind || "") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   if (S.ladderErr) h += '<div class="card err">' + esc(S.ladderErr) + '</div>';
   if (L.best) h += playCard(L.best, "Best play", "best");
   if (L.best_double && !samePlay(L.best_double, L.best)) h += playCard(L.best_double, "Best $2 double", "dbl");
@@ -2347,12 +2349,18 @@ function renderLadder(){
   const doubles = (L.doubles || []).filter(p => !samePlay(p, L.best) && !samePlay(p, L.best_double)).slice(0, 5);
   if (singles.length) h += '<h2>Other singles</h2>' + singles.map((p, i) => miniPlay(p, "s" + i)).join("");
   if (doubles.length) h += '<h2>Other doubles</h2>' + doubles.map((p, i) => miniPlay(p, "d" + i)).join("");
-  h += '<div class="card small muted" style="margin-top:14px">Your rules: singles ' + money(r.single_min) + ' to ' + money(r.single_max) + ' at ' + r.single_prob + '%+, doubles from two games up to ' + money(r.double_max) + ' at ' + r.double_prob + '%+.' +
+  h += '<div class="card small muted" style="margin-top:14px">Your rules: ' + (r.kind === "match" ? "head to heads and lines only, " : r.kind === "props" ? "player props only, " : "") + 'singles ' + money(r.single_min) + ' to ' + money(r.single_max) + ' at ' + r.single_prob + '%+, doubles from two games up to ' + money(r.double_max) + ' at ' + r.double_prob + '%+.' +
     '<div style="margin-top:8px">Prices are ' + esc(L.provider) + ' via ESPN, so your bookie\'s will differ a little. Check the price is still in your range before you bet. The chance blends the price (with the margin taken out) and how often the player has cleared the line lately.</div>' +
     ((L.skipped || []).length ? '<div style="margin-top:8px">Left out: ' + esc(L.skipped.join(", ")) + ' (ESPN has no prices for it).</div>' : '') +
     '<button class="btn small" id="lrules" style="margin-top:10px">Change rules</button></div>';
   el.innerHTML = h;
   $("lref").onclick = () => loadLadder(true);
+  el.querySelectorAll("[data-lk]").forEach(b => b.onclick = async () => {
+    if ((r.kind || "") === b.dataset.lk) return;
+    el.querySelectorAll("[data-lk]").forEach(x => x.classList.toggle("on", x === b));
+    try{ await api("/api/settings", {ladder_kind: b.dataset.lk}); await loadState(); }catch(e){ S.ladderErr = e.message; }
+    S.ladder = null; S.ladderAt = 0; loadLadder(false);
+  });
   $("lrules").onclick = () => { setTab("settings"); setTimeout(() => { const t = $("rulesh"); if (t) t.scrollIntoView({block:"start"}); }, 50); };
   const bi = $("lbal"); if (bi) bi.onchange = () => { const v = parseFloat(bi.value); if (v >= 1) LS.set("ladderBal", +v.toFixed(2)); renderLadder(); };
   el.querySelectorAll("[data-lx]").forEach(b => b.onclick = () => { S.lopen[b.dataset.lx] = !S.lopen[b.dataset.lx]; renderLadder(); });
@@ -3287,6 +3295,16 @@ function feedPick(t){
     game:{home:t.home_abbr, away:t.away_abbr, home_logo:t.home_logo, away_logo:t.away_logo, home_color:t.home_color, away_color:t.away_color,
           home_name:t.home_name, away_name:t.away_name, sport:t.sport}};
 }
+// Head to heads and lines (7.4.3): one filter for every bet on who wins. The feed carries every game's
+// side to win and line; the ones under 55% only show when one of these filters is on.
+const MATCH_KEY = "@match", MATCH_MARKETS = ["Head to head", "Line", "Draw"];
+const isMatchBet = t => t.athlete_id === "match" && MATCH_MARKETS.includes(t.market);
+const matchFilter = q => q.prop === MATCH_KEY || MATCH_MARKETS.includes(q.prop);
+function propOk(t, q){
+  if (isMatchBet(t) && t.p < 0.55 && !matchFilter(q)) return false;
+  return !q.prop || (q.prop === MATCH_KEY ? isMatchBet(t) : t.market === q.prop);
+}
+const propLabel = m => m === MATCH_KEY ? "H2H and lines" : m;
 // One row per bet: the same bet can be a best bet and a call, so keep the first by kind.
 function feedList(){
   const F = S.feed, q = S.feedQ;
@@ -3296,7 +3314,7 @@ function feedList(){
     const k = [t.game_id, t.athlete_id, t.stat, t.side, t.line].join("|");
     if (seen[k]) return;
     seen[k] = 1;
-    if ((!q.sport || t.sport === q.sport) && (!q.kind || t.kind_tip === q.kind) && (!q.prop || t.market === q.prop)) out.push(t);
+    if ((!q.sport || t.sport === q.sport) && (!q.kind || t.kind_tip === q.kind) && propOk(t, q)) out.push(t);
   });
   const edge = t => t.price ? t.p * t.price - 1 : -9;
   // best picks: the chance, nudged by the value at the price (capped, so a long shot's big edge can't run away with it)
@@ -3312,13 +3330,19 @@ function feedList(){
     return per[t.game_id] <= 3;
   });
 }
-// The kinds of prop in the tips showing (after the sport and kind filters), most common first.
+// The kinds of prop in the tips showing (after the sport and kind filters), most common first, with head
+// to heads and lines (all together, then each) up front.
 function feedProps(){
   const q = S.feedQ, n = {};
+  let match = 0;
   ((S.feed && S.feed.tips) || []).forEach(t => {
-    if (t.market && (!q.sport || t.sport === q.sport) && (!q.kind || t.kind_tip === q.kind)) n[t.market] = (n[t.market] || 0) + 1;
+    if (!t.market || (q.sport && t.sport !== q.sport) || (q.kind && t.kind_tip !== q.kind)) return;
+    n[t.market] = (n[t.market] || 0) + 1;
+    if (isMatchBet(t)) match++;
   });
-  return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+  const pin = ["Head to head", "Line"].filter(m => n[m]);
+  const rest = Object.keys(n).filter(m => !pin.includes(m)).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+  return (match ? [MATCH_KEY] : []).concat(pin, rest);
 }
 function feedSports(){
   const out = [];
@@ -3394,7 +3418,7 @@ function renderFeed(el){
   const props = feedProps();
   if (q.prop && !props.includes(q.prop) && !F.building) q.prop = "";
   if (props.length > 1 || q.prop) h += '<div class="fchips fprops"><button data-fp="" class="' + (!q.prop ? "on" : "") + '">All props</button>' +
-    props.map(m => '<button data-fp="' + esc(m) + '" class="' + (q.prop === m ? "on" : "") + '">' + esc(m) + '</button>').join("") + '</div>';
+    props.map(m => '<button data-fp="' + esc(m) + '" class="' + (q.prop === m ? "on" : "") + '">' + esc(propLabel(m)) + '</button>').join("") + '</div>';
   h += '<div class="filters"><select id="fd_sort">' + fopt("picks", "Best picks", q.sort) + fopt("chance", "Best chance", q.sort) + fopt("value", "Best value", q.sort) + fopt("soon", "Starting soonest", q.sort) + '</select>' +
     '<select id="fd_min" aria-label="Lowest price">' + [[0, "Any price"], [1.3, "$1.30+"], [1.5, "$1.50+"], [2, "$2.00+"]].map(([v, l]) => fopt(v, l, +q.min)).join("") + '</select>' +
     '<select id="fd_kind">' + fopt("", "All tips", q.kind) + fopt("best", "Best bets", q.kind) + fopt("call", "The calls", q.kind) + fopt("value", "Value picks", q.kind) + fopt("dd", "Double doubles", q.kind) + '</select></div>';
@@ -3749,7 +3773,7 @@ async function loadMulti(){
   S.multiLoading = true; S.multiErr = "";
   const q = S.mQ, want = JSON.stringify(q);
   if (S.tab === "ladder" && S.playsSeg === "multi") renderLadder();
-  try{ S.multi = await api("/api/multi?legs=" + q.legs + "&target=" + q.target + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : "")); S.multiFor = want; S.multiAt = Date.now(); }
+  try{ S.multi = await api("/api/multi?legs=" + q.legs + "&target=" + q.target + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : "") + (q.kind ? "&kind=" + encodeURIComponent(q.kind) : "")); S.multiFor = want; S.multiAt = Date.now(); }
   catch(e){ S.multiErr = e.message; }
   S.multiLoading = false;
   if (S.multiAgain){ S.multiAgain = false; return loadMulti(); }
@@ -3778,7 +3802,8 @@ function renderMulti(el){
   h += '<div class="fchips">' + [2, 3, 4, 5, 6].map(n => '<button data-ml="' + n + '" class="' + (+q.legs === n ? "on" : "") + '">' + n + ' legs</button>').join("") + '</div>';
   const sports = feedSports();
   h += '<div class="filters"><span class="row small muted" style="gap:6px">Price at least $<input id="m_target" type="number" step="0.5" min="1.5" max="100" inputmode="decimal" value="' + (+q.target).toFixed(2) + '"></span>' +
-    (sports.length > 1 || q.sport ? '<select id="m_sport">' + fopt("", "All sports", q.sport) + sports.map(sp => fopt(sp, SPORT_NAME(sp), q.sport)).join("") + '</select>' : '') + '</div>';
+    (sports.length > 1 || q.sport ? '<select id="m_sport">' + fopt("", "All sports", q.sport) + sports.map(sp => fopt(sp, SPORT_NAME(sp), q.sport)).join("") + '</select>' : '') +
+    '<select id="m_kind" aria-label="Which bets">' + fopt("", "All bets", q.kind || "") + fopt("match", "H2H and lines", q.kind || "") + fopt("props", "Player props", q.kind || "") + '</select></div>';
   if (!F || F.building){
     h += F ? readingHtml(F, "Reading the games first: ") : S.feedErr ? '<div class="empty"><b>Couldn\'t read the games</b>' + esc(S.feedErr) + '</div><button class="btn block" id="mretry">Try again</button>' : '<div class="spin"></div>';
   } else if (!M || S.multiFor !== JSON.stringify(q)){
@@ -3800,6 +3825,7 @@ function renderMulti(el){
   el.querySelectorAll("[data-ml]").forEach(b => b.onclick = () => upd("legs", +b.dataset.ml));
   const tg = $("m_target"); if (tg) tg.onchange = () => { const v = parseFloat(tg.value); if (v >= 1.5 && v <= 100) upd("target", Math.round(v * 100) / 100); else tg.value = (+S.mQ.target).toFixed(2); };
   const sp = $("m_sport"); if (sp) sp.onchange = () => upd("sport", sp.value);
+  const mk = $("m_kind"); if (mk) mk.onchange = () => upd("kind", mk.value);
   const rt = $("mretry"); if (rt) rt.onclick = () => { S.feedErr = ""; S.multiErr = ""; if (!S.feed || S.feed.building) loadFeed(true); else loadMulti(); renderLadder(); };
   const rf = $("mref"); if (rf) rf.onclick = () => { S.multi = null; loadFeed(true); renderLadder(); };
   const mp = $("mpost"); if (mp) mp.onclick = () => postDiscord({text:multiText(M)}, mp);
@@ -5852,7 +5878,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.2";
+    s.src = "engine.js?v=7.4.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
