@@ -2281,9 +2281,15 @@ function playCard(play, title, key){
   return '<div class="card play"><div class="top"><div><span class="badge best">' + esc(title) + '</span><div class="kind">' + (play.kind === "single" ? "Single" : "Double") + ' · <span class="price" style="color:var(--text)">' + money(play.price) + '</span></div></div>' +
     '<div class="chance">' + pct(play.p) + '<small>chance</small></div></div>' + play.legs.map(legHtml).join("") + trackBtn(play, key) + '</div>';
 }
+// "Kelly Oubre Jr." is Oubre, not Jr.
+function lastName(n){
+  const w = String(n || "").trim().split(/\s+/);
+  while (w.length > 1 && /^(jr|sr|ii|iii|iv|v)\.?$/i.test(w[w.length - 1])) w.pop();
+  return w[w.length - 1] || "";
+}
 function playTitle(p){
   return p.legs.map(l => {
-    if (l.athlete_id !== "match") return l.name.split(" ").slice(-1)[0] + " " + l.label;
+    if (l.athlete_id !== "match") return lastName(l.name) + " " + l.label;
     if (l.stat === "TOTAL" || l.stat === "CORNERS") return l.matchup + " " + l.label.charAt(0).toLowerCase() + l.label.slice(1);
     return l.label;
   }).join(" + ");
@@ -5563,7 +5569,7 @@ function formInner(x, pr){
     if (fw.error || !fw.games) return tiles + top + '<div class="small muted">Couldn\'t check that teammate.</div>';
     games = fw.games.filter(gm => gm.tm === false);
     if (!games.length) return tiles + top + '<div class="small muted">' + esc(fw.without_name || "They") + ' played in all of the last ' + fw.games.length + ' games, so there\'s nothing to compare yet.</div>';
-    tag = " without " + String(fw.without_name || "them").split(" ").slice(-1)[0];
+    tag = " without " + (lastName(fw.without_name) || "them");
   }
   games = games.filter(gm => gm.v[key] != null);
   if (!games.length) return tiles + top + '<div class="small muted">' + (ff === "all" ? "No recent numbers for this stat." : "None of the last " + base.games.length + " games fit that.") + '</div>';
