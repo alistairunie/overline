@@ -1959,6 +1959,8 @@ function renderSettings(){
   if ($("qr") && !APP && !WEB) drawQR(S.state.phone_url, 0);
 }
 const LADDER_KINDS = [["", "All bets"], ["match", "H2H and lines"], ["props", "Player props"]];
+// the NBA and NFL to start with (7.4.4), where the models are best
+const LADDER_SPORTS = [["nba_nfl", "NBA and NFL"], ["all", "All sports"]];
 function ladderRules(s){
   const v = (k, d) => s[k] != null ? s[k] : d;
   const row = (label, id, val, unit, step) => '<div class="rule"><span>' + label + '</span><span class="row" style="gap:6px">' + (unit === "$" ? '<span class="muted">$</span>' : '') +
@@ -2336,25 +2338,33 @@ function renderLadder(){
   }
   const r = L.rules;
   let h = top + card + '<div class="gamehead" style="margin-top:6px"><span class="t" style="font-size:18px">' + (FEAT().slips ? "Best plays" : "$2 ladder") + '</span><button class="btn small" id="lref"' + (S.ladderLoading ? " disabled" : "") + '>' + (S.ladderLoading ? "Checking..." : "Refresh") + '</button></div>';
-  h += '<div class="small muted" style="margin:-4px 2px 12px">Games starting in the next ' + r.hours + ' hours · checked ' + esc(clockText(L.updated)) + '</div>';
+  const nn = (r.sports || "nba_nfl") !== "all";
+  h += '<div class="small muted" style="margin:-4px 2px 12px">' + (nn ? "NBA and NFL games" : "Games") + ' starting in the next ' + r.hours + ' hours · checked ' + esc(clockText(L.updated)) + '</div>';
+  h += '<div class="fchips">' + LADDER_SPORTS.map(([k, l]) => '<button data-ls="' + k + '" class="' + ((r.sports || "nba_nfl") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   h += '<div class="fchips">' + LADDER_KINDS.map(([k, l]) => '<button data-lk="' + k + '" class="' + ((r.kind || "") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   if (S.ladderErr) h += '<div class="card err">' + esc(S.ladderErr) + '</div>';
   if (L.best) h += playCard(L.best, "Best play", "best");
   if (L.best_double && !samePlay(L.best_double, L.best)) h += playCard(L.best_double, "Best $2 double", "dbl");
   if (!L.best && !L.best_double){
-    h += '<div class="empty"><b>Nothing fits your rules right now</b>' + (L.games_in_window ? "None of the " + L.scanned + " games with prices has a play at " + money(r.single_min) + " to " + money(r.single_max) + " with a " + r.single_prob + "%+ chance, or a double up to " + money(r.double_max) + "." : "No games with prices start in the next " + r.hours + " hours.") + '</div>';
+    h += '<div class="empty"><b>Nothing fits your rules right now</b>' + (L.games_in_window ? "None of the " + L.scanned + (nn ? " NBA and NFL" : "") + " games with prices has a play at " + money(r.single_min) + " to " + money(r.single_max) + " with a " + r.single_prob + "%+ chance, or a double up to " + money(r.double_max) + "." : "No " + (nn ? "NBA or NFL " : "") + "games with prices start in the next " + r.hours + " hours." + (nn ? " Tap All sports to look wider." : "")) + '</div>';
   }
   if (L.steps && L.steps.length > 1) h += '<h2>Steps through the day</h2><div class="card">' + stepsHtml(L) + '</div>';
   const singles = (L.singles || []).filter(p => !samePlay(p, L.best)).slice(0, 7);
   const doubles = (L.doubles || []).filter(p => !samePlay(p, L.best) && !samePlay(p, L.best_double)).slice(0, 5);
   if (singles.length) h += '<h2>Other singles</h2>' + singles.map((p, i) => miniPlay(p, "s" + i)).join("");
   if (doubles.length) h += '<h2>Other doubles</h2>' + doubles.map((p, i) => miniPlay(p, "d" + i)).join("");
-  h += '<div class="card small muted" style="margin-top:14px">Your rules: ' + (r.kind === "match" ? "head to heads and lines only, " : r.kind === "props" ? "player props only, " : "") + 'singles ' + money(r.single_min) + ' to ' + money(r.single_max) + ' at ' + r.single_prob + '%+, doubles from two games up to ' + money(r.double_max) + ' at ' + r.double_prob + '%+.' +
+  h += '<div class="card small muted" style="margin-top:14px">Your rules: ' + (nn ? "NBA and NFL only, " : "") + (r.kind === "match" ? "head to heads and lines only, " : r.kind === "props" ? "player props only, " : "") + 'singles ' + money(r.single_min) + ' to ' + money(r.single_max) + ' at ' + r.single_prob + '%+, doubles from two games up to ' + money(r.double_max) + ' at ' + r.double_prob + '%+.' +
     '<div style="margin-top:8px">Prices are ' + esc(L.provider) + ' via ESPN, so your bookie\'s will differ a little. Check the price is still in your range before you bet. The chance blends the price (with the margin taken out) and how often the player has cleared the line lately.</div>' +
     ((L.skipped || []).length ? '<div style="margin-top:8px">Left out: ' + esc(L.skipped.join(", ")) + ' (ESPN has no prices for it).</div>' : '') +
     '<button class="btn small" id="lrules" style="margin-top:10px">Change rules</button></div>';
   el.innerHTML = h;
   $("lref").onclick = () => loadLadder(true);
+  el.querySelectorAll("[data-ls]").forEach(b => b.onclick = async () => {
+    if ((r.sports || "nba_nfl") === b.dataset.ls) return;
+    el.querySelectorAll("[data-ls]").forEach(x => x.classList.toggle("on", x === b));
+    try{ await api("/api/settings", {ladder_sports: b.dataset.ls}); await loadState(); }catch(e){ S.ladderErr = e.message; }
+    S.ladder = null; S.ladderAt = 0; loadLadder(false);
+  });
   el.querySelectorAll("[data-lk]").forEach(b => b.onclick = async () => {
     if ((r.kind || "") === b.dataset.lk) return;
     el.querySelectorAll("[data-lk]").forEach(x => x.classList.toggle("on", x === b));
@@ -5878,7 +5888,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.3";
+    s.src = "engine.js?v=7.4.4";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
