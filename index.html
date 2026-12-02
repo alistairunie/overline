@@ -378,6 +378,7 @@ ol.steps li{margin:5px 0}
 .plscope{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 2px 10px;font-size:12.5px;color:var(--muted)}
 /* today's elite spots and the record */
 .dayhd{display:flex;align-items:center;gap:12px}
+.list + .dayhd, .empty + .dayhd{margin-top:16px}
 .daybig{flex:none;text-align:right}
 .daybig b{display:block;font:800 30px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--mu-elite)}
 .daybig small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
@@ -3621,15 +3622,29 @@ function renderMuToday(el){
     return;
   }
   const T = D.tally || {}, rows = D.rows || [], done = (T.won || 0) + (T.lost || 0);
-  S.muDayList = rows;
-  h += '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks today</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div>' +
-    (rows.length ? '<div class="small" style="margin-top:6px">' + esc(dayTally(T)) + '</div>' : '') + '</div>' +
-    (rows.length ? '<div class="daybig"><b>' + (done ? T.won + "/" + done : rows.length) + '</b><small>' + (done ? "landed so far" : rows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
+  // from 6pm the server sends tomorrow's as well (7.4.6)
+  const N = D.next, nrows = N ? (N.rows || []) : [];
+  S.muDayList = rows.concat(nrows);
   const rd = D.reading || [];
   if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
-  if (rows.length) h += '<div class="list">' + rows.map(muDayRow).join("") + '</div>';
-  else if (!rd.length) h += '<div class="empty"><b>' + (D.games ? "No elite spots today yet" : "No graded games today") + '</b>' +
+  let todayH = '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks today</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div>' +
+    (rows.length ? '<div class="small" style="margin-top:6px">' + esc(dayTally(T)) + '</div>' : '') + '</div>' +
+    (rows.length ? '<div class="daybig"><b>' + (done ? T.won + "/" + done : rows.length) + '</b><small>' + (done ? "landed so far" : rows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
+  if (rows.length) todayH += '<div class="list">' + rows.map(muDayRow).join("") + '</div>';
+  else if (!rd.length) todayH += '<div class="empty"><b>' + (D.games ? "No elite spots today yet" : "No graded games today") + '</b>' +
     (D.games ? "Spots are graded before each game starts, with the latest team news. Check back closer to the start, or see the Board for the great and good ones." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
+  let nextH = "";
+  if (N){
+    nextH = '<div class="card dayhd daynext"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks tomorrow</div><div class="small muted">' + esc(N.title + (nrows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
+      (nrows.length ? '<div class="daybig"><b>' + nrows.length + '</b><small>' + (nrows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
+    if (nrows.length) nextH += '<div class="list">' + nrows.map((x, i) => muDayRow(x, rows.length + i)).join("") + '</div>';
+    else if (!rd.length) nextH += '<div class="empty"><b>' + (N.games ? "No elite spots tomorrow yet" : "No graded games tomorrow") + '</b>' +
+      (N.games ? "Tomorrow's games are graded through the evening. Most player lines go up on game day, so more can show up overnight." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
+  }
+  // once today has nothing left to play, tomorrow's go first; an empty today is left out
+  const todayOver = !((T.upcoming || 0) + (T.live || 0));
+  if (N && !rows.length) h += nextH;
+  else h += N && todayOver ? nextH + todayH : todayH + nextH;
   if (!D.all) h += '<div class="card small muted" style="margin-top:10px">Only leagues you\'ve opened in Matchups are graded. <button class="linkbtn" id="plscope">Read every sport</button></div>';
   // the day before
   const R = D.recap;
@@ -3646,7 +3661,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs a soft defence, a top player, his season average over the line and the bookie giving the over at least 45%. Confidence is the bookie\'s chance plus what Elite spots in that sport have beaten it by. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs a soft defence, a top player, his season average over the line and the bookie giving the over at least 45%. Confidence is the bookie\'s chance plus what Elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
@@ -5904,7 +5919,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.5";
+    s.src = "engine.js?v=7.4.6";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
