@@ -379,6 +379,7 @@ ol.steps li{margin:5px 0}
 /* today's elite spots and the record */
 .dayhd{display:flex;align-items:center;gap:12px}
 .list + .dayhd, .empty + .dayhd{margin-top:16px}
+.muwait{opacity:.92}.muwait .pj{color:var(--muted)}
 .daybig{flex:none;text-align:right}
 .daybig b{display:block;font:800 30px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--mu-elite)}
 .daybig small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
@@ -3393,7 +3394,8 @@ function muProj(m, line){
   return "Projects " + pjf(m.proj) + ", " + (gap === 0 ? "right on" : fmt(Math.abs(gap)) + (gap > 0 ? " over" : " under")) + " the line of " + fmt(ln) + conf;
 }
 // why a spot that grades elite on the matchup shows as great
-const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the over as a long shot"};
+const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the over as a long shot",
+  gap:"Great matchup, but the line's too close to where he projects"};
 function muLine(t){
   const m = t.mu;
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
@@ -3536,7 +3538,7 @@ function muRow(x, i, attr, inGame, lg){
     (x.proj != null ? ' · proj ' + pjf(x.proj) : '') + '</span>' : '');
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
-  else sub = '<span class="pl">avg ' + fmt(x.avg) + '</span>';
+  else sub = '<span class="pl">no line yet</span>';
   return '<div class="tip mu-' + esc(x.tier) + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
@@ -3601,6 +3603,21 @@ function muDayRow(x, i){
     '<div class="mupj">' + chip + '<span class="pj">' + big + '</span>' + (under ? '<span class="pl">' + esc(under) + '</span>' : '') +
     (x.status === "upcoming" && x.conf != null && !x.yes && x.mark != null ? '<span class="pl ' + (x.proj > x.mark ? "up" : "") + '">line ' + esc(fmt(x.mark)) + '</span>' : '') + '</div></div>';
 }
+// elite on the matchup, no bookie's line yet (7.4.7)
+function muWaitRow(x, i){
+  return '<div class="tip dayrow up muwait" data-mud="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
+    '<div class="tk">' + esc(x.stat_name) + '</div>' +
+    '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.team) + '</span></div>' +
+    '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + x.league_short) + '</div>' +
+    (x.why ? '<div class="t3">' + esc(x.why) + '</div>' : '') + '</div>' +
+    '<div class="mupj"><span class="dchip up">' + esc(startText(x.start)) + '</span><span class="pj">' + pjf(x.proj) + '</span><span class="pl">projects</span><span class="pl">no line yet</span></div></div>';
+}
+function muWaitHtml(list, offset){
+  if (!list || !list.length) return "";
+  return '<div class="small muted" style="margin:14px 4px 8px"><b style="color:var(--text)">Waiting on a line.</b> ' + (list.length === 1 ? "This one is" : "These are") +
+    ' elite on the matchup, but DraftKings hasn\'t posted ' + (list.length === 1 ? "the line" : "their lines") + ' yet. They\'re judged on the line once it\'s up.</div>' +
+    '<div class="list">' + list.map((x, i) => muWaitRow(x, offset + i)).join("") + '</div>';
+}
 function dayTally(T){
   const bits = [];
   if (T.won) bits.push(T.won + " landed");
@@ -3624,7 +3641,8 @@ function renderMuToday(el){
   const T = D.tally || {}, rows = D.rows || [], done = (T.won || 0) + (T.lost || 0);
   // from 6pm the server sends tomorrow's as well (7.4.6)
   const N = D.next, nrows = N ? (N.rows || []) : [];
-  S.muDayList = rows.concat(nrows);
+  const WT = D.waiting || [], WN = N ? (N.waiting || []) : [];
+  S.muDayList = rows.concat(nrows, WT, WN);
   const rd = D.reading || [];
   if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
   let todayH = '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks today</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div>' +
@@ -3633,6 +3651,7 @@ function renderMuToday(el){
   if (rows.length) todayH += '<div class="list">' + rows.map(muDayRow).join("") + '</div>';
   else if (!rd.length) todayH += '<div class="empty"><b>' + (D.games ? "No elite spots today yet" : "No graded games today") + '</b>' +
     (D.games ? "Spots are graded before each game starts, with the latest team news. Check back closer to the start, or see the Board for the great and good ones." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
+  todayH += muWaitHtml(WT, rows.length + nrows.length);
   let nextH = "";
   if (N){
     nextH = '<div class="card dayhd daynext"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks tomorrow</div><div class="small muted">' + esc(N.title + (nrows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
@@ -3640,10 +3659,11 @@ function renderMuToday(el){
     if (nrows.length) nextH += '<div class="list">' + nrows.map((x, i) => muDayRow(x, rows.length + i)).join("") + '</div>';
     else if (!rd.length) nextH += '<div class="empty"><b>' + (N.games ? "No elite spots tomorrow yet" : "No graded games tomorrow") + '</b>' +
       (N.games ? "Tomorrow's games are graded through the evening. Most player lines go up on game day, so more can show up overnight." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
+    nextH += muWaitHtml(WN, rows.length + nrows.length + WT.length);
   }
   // once today has nothing left to play, tomorrow's go first; an empty today is left out
-  const todayOver = !((T.upcoming || 0) + (T.live || 0));
-  if (N && !rows.length) h += nextH;
+  const todayOver = !((T.upcoming || 0) + (T.live || 0)) && !WT.length;
+  if (N && !rows.length && !WT.length) h += nextH;
   else h += N && todayOver ? nextH + todayH : todayH + nextH;
   if (!D.all) h += '<div class="card small muted" style="margin-top:10px">Only leagues you\'ve opened in Matchups are graded. <button class="linkbtn" id="plscope">Read every sport</button></div>';
   // the day before
@@ -5919,7 +5939,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.6";
+    s.src = "engine.js?v=7.4.7";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
