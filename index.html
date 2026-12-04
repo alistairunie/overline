@@ -3394,7 +3394,8 @@ function muProj(m, line){
   return "Projects " + pjf(m.proj) + ", " + (gap === 0 ? "right on" : fmt(Math.abs(gap)) + (gap > 0 ? " over" : " under")) + " the line of " + fmt(ln) + conf;
 }
 // why a spot that grades elite on the matchup shows as great
-const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the over as a long shot",
+const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the under as the favourite",
+  fav:"Great matchup, but the bookie has the under as the favourite",
   gap:"Great matchup, but the line isn't far enough under where he projects"};
 function muLine(t){
   const m = t.mu;
@@ -3521,7 +3522,7 @@ async function loadMatchups(){
   if (S.tab === "ladder" && S.playsSeg === "matchups" && (S.muView || "today") === "board" && !busyTyping()) renderLadder();
 }
 function muKey(){
-  return '<div class="mukey">' + [["elite", "Elite: soft defence, a top player, and a line under his season average"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
+  return '<div class="mukey">' + [["elite", "Elite: a soft defence, a top player, and the bookie's line backs it"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
     .map(([k, l]) => '<span><i style="background:var(--mu-' + k + ')"></i>' + esc(l) + '</span>').join("") + '</div>';
 }
 function muPick(x){
@@ -3681,7 +3682,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs a soft defence, a top player, his season average over the line and the bookie giving the over at least 45%. Confidence is the bookie\'s chance plus what Elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, elsewhere his season average over the line and the over at 45% or better. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
@@ -5944,7 +5945,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.9";
+    s.src = "engine.js?v=7.4.10";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
