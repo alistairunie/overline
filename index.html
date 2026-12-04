@@ -3395,7 +3395,7 @@ function muProj(m, line){
 }
 // why a spot that grades elite on the matchup shows as great
 const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the over as a long shot",
-  gap:"Great matchup, but the line's too close to where he projects"};
+  gap:"Great matchup, but the line isn't far enough under where he projects"};
 function muLine(t){
   const m = t.mu;
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
@@ -3778,6 +3778,7 @@ function renderMatchups(el){
     S.muList = spots;
     h += muKey();
     if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots join the list when that\'s done.</div>';
+    if (spots.length && R.lines_note) h += '<div class="small muted" style="margin:0 4px 8px">' + esc(R.lines_note) + '</div>';
     if (spots.length) h += '<div class="small muted" style="margin:0 4px 8px">' + esc((C.elite ? C.elite + " elite, " : "No elite spots, ") + (C.great || 0) + " great and " + (C.good || 0) + " good across every sport. Elite first, most confident first.") + '</div>' +
       '<div class="list">' + spots.map((x, i) => muRow(x, i, null, false, true)).join("") + '</div>';
     else if (!rd.length) h += '<div class="empty"><b>Nothing stands out</b>No player has a soft spot in this slate.</div>';
@@ -3806,6 +3807,7 @@ function renderMatchups(el){
     else {
       const spots = R.spots || [];
       S.muList = spots;
+      if (R.lines_note) h += '<div class="small muted" style="margin:0 4px 10px">' + esc(R.lines_note) + '</div>';
       if (spots.length) h += '<div class="list">' + spots.map((x, i) => muRow(x, i)).join("") + '</div>';
       else h += '<div class="empty"><b>Nothing stands out</b>' + (q.prop || q.pos ? "Try all stats or all positions." : "No player has a soft spot in this slate.") + '</div>';
     }
@@ -4013,9 +4015,9 @@ function pricesSettings(s){
   const left = (v, what) => v !== "" && v != null && !isNaN(+v) ? " " + Math.round(+v) + " " + what + "." : "";
   return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">DraftKings and Bet365 come through ESPN by themselves. Add your own free keys to compare more bookies. The tips then show the best price for each bet and which bookie has it.</div>' +
     '<div class="label" style="margin-top:0">The Odds API key</div><input class="inp" id="koa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.odds_api_key || "") + '">' +
-    '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Neds and the other Aussie bookies. The free plan at the-odds-api.com has 500 credits a month, and the app spreads them over the month.' + (P.odds_api_error ? "" : left(P.odds_api_left, "credits left")) + '</div>' +
+    '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Neds and the other Aussie bookies, and NBL player lines for the matchups. The free plan at the-odds-api.com has 500 credits a month, and the app spreads them over the month.' + (P.odds_api_error ? "" : left(P.odds_api_left, "credits left")) + '</div>' +
     (P.odds_api_error ? '<div class="err" style="margin-top:4px">' + esc(P.odds_api_error) + '</div>' : '') +
-    (s.odds_api_key ? '<div style="margin-top:12px">' + tog("aup", "Player bets from the Aussie bookies", "When you open a game's tips. Each read costs a few credits.", s.au_props) + '</div>' : '') +
+    (s.odds_api_key ? '<div style="margin-top:12px">' + tog("aup", "Player bets from the Aussie bookies", "When you open a game's tips, and NBL lines for the matchups. Each read costs a few credits.", s.au_props) + '</div>' : '') +
     '<div class="label">PropLine key</div><input class="inp" id="kpl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.propline_key || "") + '">' +
     '<div class="small muted" style="margin-top:6px">Adds Pinnacle, whose prices are the sharpest around, plus FanDuel and others for player bets. Free at prop-line.com, 1,000 reads a day.' + (P.propline_error ? "" : left(P.propline_left, "reads left today")) + '</div>' +
     (P.propline_error ? '<div class="err" style="margin-top:4px">' + esc(P.propline_error) + '</div>' : '') +
@@ -4936,12 +4938,15 @@ function renderGame(keepSearch){
   });
 }
 // Groups on the team list that fold away once they're longer than this.
-const FOLD = {"Defence and others":8, "Rest of the squad":4, "Rest of the list":4, "Didn't play last game":5, "Didn't play lately":3, "Not in a recent squad":0};
+const FOLD = {"Defence and others":8, "Rest of the squad":4, "Rest of the list":4, "Didn't play last game":5, "Didn't play lately":3, "Not in a recent squad":0, "Not in the last game":0};
 // What the team lists show before the line-ups are out.
 function rosterNote(g){
   const start = g.sport === "basketball" ? "tip-off" : g.sport === "hockey" ? "puck drop" : g.sport === "aussie" ? "the first bounce" : "kick-off";
   let t;
-  if (g.likely){
+  // the NBL (7.4.9): squads come from box scores, and there's no injury list to go by
+  if (g.box_squad) t = "Teams aren't named yet, so this is who dressed for each side's last game" + (g.likely ? ", with its starters first" : "") +
+    ". Anyone who missed that game is folded away at the bottom: there's no NBL injury list, so they could be hurt, rested or gone.";
+  else if (g.likely){
     const how = "players are grouped by what they did last game, with anyone ruled out at the bottom.";
     if (g.sport === "soccer") t = "Line-ups aren't out yet, so this is the likely XI from each side's last three games, with anyone ruled out at the bottom. The real line-ups show here about an hour before kick-off.";
     else if (g.sport === "football") t = "Players are grouped by position, busiest last game first, with anyone ruled out at the bottom.";
@@ -5939,7 +5944,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.8";
+    s.src = "engine.js?v=7.4.9";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
