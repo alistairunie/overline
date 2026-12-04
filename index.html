@@ -3538,7 +3538,7 @@ function muRow(x, i, attr, inGame, lg){
     (x.proj != null ? ' · proj ' + pjf(x.proj) : '') + '</span>' : '');
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
-  else sub = '<span class="pl">no line yet</span>';
+  else sub = '<span class="pl">' + (x.no_book ? "no bookie line" : "no line yet") + '</span>';
   return '<div class="tip mu-' + esc(x.tier) + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
@@ -4949,7 +4949,7 @@ function rosterNote(g){
     else if (g.sport === "aussie" || g.sport === "league") t = "Teams aren't named yet, so " + how;
     else t = "Line-ups aren't out yet, so " + how;
   }
-  else t = g.roster_last ? "Teams aren't named yet, so these are the players from each side's last game." : g.sport === "soccer" ? "Line-ups aren't out yet, so these are the full squads." : "Box score isn't out yet, so these are the full team lists.";
+  else t = g.roster_last ? "Teams aren't named yet, so these are the players from each side's recent games." : g.sport === "soccer" ? "Line-ups aren't out yet, so these are the full squads." : "Box score isn't out yet, so these are the full team lists.";
   return t + " Pick now and tracking starts at " + start + ".";
 }
 function shortDay(iso){
@@ -5939,7 +5939,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.7";
+    s.src = "engine.js?v=7.4.8";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
