@@ -3397,6 +3397,20 @@ function muProj(m, line){
 const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite matchup, but the line's above his season average", price:"Elite matchup, but the bookie has the under as the favourite",
   fav:"Great matchup, but the bookie has the under as the favourite",
   gap:"Great matchup, but the line isn't far enough under where he projects"};
+// the reason, with the sport's own wording where the rule differs (7.4.11)
+function muMiss(x){
+  if (!x.miss) return "";
+  if (x.miss === "hot"){
+    const l10 = Array.isArray(x.l10) ? x.l10 : [], over = x.line == null ? 0 : l10.filter(v => v > x.line).length;
+    return (x.struct ? "Elite" : "Great") + " matchup, but he's gone over " + (x.line != null && l10.length ? fmt(x.line) + " in " + over + " of his last " + l10.length : "this line in most of his last 10") +
+      ", so the line has caught up with him";
+  }
+  if (x.miss === "fav"){
+    if (x.one_way) return "Great matchup, but the line's only priced one way so far";
+    if (x.sport === "hockey") return "Great matchup, but the bookie gives the over less than a 55% chance";
+  }
+  return MU_MISS[x.miss] || "";
+}
 function muLine(t){
   const m = t.mu;
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
@@ -3544,7 +3558,7 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.miss && MU_MISS[x.miss] ? '<div class="t3 muted">' + esc(MU_MISS[x.miss]) + '</div>' : '') + '</div>' +
+    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : '') + '</div>' +
     '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
@@ -3682,7 +3696,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, elsewhere his season average over the line and the over at 45% or better. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 8 of his last 10; elsewhere his season average over the line and the over at 45% or better. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
@@ -5945,7 +5959,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.10";
+    s.src = "engine.js?v=7.4.11";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
