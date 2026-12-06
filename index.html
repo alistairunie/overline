@@ -1006,6 +1006,177 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pxbox input::placeholder{font-weight:600}
 .fprops button{font-weight:650}
 </style>
+<style id="v75">
+/*
+  7.5: cleaner and calmer. Deeper ink behind slightly lifted surfaces, one overline per section,
+  and the picks lit in their tier colours: gold for elite, green for great. Motion only says where to look.
+*/
+:root{
+  --bg:#070c15;--card:#0f1727;--card2:#172238;--sunk:#0a101c;
+  --line:rgba(150,172,212,.10);--line2:rgba(150,172,212,.21);
+  --text:#f1f5fb;--muted:#919eb5;--faint:#5b6780;
+  --r:18px;--r2:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --elite-a:#ffe18a;--elite-b:#dfa52a;
+}
+body{background:radial-gradient(900px 420px at 50% -180px,rgba(70,112,196,.13),transparent 70%) no-repeat,var(--bg);min-height:100vh}
+h2{font-size:18px;font-weight:750;letter-spacing:-.005em}
+h2:before,.sh:before{width:16px;height:3px;margin-bottom:9px}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px var(--line)}
+.list{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px var(--line)}
+
+/* the header: alerts live behind the bell now */
+.hdr-r{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.hdr-r .pill{margin-bottom:0}
+.bell{position:relative;width:34px;height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);color:var(--muted);box-shadow:0 0 0 1px var(--line);transition:color .2s var(--ease),background .2s var(--ease)}
+.bell svg{width:18px;height:18px}
+.bell.on{color:var(--text);background:var(--card2)}
+.bell .count{top:-5px;left:auto;right:-6px}
+
+/* the dock */
+nav.tabs{background:linear-gradient(to top,var(--bg) 58%,rgba(7,12,21,0))}
+nav.tabs .in{background:rgba(19,28,47,.93);border-radius:26px;box-shadow:0 12px 34px rgba(2,5,12,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+nav.tabs .in.six{grid-template-columns:repeat(6,1fr)}
+nav.tabs button{transition:color .2s var(--ease),background .2s var(--ease),transform .15s var(--ease)}
+nav.tabs button:active{transform:scale(.93)}
+nav.tabs button[data-tab="elite"].on svg{color:var(--mu-elite)}
+.count.gold{background:linear-gradient(135deg,var(--elite-a),var(--elite-b));color:#2a1d00}
+nav.tabs button[hidden]{display:none}
+/* charts: bars grow in once, misses a shade softer */
+.chart .b.m{fill:#e5485f}
+.chart.grow .b{transform-box:fill-box;transform-origin:50% 100%;animation:barup .55s var(--ease) both;animation-delay:calc(var(--k) * 28ms)}
+.chart.grow .bv{animation:fadein .4s ease both;animation-delay:calc(.25s + var(--k) * 28ms)}
+.hbars .ha i{transform-origin:50% 100%;animation:barup .5s var(--ease) both;animation-delay:calc(var(--k) * 24ms)}
+@keyframes barup{from{transform:scaleY(0)}to{transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.chart.grow .b,.chart.grow .bv,.hbars .ha i{animation:none}}
+.pkhero{display:block}
+
+/* a tab comes in with a short fade and rise */
+section.tabin{animation:tabin .3s var(--ease) both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* things you tap give a little */
+.card.game,.pk,.bs,.pbanner,.btn,.chip-btn,.segs button,.fchips button{transition:transform .14s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.card.game:active,.pk:active,.bs:active,.pbanner:active,.btn:active{transform:scale(.985)}
+
+/* Plays: every section in view, no sideways scrolling */
+.segs.many{flex-wrap:wrap;overflow:visible}
+.segs.many button{flex:1 1 calc(25% - 4px);padding:9px 4px;font-size:13.5px}
+
+/* games with picks in them */
+.gtag{display:inline-flex;align-items:center;font:800 10.5px/1 var(--ui);padding:4px 7px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.gtag.elite{background:linear-gradient(135deg,var(--elite-a),var(--elite-b));color:#2a1d00}
+.gtag.great{background:rgba(61,220,151,.15);color:var(--mu-great)}
+.list > .card.game.has-elite{box-shadow:inset 3px 0 0 rgba(242,201,76,.9)}
+.list > .card.game.has-great{box-shadow:inset 3px 0 0 rgba(61,220,151,.65)}
+
+/* the Games tab's banner: today's picks */
+.pbanner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;margin:0 0 14px;position:relative;overflow:hidden;
+  background:linear-gradient(110deg,rgba(61,220,151,.14),rgba(61,220,151,.02) 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(61,220,151,.35)}
+.pbanner.gold{background:linear-gradient(110deg,rgba(242,201,76,.2),rgba(242,201,76,.03) 70%),var(--card);box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.75),0 10px 30px rgba(242,201,76,.08)}
+.pbanner b{display:block;font-weight:750;font-size:15px;line-height:1.25}
+.pbanner small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-faces{display:flex;flex:none}
+.pb-faces .av{width:34px;height:34px;margin-left:-11px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.pb-faces .av:first-child{margin-left:0}
+.pb-faces .av .tm{display:none}
+.pb-faces .av .mono{font-size:12px}
+.pb-go{font-size:26px;color:var(--muted);flex:none;line-height:1}
+
+/* the Elite tab: a day's picks */
+.pkhero{padding:16px 16px 14px;background:radial-gradient(130% 120% at 100% 0,rgba(242,201,76,.1),transparent 55%),var(--card)}
+.pkhero .pkh-top{display:flex;align-items:flex-start;gap:12px}
+.pkh-t{font:800 26px/1 var(--num);letter-spacing:.005em}
+.pkh-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pkh-n > div{background:var(--sunk);border-radius:14px;padding:10px 12px}
+.pkh-n b{display:block;font:800 28px/1 var(--num);font-variant-numeric:tabular-nums}
+.pkh-n small{display:block;font-size:11.5px;color:var(--muted);font-weight:650;margin-top:3px}
+.pkh-n .e b{color:var(--mu-elite)}.pkh-n .g b{color:var(--mu-great)}
+.pkh-bar{height:6px;border-radius:99px;background:var(--sunk);margin-top:12px;overflow:hidden}
+.pkh-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fe08a,#7af0b8);transform-origin:left;animation:grow .9s var(--ease) both}
+.pkh-sub{color:var(--muted);margin-top:10px}
+.pksec{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-weight:750;font-size:15px}
+.pksec b{font:800 12px/1 var(--ui);padding:4px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.pksec.elite span{color:var(--mu-elite)}.pksec.great span{color:var(--mu-great)}
+.pksec:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pksec.elite:before{background:var(--mu-elite);box-shadow:0 0 0 4px rgba(242,201,76,.16)}
+.pksec.great:before{background:var(--mu-great);box-shadow:0 0 0 4px rgba(61,220,151,.14)}
+.pklist{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.tip.pk{display:block;position:relative;overflow:hidden;background:var(--card);border-radius:18px;padding:14px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px var(--line)}
+.tip.pk.t-elite{background:linear-gradient(115deg,rgba(242,201,76,.15),rgba(242,201,76,.02) 58%),var(--card);box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.8),0 12px 30px rgba(242,201,76,.07)}
+.tip.pk.t-great{box-shadow:inset 0 0 0 1px rgba(61,220,151,.28),inset 4px 0 0 var(--mu-great)}
+.tip.pk.won{box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.7)}
+.tip.pk.lost{opacity:.78}
+.pk-top{display:flex;align-items:center;gap:12px}
+.pk-who b{display:block;font-weight:750;font-size:15.5px;line-height:1.2}
+.pk-who small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.pk-who .tk{font-size:11.5px;margin-bottom:2px}
+.pk-tier{flex:none;align-self:flex-start;font:800 11px/1 var(--ui);letter-spacing:.02em;padding:6px 9px;border-radius:999px}
+.pk-tier.elite{background:linear-gradient(135deg,var(--elite-a),var(--elite-b));color:#2a1d00}
+.pk-tier.great{background:rgba(61,220,151,.16);color:var(--mu-great)}
+.pk-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}
+.pk-bet{min-width:0}
+.pk-bet b{font:800 27px/1 var(--num);letter-spacing:.005em}
+.pk-bet span{font-weight:650;color:var(--muted);font-size:14px}
+.pk-num{flex:none;text-align:right}
+.pk-num b{display:block;font:800 27px/1 var(--num);font-variant-numeric:tabular-nums}
+.t-elite .pk-num b{color:var(--mu-elite)}.t-great .pk-num b{color:var(--mu-great)}
+.won .pk-num b{color:var(--green)}.lost .pk-num b{color:var(--red)}
+.pk-num small{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-top:3px}
+.pk-why{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.pk-prog{height:6px;border-radius:99px;background:var(--sunk);margin-top:10px;overflow:hidden}
+.pk-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#8cc4ff);transition:width .8s var(--ease)}
+.pk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.pk-pj{font-size:12px;color:var(--muted);font-weight:650}
+.pk-pj.up{color:var(--green)}
+.pk.skel{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line)}
+.rtag{font-style:normal;font:800 10px/1 var(--ui);padding:3px 6px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.rtag.elite{background:rgba(242,201,76,.16);color:var(--mu-elite)}.rtag.great{background:rgba(61,220,151,.14);color:var(--mu-great)}
+
+/* hit-rate ring */
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:rgba(150,172,212,.14)}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;animation:ringin 1s var(--ease) both}
+.ring.good .fg{stroke:var(--green)}.ring.bad .fg{stroke:var(--red)}.ring.none .fg{stroke:transparent}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--num);font-variant-numeric:tabular-nums}
+@keyframes ringin{from{stroke-dashoffset:163.4}}
+
+/* a game's best spots */
+.bshead{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 8px}
+.bshead span{font-weight:750;font-size:15px}
+.bshead small{color:var(--muted);font-size:12.5px;font-weight:650}
+.bspots{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 6px;padding:2px 14px 8px;scroll-snap-type:x mandatory}
+.bspots::-webkit-scrollbar{display:none}
+.bs{flex:none;width:158px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border-radius:18px;position:relative;overflow:hidden;
+  background:var(--card);box-shadow:inset 0 0 0 1px rgba(61,220,151,.3),inset 0 3px 0 var(--mu-great)}
+.bspots.enter .bs{animation:bsin .5s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
+.bs.t-elite{background:linear-gradient(160deg,rgba(242,201,76,.18),rgba(242,201,76,.02) 60%),var(--card);box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.8),0 10px 26px rgba(242,201,76,.08)}
+.bs-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin-bottom:6px}
+.bs .av{width:40px;height:40px}
+.bs-nm{font-weight:750;font-size:14.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-bet{font-size:12.5px;color:var(--muted);line-height:1.3;min-height:32px}
+.bs-num{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.bs-num b{font:800 22px/1 var(--num);font-variant-numeric:tabular-nums}
+.bs.t-elite .bs-num b{color:var(--mu-elite)}.bs.t-great .bs-num b{color:var(--mu-great)}
+.bs-num small{font-size:11px;color:var(--muted);font-weight:650}
+@keyframes bsin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+
+/* elite catches the eye: one sweep of light now and then */
+.pk.t-elite::after,.bs.t-elite::after,.pbanner.gold::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,236,170,.15),transparent);transform:skewX(-18deg);animation:sheen 7s ease-in-out infinite}
+.bs.t-elite::after{animation-delay:1.2s}
+/* the first look at a day's picks: they come in one after another */
+.pklist.enter .pk{animation:pkin .5s var(--ease) both;animation-delay:calc(var(--i) * 55ms)}
+@keyframes pkin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  section.tabin,.pklist.enter .pk,.bspots.enter .bs,.ring .fg,.pkh-bar i{animation:none}
+  .pk.t-elite::after,.bs.t-elite::after,.pbanner.gold::after{animation:none;display:none}
+  .card.game:active,.pk:active,.bs:active,.pbanner:active,.btn:active,nav.tabs button:active{transform:none}
+}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1030,9 +1201,11 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 <div class="wrap" id="main">
   <header class="top">
     <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Games</h1></div>
-    <div class="pill" id="feedpill"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></div>
+    <div class="hdr-r"><button class="bell" id="bellbtn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="count" id="alertcount" hidden></span></button>
+    <div class="pill" id="feedpill"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></div></div>
   </header>
   <section id="tab-games"></section>
+  <section id="tab-elite" hidden></section>
   <section id="tab-picks" hidden></section>
   <section id="tab-ladder" hidden></section>
   <section id="tab-alerts" hidden></section>
@@ -1049,9 +1222,10 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 
 <nav class="tabs"><div class="in">
   <button data-tab="games" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Games</button>
-  <button data-tab="picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M16 16l2 2 4-4"/></svg>My picks<span class="count" id="pickcount" hidden></span></button>
+  <button data-tab="elite" id="elitebtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/></svg>Elite<span class="count gold" id="elitecount" hidden></span></button>
   <button data-tab="ladder" id="ladderbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M17 3v18M7 7.5h10M7 12h10M7 16.5h10"/></svg><span id="ladderlbl">Ladder</span></button>
-  <button data-tab="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>Alerts<span class="count" id="alertcount" hidden></span></button>
+  <button data-tab="picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M16 16l2 2 4-4"/></svg>My picks<span class="count" id="pickcount" hidden></span></button>
+  <button data-tab="alerts" id="alertsbtn" hidden><span class="count" id="alertcount2" hidden></span>Alerts</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</button>
 </div></nav>
 
@@ -1165,13 +1339,16 @@ function ago(t){
 /* ---------- tabs ---------- */
 function pageTitle(){
   if (S.tab === "ladder") return FEAT().screener ? "Plays" : "Ladder";
-  return {games:"Games", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
+  return {games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
 }
 function setTab(t){
   S.tab = t;
   $("ptitle").textContent = pageTitle();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["games","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
+  ["games","elite","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
+  $("bellbtn").classList.toggle("on", t === "alerts");
+  // 7.5: a short fade and rise as a tab comes in
+  const sec = $("tab-" + t); if (sec){ sec.classList.remove("tabin"); void sec.offsetWidth; sec.classList.add("tabin"); }
   if (t === "alerts") { S.unseen = 0; S.lastAlertSeen = S.state ? S.state.last_alert_id : S.lastAlertSeen; LS.set("seen", S.lastAlertSeen); }
   if (t === "games") loadGames();
   if (t === "ladder"){
@@ -1183,6 +1360,7 @@ function setTab(t){
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$("bellbtn").onclick = () => setTab(S.tab === "alerts" ? "games" : "alerts");
 
 /* ---------- sound ---------- */
 function beep(kind){
@@ -1424,6 +1602,7 @@ function setDone(s){ const hi = Math.max(s[0], s[1]), lo = Math.min(s[0], s[1]);
 /* ---------- render ---------- */
 function render(fromPoll){
   if (S.tab === "games" && !fromPoll) renderGames();
+  if (S.tab === "elite" && !fromPoll) renderElite();
   if (S.tab === "picks") renderPicks();
   if (S.tab === "alerts") renderAlerts();
   if (S.tab === "settings" && !fromPoll) renderSettings();
@@ -1435,8 +1614,12 @@ function render(fromPoll){
       if (ladSig() !== S.ladSig && !busy) renderLadder();
     }
   }
-  const lb = $("ladderbtn"), lon = !!FEAT().ladder;
-  if (lb.hidden === lon){ lb.hidden = !lon; document.querySelector("nav.tabs .in").classList.toggle("five", lon); }
+  const lb = $("ladderbtn"), lon = !!FEAT().ladder, eb = $("elitebtn"), eon = !!FEAT().matchups;
+  if (lb.hidden === lon) lb.hidden = !lon;
+  if (eb.hidden === eon) eb.hidden = !eon;
+  const nav = document.querySelector("nav.tabs .in"), shown = nav.querySelectorAll("button:not([hidden])").length;
+  nav.classList.toggle("five", shown === 5); nav.classList.toggle("six", shown === 6);
+  eliteCount();
   const ll = $("ladderlbl"); if (ll) ll.textContent = FEAT().screener ? "Plays" : "Ladder";
   $("ptitle").textContent = pageTitle();
   updateSlipBar();
@@ -1468,10 +1651,40 @@ function gameCard(g, showDay){
   };
   const badge = pre && showDay ? '<span class="badge">' + esc(startText(g.start)) + '</span>' : gameBadge(g);
   const tag = g.demo ? '' : '<span class="badge lg">' + esc(tennis && g.round ? g.league_short + " " + g.round : g.league_short) + '</span>';
-  return '<div class="card game' + (pre ? " pre" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
-    '<div class="meta"><span class="l">' + badge + tag + '</span>' +
+  const pk = gamePicks()[g.id], pkTags = pk ? (pk.e ? '<span class="gtag elite">' + pk.e + ' elite</span>' : '') + (pk.g ? '<span class="gtag great">' + pk.g + ' great</span>' : '') : '';
+  return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
+    '<div class="meta"><span class="l">' + badge + tag + pkTags + '</span>' +
     (picks.length ? '<span class="r">' + picks.length + ' pick' + (picks.length > 1 ? "s" : "") + '</span>' : (followed ? '<span class="small muted">Score alerts</span>' : '')) + '</div>' +
     team(g.home, "home") + team(g.away, "away") + '</div>';
+}
+// 7.5: each game's elite and great picks, from the Elite tab's day (today's and, from 6pm, tomorrow's)
+function gamePicks(){
+  const D = S.muDay;
+  if (!D) return {};
+  if (S.gpAt === S.muDayAt && S.gp) return S.gp;
+  const m = {};
+  (D.rows || []).concat(D.next ? D.next.rows || [] : []).forEach(x => {
+    if (!x.game_id) return;
+    const o = m[x.game_id] || (m[x.game_id] = {e:0, g:0});
+    if (x.athlete_id !== "match" && x.tier === "great") o.g++; else o.e++;
+  });
+  S.gp = m; S.gpAt = S.muDayAt;
+  return m;
+}
+// the banner over the Games tab: today's picks, a tap from the Elite tab
+function picksBanner(){
+  if (!FEAT().matchups) return "";
+  const D = S.muDay;
+  if (!D) return "";
+  const rows = (D.rows || []).filter(x => x.status === "upcoming" || x.status === "live");
+  const nx = D.next && !rows.length ? (D.next.rows || []) : [];
+  const use = rows.length ? rows : nx;
+  if (!use.length) return "";
+  const e = use.filter(x => x.athlete_id === "match" || x.tier !== "great").length, gr = use.length - e;
+  const top = use.slice(0, 3).map(x => avatarHtml(muPick(x))).join("");
+  const words = [e ? e + " elite" : "", gr ? gr + " great" : ""].filter(Boolean).join(" and ");
+  return '<button class="pbanner' + (e ? " gold" : "") + '" id="pbanner"><span class="pb-faces">' + top + '</span><span class="grow"><b>' + esc(words + (use.length === 1 ? " pick " : " picks ") + (rows.length ? "to come today" : "for tomorrow")) + '</b>' +
+    '<small>' + esc(use[0].name + (use[0].athlete_id === "match" ? " to win" : (use[0].yes ? ", " + use[0].stat_name : ", over " + fmt(use[0].mark) + " " + String(use[0].stat_name || "").toLowerCase())) + (use.length > 1 ? " and more" : "")) + '</small></span><span class="pb-go" aria-hidden="true">&#8250;</span></button>';
 }
 function filterGames(){
   let gs = S.games || [];
@@ -1611,6 +1824,7 @@ function renderGames(){
   const subOf = g => S.filter === "soccer" && g.sport === "soccer" ? leagueName(g.league) : S.filter === "tennis" && g.sport === "tennis" ? (g.event || leagueName(g.league)) : "";
   const grouped = list => { let out = "", last = null, buf = []; list.forEach(g => { const k = subOf(g); if (k !== last && buf.length){ out += block(buf); buf = []; } if (k && k !== last) out += '<h3>' + esc(k) + '</h3>'; last = k; buf.push(g); }); return out + block(buf); };
   const showTop = !S.search && S.filter === "all" && FEAT().tips !== false;
+  if (!S.search) h += picksBanner();
   if (showTop){ h += topRail(); S.topDrawn = topSig(); }
   if (live.length) h += '<h2>Live now</h2>' + grouped(live);
   let lastDay = null, day = [];
@@ -1633,6 +1847,10 @@ function renderGames(){
   const gsI = $("gsearch");
   gsI.oninput = () => { S.search = gsI.value; const pos = gsI.selectionStart; renderGames(); const n = $("gsearch"); n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} };
   el.querySelectorAll("[data-game]").forEach(c => c.onclick = () => openGame(c.dataset.game));
+  const pb = $("pbanner"); if (pb) pb.onclick = () => setTab("elite");
+  if (FEAT().matchups && !S.muDayLoading && (!S.muDay || Date.now() - (S.muDayAt || 0) > 5 * 60e3) && !S.muDayKick && Date.now() - (S.muDayTry || 0) > 60e3){
+    S.muDayKick = setTimeout(() => { S.muDayKick = null; S.muDayTry = Date.now(); if (S.tab === "games" && !S.muDayLoading) loadMuDay(); }, S.muDay ? 0 : 6000);
+  }
 }
 
 const isWin = p => p.stat === "HWIN" || p.stat === "AWIN";
@@ -2826,7 +3044,6 @@ function playsList(){
   const list = [];
   if (FEAT().feed) list.push(["tips", "Tips"]);
   if (FEAT().tds) list.push(["tds", "TD chance"]);
-  if (FEAT().matchups) list.push(["matchups", "Matchups"]);
   if (FEAT().multi) list.push(["multi", "Multi"]);
   if (FEAT().check) list.push(["check", "Check"]);
   list.push(["ladder", "Ladder"], ["screener", "Screener"], ["pickem", "Pick'em"]);
@@ -2848,7 +3065,7 @@ async function togglePlaysAll(){
     // everything in Plays reads its games again
     S.feed = null; S.feedAt = 0; S.mu = null; S.muAt = 0; S.muDay = null; S.muDayAt = 0; S.ladder = null;
     loadFeed(true);
-    renderLadder();
+    if (S.tab === "elite") renderElite(); else renderLadder();
     toast({kind:"event", title:all ? "Just your leagues" : "Every sport", body:all ? "Plays reads the leagues on your Games tab." : "Plays reads every sport, and grades the matchups in all of them."});
   }catch(e){ toast({kind:"bust", title:"Couldn't change it", body:e.message}); }
 }
@@ -3405,6 +3622,8 @@ function muMiss(x){
     return (x.struct ? "Elite" : "Great") + " matchup, but he's gone over " + (x.line != null && l10.length ? fmt(x.line) + " in " + over + " of his last " + l10.length : "this line in most of his last 10") +
       ", so the line has caught up with him";
   }
+  // 7.5: NBA guards and NFL quarterbacks and tight ends need an elite matchup
+  if (x.miss === "pos") return "Great matchup, but " + (x.sport === "football" ? (x.bucket === "QB" ? "quarterbacks" : "tight ends") : "guards") + " need an elite one to be picked";
   if (x.miss === "fav"){
     if (x.one_way) return "Great matchup, but the line's only priced one way so far";
     if (x.sport === "hockey") return "Great matchup, but the bookie gives the over less than a 55% chance";
@@ -3532,8 +3751,8 @@ async function loadMatchups(){
   if (S.muAgain || q !== muQuery()){ S.muAgain = false; return loadMatchups(); }
   if (got){ S.mu = got; S.muErr = ""; S.muAt = Date.now(); } else S.muErr = err;
   clearTimeout(S.muTimer);
-  if (S.mu && S.mu.building) S.muTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "matchups" && S.muView === "board") loadMatchups(); }, 2500);
-  if (S.tab === "ladder" && S.playsSeg === "matchups" && (S.muView || "today") === "board" && !busyTyping()) renderLadder();
+  if (S.mu && S.mu.building) S.muTimer = setTimeout(() => { if (muHere("board")) loadMatchups(); }, 2500);
+  if (muHere("board") && !busyTyping()) renderMu();
 }
 function muKey(){
   return '<div class="mukey">' + [["elite", "Elite: a soft defence, a top player, and the bookie's line backs it"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
@@ -3569,9 +3788,20 @@ function muTable(T){
       '<span class="bar"><i style="width:' + Math.max(4, Math.round(r.allowed / max * 100)) + '%;background:var(--mu-' + esc(r.tier) + ')"></i></span>' +
       '<span class="v">' + esc(String(r.allowed)) + '</span><span class="nx">' + esc(r.next || "") + '</span></div>').join("") + '</div>';
 }
-const MU_VIEWS = [["today", "Today's elite"], ["board", "Board"], ["record", "Record"]];
+const MU_VIEWS = [["today", "Today"], ["board", "Board"], ["record", "Record"]];
 function muViewSegs(){ return segs(MU_VIEWS, S.muView || "today", "mv"); }
-function setMuView(k){ S.muView = k; LS.set("muView", k); renderLadder(); window.scrollTo(0, 0); }
+function setMuView(k){ S.muView = k; LS.set("muView", k); renderMu(); window.scrollTo(0, 0); }
+// 7.5: the matchups have their own tab, Elite
+function muHere(view){ const on = S.tab === "elite" || (S.tab === "ladder" && S.playsSeg === "matchups"); return on && (!view || (S.muView || "today") === view); }
+function renderMu(){ if (S.tab === "elite") renderElite(); else if (S.tab === "ladder") renderLadder(); }
+function muTop(){ return S.tab === "elite" ? "" : playsTop(); }
+function renderElite(){ if (FEAT().matchups) renderMatchups($("tab-elite")); }
+// the gold count on the Elite tab: today's elite picks still to come
+function eliteCount(){
+  const c = $("elitecount"); if (!c) return;
+  const D = S.muDay, n = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")).length : 0;
+  c.hidden = !n || S.tab === "elite"; c.textContent = n;
+}
 function bindMu(el){
   bindSegs(el, "ps", setPlaysSeg);
   bindSegs(el, "mv", setMuView);
@@ -3586,37 +3816,54 @@ async function loadMuDay(){
   S.muDayLoading = false;
   clearTimeout(S.muDayTimer);
   const D = S.muDay, busy = D && ((D.reading || []).length || (D.tally && D.tally.live));
-  const here = () => S.tab === "ladder" && S.playsSeg === "matchups" && (S.muView || "today") === "today";
-  S.muDayTimer = setTimeout(() => { if (here()) loadMuDay(); }, busy ? 8000 : 60000);
-  if (here() && !busyTyping() && !S.sheet) renderLadder();
+  const here = () => muHere("today");
+  // 7.5: the Games tab's pick tags and the Elite count come from it too, so it keeps ticking over there
+  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games") loadMuDay(); }, here() ? (busy ? 8000 : 60000) : 90000);
+  eliteCount();
+  if (here() && !busyTyping() && !S.sheet) renderMu();
+  else if (S.tab === "games" && !S.gameId && !busyTyping()) renderGames();
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
-function muDayTeam(x, i){
-  const st = DAY_STATUS[x.status] || DAY_STATUS.upcoming;
-  const chip = '<span class="dchip ' + st[1] + '">' + esc(x.status === "upcoming" ? startText(x.start) : st[0]) + '</span>';
-  const big = x.status === "upcoming" || !x.score ? pct(x.conf != null ? x.conf : x.chance) : esc(x.score);
-  const under = x.status === "upcoming" || !x.score ? "confidence" : x.status === "live" ? (x.detail || "live") : "final";
-  return '<div class="tip mu-elite dayrow ' + esc(st[1]) + '" data-mud="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
-    '<div class="tk">Head to head</div>' +
-    '<div class="t1">' + esc(x.name + " to win") + '</div>' +
-    '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + x.league_short) + '</div>' +
-    (x.why ? '<div class="t3">' + esc(x.why) + '</div>' : '') + '</div>' +
-    '<div class="mupj">' + chip + '<span class="pj">' + big + '</span><span class="pl">' + esc(under) + '</span></div></div>';
-}
+// 7.5: one pick on the Elite tab. Who, the bet in big type, why, and where it's at; a live one shows how far along it is
 function muDayRow(x, i){
-  if (x.athlete_id === "match") return muDayTeam(x, i);
-  const st = DAY_STATUS[x.status] || DAY_STATUS.upcoming;
-  const mark = x.yes ? x.stat_name : "Over " + fmt(x.mark);
-  const chip = '<span class="dchip ' + st[1] + '">' + esc(x.status === "upcoming" ? startText(x.start) : st[0]) + '</span>';
-  const big = x.status === "upcoming" ? (x.conf != null ? pct(x.conf) : x.chance != null ? pct(x.chance) : pjf(x.proj)) : fmt(+x.value || 0);
-  const under = x.status === "upcoming" ? (x.conf != null ? "confidence" : x.chance != null ? "chance of 1+" : (x.src === "line" ? "line " : "mark ") + fmt(x.mark)) : (x.yes ? "" : "of " + fmt(x.mark));
-  return '<div class="tip mu-elite dayrow ' + esc(st[1]) + '" data-mud="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
-    '<div class="tk">' + esc(x.stat_name) + '</div>' +
-    '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.team) + '</span></div>' +
-    '<div class="t3">' + esc(mark + " · " + (x.home ? "v " : "@ ") + x.opp + " · " + x.league_short) + '</div>' +
-    (x.why ? '<div class="t3">' + esc(x.why) + '</div>' : '') + '</div>' +
-    '<div class="mupj">' + chip + '<span class="pj">' + big + '</span>' + (under ? '<span class="pl">' + esc(under) + '</span>' : '') +
-    (x.status === "upcoming" && x.conf != null && !x.yes && x.mark != null ? '<span class="pl ' + (x.proj > x.mark ? "up" : "") + '">line ' + esc(fmt(x.mark)) + '</span>' : '') + '</div></div>';
+  const team = x.athlete_id === "match", tier = !team && x.tier === "great" ? "great" : "elite";
+  const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
+  const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + ", " + (st === "upcoming" ? startText(x.start) + ", " : "") + (x.league_short || "");
+  const bet = team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
+  let big, small;
+  if (st === "won" || st === "lost" || st === "void"){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
+  else if (st === "live"){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = team ? (x.detail || "live") : "so far"; }
+  else if (x.conf != null){ big = pct(x.conf); small = "confidence"; }
+  else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; }
+  else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; }
+  else { big = esc(pjf(x.proj)); small = "projects"; }
+  let prog = "";
+  if (st === "live" && !team && x.mark != null){
+    const v = +x.value || 0, need = x.yes ? 1 : Math.floor(+x.mark) + 1;
+    prog = '<div class="pk-prog" role="img" aria-label="' + esc(fmt(v) + " of " + need) + '"><i style="width:' + Math.min(100, Math.round(v / need * 100)) + '%"></i></div>';
+  }
+  const chip = '<span class="dchip ' + S0[1] + '">' + esc(st === "upcoming" ? startText(x.start) : S0[0]) + '</span>';
+  const pj = st === "upcoming" && !team && !x.yes && x.proj != null && x.mark != null ? '<span class="pk-pj ' + (x.proj > x.mark ? "up" : "") + '">Projects ' + esc(pjf(x.proj)) + '</span>' : '';
+  return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
+    '<div class="pk-top">' + avatarHtml(muPick(x)) + '<div class="grow pk-who"><div class="tk">' + (team ? "Head to head" : esc(x.stat_name)) + '</div><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(sub) + '</small></div>' +
+    '<span class="pk-tier ' + tier + '">' + (tier === "elite" ? "Elite" : "Great") + '</span></div>' +
+    '<div class="pk-mid"><div class="pk-bet">' + bet + '</div><div class="pk-num"><b>' + big + '</b><small>' + esc(small) + '</small></div></div>' +
+    (x.why ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + prog +
+    '<div class="pk-foot">' + chip + pj + '</div></div>';
+}
+// the top of a day: how many of each, and how they've gone so far
+function pkHero(word, D, rows, nextDay){
+  const T = D.tally || {}, el = rows.filter(x => x.tier !== "great").length, gr = rows.length - el, done = (T.won || 0) + (T.lost || 0);
+  return '<div class="card dayhd pkhero' + (nextDay ? ' daynext' : '') + '"><div class="pkh-top"><div class="grow"><div class="pkh-t">Picks ' + word + '</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
+    '</div>' +
+    (rows.length ? '<div class="pkh-n"><div class="e"><b data-from="0" data-to="' + el + '">' + el + '</b><small>elite</small></div><div class="g"><b data-from="0" data-to="' + gr + '">' + gr + '</b><small>great</small></div>' +
+      (done ? '<div class="w"><b>' + T.won + '/' + done + '</b><small>landed so far</small></div>' : '<div class="w"><b>' + rows.length + '</b><small>' + (rows.length === 1 ? "pick" : "picks") + '</small></div>') + '</div>' : '') +
+    (done ? '<div class="pkh-bar"><i style="width:' + Math.round(T.won / done * 100) + '%"></i></div>' : '') +
+    (rows.length ? '<div class="small pkh-sub">' + esc(dayTally(T)) + '</div>' : '') + '</div>';
+}
+function pkSection(name, cls, list, from){
+  if (!list.length) return "";
+  return '<div class="pksec ' + cls + '"><span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
 }
 // elite on the matchup, no bookie's line yet (7.4.7)
 function muWaitRow(x, i){
@@ -3645,61 +3892,65 @@ function dayTally(T){
 function renderMuToday(el){
   const D = S.muDay;
   if (!S.muDayLoading && (!D || Date.now() - (S.muDayAt || 0) > 60e3)) loadMuDay();
-  let h = playsTop() + muViewSegs();
+  let h = muTop() + muViewSegs();
   if (!D){
-    el.innerHTML = h + (S.muDayErr ? '<div class="empty"><b>Couldn\'t load today\'s matchups</b>' + esc(S.muDayErr) + '</div><button class="btn block" id="mudretry">Try again</button>'
-      : '<div class="spin"></div><div class="empty" style="padding-top:0">Grading today\'s games in every sport.</div>');
+    el.innerHTML = h + (S.muDayErr ? '<div class="empty"><b>Couldn\'t load today\'s picks</b>' + esc(S.muDayErr) + '</div><button class="btn block" id="mudretry">Try again</button>'
+      : '<div class="pkskel">' + [0, 1, 2].map(() => '<div class="pk skel"><div class="sk" style="width:44px;height:44px;border-radius:50%"></div><div class="grow"><div class="sk" style="width:55%;height:13px"></div><div class="sk" style="width:80%;height:22px;margin-top:10px"></div></div></div>').join("") + '</div><div class="empty" style="padding-top:6px">Grading today\'s games in every sport.</div>');
     bindMu(el);
-    const rt = $("mudretry"); if (rt) rt.onclick = () => { S.muDayErr = ""; loadMuDay(); renderLadder(); };
+    const rt = $("mudretry"); if (rt) rt.onclick = () => { S.muDayErr = ""; loadMuDay(); renderMu(); };
     return;
   }
-  const T = D.tally || {}, rows = D.rows || [], done = (T.won || 0) + (T.lost || 0);
+  const T = D.tally || {}, rows = D.rows || [];
   // from 6pm the server sends tomorrow's as well (7.4.6)
   const N = D.next, nrows = N ? (N.rows || []) : [];
   const WT = D.waiting || [], WN = N ? (N.waiting || []) : [];
-  S.muDayList = rows.concat(nrows, WT, WN);
+  const list = [], add = a => { const o = list.length; list.push(...a); return o; };
   const rd = D.reading || [];
   if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
-  let todayH = '<div class="card dayhd"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks today</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div>' +
-    (rows.length ? '<div class="small" style="margin-top:6px">' + esc(dayTally(T)) + '</div>' : '') + '</div>' +
-    (rows.length ? '<div class="daybig"><b>' + (done ? T.won + "/" + done : rows.length) + '</b><small>' + (done ? "landed so far" : rows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
-  if (rows.length) todayH += '<div class="list">' + rows.map(muDayRow).join("") + '</div>';
-  else if (!rd.length) todayH += '<div class="empty"><b>' + (D.games ? "No elite spots today yet" : "No graded games today") + '</b>' +
-    (D.games ? "Spots are graded before each game starts, with the latest team news. Check back closer to the start, or see the Board for the great and good ones." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
-  todayH += muWaitHtml(WT, rows.length + nrows.length);
-  let nextH = "";
-  if (N){
-    nextH = '<div class="card dayhd daynext"><div class="grow"><div style="font-weight:700;font-size:17px">Elite picks tomorrow</div><div class="small muted">' + esc(N.title + (nrows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
-      (nrows.length ? '<div class="daybig"><b>' + nrows.length + '</b><small>' + (nrows.length === 1 ? "pick" : "picks") + '</small></div>' : '') + '</div>';
-    if (nrows.length) nextH += '<div class="list">' + nrows.map((x, i) => muDayRow(x, rows.length + i)).join("") + '</div>';
-    else if (!rd.length) nextH += '<div class="empty"><b>' + (N.games ? "No elite spots tomorrow yet" : "No graded games tomorrow") + '</b>' +
-      (N.games ? "Tomorrow's games are graded through the evening. Most player lines go up on game day, so more can show up overnight." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") + '</div>';
-    nextH += muWaitHtml(WN, rows.length + nrows.length + WT.length);
-  }
+  // 7.5: elite first, then great
+  const block = (word, DD, rs, W, nextDay, emptyB, emptyT) => {
+    let b = pkHero(word, DD, rs, nextDay);
+    const el = rs.filter(x => x.tier !== "great"), gr = rs.filter(x => x.tier === "great");
+    b += pkSection("Elite", "elite", el, add(el)) + pkSection("Great", "great", gr, add(gr));
+    if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
+    return b + muWaitHtml(W, add(W));
+  };
+  const todayH = () => block("today", D, rows, WT, false, D.games ? "No elite or great spots today yet" : "No graded games today",
+    D.games ? "Spots are graded before each game starts, with the latest team news. Check back closer to the start, or see the Board for the good ones." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.");
+  const nextH = () => N ? block("tomorrow", N, nrows, WN, true, N.games ? "No elite spots tomorrow yet" : "No graded games tomorrow",
+    N.games ? "Tomorrow's games are graded through the evening. Most player lines go up on game day, so more can show up overnight." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") : "";
   // once today has nothing left to play, tomorrow's go first; an empty today is left out
   const todayOver = !((T.upcoming || 0) + (T.live || 0)) && !WT.length;
-  if (N && !rows.length && !WT.length) h += nextH;
-  else h += N && todayOver ? nextH + todayH : todayH + nextH;
+  if (N && !rows.length && !WT.length) h += nextH();
+  else if (N && todayOver){ h += nextH(); h += todayH(); }
+  else { h += todayH(); h += nextH(); }
+  S.muDayList = list;
   if (!D.all) h += '<div class="card small muted" style="margin-top:10px">Only leagues you\'ve opened in Matchups are graded. <button class="linkbtn" id="plscope">Read every sport</button></div>';
   // the day before
   const R = D.recap;
   if (R && (R.rows || []).length){
     const t = R.tally || {}, n = (t.won || 0) + (t.lost || 0);
-    h += '<h2>' + esc(R.yesterday ? "Yesterday's recap" : "Recap, " + R.title) + '</h2><div class="card recapc"><div class="row" style="gap:12px"><div class="daybig left"><b>' + (n ? pct(t.won / n) : "-") + '</b><small>' + (n ? t.won + " of " + n + " beat the mark" : "Nothing marked yet") + '</small></div>' +
-      '<div class="grow small muted">' + esc((R.yesterday ? R.title + ". " : "") + dayTally(t)) + '</div></div>';
+    h += '<h2>' + esc(R.yesterday ? "Yesterday's recap" : "Recap, " + R.title) + '</h2><div class="card recapc"><div class="row" style="gap:14px">' + ringHtml(n ? t.won / n : null, n ? t.won + " of " + n : "") + '<div class="grow"><div style="font-weight:700">' + (n ? t.won + " of " + n + " beat the mark" : "Nothing marked yet") + '</div><div class="small muted">' + esc((R.yesterday ? R.title + ". " : "") + dayTally(t)) + '</div></div></div>';
     const group = (k, title) => {
-      const list = R.rows.filter(x => x.status === k);
-      if (!list.length) return "";
-      return '<div class="recg"><div class="small muted" style="margin:10px 0 2px">' + esc(title) + '</div>' + list.map(x => '<div class="murr"><span class="res ' + esc(k === "upcoming" || k === "live" ? "" : k) + '">' + esc(k === "won" ? "Hit" : k === "lost" ? "Miss" : k === "void" ? "Void" : "Open") + '</span>' +
-        '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name.toLowerCase() : "over " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
+      const ls = R.rows.filter(x => x.status === k);
+      if (!ls.length) return "";
+      return '<div class="recg"><div class="small muted" style="margin:10px 0 2px">' + esc(title) + '</div>' + ls.map(x => '<div class="murr"><span class="res ' + esc(k === "upcoming" || k === "live" ? "" : k) + '">' + esc(k === "won" ? "Hit" : k === "lost" ? "Miss" : k === "void" ? "Void" : "Open") + '</span>' +
+        '<span class="grow" style="min-width:0">' + (x.athlete_id !== "match" && x.tier === "great" ? '<i class="rtag great">Great</i>' : '<i class="rtag elite">Elite</i>') + esc((x.short || x.name) + " " + (x.yes ? String(x.stat_name).toLowerCase() : "over " + fmt(x.mark) + " " + String(x.stat_name).toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
         '<span class="v">' + (x.score ? esc(x.score) : x.value == null ? "-" : fmt(x.value)) + '</span></div>').join("") + '</div>';
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 8 of his last 10; elsewhere his season average over the line and the over at 45% or better. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s elite spots show here too. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 8 of his last 10; elsewhere his season average over the line and the over at 45% or better. Great is a strong matchup short of that, on a line the bookie also backs. NBA guards and NFL quarterbacks and tight ends need an elite matchup: their great spots haven\'t paid. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div>';
+  const first = !S.pkShown || S.pkShown !== (D.day || "") + S.tab;
   el.innerHTML = h;
+  if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
   bindMu(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
+}
+// a hit-rate ring for a recap or the record
+function ringHtml(r, label){
+  const C = 2 * Math.PI * 26, v = r == null ? 0 : Math.max(0, Math.min(1, r));
+  return '<div class="ring' + (r == null ? ' none' : r >= 0.55 ? ' good' : r < 0.45 ? ' bad' : '') + '"><svg viewBox="0 0 62 62" aria-hidden="true"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - v)).toFixed(1) + '"/></svg><b>' + (r == null ? "-" : pct(r)) + '</b></div>';
 }
 
 /* how the elite spots have gone over time */
@@ -3709,7 +3960,7 @@ async function loadMuHist(){
   try{ S.muHist = await api("/api/matchups/record"); S.muHistErr = ""; S.muHistAt = Date.now(); }
   catch(e){ S.muHistErr = e.message; }
   S.muHistLoading = false;
-  if (S.tab === "ladder" && S.playsSeg === "matchups" && S.muView === "record" && !busyTyping()) renderLadder();
+  if (muHere("record") && !busyTyping()) renderMu();
 }
 function recTile(label, x){
   return '<div class="rect"><small>' + esc(label) + '</small><b>' + (x && x.n ? pct(x.won / x.n) : "-") + '</b><span>' + (x && x.n ? x.won + " of " + x.n : "None yet") + '</span></div>';
@@ -3723,7 +3974,7 @@ function recRows(list, nameKey){
 function renderMuRecord(el){
   const H = S.muHist;
   if (!S.muHistLoading && (!H || Date.now() - (S.muHistAt || 0) > 5 * 60e3)) loadMuHist();
-  let h = playsTop() + muViewSegs();
+  let h = muTop() + muViewSegs();
   if (!H){
     el.innerHTML = h + (S.muHistErr ? '<div class="empty"><b>Couldn\'t load the record</b>' + esc(S.muHistErr) + '</div>' : '<div class="spin"></div>');
     bindMu(el);
@@ -3762,17 +4013,17 @@ function renderMatchups(el){
   const view = S.muView || "today";
   if (view === "today") return renderMuToday(el);
   if (view === "record") return renderMuRecord(el);
-  const top = playsTop() + muViewSegs(), R = S.mu, q = S.muQ;
+  const top = muTop() + muViewSegs(), R = S.mu, q = S.muQ;
   if (!S.muLoading && !S.muErr && (!R || (!R.building && Date.now() - (S.muAt || 0) > 10 * 60e3))) loadMatchups();
   let h = top + muDays();
   const bindDays = () => {
-    el.querySelectorAll("[data-muday]").forEach(b => b.onclick = () => { S.muQ.day = b.dataset.muday; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); });
-    const di = $("mudate"); if (di) di.onchange = () => { S.muQ.day = di.value; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); };
+    el.querySelectorAll("[data-muday]").forEach(b => b.onclick = () => { S.muQ.day = b.dataset.muday; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderMu(); });
+    const di = $("mudate"); if (di) di.onchange = () => { S.muQ.day = di.value; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderMu(); };
   };
   if (!R){
     el.innerHTML = h + (S.muErr ? '<div class="empty"><b>Couldn\'t load matchups</b>' + esc(S.muErr) + '</div><button class="btn block" id="muretry">Try again</button>' : '<div class="spin"></div>');
     bindMu(el); bindDays();
-    const rt = $("muretry"); if (rt) rt.onclick = () => { S.muErr = ""; loadMatchups(); renderLadder(); };
+    const rt = $("muretry"); if (rt) rt.onclick = () => { S.muErr = ""; loadMatchups(); renderMu(); };
     return;
   }
   if (R.none){
@@ -3801,7 +4052,7 @@ function renderMatchups(el){
     h += '<div class="card small muted" style="margin-top:12px">Every graded sport in one list, each from its last few weeks of box scores. Tap a league to see just its spots, filter by position and stat, or see every team. Tap a spot to pick a line.</div>';
     el.innerHTML = h;
     bindMu(el); bindDays();
-    el.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => { S.muQ.league = b.dataset.mul; S.muQ.prop = ""; S.muQ.pos = ""; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); });
+    el.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => { S.muQ.league = b.dataset.mul; S.muQ.prop = ""; S.muQ.pos = ""; S.mu = null; LS.set("muQ", S.muQ); loadMatchups(); renderMu(); });
     el.querySelectorAll("[data-mu]").forEach(r => r.onclick = () => { const x = (S.muList || [])[+r.dataset.mu]; if (x) openMatchup(x); });
     return;
   }
@@ -3831,7 +4082,7 @@ function renderMatchups(el){
   }
   el.innerHTML = h;
   bindMu(el); bindDays();
-  const save = () => { LS.set("muQ", S.muQ); loadMatchups(); renderLadder(); };
+  const save = () => { LS.set("muQ", S.muQ); loadMatchups(); renderMu(); };
   el.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => { S.muQ.league = b.dataset.mul; S.muQ.prop = ""; S.muQ.pos = ""; S.mu = null; save(); });
   const vw = $("mu_view"); if (vw) vw.onchange = () => { S.muQ.view = vw.value; save(); };
   const ps = $("mu_pos"); if (ps) ps.onchange = () => { S.muQ.pos = ps.value; const b = (R.buckets || []).find(x => x.key === ps.value); if (b && S.muQ.prop && !b.props.includes(S.muQ.prop)) S.muQ.prop = ""; save(); };
@@ -4877,12 +5128,14 @@ function renderGame(keepSearch){
     h += '<div style="text-align:center;margin-top:10px"><button class="btn small" id="gcombo">' + (g.sport === "league" ? "Try" : "Touchdown") + ' combo: either player, or 2+ between them</button></div>';
   if (!g.demo) h += '<div class="toggle" style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div><b>Score alerts</b><div class="small muted">' + followText(g.sport) + '</div></div><button class="switch' + (g.followed ? " on" : "") + '" id="follow"></button></div>';
   h += '</div>';
+  h += bestSpots(g);
   const showTips = tipsOn(g);
   if (showTips) h += '<div class="segs gseg">' + [["tips", "Tips"], ["players", "Players"]].map(v => '<button data-gv="' + v[0] + '" class="' + (S.gview === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showTips && S.gview === "tips"){
     h += tipsHtml(g);
     w.innerHTML = h;
     bindGameTop(g);
+    bindBestSpots(w, g);
     bindTips(w, g);
     return;
   }
@@ -4933,6 +5186,7 @@ function renderGame(keepSearch){
   if (FEAT().screener) h += wpChart(g) + pbpHtml(g);
   w.innerHTML = h;
   bindGameTop(g);
+  bindBestSpots(w, g);
   if (S.focusPlayer && S.game){
     const row = w.querySelector('[data-p="' + CSS.escape(S.focusPlayer) + '"]');
     S.focusPlayer = "";
@@ -5244,6 +5498,32 @@ function modelChance(x, key){
   }
   return null;
 }
+// 7.5: the game's elite and great spots, up top where they can't be missed
+function bestSpots(g){
+  const M = S.game && S.game.matchups;
+  const list = M && M.ready ? (M.spots || []).filter(x => x.tier === "elite" || x.tier === "great").slice(0, 8) : [];
+  S.bsList = list;
+  if (!list.length) return "";
+  const n = list.filter(x => x.tier === "elite").length;
+  // they slide in the first time the game's opened, not on every refresh of a live game
+  const sig = g.id + "|" + list.map(x => x.athlete_id + x.stat).join(","), enter = S.bsSig !== sig;
+  S.bsSig = sig;
+  return '<div class="bshead"><span>Best spots in this game</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
+    '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
+      const bet = x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
+      const num = x.tier === "elite" && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
+      return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + '<span class="pk-tier ' + esc(x.tier) + '">' + (x.tier === "elite" ? "Elite" : "Great") + '</span></span>' +
+        '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
+        '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small></span></button>';
+    }).join("") + '</div>';
+}
+function bindBestSpots(w, g){
+  w.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => {
+    const x = (S.bsList || [])[+b.dataset.bs];
+    if (!x || !S.game) return;
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat); }
+  });
+}
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
 function gameMatchups(g){
   const M = S.game && S.game.matchups;
@@ -5554,16 +5834,19 @@ function chartSvg(games, key, line, more, sport){
   const mins = games.map(gm => gm.min == null ? null : +gm.min);
   const showMin = (sport === "basketball" || sport === "soccer") && mins.filter(v => v != null).length >= Math.max(2, n * 0.6);
   const mMax = sport === "soccer" ? 95 : Math.max(40, ...mins.filter(v => v != null)) * 1.05;
-  let s = '<svg class="chart' + (n > 8 ? " dense" : "") + '" viewBox="0 0 ' + W + ' ' + H + '"' + (scroll ? ' width="' + W + '" height="' + H + '"' : '') + ' role="img" aria-label="Last ' + n + ' games against the line">';
+  // 7.5: the bars grow in the first time a chart shows (not on every refresh)
+  const sig = key + "|" + line + "|" + more + "|" + vals.join(","), grow = S.chartSig !== sig;
+  S.chartSig = sig;
+  let s = '<svg class="chart' + (n > 8 ? " dense" : "") + (grow ? " grow" : "") + '" viewBox="0 0 ' + W + ' ' + H + '"' + (scroll ? ' width="' + W + '" height="' + H + '"' : '') + ' role="img" aria-label="Last ' + n + ' games against the line">';
   [0.5, 1].forEach(f => { s += '<line class="grid" x1="0" x2="' + W + '" y1="' + (top + ch * (1 - f)).toFixed(1) + '" y2="' + (top + ch * (1 - f)).toFixed(1) + '"/>'; });
   games.forEach((gm, i) => {
     const v = vals[i], cx = x0 + i * (bw + gap);
     const hit = hasLine ? (more ? v > line : v < line) : null;
     const cls = hit == null ? "n" : hit ? "h" : "m";
     const hgt = Math.max(v > 0 ? 6 : 4, ch * Math.min(v, max) / max), yy = top + ch - hgt;
-    s += '<rect class="b ' + cls + (gm.prev ? " prev" : "") + '" x="' + cx.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(6, bw / 3).toFixed(1) + '"/>';
+    s += '<rect style="--k:' + i + '" class="b ' + cls + (gm.prev ? " prev" : "") + '" x="' + cx.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(6, bw / 3).toFixed(1) + '"/>';
     const inside = hgt >= 22 && bw >= 14;
-    s += '<text class="bv ' + cls + (inside ? " in" : "") + '" x="' + (cx + bw / 2).toFixed(1) + '" y="' + (inside ? top + ch - 7 : yy - 5).toFixed(1) + '">' + esc(fmt(v)) + '</text>';
+    s += '<text style="--k:' + i + '" class="bv ' + cls + (inside ? " in" : "") + '" x="' + (cx + bw / 2).toFixed(1) + '" y="' + (inside ? top + ch - 7 : yy - 5).toFixed(1) + '">' + esc(fmt(v)) + '</text>';
     const d = new Date(gm.date), opp = (gm.at === "@" ? "@" : "") + (gm.opp || "");
     s += '<text class="xo" x="' + (cx + bw / 2).toFixed(1) + '" y="' + (top + ch + 14) + '">' + esc(n > 14 ? (gm.opp || "") : opp) + '</text>';
     if (n <= 10 && !isNaN(d)) s += '<text class="xd" x="' + (cx + bw / 2).toFixed(1) + '" y="' + (top + ch + 28) + '">' + d.getDate() + "/" + (d.getMonth() + 1) + '</text>';
@@ -5773,7 +6056,7 @@ function hitBars(games, key, line, more, byDate){
     const cls = isNaN(line) ? "" : (more ? v > line : v < line) ? " hit" : " miss";
     const d = new Date(gm.date);
     const lab = byDate ? (isNaN(d) ? "" : d.getDate() + "/" + (d.getMonth() + 1)) : (gm.at === "@" ? "@" : "") + (gm.opp || "");
-    s += '<div class="hb' + cls + (gm.prev ? " prev" : "") + '"><span class="hv">' + fmt(v) + '</span><span class="ha"><i style="height:' + h + 'px"></i></span><span class="ho">' + esc(lab) + '</span></div>';
+    s += '<div class="hb' + cls + (gm.prev ? " prev" : "") + '" style="--k:' + i + '"><span class="hv">' + fmt(v) + '</span><span class="ha"><i style="height:' + h + 'px"></i></span><span class="ho">' + esc(lab) + '</span></div>';
   });
   if (!isNaN(line)) s += '<div class="hl" style="top:' + (15 + H - Math.round(Math.min(line, max) / max * H)) + 'px"></div>';
   return s + '</div><div class="small muted" style="display:flex;justify-content:space-between"><span>' + (n > 1 ? "Oldest" : "") + '</span><span>Most recent</span></div>';
@@ -5959,7 +6242,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.4.11";
+    s.src = "engine.js?v=7.5.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
