@@ -1042,6 +1042,11 @@ nav.tabs button:active{transform:scale(.93)}
 nav.tabs button[data-tab="elite"].on svg{color:var(--mu-elite)}
 .count.gold{background:linear-gradient(135deg,var(--elite-a),var(--elite-b));color:#2a1d00}
 nav.tabs button[hidden]{display:none}
+/* 7.5.1: the forecast on NFL picks and touchdowns */
+.wxline{color:#8cc4ff}
+.tdwx{display:flex;flex-direction:column;gap:3px;margin:-4px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(77,163,255,.09);box-shadow:inset 0 0 0 1px rgba(77,163,255,.22);font-size:13px}
+.tdwx b{font-weight:700;color:#cfe4ff}
+.tdwx span{color:var(--muted)}
 /* charts: bars grow in once, misses a shade softer */
 .chart .b.m{fill:#e5485f}
 .chart.grow .b{transform-box:fill-box;transform-origin:50% 100%;animation:barup .55s var(--ease) both;animation-delay:calc(var(--k) * 28ms)}
@@ -3249,7 +3254,7 @@ function tdGameHtml(gm){
   let h = '<div class="tdg"><button class="tdgh" data-tdgo="' + esc(gm.game_id) + '">' + logoHtml(gm.home_logo, gm.home_color, gm.home) +
     '<span class="grow"><b>' + esc(gm.home_name || gm.home) + ' v ' + esc(gm.away_name || gm.away) + '</b><span class="small muted">' + esc(startText(gm.start)) + '</span></span>' +
     logoHtml(gm.away_logo, gm.away_color, gm.away) + '</button>';
-  h += '<div class="small muted tdpts">' + side("home") + ' · ' + side("away") + (gm.from_line ? '' : ' (no line yet, so from form)') + '</div>';
+  h += '<div class="small muted tdpts">' + side("home") + ' · ' + side("away") + (gm.from_line ? '' : ' (no line yet, so from form)') + '</div>' + tdWx(gm.weather);
   h += '<div class="card" style="padding:0">' + show.map(r => tdRow(gm, r)).join("") + '</div>';
   h += '<div class="tdfoot"><button class="linkbtn" data-tdcombo="' + esc(gm.game_id) + '">Combo: put players together</button>' +
     (ps.length > 6 ? '<button class="linkbtn" data-tdall="' + esc(gm.game_id) + '">' + (all ? 'Top 6' : 'Show all ' + ps.length) + '</button>' : '') + '</div></div>';
@@ -3622,6 +3627,8 @@ function muMiss(x){
     return (x.struct ? "Elite" : "Great") + " matchup, but he's gone over " + (x.line != null && l10.length ? fmt(x.line) + " in " + over + " of his last " + l10.length : "this line in most of his last 10") +
       ", so the line has caught up with him";
   }
+  // 7.5.1: NFL passing and catching in weather that takes 5% or more off them
+  if (x.miss === "weather") return (x.struct ? "Elite" : "Great") + " matchup, but the forecast takes about " + Math.round((1 - (+x.wxf || 1)) * 100) + "% off this" + (x.wx ? " (" + x.wx + ")" : "");
   // 7.5: NBA guards and NFL quarterbacks and tight ends need an elite matchup
   if (x.miss === "pos") return "Great matchup, but " + (x.sport === "football" ? (x.bucket === "QB" ? "quarterbacks" : "tight ends") : "guards") + " need an elite one to be picked";
   if (x.miss === "fav"){
@@ -3777,7 +3784,7 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : '') + '</div>' +
+    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
@@ -5470,14 +5477,23 @@ function tdCard(d, g){
   if (!T.ok) return modelNote("Touchdowns", T);
   const tm = T.teams || {};
   const side = (team, x) => x ? '<div><b>' + esc(team.abbr) + '</b><small>' + fmt(x.points) + ' points on the line, about ' + (+x.tds).toFixed(1) + ' touchdowns</small></div>' : '';
-  let h = '<h3>Touchdowns</h3><div class="card tdc">' + side(g.home, tm.home) + side(g.away, tm.away) + '</div>';
+  let h = '<h3>Touchdowns</h3><div class="card tdc">' + side(g.home, tm.home) + side(g.away, tm.away) + '</div>' + tdWx(T.weather);
   const all = T.players.map(r => modelTip(g, r, "ATD", "Anytime touchdown", r.p, tdWhy(r)));
   const shown = S.tdAll === g.id ? all : all.slice(0, 10);
   h += '<div class="list">' + shown.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   if (all.length > 10 && S.tdAll !== g.id) h += '<button class="btn small block" id="tdmore" style="margin:-4px 0 12px">Show all ' + all.length + '</button>';
   h += '<div class="basis">Each side\'s touchdowns from its points on the ' + (T.from_line ? "betting line" : "projected score") + ', shared out by each player\'s recent targets, carries and red zone looks, then ' +
-    Number(T.sims).toLocaleString("en-AU") + ' simulated games. Where DraftKings has a price it\'s mixed in half and half. Tested on this season so far, it said 20.5% of players would score and 19.9% did.</div>';
+    Number(T.sims).toLocaleString("en-AU") + ' simulated games. Where DraftKings has a price it\'s mixed in half and half. Wind and rain take a little more off than the line does, and move touchdowns toward the running game. Tested on the 2025 and 2026 seasons, it said 19.7% of players would score and 19.7% did.</div>';
   return h;
+}
+// 7.5.1: the forecast on a game's touchdowns: fewer than its line says, and more of them on the ground
+function tdWx(w){
+  if (!w || !w.text) return "";
+  const off = Math.round((1 - (+w.tds || 1)) * 100), run = Math.round((+w.run || 0) * 100);
+  const bits = [];
+  if (off >= 1) bits.push("about " + off + "% fewer touchdowns than the line says");
+  if (run >= 1) bits.push(run + " in 100 more of them on the ground");
+  return '<div class="tdwx"><b>Forecast: ' + esc(w.text) + '</b>' + (bits.length ? '<span>' + esc(bits.join(", and ")) + ', so backs gain a little and receivers lose some.</span>' : '') + '</div>';
 }
 function tdWhy(r){
   const bits = ["Two or more " + pct(r.p_two), "first of the game " + pct(r.p_first)];
@@ -6242,7 +6258,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.0";
+    s.src = "engine.js?v=7.5.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
