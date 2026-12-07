@@ -1006,6 +1006,21 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pxbox input::placeholder{font-weight:600}
 .fprops button{font-weight:650}
 </style>
+<style id="v752">
+/* 7.5.2: cricket scores. Runs for wickets big, the overs small, a dot on the side batting */
+.game .team .cscore{display:flex;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.game .team .cscore b{font:800 21px/1 var(--num);color:var(--muted)}
+.game .team.lead .cscore b{color:var(--text)}
+.game .team .cscore small{font-size:11.5px;color:var(--faint);font-weight:600}
+.cscore.yet{font-size:12px;color:var(--faint);font-weight:600;margin-left:auto}
+.cscore .bat{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,224,138,.16);align-self:center;margin-right:3px}
+.scorebox .cbig{margin-top:6px;display:flex;justify-content:center}
+.scorebox .cbig .cscore{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}
+.scorebox .cbig .cscore b{font:800 30px/1 var(--num)}
+.scorebox .cbig .cscore small{font-size:12px;color:var(--faint);font-weight:600}
+.cnote{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 2px;font-weight:600}
+.scorebox .sc.cv{font-size:22px;color:var(--faint);margin-top:30px}
+</style>
 <style id="v75">
 /*
   7.5: cleaner and calmer. Deeper ink behind slightly lifted surfaces, one overline per section,
@@ -1464,7 +1479,7 @@ function initials(name){
 const FACES = {nba:"nba", wnba:"wnba", nfl:"nfl", nhl:"nhl", atp:"tennis", wta:"tennis"};
 function faceUrl(league, id, w){
   if (!/^\d+$/.test(String(id || ""))) return "";
-  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : "");
+  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : league === "bbl" ? "cricket" : "");
   return f ? CDN + "/combiner/i?img=/i/headshots/" + f + "/players/full/" + id + ".png&w=" + (w || 128) + "&h=" + Math.round((w || 128) * 0.727) : "";
 }
 // If an image fails: try the fallback in data-alt once, then show the monogram underneath.
@@ -1480,7 +1495,7 @@ const PHOTOS = (() => { const o = LS.get("photos-v1", {}), now = Date.now(); for
 const photoDead = {}, espnMiss = {};
 const photoQ = [];
 let photoBusy = false, photoPause = 0;
-const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
+const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : lg === "bbl" ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
   lg === "nhl" ? "hockey" : lg === "atp" || lg === "wta" ? "tennis" : String(lg || "").includes(".") ? "soccer" : "";
 // {u: the picture, kind: "cut" for an ESPN cut-out or "pic" for a photo, fk: the key to fill in later, want: look it up}
 function photoFor(league, id, w){
@@ -1489,7 +1504,7 @@ function photoFor(league, id, w){
   const k = league + ":" + id, v = PHOTOS[k];
   if (photoDead[k]) return {u:"", fk:k};
   if (v) return v.u ? {u:v.u, kind:"pic", page:v.p, fk:k} : {u:"", fk:k};
-  if (String(league).includes(".") && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
+  if ((String(league).includes(".") || league === "bbl") && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
   return {u:"", fk:k, want:true};
 }
 function needPhoto(league, sport, id, name, first){
@@ -1643,15 +1658,15 @@ function gameBadge(g){
 function gameCard(g, showDay){
   const picks = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
   const followed = S.state && S.state.follows.includes(g.id);
-  const pre = g.state === "pre", tennis = g.sport === "tennis", live = g.state === "in";
+  const pre = g.state === "pre", tennis = g.sport === "tennis", live = g.state === "in", cricket = g.sport === "cricket";
   const hs = +g.home.score || 0, as = +g.away.score || 0, sets = tennis ? (g.sets || []) : [];
-  const ahead = side => tennis && g.state === "post" && g.winner ? g.winner === (side === "home" ? 1 : 2) : !pre && (side === "home" ? hs > as : as > hs);
+  const ahead = side => (tennis || cricket) && g.state === "post" && g.winner ? g.winner === (side === "home" ? 1 : 2) : cricket ? false : !pre && (side === "home" ? hs > as : as > hs);
   const team = (t, side) => {
     const i = side === "home" ? 0 : 1;
     const right = tennis ? sets.map((s, k) => {
       const cur = live && k === sets.length - 1 && !setDone(s);
       return '<span class="set' + (cur ? " now" : setDone(s) && s[i] > s[1 - i] ? " w" : "") + '">' + s[i] + '</span>';
-    }).join("") : '<span class="score">' + (pre ? "" : esc(t.score)) + '</span>';
+    }).join("") : cricket ? cricketScore(t, live) : '<span class="score">' + (pre ? "" : esc(t.score)) + '</span>';
     return '<div class="team' + (ahead(side) ? " lead" : "") + '">' + teamLogo(t, g.sport) + '<span class="name">' + esc(t.name) + (t.rank ? '<span class="rk">' + t.rank + '</span>' : '') + '</span>' + right + '</div>';
   };
   const badge = pre && showDay ? '<span class="badge">' + esc(startText(g.start)) + '</span>' : gameBadge(g);
@@ -1812,7 +1827,7 @@ function renderGames(){
   if (!S.games){ el.innerHTML = S.gamesErr ? '<div class="empty"><b>Couldn\'t load games</b>' + esc(S.gamesErr) + '</div>' : skelGames(4); return; }
   const on = (S.state && S.state.settings.leagues) || [];
   const chipsList = [["all", "All"]];
-  ["nbl","nba","wnba","nfl","nhl","afl","nrl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
+  ["nbl","nba","wnba","nfl","nhl","afl","nrl","bbl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
   if (S.games.some(g => g.sport === "soccer") || on.some(k => k.includes("."))) chipsList.push(["soccer", "Soccer"]);
   if (S.games.some(g => g.sport === "tennis") || on.some(k => k === "atp" || k === "wta")) chipsList.push(["tennis", "Tennis"]);
   if (!chipsList.some(c => c[0] === S.filter)) S.filter = "all";
@@ -1912,7 +1927,17 @@ function gameHead(g){
   const lg = k => logoHtml(g[k + "_logo"], g[k + "_color"], tennis ? initials(g[k + "_name"]) : g[k], tennis);
   if (tennis) return lg("home") + '<span>' + esc(g.home_name || g.home) + ' v ' + esc(g.away_name || g.away) + '</span>' + lg("away") +
     (!pre && g.sets && g.sets.length ? '<span class="sc">' + g.sets.map(x => x[0] + "-" + x[1]).join(" ") + '</span>' : '');
+  if (g.sport === "cricket" && !pre){
+    const sc = n => esc(String(n || "-").replace(/\s*\(.*\)$/, ""));
+    return lg("home") + '<span>' + esc(g.home) + '</span><span class="sc">' + sc(g.home_note) + ' v ' + sc(g.away_note) + '</span><span>' + esc(g.away) + '</span>' + lg("away");
+  }
   return lg("home") + '<span>' + esc(g.home) + '</span>' + (pre ? '<span class="muted">v</span>' : '<span class="sc">' + g.home_score + "-" + g.away_score + '</span>') + '<span>' + esc(g.away) + '</span>' + lg("away");
+}
+// 7.5.2, cricket: "258/2" big, the overs small, a dot on the side batting; "Yet to bat" before they do
+function cricketScore(t, live){
+  if (!t.note) return '<span class="cscore yet">' + (live ? "Yet to bat" : "") + '</span>';
+  const m = /^(\S+)\s*(?:\((.*)\))?$/.exec(t.note) || [t.note, t.note, ""];
+  return '<span class="cscore">' + (live && t.batting ? '<i class="bat" aria-label="Batting"></i>' : '') + '<b>' + esc(m[1]) + '</b>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</span>';
 }
 // The line track: the fill is where the stat is now, the tick is the line. Win picks centre the tick at level.
 function trackHtml(p){
@@ -1964,6 +1989,8 @@ function pickCard(p){
 function pickBadges(p){
   const g = p.game || {}, b = [];
   if (g.state === "in" && p.athlete_id !== "match"){ const o = onHtml(p.on, p.sport || g.sport); if (o) b.push(o); }
+  // cricket: at the crease or bowling this over (7.5.2)
+  if (g.state === "in" && p.doing) b.push('<span class="oncourt">' + (p.doing === "batting" ? "At the crease" : "Bowling") + '</span>');
   if (!p.final){ const f = flameHtml(p.streak); if (f) b.push(f); }
   return b.length ? '<div class="badges">' + b.join("") + '</div>' : "";
 }
@@ -2144,7 +2171,7 @@ function renderSettings(){
     '<div class="toggle" style="margin-top:14px"><div><b>Push alerts</b><div class="small muted">Turn off to pause phone alerts</div></div><button class="switch' + (s.ntfy_on ? " on" : "") + '" id="pushon"></button></div>' +
     '<div class="small muted" style="margin-top:10px">Keep the topic to yourself. Anyone who knows it can see your alerts.</div></div>');
   h += '<h2>Leagues</h2><div class="card"><div class="small muted" style="margin-bottom:10px">Pick the leagues that show up under Games. Your picks keep tracking either way.</div>';
-  ["basketball","football","hockey","soccer","tennis","aussie","league"].forEach(sp => {
+  ["basketball","football","hockey","soccer","tennis","aussie","league","cricket"].forEach(sp => {
     const ls = S.state.leagues.filter(l => l.sport === sp);
     if (!ls.length) return;
     h += '<div class="label">' + esc(S.state.sports[sp]) + '</div><div class="lgrid">' + ls.map(l => '<button class="' + (s.leagues.includes(l.key) ? "on" : "") + '" data-lg="' + esc(l.key) + '"><span class="tick">' + (s.leagues.includes(l.key) ? "&#10003;" : "") + '</span>' + esc(l.name) + '</button>').join("") + '</div>';
@@ -5105,7 +5132,7 @@ async function refreshGame(){
   const g = S.game && S.game.game;
   if (g && S.gameId === id && g.roster_only && !g.likely && !g.demo && S.likelyAgain !== id){ S.likelyAgain = id; setTimeout(() => { if (S.gameId === id && !S.sheet) refreshGame(); }, 3000); }
 }
-const followText = sp => sp === "soccer" ? "Goals, half time and full time" : sp === "football" ? "Every score, quarter breaks and the final" : sp === "tennis" ? "Each set and the result" : sp === "hockey" ? "Goals, period breaks and the final" : sp === "league" ? "Half time and the final score" : "Quarter breaks and the final score";
+const followText = sp => sp === "cricket" ? "Each wicket, the innings break and the result" : sp === "soccer" ? "Goals, half time and full time" : sp === "football" ? "Every score, quarter breaks and the final" : sp === "tennis" ? "Each set and the result" : sp === "hockey" ? "Goals, period breaks and the final" : sp === "league" ? "Half time and the final score" : "Quarter breaks and the final score";
 function renderGame(keepSearch){
   const w = $("gamewrap");
   let h = '<button class="back" id="gback">&#8249; Back</button>';
@@ -5113,11 +5140,14 @@ function renderGame(keepSearch){
   const g = S.game.game, pre = g.state === "pre";
   const mine = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
   const tennis = g.sport === "tennis";
-  const side = t => '<div><div class="crest">' + teamLogo(t, g.sport) + '</div><div class="nm">' + esc(t.name) + (t.rank ? ' <span class="rk">' + t.rank + '</span>' : '') + '</div>' + (tennis ? '' : '<div class="abbr">' + esc(t.abbr) + '</div>') + '</div>';
+  const cricket = g.sport === "cricket";
+  const side = t => '<div><div class="crest">' + teamLogo(t, g.sport) + '</div><div class="nm">' + esc(t.name) + (t.rank ? ' <span class="rk">' + t.rank + '</span>' : '') + '</div>' + (tennis ? '' : '<div class="abbr">' + esc(t.abbr) + '</div>') +
+    (cricket && !pre ? '<div class="cbig">' + cricketScore(t, g.state === "in") + '</div>' : '') + '</div>';
   const where = tennis ? [g.event, g.round].filter(Boolean).join(", ") : "";
   h += '<div class="card"><div class="row" style="justify-content:center;gap:6px">' + gameBadge(g) + (g.demo ? '' : '<span class="badge lg">' + esc(g.league_short) + '</span>') + '</div>' +
     (where ? '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(where) + '</div>' : '') +
-    '<div class="scorebox">' + side(g.home) + '<div class="sc">' + (pre ? "v" : esc(g.home.score) + "-" + esc(g.away.score)) + '</div>' + side(g.away) + '</div>';
+    '<div class="scorebox">' + side(g.home) + '<div class="sc' + (cricket && !pre ? " cv" : "") + '">' + (pre || cricket ? "v" : esc(g.home.score) + "-" + esc(g.away.score)) + '</div>' + side(g.away) + '</div>';
+  if (cricket && g.note && !pre) h += '<div class="cnote">' + esc(g.note) + '</div>';
   if (tennis && (g.sets || []).length && !pre){
     const n = g.sets.length, live = g.state === "in";
     h += '<div class="setgrid" style="grid-template-columns:minmax(0,auto) repeat(' + n + ',26px)"><span class="nm"></span>' + g.sets.map((x, i) => '<span class="nm" style="text-align:center;font-size:11.5px;color:var(--faint)">' + (i + 1) + '</span>').join("") +
@@ -5217,7 +5247,9 @@ function renderGame(keepSearch){
 const FOLD = {"Defence and others":8, "Rest of the squad":4, "Rest of the list":4, "Didn't play last game":5, "Didn't play lately":3, "Not in a recent squad":0, "Not in the last game":0};
 // What the team lists show before the line-ups are out.
 function rosterNote(g){
-  const start = g.sport === "basketball" ? "tip-off" : g.sport === "hockey" ? "puck drop" : g.sport === "aussie" ? "the first bounce" : "kick-off";
+  const start = g.sport === "basketball" ? "tip-off" : g.sport === "hockey" ? "puck drop" : g.sport === "aussie" ? "the first bounce" : g.sport === "cricket" ? "the first ball" : "kick-off";
+  if (g.sport === "cricket") return (g.likely ? "The XIs come out at the toss, about half an hour before the first ball. Till then these are the squads, grouped by who played each side's last game." :
+    "The XIs come out at the toss, about half an hour before the first ball. Till then these are the squads.") + " Pick now and tracking starts at the first ball.";
   let t;
   // the NBL (7.4.9): squads come from box scores, and there's no injury list to go by
   if (g.box_squad) t = "Teams aren't named yet, so this is who dressed for each side's last game" + (g.likely ? ", with its starters first" : "") +
@@ -5232,6 +5264,14 @@ function rosterNote(g){
   }
   else t = g.roster_last ? "Teams aren't named yet, so these are the players from each side's recent games." : g.sport === "soccer" ? "Line-ups aren't out yet, so these are the full squads." : "Box score isn't out yet, so these are the full team lists.";
   return t + " Pick now and tracking starts at " + start + ".";
+}
+// 7.5.2: how each cricket bet settles, as the bookies do it
+function cricketRule(stat){
+  if (["R", "4S", "6S", "BF"].includes(stat)) return "Void if he doesn't face a ball (unless he's out first ball). Super overs don't count.";
+  if (["W", "RC"].includes(stat)) return "Void if he doesn't bowl a ball. Super overs don't count.";
+  if (stat === "TOPBAT") return "Wins if he's his side's top scorer. Level top is a dead heat, which shows here as a push, so check your bookie's dead heat rules. Void if he's not in the XI.";
+  if (stat === "HWIN" || stat === "AWIN") return "Settles on the result, a super over included. A no result is void. You get one alert with the result.";
+  return "Settles on the runs, sixes or fours in the game, super overs left out. A no result is void.";
 }
 function shortDay(iso){
   const d = new Date(iso);
@@ -5317,6 +5357,9 @@ function predictCard(d, g){
       sub = by < 0.5 ? "Too close to split, total " + fmt(sc.total) : esc(lead.short || lead.name) + " by " + fmt(by) + ", total " + fmt(sc.total);
       if (sc.h1) alsos.push('<span><b>' + fmt(sc.h1) + '</b>first half total</span>');
       if (sc.q1) alsos.push('<span><b>' + fmt(sc.q1) + '</b>first quarter total</span>');
+    } else if (sc.unit === "runs"){
+      // cricket: the runs in the game (the win chance above says who's ahead)
+      sub = "About " + fmt(Math.round(+sc.total || 0)) + " runs in the game";
     } else if (sc.unit === "goals"){
       sub = "Expecting " + fmt(sc.exp[0]) + " v " + fmt(sc.exp[1]) + " goals";
       alsos = (sc.top || []).filter(x => !(x.h === sc.home && x.a === sc.away)).slice(0, 3).map(x => '<span><b>' + x.h + '-' + x.a + '</b>' + pct(x.p) + '</span>');
@@ -5341,7 +5384,7 @@ function predictCard(d, g){
   }
   const fm = d.form || {};
   if (fm.home || fm.away){
-    const unit = g.sport === "soccer" || g.sport === "hockey" ? "goals" : "points";
+    const unit = g.sport === "soccer" || g.sport === "hockey" ? "goals" : g.sport === "cricket" ? "runs" : "points";
     const row = (t, f) => f ? '<div class="who">' + teamLogo(t, g.sport) + '<span>' + esc(t.abbr) + ' <small>' + fmt(f.pf) + ' for, ' + fmt(f.pa) + ' against</small></span></div><div class="wl">' + f.last.split("").map(c => '<i class="' + c + '">' + c + '</i>').join("") + '</div>' : '';
     h += '<div class="formrow">' + row(g.home, fm.home) + row(g.away, fm.away) + '</div><div class="small muted" style="margin-top:8px">Last ' + Math.min((fm.home || {}).n || 0, (fm.away || {}).n || 0) + ' results, newest first, average ' + unit + ' a game.</div>';
   }
@@ -5620,6 +5663,7 @@ function matchEntity(){
 function matchVal(pr){ const m = (S.game && S.game.game.match) || {}; return pr.comps.reduce((a, k) => a + (+m[k] || 0), 0); }
 function matchNow(pr){
   const v = matchVal(pr);
+  if ((pr.key === "HWIN" || pr.key === "AWIN") && S.game && S.game.game && S.game.game.sport === "cricket") return v > 0 ? "won" : v < 0 ? "lost" : "to come";
   if (pr.key === "HWIN" || pr.key === "AWIN") return v > 0 ? "up " + fmt(v) : v < 0 ? "down " + fmt(-v) : "level";
   return "now " + fmt(v);
 }
@@ -5654,7 +5698,7 @@ function matchLineRow(g){
   if (!bits.length) return "";
   return '<div class="lines" style="justify-content:center">' + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.provider || "") + '</span></div>';
 }
-const SUMMARY_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"]};
+const SUMMARY_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"], cricket:["R","6S","W"]};
 function lineSummary(eid, sport){
   const L = gameLines(), pm = L && L.players && L.players[eid];
   if (!pm) return "";
@@ -6183,7 +6227,8 @@ function renderSheet(){
   if (!SETTLE[x.stat]) h += '<div class="label">Alerts</div><div class="seg"><button data-al="all" class="' + (x.alerts === "all" ? "on" : "") + '">' + (p.isMatch && g.sport === "basketball" ? "Every score" : "Every change") + '</button><button data-al="key" class="' + (x.alerts === "key" ? "on" : "") + '">Result only</button></div>';
   if (x.stat === "HCAP" || x.stat === "ACAP") h += '<div class="small muted" style="margin-top:8px">Settles on the final margin' + (g.sport === "tennis" ? " in games" : "") + '. You get one alert with the result.</div>';
   else if (!pr.mono && !pr.yesno && !SETTLE[x.stat]) h += '<div class="small muted" style="margin-top:8px">Yards can go back down on a loss, so this one stays open until full time.</div>';
-  if (x.stat === "HWIN" || x.stat === "AWIN" || x.stat === "DRAW") h += '<div class="small muted" style="margin-top:8px">' + (g.sport === "soccer" ? "Settles on the score after 90 minutes." : g.sport === "tennis" ? "Settles on the result. If a player retires it still stands once a set is done." : "Settles on the final score.") + ' You get one alert with the result.</div>';
+  if (g.sport === "cricket") h += '<div class="small muted" style="margin-top:8px">' + cricketRule(x.stat) + '</div>';
+  else if (x.stat === "HWIN" || x.stat === "AWIN" || x.stat === "DRAW") h += '<div class="small muted" style="margin-top:8px">' + (g.sport === "soccer" ? "Settles on the score after 90 minutes." : g.sport === "tennis" ? "Settles on the result. If a player retires it still stands once a set is done." : "Settles on the final score.") + ' You get one alert with the result.</div>';
   else if (g.sport === "tennis") h += '<div class="small muted" style="margin-top:8px">If a player retires, this stands only if it was already decided. Otherwise it\'s void.</div>';
   h += '<div id="sheeterr" class="err" style="margin-top:10px"></div><div class="sheetbar"><button class="btn" id="scancel">Cancel</button><button class="btn primary grow" id="sadd">' + addLabel(x) + '</button></div>';
   $("sheetin").innerHTML = h;
@@ -6258,7 +6303,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.1";
+    s.src = "engine.js?v=7.5.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
