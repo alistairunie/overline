@@ -1030,6 +1030,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 /* 7.5.8: Daily bets, every bet the app has posted at a unit each */
 .blt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .blt .bt{background:var(--sunk);border-radius:12px;padding:10px 12px;min-width:0}
+.blt .bt:nth-child(odd):last-child{grid-column:1/-1}
 .blt .bt small{display:block;font-size:12px;color:var(--muted);font-weight:650}
 .blt .bt b{display:block;font:800 26px/1.1 var(--num);font-variant-numeric:tabular-nums;margin:4px 0 2px}
 .blt .bt b i{font:650 12px var(--ui);font-style:normal;color:var(--faint);margin-left:1px}
@@ -4115,9 +4116,9 @@ function renderBetsLog(el){
   const f = S.blKind || "all", ks = L.kinds || [];
   h += '<div class="card"><div style="font-weight:700;font-size:17px">Daily bets</div><div class="small muted">Every bet the app has posted to Discord at 1 unit each: a winner pays its price less the stake, a loser is -1 and a void is 0.' +
     (L.started ? ' Counted from ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ', when the total was last started.' : '') + '</div><div class="blt">' + ks.map(blTile).join("") + '</div></div>';
-  h += '<div class="fchips">' + [["all", "Both posts"]].concat(ks.map(k => [k.kind, k.name])).map(([k, l]) => '<button data-blk="' + k + '" class="' + (f === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
+  h += '<div class="fchips">' + [["all", "All posts"]].concat(ks.map(k => [k.kind, k.name])).map(([k, l]) => '<button data-blk="' + k + '" class="' + (f === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   const ps = (L.posts || []).filter(p => f === "all" || p.kind === f);
-  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up at their time each morning and the best bets each night. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
+  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
   else h += ps.map(blPost).join("");
   el.innerHTML = h;
   bindMu(el);
@@ -4409,26 +4410,28 @@ function pricesSettings(s){
 function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
   const posts = (S.state.posts || []), notes = S.state.post_notes || {};
-  // 7.5.8: two daily posts, each with its own time and buttons
+  // 7.5.8: the daily posts, each with its own time and buttons (7.6.0: the elite picks as well)
+  const IDS = {nba:"mon", best:"bon", elite:"eon"}, NOW = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now"};
   const kind = (k, title, sub, on, tid, at) => {
     const open = posts.some(p => p.kind === k && p.can_scrap);
-    let h = tog(k === "nba" ? "mon" : "bon", title, sub, on);
+    let h = tog(IDS[k], title, sub, on);
     if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>';
-    h += '<div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap"><button class="btn small" data-mnow="' + k + '" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : k === "nba" ? "Post NBA overs now" : "Post best bets now") + '</button>' +
+    h += '<div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap"><button class="btn small" data-mnow="' + k + '" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : NOW[k]) + '</button>' +
       (open ? '<button class="btn small" data-mscrap="' + k + '">Scrap the open post</button>' : '') + '</div>';
-    if (notes[k]) h += '<div class="small neg" style="margin:2px 0 6px">' + esc(notes[k]) + '. The ' + (k === "nba" ? "morning" : "night") + ' post still goes up at its time.</div>';
+    if (notes[k]) h += '<div class="small neg" style="margin:2px 0 6px">' + esc(notes[k]) + '. The post still goes up at its time.</div>';
     return h;
   };
   let h = '<div class="label" style="margin-top:16px">Daily posts</div>' +
     kind("nba", "NBA overs", "The day's best NBA matchup overs on the bookie's line and the best 3 leg multi from them. Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
-    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The best bets across every sport for the 24 hours to the next one, and the best 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>';
+    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The best bets across every sport for the 24 hours to the next one, and the best 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>';
   if (s.morning_on || s.best_on){
-    h += '<div class="rule" style="margin-top:12px"><span>Bets in each post</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+s.morning_count === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
+    h += '<div class="rule" style="margin-top:12px"><span>Bets in the NBA overs and best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+s.morning_count === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
       '<div style="margin-top:6px">' + tog("mmulti", "Add the 3 leg multi", "The three likeliest of the post's bets. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>' +
       '<div style="margin-top:12px">' + tog("mrecap", "Post a results recap for the NBA overs", "Once every bet is done: the day, the week and the running total in units. The best bets post says how it went in its own message.", s.morning_recap !== false) + '</div>';
   }
-  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. Every posted bet is in Elite, Daily bets.</div>';
+  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
@@ -4480,7 +4483,7 @@ function limitSettings(s){
 }
 function bindNewSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
-  t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("mmulti", "morning_multi");
+  t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("eon", "elite_on"); t("mmulti", "morning_multi");
   const mm = $("mmu"); if (mm) mm.onclick = async () => { await api("/api/settings", {morning_mu: s.morning_mu === false}); await loadState(); renderSettings(); };
   const mr = $("mrecap"); if (mr) mr.onclick = async () => { await api("/api/settings", {morning_recap: s.morning_recap === false}); await loadState(); renderSettings(); };
   const ks = $("ksave");
@@ -4495,6 +4498,7 @@ function bindNewSettings(s){
   };
   const mt = $("mtime"); if (mt) mt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(mt.value)) return; await api("/api/settings", {morning_time:mt.value}); await loadState(); };
   const bt = $("btime"); if (bt) bt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(bt.value)) return; await api("/api/settings", {best_time:bt.value}); await loadState(); };
+  const et = $("etime"); if (et) et.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(et.value)) return; await api("/api/settings", {elite_time:et.value}); await loadState(); };
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
   const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
   bindLedger();
@@ -4506,12 +4510,12 @@ function bindNewSettings(s){
     catch(e){ sc.disabled = false; toast({kind:"bust", title:"Couldn't scrap it", body:e.message}); }
   });
   document.querySelectorAll("[data-mnow]").forEach(mn => mn.onclick = async () => {
-    const k = mn.dataset.mnow, label = k === "nba" ? "Post NBA overs now" : "Post best bets now";
+    const k = mn.dataset.mnow, label = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now"}[k];
     if (mn.dataset.again === "1" && mn.dataset.sure !== "1"){ mn.dataset.sure = "1"; mn.textContent = "Tap again: scraps the open post"; return; }
-    mn.disabled = true; mn.textContent = k === "nba" ? "Reading the NBA matchups..." : "Reading the games...";
+    mn.disabled = true; mn.textContent = k === "best" ? "Reading the games..." : "Reading the matchups...";
     try{
       await api("/api/morning/now", {kind: k});
-      toast({kind:"event", title:k === "nba" ? "Posting the NBA overs" : "Posting the best bets", body:"It reads the games first, so give it a minute or two"});
+      toast({kind:"event", title:{nba:"Posting the NBA overs", best:"Posting the best bets", elite:"Posting the elite picks"}[k], body:"It reads the games first, so give it a minute or two"});
       setTimeout(async () => { await loadState(); if (S.tab === "settings") renderSettings(); }, 90000);
     }catch(e){ mn.disabled = false; mn.textContent = label; toast({kind:"bust", title:"Couldn't post", body:e.message}); }
   });
@@ -6446,7 +6450,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.9";
+    s.src = "engine.js?v=7.6.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
