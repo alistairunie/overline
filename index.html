@@ -1020,6 +1020,9 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .scorebox .cbig .cscore small{font-size:12px;color:var(--faint);font-weight:600}
 .cnote{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 2px;font-weight:600}
 .scorebox .sc.cv{font-size:22px;color:var(--faint);margin-top:30px}
+/* 7.5.3: old team note on the pick sheet */
+.oldt{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--muted);background:var(--card2);border-radius:12px;padding:9px 11px;margin:2px 0 10px}
+.oldt b{color:var(--text);font-weight:800;white-space:nowrap;letter-spacing:.01em}
 </style>
 <style id="v75">
 /*
@@ -5323,6 +5326,7 @@ function tipRow(t, title, extra){
   const done = legTracked(t), match = t.athlete_id === "match", hi = t.p >= 0.6;
   const sub = (extra || []).filter(Boolean);
   if (wxLine(t)) sub.push(wxLine(t));
+  if (t.old_team) sub.push("Facing his old team (" + (t.old_team.seasons === 1 ? "a season" : t.old_team.seasons + " seasons") + " there). Not counted: it hasn't moved the numbers.");
   const lab = title && t.label.indexOf(title + ": ") === 0 ? t.label.slice(title.length + 2) : t.label;
   const l1 = (match || t.label.indexOf(t.name) === 0 ? esc(lab) : esc(t.name) + injBadge(t.injury)) + flameHtml(t.form && t.form.streak);
   const l2 = match || t.label.indexOf(t.name) === 0 ? '' : '<div class="t2">' + esc(t.label) + '</div>';
@@ -5945,7 +5949,9 @@ function rangeTiles(x, base, pr, line, more, hasLine){
   const ts = [tile(all.slice(0, 5), "L5", "5"), tile(all.slice(0, 10), "L10", "10"), tile(all.slice(0, 20), "L20", "20")];
   if (base.season) ts.push(tile(all, "Season", "0"));
   if (base.opp) ts.push(tile(vs, "v " + base.opp, "opp"));
-  return '<div class="rtiles n' + ts.length + '">' + ts.join("") + '</div>';
+  // 7.5.3: facing a team he used to play for, and what that's been worth (nothing, so it's not counted)
+  const old = base.old_team && base.old_note ? '<div class="oldt"><b>Old team</b><span>' + esc(base.old_note) + '</span></div>' : '';
+  return '<div class="rtiles n' + ts.length + '">' + ts.join("") + '</div>' + old;
 }
 
 function formInner(x, pr){
@@ -6303,7 +6309,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.2";
+    s.src = "engine.js?v=7.5.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
