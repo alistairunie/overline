@@ -1007,6 +1007,13 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .fprops button{font-weight:650}
 </style>
 <style id="v752">
+.ldg{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px}
+.ldg .btn{background:var(--card);border:1px solid var(--line2)}
+.ldg-top{display:flex;gap:18px;margin-bottom:6px}
+.ldg-top>div{display:flex;flex-direction:column}
+.ldg-top b{font-family:var(--num);font-size:26px;font-weight:800;line-height:1.1;color:var(--text)}
+.ldg-top b.pos{color:var(--green)}.ldg-top b.neg{color:var(--red)}
+.ldg-top span{font-size:12px;color:var(--faint)}
 /* 7.5.2: cricket scores. Runs for wickets big, the overs small, a dot on the side batting */
 .game .team .cscore{display:flex;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .game .team .cscore b{font:800 21px/1 var(--num);color:var(--muted)}
@@ -4335,15 +4342,51 @@ function morningSettings(s){
   if (s.morning_on){
     h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="mtime" type="time" value="' + esc(s.morning_time || "10:00") + '"></div>' +
       '<div class="rule"><span>How many bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+s.morning_count === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
+      '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
       '<div style="margin-top:6px">' + tog("mmulti", "Add a 3-leg multi", "Built from different games, at about $3.50 or more", s.morning_multi) + '</div>' +
       '<div style="margin-top:12px">' + tog("mmu", "Add the elite matchups", "Soft defences against players near the top at their position, ticked off as they land. From leagues you've opened Matchups for.", s.morning_mu !== false) + '</div>' +
       '<div style="margin-top:12px">' + tog("mrecap", "Post a results recap", "Once every bet in the post is done: how many landed, and the record for the week", s.morning_recap !== false) + '</div>';
   }
   h += '<button class="btn small" id="mnow" style="margin-top:10px">Post today\'s tips now</button>';
+  h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc(p.title || p.day) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
   h += '<div class="small muted" style="margin-top:10px">' + (WEB ? "The web version only posts while this page is open. The Android app posts in the background." : "Posts in the background around your time, even with the app closed. If your phone is asleep it can run a few minutes late.") + '</div>';
   return h;
+}
+// 7.5.4: the morning post's running record at a unit a bet, and the bets as rows for a spreadsheet
+function ledgerCard(){
+  const L = S.state.ledger, u = L ? +L.unit || 10 : 10;
+  const money = v => (v < 0 ? "-$" : "+$") + Math.abs(v).toFixed(2);
+  let h = '<div class="ldg">';
+  if (L && L.days > 0 && L.staked > 0){
+    h += '<div class="ldg-top"><div><b class="' + (L.units < 0 ? "neg" : "pos") + '">' + money(L.units * u) + '</b><span>since ' + esc(L.from_title || L.from) + '</span></div>' +
+      '<div><b>' + (L.roi == null ? "-" : (L.roi >= 0 ? "+" : "") + (L.roi * 100).toFixed(1) + "%") + '</b><span>ROI on $' + Math.round(L.staked * u).toLocaleString() + ' staked</span></div></div>' +
+      '<div class="small muted">' + L.won + ' of ' + (L.won + L.lost) + ' singles landed (' + money(L.singles * u) + ')' + (L.multi_n ? ', ' + L.multi_won + ' of ' + L.multi_n + ' multis (' + money(L.multis * u) + ')' : '') + '. $' + u + ' a unit on each single and the multi, at the price posted.</div>';
+  } else h += '<div class="small muted">The running total starts with the first post that finishes: $' + u + ' on each single and on the multi, at the price posted.</div>';
+  h += '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="lcopy">Copy this week\'s bets</button>' +
+    (L && L.days > 0 ? '<button class="btn small" id="lrestart">Start the total again</button>' : '') + '</div>' +
+    '<div class="small muted" style="margin-top:6px">Copies each bet as a row (date, type, sport, game, bet, price, chance, result, stake) to paste into a spreadsheet.</div></div>';
+  return h;
+}
+function bindLedger(){
+  const lc = $("lcopy");
+  if (lc) lc.onclick = async () => {
+    try{
+      const r = await api("/api/morning/rows", {days: 7});
+      if (!r.rows){ toast({kind:"event", title:"Nothing to copy yet", body:"Bets show up here once a post has gone"}); return; }
+      if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(r.rows);
+      else await navigator.clipboard.writeText(r.rows);
+      lc.textContent = "Copied";
+      toast({kind:"event", title:"Bets copied", body:"Paste them into your tracker"});
+    }catch(e){ toast({kind:"bust", title:"Couldn't copy", body:e.message || "Try again"}); }
+  };
+  const lr = $("lrestart");
+  if (lr) lr.onclick = async () => {
+    if (lr.dataset.sure !== "1"){ lr.dataset.sure = "1"; lr.textContent = "Tap again to start from today"; return; }
+    await api("/api/morning/restart", {}); await loadState(); renderSettings();
+    toast({kind:"event", title:"Running total started again", body:"It counts from today's post"});
+  };
 }
 function limitSettings(s){
   if (!FEAT().weekly) return "";
@@ -4369,6 +4412,8 @@ function bindNewSettings(s){
   };
   const mt = $("mtime"); if (mt) mt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(mt.value)) return; await api("/api/settings", {morning_time:mt.value}); await loadState(); };
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
+  const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
+  bindLedger();
   const mn = $("mnow");
   if (mn) mn.onclick = async () => {
     mn.disabled = true; mn.textContent = "Reading today's games...";
@@ -6309,7 +6354,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.3";
+    s.src = "engine.js?v=7.5.4";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
