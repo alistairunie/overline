@@ -4342,15 +4342,21 @@ function morningSettings(s){
   if (s.morning_on){
     h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="mtime" type="time" value="' + esc(s.morning_time || "10:00") + '"></div>' +
       '<div class="rule"><span>How many bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+s.morning_count === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
+      '<div class="rule"><span>Top picks from</span><select id="msrc"><option value="matchups"' + (s.morning_source !== "tips" ? " selected" : "") + '>NBA matchup overs</option><option value="tips"' + (s.morning_source === "tips" ? " selected" : "") + '>The tips</option></select></div>' +
+      '<div class="small muted" style="margin:-2px 0 8px">' + (s.morning_source === "tips" ? "The likeliest tips across every sport, on the bookie's price." : "NBA elite and great matchups on the bookie's line, $1.40 to $2.00, with the three likeliest as the multi.") + '</div>' +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
       '<div style="margin-top:6px">' + tog("mmulti", "Add a 3-leg multi", "Built from different games, at about $3.50 or more", s.morning_multi) + '</div>' +
       '<div style="margin-top:12px">' + tog("mmu", "Add the elite matchups", "Soft defences against players near the top at their position, ticked off as they land. From leagues you've opened Matchups for.", s.morning_mu !== false) + '</div>' +
       '<div style="margin-top:12px">' + tog("mrecap", "Post a results recap", "Once every bet in the post is done: how many landed, and the record for the week", s.morning_recap !== false) + '</div>';
   }
-  h += '<button class="btn small" id="mnow" style="margin-top:10px">Post today\'s tips now</button>';
+  // 7.5.6: a post whose games haven't started can be scrapped, or replaced by posting again
+  const open = posts.some(p => p.can_scrap);
+  h += '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="mnow" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : "Post today\'s tips now") + '</button>' +
+    (open ? '<button class="btn small" id="mscrap">Scrap the open post</button>' : '') + '</div>' +
+    (open ? '<div class="small muted" style="margin-top:6px">A post whose games haven\'t started can be scrapped: its message says so, and its bets are left out of the record and the tracker. Posting again scraps it too.</div>' : '');
   h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc(p.title || p.day) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
-    esc(p.error ? p.error : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
+    esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
   h += '<div class="small muted" style="margin-top:10px">' + (WEB ? "The web version only posts while this page is open. The Android app posts in the background." : "Posts in the background around your time, even with the app closed. If your phone is asleep it can run a few minutes late.") + '</div>';
   return h;
 }
@@ -4416,8 +4422,17 @@ function bindNewSettings(s){
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
   const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
   bindLedger();
+  const sc = $("mscrap");
+  if (sc) sc.onclick = async () => {
+    if (sc.dataset.sure !== "1"){ sc.dataset.sure = "1"; sc.textContent = "Tap again to scrap it"; return; }
+    sc.disabled = true;
+    try{ await api("/api/morning/scrap", {}); await loadState(); renderSettings(); toast({kind:"event", title:"Post scrapped", body:"Its message says so, and its bets are out of the record"}); }
+    catch(e){ sc.disabled = false; toast({kind:"bust", title:"Couldn't scrap it", body:e.message}); }
+  };
+  const ms = $("msrc"); if (ms) ms.onchange = async () => { await api("/api/settings", {morning_source: ms.value}); await loadState(); renderSettings(); };
   const mn = $("mnow");
   if (mn) mn.onclick = async () => {
+    if (mn.dataset.again === "1" && mn.dataset.sure !== "1"){ mn.dataset.sure = "1"; mn.textContent = "Tap again: scraps the open post"; return; }
     mn.disabled = true; mn.textContent = "Reading today's games...";
     try{
       await api("/api/morning/now", {});
@@ -6356,7 +6371,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.5";
+    s.src = "engine.js?v=7.5.6";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
