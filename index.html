@@ -4364,23 +4364,25 @@ function ledgerCard(){
       '<div><b>' + (L.roi == null ? "-" : (L.roi >= 0 ? "+" : "") + (L.roi * 100).toFixed(1) + "%") + '</b><span>ROI on $' + Math.round(L.staked * u).toLocaleString() + ' staked</span></div></div>' +
       '<div class="small muted">' + L.won + ' of ' + (L.won + L.lost) + ' singles landed (' + money(L.singles * u) + ')' + (L.multi_n ? ', ' + L.multi_won + ' of ' + L.multi_n + ' multis (' + money(L.multis * u) + ')' : '') + '. $' + u + ' a unit on each single and the multi, at the price posted.</div>';
   } else h += '<div class="small muted">The running total starts with the first post that finishes: $' + u + ' on each single and on the multi, at the price posted.</div>';
-  h += '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="lcopy">Copy this week\'s bets</button>' +
+  h += '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="lcopy">Copy new results</button><button class="btn small" id="lweek">Copy the last 7 days</button>' +
     (L && L.days > 0 ? '<button class="btn small" id="lrestart">Start the total again</button>' : '') + '</div>' +
-    '<div class="small muted" style="margin-top:6px">Copies each bet as a row (date, type, sport, game, bet, price, chance, result, stake) to paste into a spreadsheet.</div></div>';
+    '<div class="small muted" style="margin-top:6px">Copies each bet as a row for your tracker (date, bet, price, result, stake, type, sport, game, chance). Paste it under the last bet. New results are the posts that have finished since your last copy.</div></div>';
   return h;
 }
 function bindLedger(){
-  const lc = $("lcopy");
-  if (lc) lc.onclick = async () => {
+  const copy = (b, body, empty) => { if (b) b.onclick = async () => {
     try{
-      const r = await api("/api/morning/rows", {days: 7});
-      if (!r.rows){ toast({kind:"event", title:"Nothing to copy yet", body:"Bets show up here once a post has gone"}); return; }
+      const r = await api("/api/morning/rows", body);
+      if (!r.rows){ toast({kind:"event", title:"Nothing to copy", body:empty}); return; }
       if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(r.rows);
       else await navigator.clipboard.writeText(r.rows);
-      lc.textContent = "Copied";
-      toast({kind:"event", title:"Bets copied", body:"Paste them into your tracker"});
+      const n = r.rows.trim().split("\n").length;
+      b.textContent = "Copied";
+      toast({kind:"event", title:n + (n === 1 ? " bet copied" : " bets copied"), body:"Paste them under the last bet in your tracker"});
     }catch(e){ toast({kind:"bust", title:"Couldn't copy", body:e.message || "Try again"}); }
-  };
+  }; };
+  copy($("lcopy"), {fresh: true}, "No posts have finished since your last copy");
+  copy($("lweek"), {days: 7}, "Bets show up here once a post has gone");
   const lr = $("lrestart");
   if (lr) lr.onclick = async () => {
     if (lr.dataset.sure !== "1"){ lr.dataset.sure = "1"; lr.textContent = "Tap again to start from today"; return; }
@@ -6354,7 +6356,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.5.4";
+    s.src = "engine.js?v=7.5.5";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
