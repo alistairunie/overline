@@ -4415,8 +4415,11 @@ function morningSettings(s){
   const kind = (k, title, sub, on, tid, at) => {
     const open = posts.some(p => p.kind === k && p.can_scrap);
     let h = tog(IDS[k], title, sub, on);
-    if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>';
-    h += '<div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap"><button class="btn small" data-mnow="' + k + '" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : NOW[k]) + '</button>' +
+    if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>' +
+      // 7.6.1: each post in a channel of its own
+      '<input class="inp" id="hk_' + k + '" type="url" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Webhook link for its own channel" value="' + esc(s[k + "_webhook"] || "") + '">' +
+      '<div class="small muted" style="margin-top:4px">' + (s[k + "_webhook"] ? "Posts to its own channel." : "Empty, it posts to the main Discord link above.") + ' Change it and the open post goes up in the new channel and carries on there.</div>';
+    h += '<div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap">' + (on ? '<button class="btn small" data-hksave="' + k + '">Save channel</button>' : '') + '<button class="btn small" data-mnow="' + k + '" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : NOW[k]) + '</button>' +
       (open ? '<button class="btn small" data-mscrap="' + k + '">Scrap the open post</button>' : '') + '</div>';
     if (notes[k]) h += '<div class="small neg" style="margin:2px 0 6px">' + esc(notes[k]) + '. The post still goes up at its time.</div>';
     return h;
@@ -4428,10 +4431,9 @@ function morningSettings(s){
   if (s.morning_on || s.best_on){
     h += '<div class="rule" style="margin-top:12px"><span>Bets in the NBA overs and best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+s.morning_count === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
-      '<div style="margin-top:6px">' + tog("mmulti", "Add the 3 leg multi", "The three likeliest of the post's bets. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>' +
-      '<div style="margin-top:12px">' + tog("mrecap", "Post a results recap for the NBA overs", "Once every bet is done: the day, the week and the running total in units. The best bets post says how it went in its own message.", s.morning_recap !== false) + '</div>';
+      '<div style="margin-top:6px">' + tog("mmulti", "Add the 3 leg multi", "The three likeliest of the post's bets. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>';
   }
-  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. Every posted bet is in Elite, Daily bets.</div>';
+  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
@@ -4502,6 +4504,15 @@ function bindNewSettings(s){
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
   const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
   bindLedger();
+  // 7.6.1: each daily post's own channel
+  document.querySelectorAll("[data-hksave]").forEach(hb => hb.onclick = async () => {
+    const k = hb.dataset.hksave, el = $("hk_" + k), v = el ? el.value.trim() : "";
+    try{
+      await api("/api/settings", {[k + "_webhook"]: v});
+      await loadState(); renderSettings();
+      toast({kind:"event", title:v ? "Channel saved" : "Back on the main link", body:"An open post goes up there within a minute, then gets its ticks there"});
+    }catch(e){ toast({kind:"bust", title:"Couldn't save that", body:e.message}); }
+  });
   // 7.5.8: each daily post has its own buttons
   document.querySelectorAll("[data-mscrap]").forEach(sc => sc.onclick = async () => {
     if (sc.dataset.sure !== "1"){ sc.dataset.sure = "1"; sc.textContent = "Tap again to scrap it"; return; }
@@ -6450,7 +6461,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.6.0";
+    s.src = "engine.js?v=7.6.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
