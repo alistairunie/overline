@@ -3686,6 +3686,8 @@ function muMiss(x){
   if (x.miss === "weather") return (x.struct ? "Elite" : "Great") + " matchup, but the forecast takes about " + Math.round((1 - (+x.wxf || 1)) * 100) + "% off this" + (x.wx ? " (" + x.wx + ")" : "");
   // 7.5: NBA guards and NFL quarterbacks and tight ends need an elite matchup
   if (x.miss === "pos") return "Great matchup, but " + (x.sport === "football" ? (x.bucket === "QB" ? "quarterbacks" : "tight ends") : "guards") + " need an elite one to be picked";
+  // 7.6.7: NBA points and pts + reb need an elite matchup (their great ones landed 44% this season)
+  if (x.miss === "pts") return "Great matchup, but points lines are priced sharper, so points and pts + reb need an elite one to be picked";
   if (x.miss === "fav"){
     if (x.one_way) return "Great matchup, but the line's only priced one way so far";
     if (x.sport === "hockey") return "Great matchup, but the bookie gives the over less than a 55% chance";
@@ -4002,7 +4004,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 8 of his last 10; elsewhere his season average over the line and the over at 45% or better. Great is a strong matchup short of that, on a line the bookie also backs. NBA guards and NFL quarterbacks and tight ends need an elite matchup: their great spots haven\'t paid. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 7 of his last 10; elsewhere his season average over the line and the over at 45% or better. Great is a strong matchup short of that, on a line the bookie also backs. NBA guards, NBA points and pts + reb, and NFL quarterbacks and tight ends need an elite matchup: their great spots haven\'t paid. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div>';
   const first = !S.pkShown || S.pkShown !== (D.day || "") + S.tab;
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
@@ -6461,7 +6463,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.6.6";
+    s.src = "engine.js?v=7.6.7";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
