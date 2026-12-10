@@ -1250,7 +1250,7 @@ section.tabin{animation:tabin .3s var(--ease) both}
   <header class="top">
     <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Games</h1></div>
     <div class="hdr-r"><button class="bell" id="bellbtn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="count" id="alertcount" hidden></span></button>
-    <div class="pill" id="feedpill"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></div></div>
+    <button class="pill" id="feedpill" type="button" aria-label="Live feed status"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></button></div>
   </header>
   <section id="tab-games"></section>
   <section id="tab-elite" hidden></section>
@@ -1409,6 +1409,7 @@ function setTab(t){
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $("bellbtn").onclick = () => setTab(S.tab === "alerts" ? "games" : "alerts");
+$("feedpill").onclick = () => feedTap();
 
 /* ---------- sound ---------- */
 function beep(kind){
@@ -1442,8 +1443,8 @@ function toast(a){
   t.className = "toast show " + (a.kind || "");
   $("toastt").textContent = a.title; $("toastb").textContent = a.body || "";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.className = "toast", 6000);
-  t.onclick = () => { t.className = "toast"; setTab("alerts"); };
+  toastTimer = setTimeout(() => t.className = "toast", a.ms || 6000);
+  t.onclick = () => { t.className = "toast"; if (a.tap !== false) setTab("alerts"); };
 }
 
 /* ---------- data ---------- */
@@ -1471,9 +1472,37 @@ async function loadState(){
 }
 function setFeed(f){
   const bad = !f || !f.ok;
+  S.feedNow = f;
   $("feeddot").classList.toggle("bad", bad);
   $("feedtxt").textContent = bad ? (f && f.offline ? "Tracker offline" : "Feed problem") : (f.updated ? "Updated " + ago(f.updated) : "Ready");
   $("feedpill").title = bad ? (f && f.error || "") : "Live stats from ESPN";
+}
+/* 7.6.8: the reason used to be a tooltip, which a phone can't show. A tap says what failed and checks again. */
+function feedWhy(f){
+  let s = (f && f.error) || "No reason given.";
+  if (f && f.since) s += "\nSince " + new Date(f.since*1000).toLocaleTimeString("en-AU", {hour:"numeric", minute:"2-digit"}).toLowerCase() + ".";
+  return s;
+}
+async function feedTap(){
+  const f = S.feedNow || {};
+  if (f.offline){ toast({title:"Tracker offline", body:f.error || "", kind:"bust", tap:false}); return; }
+  if (f.ok){
+    toast({title:"Live feed is working", body:(f.updated ? "Last update " + ago(f.updated) + ". " : "") + "Stats come from ESPN.", kind:"hit", tap:false});
+    return;
+  }
+  if (S.feedChecking) return;
+  S.feedChecking = true;
+  toast({title:"Feed problem", body:feedWhy(f) + "\nChecking again now.", kind:"bust", tap:false, ms:15000});
+  try{
+    const r = await api("/api/feed/check", {});
+    if (S.state) S.state.feed = r;
+    setFeed(r);
+    if (r.ok) toast({title:"Live feed is back", body:"Stats are loading again.", kind:"hit", tap:false});
+    else toast({title:"Still not loading", body:feedWhy(r) + "\nIt tries again every 30 seconds and clears once it's back.", kind:"bust", tap:false, ms:9000});
+  }catch(e){
+    toast({title:"Couldn't check the feed", body:(e && e.message) || "", kind:"bust", tap:false});
+  }
+  S.feedChecking = false;
 }
 async function loadGames(){
   if (S.gamesLoading) return;
@@ -6463,7 +6492,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.6.7";
+    s.src = "engine.js?v=7.6.8";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
