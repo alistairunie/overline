@@ -587,6 +587,9 @@ ol.steps li{margin:5px 0}
 .slip .legrow.voided .who{text-decoration:line-through;text-decoration-color:var(--faint);color:var(--muted)}
 .vtag{display:inline-block;font:700 11px/1.55 var(--ui);color:var(--muted);background:var(--card2);border-radius:6px;padding:0 6px;margin-left:5px;vertical-align:1px}
 .slip .was{font-size:12.5px;color:var(--muted);margin-top:7px}
+.handleg{display:flex;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.handleg .btn{flex:none}
+.slip .reprice.stuck{align-items:flex-start}
 .slip .reprice{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,197,61,.08);box-shadow:inset 0 0 0 1px rgba(255,197,61,.32);display:flex;gap:10px;align-items:center;font-size:13.5px}
 .vlegs{margin-top:10px;border-radius:12px;background:var(--sunk);padding:2px 12px}
 .vleg{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}
@@ -2306,7 +2309,8 @@ function pickCard(p){
   const g = p.game || {};
   const foot = [];
   if (g.state === "in") foot.push('<span class="live">' + esc(g.detail) + '</span>');
-  if (g.state === "pre") foot.push('<span>Starts ' + esc(startText(g.start)) + '</span>');
+  if (g.state === "pre") foot.push(p.stuck ? '<span style="color:var(--amber)">Not started on ESPN (' + esc(startText(g.start)) + ')</span>' : '<span>Starts ' + esc(startText(g.start)) + '</span>');
+  if (p.by_hand && p.final) foot.push('<span>Settled by hand</span>');
   if (g.state === "post") foot.push('<span>' + esc(g.detail || "Final") + '</span>');
   if (p.minutes) foot.push('<span>' + p.minutes + ' min</span>');
   if (p.pf >= 3 && g.state === "in") foot.push('<span style="color:var(--amber)">' + p.pf + ' fouls</span>');
@@ -3250,11 +3254,32 @@ function openPriceSheet(p){
   openSheetPanel();
   const el = $("ppx"); el.focus(); el.select();
 }
+// "Check again" (7.9.1): each of the slip's games read fresh from ESPN, and what that found
+async function recheckSlip(b){
+  const was = b.textContent;
+  b.disabled = true; b.textContent = "Checking...";
+  try{
+    const r = await api("/api/slips/recheck", {id: b.dataset.srechk});
+    toast({title: r.status && r.status !== "open" ? "Slip settled" : "Checked with ESPN", body: r.note || "", kind: (r.games || []).some(g => g.stuck) ? "" : "hit", tap: false, ms: 8000});
+    S.resAt = 0; await loadState();
+  }catch(e){
+    toast({title: "Couldn't check", body: e.message, kind: "bust", tap: false});
+    b.disabled = false; b.textContent = was;
+  }
+}
 function openSettleSheet(s){
   S.sheet = {slip:true};
   let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">Settle this slip</div><div class="small muted">' + esc(slipName(s)) + ' · ' + money(s.stake) + (s.bonus ? " bonus bet" : "") + ' @ ' + (+s.price).toFixed(2) + '</div>';
   h += '<div class="small muted" style="margin-top:8px">The app settles slips by itself when the games finish. Use this for a cash out, or a leg it can\'t settle.</div>';
-  h += '<div class="lgrid" style="margin-top:12px"><button data-res="won">Landed</button><button data-res="lost">Lost</button><button data-res="void">' + (s.bonus ? "Void, bonus bet back" : "Void, stake back") + '</button><button data-res="cashout">Cashed out</button></div>';
+  // 7.9.1: legs it can't settle itself (a game ESPN never started, a gone pick), ticked off one at a time
+  const hand = (s.legs || []).map((l, i) => [l, i]).filter(x => x[0].hand_ok);
+  if (hand.length){
+    h += '<div class="label" style="margin-top:14px">' + (hand.some(x => x[0].stuck) ? "Legs ESPN isn't tracking" : "Legs to settle by hand") + '</div>';
+    h += hand.map(([l, i]) => '<div class="handleg"><div class="grow">' + esc((l.short || l.name || "") + " " + (l.label || "")) + (l.stuck ? '<div class="small muted">Not started on ESPN</div>' : '') + '</div>' +
+      '<button class="btn small" data-hleg="' + i + '" data-hres="won">Landed</button><button class="btn small" data-hleg="' + i + '" data-hres="lost">Missed</button></div>').join("");
+    h += '<div class="label" style="margin-top:14px">Or the whole slip</div>';
+  }
+  h += '<div class="lgrid" style="margin-top:' + (hand.length ? 6 : 12) + 'px"><button data-res="won">Landed</button><button data-res="lost">Lost</button><button data-res="void">' + (s.bonus ? "Void, bonus bet back" : "Void, stake back") + '</button><button data-res="cashout">Cashed out</button></div>';
   if (s.legs.some(l => l.can_void)) h += '<button class="btn small block" id="svoid" style="margin-top:10px">Just one leg voided? Void that leg instead</button>';
   h += '<div id="cobox" hidden><div class="label">Cash out amount</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="coamt" type="number" inputmode="decimal" step="0.01" min="0"></div><button class="btn primary block" id="cosave" style="margin-top:10px">Save cash out</button></div>';
   h += '<div id="sheeterr" class="err" style="margin-top:8px"></div><button class="btn block" id="scancel" style="margin-top:12px">Cancel</button>';
@@ -3265,6 +3290,16 @@ function openSettleSheet(s){
   };
   $("sheetin").querySelectorAll("[data-res]").forEach(b => b.onclick = () => {
     if (b.dataset.res === "cashout"){ $("cobox").hidden = false; $("coamt").focus(); } else go(b.dataset.res);
+  });
+  $("sheetin").querySelectorAll("[data-hleg]").forEach(b => b.onclick = async () => {
+    $("sheetin").querySelectorAll("[data-hleg]").forEach(x => x.disabled = true);
+    try{
+      const r = await api("/api/slips/leg", {id: s.id, leg: +b.dataset.hleg, result: b.dataset.hres});
+      S.resAt = 0; await loadState();
+      const now = (S.state.slips || []).find(x => x.id === s.id);
+      if (r.status === "open" && now && (now.legs || []).some(l => l.hand_ok)) openSettleSheet(now); // more to tick off
+      else { closeSheet(); if (r.status && r.status !== "open") toast({title: "Slip settled", body: slipName(s) + ": " + (SLIP_STATUS[r.status] || r.status), kind: r.status === "won" ? "hit" : r.status === "lost" ? "bust" : "", tap: false}); }
+    }catch(e){ $("sheeterr").textContent = e.message; $("sheetin").querySelectorAll("[data-hleg]").forEach(x => x.disabled = false); }
   });
   $("cosave").onclick = () => { const v = parseFloat($("coamt").value); if (!(v >= 0)) { $("sheeterr").textContent = "Put in the cash out amount."; return; } go("cashout", v); };
   if ($("svoid")) $("svoid").onclick = () => { closeSheet(); openSlipSheet(null, s); };
@@ -3302,6 +3337,12 @@ function slipCard(s){
   if (s.price_was && (open || paid)) h += '<div class="was">Placed at ' + (+s.price_was).toFixed(2) + ', now ' + (+s.price).toFixed(2) + ' with the void leg out.</div>';
   if (open && s.price_check) h += '<div class="reprice"><div class="grow">' + (held ? "It landed with a leg void. Type in the price your slip paid at and it settles." : "A leg went void. Check the new price on your bookie\'s slip and type it in.") + '</div><button class="btn small primary" data-sprice="' + esc(s.id) + '">Type it in</button></div>';
   if (tally) h += '<div class="tally" style="margin-top:8px">' + esc(tally[0].toUpperCase() + tally.slice(1)) + '</div>';
+  // 7.9.1: a game ESPN still has as not started well after its start can't track, so say so and offer a way through
+  if (open && s.stuck && s.stuck.length){
+    const one = s.stuck.length === 1, names = s.stuck.map(g => g.game + " (" + startText(g.start) + ")");
+    h += '<div class="reprice stuck"><div class="grow">ESPN hasn\'t started ' + esc(names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0]) + ', so ' + (one ? "its" : "their") + ' legs can\'t track yet. Overline keeps checking. If it\'s been played, settle the legs yourself.' +
+      '<div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap"><button class="btn small" data-srechk="' + esc(s.id) + '">Check again</button><button class="btn small primary" data-sset="' + esc(s.id) + '">Settle it myself</button></div></div></div>';
+  }
   if (open && s.chance != null){
     const c = +s.chance;
     h += '<div class="live"><div class="big"><b>' + (c > 0 && c < 0.01 ? "Under 1%" : pct(c)) + '</b> to land, worth about <b>' + money(s.worth) + '</b> now</div>' +
@@ -3311,7 +3352,8 @@ function slipCard(s){
   s.legs.forEach(l => {
     const st = l.state || l.result || "", off = st === "void" || st === "push";
     h += '<div class="legrow' + (off ? " voided" : "") + '">' + legMark(st, open && !st && l.status === "live") + '<div class="grow"><div><span class="who" data-gopen="' + esc(l.game_id || "") + '" data-aid="' + esc(l.athlete_id || "") + '">' + esc((l.short || l.name) + " " + l.label) + '</span>' + (l.odds ? ' <span class="muted small">@ ' + (+l.odds).toFixed(2) + '</span>' : '') + (off ? '<span class="vtag">' + (st === "push" ? "Push" : "Void") + '</span>' : '') + '</div>' +
-      (open && !st && l.progress ? '<div class="small muted">' + esc(l.progress + (l.chance != null && l.status === "live" ? " · " + pct(l.chance) : "")) + '</div>' : '') + '</div></div>';
+      (open && !st && l.stuck ? '<div class="small" style="color:var(--amber)">Not started on ESPN</div>'
+        : open && !st && l.progress ? '<div class="small muted">' + esc(l.progress + (l.chance != null && l.status === "live" ? " · " + pct(l.chance) : "")) + '</div>' : '') + '</div></div>';
   });
   const armed = S.armed === "s:" + s.id;
   h += '<div class="acts">';
@@ -3347,6 +3389,7 @@ function renderSlips(el, top){
   el.querySelectorAll("[data-sedit]").forEach(b => b.onclick = () => openSlipSheet(null, find(b.dataset.sedit)));
   el.querySelectorAll("[data-sprice]").forEach(b => b.onclick = () => openSlipSheet(null, find(b.dataset.sprice), "price"));
   el.querySelectorAll("[data-sset]").forEach(b => b.onclick = () => openSettleSheet(find(b.dataset.sset)));
+  el.querySelectorAll("[data-srechk]").forEach(b => b.onclick = () => recheckSlip(b));
   el.querySelectorAll("[data-sdel]").forEach(b => b.onclick = async () => {
     const k = "s:" + b.dataset.sdel;
     if (S.armed !== k){ S.armed = k; clearTimeout(S.armTimer); S.armTimer = setTimeout(() => { S.armed = null; renderPicks(); }, 4000); renderPicks(); return; }
@@ -6812,9 +6855,11 @@ function renderSheetSides(){
 }
 
 /* ---------- 7.7: home page, guides, sport multi, new version note ---------- */
-S.smQ = LS.get("smQ", {sport: "", legs: 3}); S.homeView = null;
+S.smQ = {sport: LS.get("smQ", {}).sport || ""}; S.homeView = null;
 // Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
 const WHATS_NEW = [
+  "Sport multi: the day's 5 best player props, no head to heads, lines or totals",
+  "A slip on a game ESPN hasn't started says so, with Check again and a way to settle each leg yourself",
   "NBL player lines for everyone: Overline reads the Aussie bookies' lines from the day before each game, no key needed, and keeps them after tip-off",
   "A cleaner look: tighter games list, sharper cards and type",
   "New charts: bars against the line, tap a bar for the game and his minutes",
@@ -6830,7 +6875,7 @@ function homeTile(tab, n, cls, label, sub){
 function homeLinks(){
   const L = [["games", "Games", "Scores, box scores and bookie lines for every game"]];
   if (FEAT().matchups) L.push(["elite", "Elite picks", "Today's best matchups, graded against the bookie's line"]);
-  if (FEAT().screener) L.push(["sportmulti", "Sport multi", "Pick a sport, get the day's best bets in one multi"], ["ladder", "Plays", "Tips, the multi builder, the ladder and the screener"]);
+  if (FEAT().screener) L.push(["sportmulti", "Sport multi", "Pick a sport, get the day's 5 best player props in one multi"], ["ladder", "Plays", "Tips, the multi builder, the ladder and the screener"]);
   L.push(["picks", "My picks", "Follow your bets and slips live, or add them from a screenshot"]);
   if (FEAT().matchups) L.push(["bets", "Daily bets", "Every bet the app has posted, and how it went"]);
   return L;
@@ -6916,6 +6961,7 @@ const GUIDES = {
     ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
     ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay."],
     ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
+    ["q", "My slip isn't tracking"], ["p", "Overline tracks from ESPN's live feed, so a game ESPN doesn't start can't track. The slip says so and keeps checking. Tap Check again to read it fresh, or Settle it myself to mark each leg landed or missed."],
     ["q", "Betting responsibly"], ["p", "Set a weekly limit under Settings. If betting stops being fun, Gambling Help Online is free and open any time on 1800 858 858, or at gamblinghelponline.org.au."]
   ]}
 };
@@ -6957,13 +7003,14 @@ function renderUpdate(){
   $("updx").onclick = () => { LS.set("updHide", u.version); bar.innerHTML = ""; };
 }
 
-/* Sport multi (Al: "a page where you pick a sport and it gives the best bets of the day in a multi") */
+/* Sport multi (Al: "a page where you pick a sport and it gives the best bets of the day in a multi";
+   7.9.1: "the sports multi should just be player props not main lines. just the 5 best player props it can find") */
 async function loadSportMulti(){
   if (S.smLoading) return;
   S.smLoading = true; S.smErr = "";
   const q = S.smQ, want = JSON.stringify(q);
   try{
-    S.sm = await api("/api/sportmulti?legs=" + q.legs + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : ""));
+    S.sm = await api("/api/sportmulti" + (q.sport ? "?sport=" + encodeURIComponent(q.sport) : ""));
     S.smFor = want; S.smAt = Date.now();
     const opts = S.sm.options || [];
     if (q.sport && opts.length && !opts.some(o => o.key === q.sport)){
@@ -6997,10 +7044,9 @@ function smText(M, name){
 function renderSportMulti(el){
   const top = playsTop(), q = S.smQ, M = S.sm;
   if (!S.smLoading && !S.smErr && (!M || S.smFor !== JSON.stringify(q) || Date.now() - (S.smAt || 0) > 5 * 60e3)) loadSportMulti();
-  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">Pick a sport and get the day\'s best bets in one multi. The NBA is the 5am post\'s matchup overs; the rest are the best bets post\'s tips. The multi is the likeliest of them.</div>';
+  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">Pick a sport and get the day\'s 5 best player props in one multi, the likeliest first. The NBA is the 5am post\'s matchup overs; the rest are the best bets post\'s player tips. No head to heads, lines or totals.</div>';
   const opts = M && M.options ? M.options : [];
   if (opts.length) h += '<div class="fchips smsports">' + opts.map(o => '<button data-sms="' + esc(o.key) + '" class="' + (q.sport === o.key || (!q.sport && M.sport === o.key) ? "on" : "") + '">' + esc(o.name) + ' <span class="n">' + o.games + '</span></button>').join("") + '</div>';
-  h += '<div class="fchips">' + [2, 3, 4, 5].map(n => '<button data-sml="' + n + '" class="' + (+q.legs === n ? "on" : "") + '">' + n + ' legs</button>').join("") + '</div>';
   const mine = M && S.smFor === JSON.stringify(q);
   if (!mine){
     h += S.smErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.smErr) + '</div><button class="btn block" id="smretry">Try again</button>' : '<div class="spin"></div>';
@@ -7015,12 +7061,12 @@ function renderSportMulti(el){
         '<div class="chance">' + pct(ML.p) + '<small>all land</small></div></div>' + ML.legs.map(smLeg).join("") +
         '<div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" id="smtrack"' + (done ? " disabled" : "") + '>' + (done ? "Following all legs" : "Track all " + ML.legs.length + " legs") + '</button>' +
         (HOOK() ? '<button class="btn small" id="smpost">Post</button>' : '') + '<button class="btn small" id="smref">Read again</button></div></div>';
-      h += '<div class="small muted" style="margin:0 2px 12px">The price is the legs multiplied. Bookies price a same game multi themselves, and sometimes pay a little less on multis, so go by the price on your slip.</div>';
+      h += '<div class="small muted" style="margin:0 2px 12px">' + (ML.short ? 'Only ' + ML.legs.length + ' player props are priced well enough so far, so it\'s ' + ML.legs.length + ' legs for now. ' : '') + 'The price is the legs multiplied. Bookies price a same game multi themselves, and sometimes pay a little less on multis, so go by the price on your slip.</div>';
     } else if (M.none && (M.picks || []).length) h += '<div class="empty"><b>No multi yet</b>' + esc(M.none) + '</div>';
     const picks = M.picks || [];
     if (picks.length){
       S.tipMap = {};
-      h += '<h2 class="smh">The day\'s best ' + esc(name) + ' bets</h2><div class="list">' + picks.map(feedRow).join("") + '</div>';
+      h += '<h2 class="smh">The day\'s best ' + esc(name) + ' player props</h2><div class="list">' + picks.map(feedRow).join("") + '</div>';
     }
   }
   h += '<div class="card small muted">' + esc(pricesNote()) + '</div>';
@@ -7028,9 +7074,8 @@ function renderSportMulti(el){
   bindSegs(el, "ps", setPlaysSeg);
   const upd = (k, v) => { S.smQ[k] = v; LS.set("smQ", S.smQ); S.sm = M; S.smErr = ""; loadSportMulti(); renderLadder(); };
   el.querySelectorAll("[data-sms]").forEach(b => b.onclick = () => upd("sport", b.dataset.sms));
-  el.querySelectorAll("[data-sml]").forEach(b => b.onclick = () => upd("legs", +b.dataset.sml));
   const rt = $("smretry"); if (rt) rt.onclick = () => { S.smErr = ""; loadSportMulti(); renderLadder(); };
-  const rf = $("smref"); if (rf) rf.onclick = async () => { rf.disabled = true; try{ S.sm = await api("/api/sportmulti?refresh=1&legs=" + q.legs + "&sport=" + encodeURIComponent(q.sport || "")); }catch(e){} S.smAt = 0; loadSportMulti(); };
+  const rf = $("smref"); if (rf) rf.onclick = async () => { rf.disabled = true; try{ S.sm = await api("/api/sportmulti?refresh=1&sport=" + encodeURIComponent(q.sport || "")); }catch(e){} S.smAt = 0; loadSportMulti(); };
   const mp = $("smpost"); if (mp && M && M.multi) mp.onclick = () => postDiscord({text:smText(M.multi, (opts.find(o => o.key === M.sport) || {name: M.sport}).name)}, mp);
   el.querySelectorAll("[data-ftip]").forEach(r => r.onclick = e => {
     if (e.target.closest("button")) return;
@@ -7092,7 +7137,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.0";
+    s.src = "engine.js?v=7.9.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
