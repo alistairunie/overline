@@ -6868,12 +6868,17 @@ function renderSheetSides(){
 }
 
 /* ---------- 7.7: home page, guides, sport multi, new version note ---------- */
-S.smQ = {sport: LS.get("smQ", {}).sport || ""}; S.homeView = null;
+S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2}; S.homeView = null;
 // Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
-  ["7.9.2", "13 Dec 2026", "Update log", ["Every update to Overline in one place, newest first. It's on Home and in Settings."]],
+  ["7.9.3", "14 Dec 2026", "Sport multi: the best plays from every game", [
+    "Every player prop across the sport's games on the over or X+, whatever the matchup, likeliest first, one a player",
+    "Pick the shortest price for each leg: $1.10, $1.20, $1.30 or $1.50",
+    "ESPN has no NFL prices, so NFL plays take their chance from DraftKings' line (tested on this season's games) at the fair price",
+    "The multi is the 5 likeliest, two a game at most"]],
+  ["7.9.2", "14 Dec 2026", "Update log", ["Every update to Overline in one place, newest first. It's on Home and in Settings."]],
   ["7.9.1", "13 Dec 2026", "Slips on games ESPN hasn't started, and a player prop multi", [
     "A slip on a game ESPN hasn't started says so and keeps checking",
     "Check again reads the game fresh from ESPN, and Settle it myself lets you mark each leg landed or missed",
@@ -7129,7 +7134,7 @@ async function loadSportMulti(){
   S.smLoading = true; S.smErr = "";
   const q = S.smQ, want = JSON.stringify(q);
   try{
-    S.sm = await api("/api/sportmulti" + (q.sport ? "?sport=" + encodeURIComponent(q.sport) : ""));
+    S.sm = await api("/api/sportmulti?min=" + (+q.min || 1.2) + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : ""));
     S.smFor = want; S.smAt = Date.now();
     const opts = S.sm.options || [];
     if (q.sport && opts.length && !opts.some(o => o.key === q.sport)){
@@ -7151,21 +7156,23 @@ function smWords(l){
 }
 function smLeg(l){
   const w = smWords(l), tier = l.tier === "elite" || l.tier === "great" ? '<span class="mutier ' + l.tier + '" style="margin-right:6px">' + TIER_NAME[l.tier] + '</span>' : '';
-  return '<div class="leg"><div class="l1"><span>' + tier + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : '') + '</span></div>' +
+  return '<div class="leg"><div class="l1"><span>' + tier + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : l.fair ? 'fair ' + money(l.fair) : '') + '</span></div>' +
     (w[1] ? '<div class="l2">' + esc(w[1]) + '</div>' : '') +
     '<div class="l3">' + esc(l.game || "") + (l.time ? " · " + esc(l.time) : "") + (l.book ? " · " + esc(l.book) : "") + " · " + pct(l.p) + ' chance</div></div>';
 }
 function smText(M, name){
-  return "🎯 **" + name + " multi, " + M.legs.length + " legs @ $" + (+M.price).toFixed(2) + "** (" + pct(M.p) + " chance all land)\n" +
-    M.legs.map(l => { const w = smWords(l); return "• **" + w[0] + "**" + (w[1] ? " " + w[1] : "") + (l.price ? " @ $" + (+l.price).toFixed(2) : "") + " (" + l.game + ")"; }).join("\n") +
+  return "🎯 **" + name + " multi, " + M.legs.length + " legs @ " + (M.fair ? "about $" : "$") + (+M.price).toFixed(2) + (M.fair ? " fair" : "") + "** (" + pct(M.p) + " chance all land)\n" +
+    M.legs.map(l => { const w = smWords(l); return "• **" + w[0] + "**" + (w[1] ? " " + w[1] : "") + (l.price ? " @ $" + (+l.price).toFixed(2) : l.fair ? " (fair $" + (+l.fair).toFixed(2) + ")" : "") + " (" + l.game + ")"; }).join("\n") +
     "\n_Chances are estimates, not locks. Bet what you can afford._";
 }
 function renderSportMulti(el){
   const top = playsTop(), q = S.smQ, M = S.sm;
   if (!S.smLoading && !S.smErr && (!M || S.smFor !== JSON.stringify(q) || Date.now() - (S.smAt || 0) > 5 * 60e3)) loadSportMulti();
-  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">Pick a sport and get the day\'s 5 best player props in one multi, the likeliest first. The NBA is the 5am post\'s matchup overs; the rest are the best bets post\'s player tips. No head to heads, lines or totals.</div>';
+  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">The day\'s best plays from every game in a sport: every player prop on the over or X+, whatever the matchup, likeliest first. One a player, and the 5 likeliest make the multi.</div>';
   const opts = M && M.options ? M.options : [];
   if (opts.length) h += '<div class="fchips smsports">' + opts.map(o => '<button data-sms="' + esc(o.key) + '" class="' + (q.sport === o.key || (!q.sport && M.sport === o.key) ? "on" : "") + '">' + esc(o.name) + ' <span class="n">' + o.games + '</span></button>').join("") + '</div>';
+  const fl = (M && M.floors) || [1.1, 1.2, 1.3, 1.5];
+  h += '<div class="fchips smfloor"><span class="small muted" style="align-self:center;margin-right:2px">Each leg from</span>' + fl.map(f => '<button data-smmin="' + f + '" class="' + (Math.abs((+q.min || 1.2) - f) < 1e-6 ? "on" : "") + '">' + money(f) + '</button>').join("") + '</div>';
   const mine = M && S.smFor === JSON.stringify(q);
   if (!mine){
     h += S.smErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.smErr) + '</div><button class="btn block" id="smretry">Try again</button>' : '<div class="spin"></div>';
@@ -7173,19 +7180,22 @@ function renderSportMulti(el){
     h += '<div class="empty"><b>No multi to show</b>' + esc(M.none) + '</div>';
   } else {
     const name = (opts.find(o => o.key === M.sport) || {name: M.sport}).name;
-    if (M.reading && !(M.picks || []).length) h += '<div class="spin"></div><div class="empty" style="padding-top:0">' + (M.sport === "nba" ? "Reading the NBA matchups" : "Reading " + esc(name) + "'s games" + (M.total ? ": " + (M.done || 0) + " of " + M.total : "")) + '.<br>The first look can take a minute.</div>';
+    if (M.reading && !(M.picks || []).length) h += '<div class="spin"></div><div class="empty" style="padding-top:0">' + ("Reading " + esc(name) + "'s games" + (M.total ? ": " + (M.done || 0) + " of " + M.total : "")) + '.<br>The first look can take a minute.</div>';
     if (M.multi){
       const ML = M.multi, done = ML.legs.every(legTracked);
-      h += '<div class="card play"><div class="top"><div><span class="badge best">' + esc(name) + ' · ' + ML.legs.length + ' legs</span><div class="kind">At <span class="price" style="color:var(--text)">' + money(ML.price) + '</span>' + (ML.sgm ? ' · same game legs in it' : '') + '</div></div>' +
+      // 7.9.3: NFL props have no prices on ESPN, so their legs and the multi are at the fair price
+      h += '<div class="card play"><div class="top"><div><span class="badge best">' + esc(name) + ' · ' + ML.legs.length + ' legs</span><div class="kind">At ' + (ML.fair ? 'about ' : '') + '<span class="price" style="color:var(--text)">' + money(ML.price) + '</span>' + (ML.fair ? ' fair' : '') + (ML.sgm ? ' · same game legs in it' : '') + '</div></div>' +
         '<div class="chance">' + pct(ML.p) + '<small>all land</small></div></div>' + ML.legs.map(smLeg).join("") +
         '<div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" id="smtrack"' + (done ? " disabled" : "") + '>' + (done ? "Following all legs" : "Track all " + ML.legs.length + " legs") + '</button>' +
         (HOOK() ? '<button class="btn small" id="smpost">Post</button>' : '') + '<button class="btn small" id="smref">Read again</button></div></div>';
-      h += '<div class="small muted" style="margin:0 2px 12px">' + (ML.short ? 'Only ' + ML.legs.length + ' player props are priced well enough so far, so it\'s ' + ML.legs.length + ' legs for now. ' : '') + 'The price is the legs multiplied. Bookies price a same game multi themselves, and sometimes pay a little less on multis, so go by the price on your slip.</div>';
+      h += '<div class="small muted" style="margin:0 2px 12px">' + (ML.short ? 'Only ' + ML.legs.length + ' plays in that price range so far, so it\'s ' + ML.legs.length + ' legs for now. ' : '') +
+        (M.no_price ? 'ESPN has no NFL prices, so the chance comes from DraftKings\' line and the price is the fair one: your bookie will pay a little less. ' : '') +
+        'The price is the legs multiplied. Bookies price a same game multi themselves, and sometimes pay a little less on multis, so go by the price on your slip.</div>';
     } else if (M.none && (M.picks || []).length) h += '<div class="empty"><b>No multi yet</b>' + esc(M.none) + '</div>';
     const picks = M.picks || [];
     if (picks.length){
       S.tipMap = {};
-      h += '<h2 class="smh">The day\'s best ' + esc(name) + ' player props</h2><div class="list">' + picks.map(feedRow).join("") + '</div>';
+      h += '<h2 class="smh">The day\'s best ' + esc(name) + ' plays</h2><div class="list">' + picks.map(feedRow).join("") + '</div>';
     }
   }
   h += '<div class="card small muted">' + esc(pricesNote()) + '</div>';
@@ -7193,8 +7203,9 @@ function renderSportMulti(el){
   bindSegs(el, "ps", setPlaysSeg);
   const upd = (k, v) => { S.smQ[k] = v; LS.set("smQ", S.smQ); S.sm = M; S.smErr = ""; loadSportMulti(); renderLadder(); };
   el.querySelectorAll("[data-sms]").forEach(b => b.onclick = () => upd("sport", b.dataset.sms));
+  el.querySelectorAll("[data-smmin]").forEach(b => b.onclick = () => upd("min", +b.dataset.smmin));
   const rt = $("smretry"); if (rt) rt.onclick = () => { S.smErr = ""; loadSportMulti(); renderLadder(); };
-  const rf = $("smref"); if (rf) rf.onclick = async () => { rf.disabled = true; try{ S.sm = await api("/api/sportmulti?refresh=1&sport=" + encodeURIComponent(q.sport || "")); }catch(e){} S.smAt = 0; loadSportMulti(); };
+  const rf = $("smref"); if (rf) rf.onclick = async () => { rf.disabled = true; try{ S.sm = await api("/api/sportmulti?refresh=1&min=" + (+q.min || 1.2) + "&sport=" + encodeURIComponent(q.sport || "")); }catch(e){} S.smAt = 0; loadSportMulti(); };
   const mp = $("smpost"); if (mp && M && M.multi) mp.onclick = () => postDiscord({text:smText(M.multi, (opts.find(o => o.key === M.sport) || {name: M.sport}).name)}, mp);
   el.querySelectorAll("[data-ftip]").forEach(r => r.onclick = e => {
     if (e.target.closest("button")) return;
@@ -7256,7 +7267,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.2";
+    s.src = "engine.js?v=7.9.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
