@@ -4723,7 +4723,7 @@ function pricesSettings(s){
   const P = S.state.prices || {};
   const left = (v, what) => v !== "" && v != null && !isNaN(+v) ? " " + Math.round(+v) + " " + what + "." : "";
   const A = S.state.account || {}, signed = !!A.signed_in;
-  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">DraftKings and Bet365 come through ESPN by themselves. Add your own free keys to compare more bookies. The tips then show the best price for each bet and which bookie has it.</div>' +
+  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">DraftKings and Bet365 come through ESPN by themselves, and Overline reads the Aussie bookies\' NBL player lines for everyone, no key needed. Add your own free keys to compare more bookies. The tips then show the best price for each bet and which bookie has it.</div>' +
     '<div class="label" style="margin-top:0">Arbifold key</div><input class="inp" id="karb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.arbifold_key || "") + '">' +
     '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Bet365, PointsBet, Betr and the other Aussie bookies: head to head, line and total, and player bets where they\'re up, the NBL, AFL and NRL included. Free at arbifold.com: 500 credits a month, and the app spreads them over the month. Free plan prices are about 5 minutes behind.' + (P.arbifold_error ? "" : left(P.arbifold_left, "credits left")) + '</div>' +
     (P.arbifold_error ? '<div class="err" style="margin-top:4px">' + esc(P.arbifold_error) + '</div>' : '') +
@@ -6815,6 +6815,7 @@ function renderSheetSides(){
 S.smQ = LS.get("smQ", {sport: "", legs: 3}); S.homeView = null;
 // Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
 const WHATS_NEW = [
+  "NBL player lines for everyone: Overline reads the Aussie bookies' lines from the day before each game, no key needed, and keeps them after tip-off",
   "A cleaner look: tighter games list, sharper cards and type",
   "New charts: bars against the line, tap a bar for the game and his minutes",
   "The 5am NBA post holds the 3 likeliest overs, and its multi is 2 legs",
@@ -6908,7 +6909,7 @@ const GUIDES = {
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
     ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Weather forecasts come from Open-Meteo."],
-    ["q", "Where do the prices come from?"], ["p", "DraftKings comes through ESPN for most US leagues, and Bet365 for soccer, for free. For Sportsbet, TAB, Ladbrokes and the other Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
+    ["q", "Where do the prices come from?"], ["p", "DraftKings comes through ESPN for most US leagues, and Bet365 for soccer, for free. ESPN has none for the NBL, so Overline reads Sportsbet, TAB, Ladbrokes and the other Aussie bookies' NBL player lines for everyone, from the day before each game, and keeps them after tip-off. For the Aussie bookies' prices on everything else, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
     ["q", "What does Elite mean?"], ["p", "It's a matchup grade. His average at that stat is near the top for his position, and the defence he's up against gives up near the most to his position. Great is a step down."],
@@ -7091,7 +7092,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.8.0";
+    s.src = "engine.js?v=7.9.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
