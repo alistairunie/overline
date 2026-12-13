@@ -1005,6 +1005,54 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pxbox input{width:58px;padding:7px 0;border:0;background:transparent;text-align:center;font-weight:700;color:var(--text)}
 .pxbox input::placeholder{font-weight:600}
 .fprops button{font-weight:650}
+
+/* 7.7: Home. The hero carries the mark's own bar, the line over the name */
+.home-hero{position:relative;padding:22px 18px 18px;margin:4px 0 12px;border-radius:var(--r);background:radial-gradient(120% 140% at 100% 0%,rgba(255,122,26,.16),rgba(255,122,26,0) 55%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px var(--line)}
+.home-hero h2{margin:0;font:800 40px/1 var(--num);letter-spacing:.01em;color:var(--text);display:inline-block;position:relative;padding-top:14px}
+.home-hero h2::before{content:"";position:absolute;left:0;right:0;top:0;width:auto;height:7px;margin:0;border-radius:4px;background:var(--accent)}
+.home-hero a.btn{text-decoration:none}
+.home-hero h2::after{content:"";position:absolute;right:14%;top:-4px;width:4px;height:15px;border-radius:2px;background:var(--text)}
+.home-hero p{margin:10px 0 0;color:var(--muted);max-width:46ch}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.today button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 12px 11px;border-radius:var(--r2);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line);min-width:0}
+.today .n{font:800 34px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--text)}
+.today .n.live{color:var(--green)}
+.today .n.good{color:var(--accent2)}
+.today .n.gold{color:var(--gold)}
+.today .l{font-weight:700;font-size:13.5px;margin-top:6px}
+.today .s{font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.hgrid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:13px 13px 12px;border-radius:var(--r2);background:var(--card2);min-width:0}
+.hgrid b{font-size:14.5px}
+.hgrid small{font-size:12px;color:var(--muted);line-height:1.3}
+.hlist{border-radius:var(--r);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line);overflow:hidden;margin-bottom:12px}
+.hlist>button,.hlist>a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 16px;text-align:left;color:var(--text);text-decoration:none;font-weight:400}
+.hlist>*+*{border-top:1px solid var(--line)}
+.hlist b{display:block;font-size:14.5px;font-weight:700}
+.hlist small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.hlist .chev{font-size:24px;line-height:1;color:var(--faint)}
+.whatsnew ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.whatsnew li+li{margin-top:4px}
+.homefoot{margin:6px 4px 0;line-height:1.5}
+.guideback{padding:4px 0;margin:2px 0 6px;font-size:14px}
+.guide{padding:2px 2px 0}
+.guide h2{font:800 32px/1.05 var(--num);margin:4px 0 14px}
+.guide h3{font-size:15px;font-weight:700;margin:18px 0 4px}
+.guide p{margin:0 0 10px;color:var(--muted);max-width:62ch}
+.guide ol{margin:0 0 12px;padding-left:20px}
+.guide ol li{margin-bottom:10px;color:var(--muted);max-width:62ch}
+.guide ol b{color:var(--text)}
+/* a new version */
+.upd{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:11px 10px 11px 14px;border-radius:var(--r2);background:linear-gradient(100deg,rgba(255,122,26,.16),rgba(255,122,26,.05));box-shadow:inset 0 0 0 1px rgba(255,122,26,.35)}
+.upd b{display:block;font-size:14px}
+.upd small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.upd .btn{flex:none;text-decoration:none}
+.upd .updx{flex:none;width:30px;height:30px;border-radius:10px;color:var(--muted);font-size:13px}
+.gstale{margin:-2px 2px 8px}
+.smh{margin-top:18px}
+.smsports .n{margin-left:3px;opacity:.6;font-weight:600}
+nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
+@media (max-width:360px){nav.tabs button{font-size:10px}.home-hero h2{font-size:34px}}
 </style>
 <style id="v752">
 .ldg{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px}
@@ -1248,11 +1296,13 @@ section.tabin{animation:tabin .3s var(--ease) both}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff4f3a"/></linearGradient><linearGradient id="g-flame-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><symbol id="i-flame" viewBox="0 0 16 20"><path fill="url(#g-flame)" d="M8.2.6c.5 3.3 3.1 4.9 4.6 7.3 1.3 2 1.9 4 1.5 6.2-.6 3.3-3.3 5.5-6.4 5.5S2 17.3 1.7 13.9c-.2-2.2.7-4.3 2.2-5.9.1 1.4.7 2.5 1.7 3.1-.4-3.9.6-7.5 2.6-10.5z"/><path fill="url(#g-flame-in)" d="M8.1 9.8c.4 1.6 2.6 2.6 2.6 4.8 0 1.5-1.2 2.6-2.7 2.6s-2.6-1.1-2.6-2.5c0-1.2.6-2 1.4-2.6.1.7.4 1.1.8 1.3-.2-1.3.1-2.6.5-3.6z"/></symbol><symbol id="i-mark" viewBox="0 0 40 63"><path fill="currentColor" fill-rule="evenodd" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="currentColor" d="M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z"/><path fill="currentColor" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></symbol></svg>
 <div class="wrap" id="main">
   <header class="top">
-    <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Games</h1></div>
+    <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Home</h1></div>
     <div class="hdr-r"><button class="bell" id="bellbtn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="count" id="alertcount" hidden></span></button>
     <button class="pill" id="feedpill" type="button" aria-label="Live feed status"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></button></div>
   </header>
-  <section id="tab-games"></section>
+  <div id="updbar"></div>
+  <section id="tab-home"></section>
+  <section id="tab-games" hidden></section>
   <section id="tab-elite" hidden></section>
   <section id="tab-picks" hidden></section>
   <section id="tab-ladder" hidden></section>
@@ -1269,7 +1319,8 @@ section.tabin{animation:tabin .3s var(--ease) both}
 <input type="file" id="chkfile" accept="image/*" multiple hidden>
 
 <nav class="tabs"><div class="in">
-  <button data-tab="games" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Games</button>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg>Home</button>
+  <button data-tab="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Games</button>
   <button data-tab="elite" id="elitebtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/></svg>Elite<span class="count gold" id="elitecount" hidden></span></button>
   <button data-tab="ladder" id="ladderbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M17 3v18M7 7.5h10M7 12h10M7 16.5h10"/></svg><span id="ladderlbl">Ladder</span></button>
   <button data-tab="picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M16 16l2 2 4-4"/></svg>My picks<span class="count" id="pickcount" hidden></span></button>
@@ -1300,7 +1351,7 @@ window.PT_WEB = true;
 </script>
 <script>
 "use strict";
-const S = {tab:"games", games:null, state:null, gamesErr:"", lastAlertSeen:null, unseen:0, game:null, gameId:null,
+const S = {tab:"home", games:null, state:null, gamesErr:"", lastAlertSeen:null, unseen:0, game:null, gameId:null,
            sheet:null, sound:false, audio:null, firstState:true, gamesLoading:false, filter:"all", search:"",
            psearch:"", open:{}, armed:null, forms:{}, ladder:null, ladderAt:0, ladderLoading:false, ladderErr:"",
            lopen:{}, lplays:{}, picksSeg:"picks", playsSeg:"ladder", selecting:false, sel:{}, scr:null, pk:null,
@@ -1387,18 +1438,19 @@ function ago(t){
 /* ---------- tabs ---------- */
 function pageTitle(){
   if (S.tab === "ladder") return FEAT().screener ? "Plays" : "Ladder";
-  return {games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
+  return {home:"Home", games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
 }
 function setTab(t){
   S.tab = t;
   $("ptitle").textContent = pageTitle();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["games","elite","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
+  ["home","games","elite","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
   $("bellbtn").classList.toggle("on", t === "alerts");
   // 7.5: a short fade and rise as a tab comes in
   const sec = $("tab-" + t); if (sec){ sec.classList.remove("tabin"); void sec.offsetWidth; sec.classList.add("tabin"); }
   if (t === "alerts") { S.unseen = 0; S.lastAlertSeen = S.state ? S.state.last_alert_id : S.lastAlertSeen; LS.set("seen", S.lastAlertSeen); }
   if (t === "games") loadGames();
+  if (t === "home"){ S.homeView = null; S.homeSig = ""; if (!S.games || !S.gamesAt || Date.now() - S.gamesAt > 60e3) loadGames(); }
   if (t === "ladder"){
     const seg = FEAT().screener ? S.playsSeg : "ladder";
     if (seg === "ladder" && (!S.ladder || Date.now() - S.ladderAt > 5 * 60e3)) loadLadder(false);
@@ -1408,7 +1460,8 @@ function setTab(t){
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
-$("bellbtn").onclick = () => setTab(S.tab === "alerts" ? "games" : "alerts");
+// the bell opens Alerts, and a second tap goes back to the page it was opened from (7.7)
+$("bellbtn").onclick = () => { if (S.tab === "alerts") setTab(S.fromTab || "home"); else { S.fromTab = S.tab; setTab("alerts"); } };
 $("feedpill").onclick = () => feedTap();
 
 /* ---------- sound ---------- */
@@ -1463,7 +1516,8 @@ async function loadState(){
     }
     if (S.tab === "alerts") { S.lastAlertSeen = st.last_alert_id; LS.set("seen", S.lastAlertSeen); }
     S.unseen = st.alerts.filter(a => a.id > (S.lastAlertSeen || 0)).length;
-    if (S.firstState){ S.firstState = false; if (st.picks.some(p => !p.final)) setTab("picks"); }
+    // 7.7: the app opens on Home, or straight on My picks when one of them is being played right now
+    if (S.firstState){ S.firstState = false; if (S.tab === "home" && st.picks.some(p => !p.final && p.status === "live")) setTab("picks"); }
     setFeed(st.feed);
     render(true);
   }catch(e){
@@ -1507,10 +1561,18 @@ async function feedTap(){
 async function loadGames(){
   if (S.gamesLoading) return;
   S.gamesLoading = true;
-  try{ const j = await api("/api/games"); S.games = j.games; S.gamesErr = ""; }
+  try{
+    const j = await api("/api/games");
+    // the website's last copy stays up while a fresh read comes back empty because ESPN can't be reached
+    // (the feed flags that after two tries, so the first couple of empty reads count as that too)
+    const empty = !(j.games || []).length;
+    if (S.gamesStale && S.games && S.games.length && empty && ((j.feed && !j.feed.ok) || (S.staleEmpty = (S.staleEmpty || 0) + 1) < 3)) S.gamesErr = "";
+    else { S.games = j.games; S.gamesErr = ""; S.gamesStale = false; S.staleEmpty = 0; S.gamesAt = Date.now(); cacheGames(); }
+  }
   catch(e){ S.gamesErr = e.message; }
   S.gamesLoading = false;
   if (S.tab === "games") renderGames();
+  if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
 }
 const leagueName = k => { const l = S.state && S.state.leagues.find(x => x.key === k); return l ? l.name : k; };
 
@@ -1678,6 +1740,8 @@ function setDone(s){ const hi = Math.max(s[0], s[1]), lo = Math.min(s[0], s[1]);
 
 /* ---------- render ---------- */
 function render(fromPoll){
+  if (S.tab === "home") renderHome(fromPoll);
+  renderUpdate();
   if (S.tab === "games" && !fromPoll) renderGames();
   if (S.tab === "elite" && !fromPoll) renderElite();
   if (S.tab === "picks") renderPicks();
@@ -1695,7 +1759,7 @@ function render(fromPoll){
   if (lb.hidden === lon) lb.hidden = !lon;
   if (eb.hidden === eon) eb.hidden = !eon;
   const nav = document.querySelector("nav.tabs .in"), shown = nav.querySelectorAll("button:not([hidden])").length;
-  nav.classList.toggle("five", shown === 5); nav.classList.toggle("six", shown === 6);
+  nav.classList.toggle("five", shown === 5); nav.classList.toggle("six", shown === 6); nav.classList.toggle("seven", shown === 7);
   eliteCount();
   const ll = $("ladderlbl"); if (ll) ll.textContent = FEAT().screener ? "Plays" : "Ladder";
   $("ptitle").textContent = pageTitle();
@@ -1896,6 +1960,7 @@ function renderGames(){
   const up = gs.filter(g => g.state === "pre" && !g.demo);
   const done = gs.filter(g => g.state === "post" && !g.demo).reverse();
   if (S.gamesErr) h += '<div class="card err">' + esc(S.gamesErr) + '</div>';
+  else if (S.gamesStale) h += '<div class="small muted gstale">Updating the scores...</div>';
   const block = list => list.length ? '<div class="list">' + list.map(g => gameCard(g)).join("") + '</div>' : '';
   // soccer splits by league and tennis by tournament when that filter is on
   const subOf = g => S.filter === "soccer" && g.sport === "soccer" ? leagueName(g.league) : S.filter === "tennis" && g.sport === "tennis" ? (g.event || leagueName(g.league)) : "";
@@ -1953,6 +2018,8 @@ function pickChip(p){
       : v > 0 ? "Winning by " + fmt(v) : v < 0 ? "Losing by " + fmt(-v) : "Level";
     return '<span class="chip ' + (good ? "hit" : "live") + '">' + txt + '</span>';
   }
+  // 7.7: cricket, his innings or spell is over short of the line, so it's decided before the end
+  if (p.done_why && !p.final && (p.status === "hit" || p.status === "bust")) return '<span class="chip ' + esc(p.status) + '">' + (p.status === "bust" ? "LOST" : "WON") + '</span>';
   const map = {hit:p.mono ? "HIT" : "Over", bust:p.mono ? "BUST" : "Over", won:"WON", lost:"LOST", push:"PUSH", void:"VOID", done:"FINAL", waiting:"Not started", tracking:"Tracking"};
   if (p.status === "live"){
     if (p.yesno) return '<span class="chip live">' + (p.side === "more" ? "Not yet" : "So far so good") + '</span>';
@@ -2027,6 +2094,7 @@ function pickCard(p){
   if (!p.final && !S.selecting) foot.push('<button class="linkbtn" data-pprice="' + esc(p.id) + '">' + (p.odds ? "Change price" : "Add price") + '</button>');
   if (p.sub_on != null && !p.sub && !p.final && !S.selecting) foot.push('<button class="linkbtn' + (p.sub_on ? " subon" : "") + '" data-psub="' + esc(p.id) + '">' + (p.sub_on ? "&#10003; Sub on, play on" : "No sub cover") + '</button>');
   if (p.sub && p.sub_split && p.sub_split[1] != null) foot.push('<span>' + esc(shortName(p)) + ' ' + fmt(p.sub_split[0]) + ' + ' + esc(p.sub.short) + ' ' + fmt(p.sub_split[1]) + '</span>');
+  if (p.done_why && !p.final && (p.status === "hit" || p.status === "bust")) foot.push('<span>' + esc(p.done_why.charAt(0).toUpperCase() + p.done_why.slice(1)) + (p.side === "more" ? ", so it can\'t get there" : ", so the under\'s in") + '</span>');
   if (isComboPick(p) && p.by && g.state !== "pre") foot.push('<span>' + (p.group || []).map(m => esc(String(m.short || m.name).split(" ").pop()) + ' ' + fmt(p.by[m.id] || 0)).join(" · ") + '</span>');
   const sel = S.selecting && !p.final;
   const who = p.athlete_id === "match" ? (String(p.name || "").includes(" v ") ? p.name : "Match") : p.name;
@@ -2636,6 +2704,7 @@ function renderLadder(){
   if (FEAT().screener && S.playsSeg === "tips") return renderFeed(el);
   if (FEAT().matchups && S.playsSeg === "matchups") return renderMatchups(el);
   if (FEAT().screener && S.playsSeg === "multi") return renderMulti(el);
+  if (FEAT().sportmulti && S.playsSeg === "sportmulti") return renderSportMulti(el);
   if (FEAT().screener && S.playsSeg === "check") return renderCheck(el);
   if (FEAT().screener && S.playsSeg === "screener") return renderScreener(el);
   if (FEAT().screener && S.playsSeg === "pickem") return renderPickem(el);
@@ -3134,6 +3203,7 @@ function playsList(){
   if (FEAT().feed) list.push(["tips", "Tips"]);
   if (FEAT().tds) list.push(["tds", "TD chance"]);
   if (FEAT().multi) list.push(["multi", "Multi"]);
+  if (FEAT().sportmulti) list.push(["sportmulti", "Sport multi"]);
   if (FEAT().check) list.push(["check", "Check"]);
   list.push(["ladder", "Ladder"], ["screener", "Screener"], ["pickem", "Pick'em"]);
   if (FEAT().perfect) list.push(["perfect", "100%"]);
@@ -3746,7 +3816,7 @@ function feedRow(t){
 }
 function pricesNote(){
   const s = (S.state && S.state.settings) || {};
-  return s.odds_api_key || s.propline_key ? "Each price is the best one found across the bookies, and the chance takes their margin out."
+  return s.odds_api_key || s.propline_key || s.arbifold_key ? "Each price is the best one found across the bookies, and the chance takes their margin out."
     : "Prices are DraftKings and Bet365 via ESPN, so your bookie's will differ a little. Add a free key under Settings, Prices to compare the Aussie bookies.";
 }
 function readingHtml(F, what){
@@ -3911,10 +3981,11 @@ async function loadMuDay(){
   const D = S.muDay, busy = D && ((D.reading || []).length || (D.tally && D.tally.live));
   const here = () => muHere("today");
   // 7.5: the Games tab's pick tags and the Elite count come from it too, so it keeps ticking over there
-  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games") loadMuDay(); }, here() ? (busy ? 8000 : 60000) : 90000);
+  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games" || S.tab === "home") loadMuDay(); }, here() ? (busy ? 8000 : 60000) : 90000);
   eliteCount();
   if (here() && !busyTyping() && !S.sheet) renderMu();
   else if (S.tab === "games" && !S.gameId && !busyTyping()) renderGames();
+  else if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
 // 7.5: one pick on the Elite tab. Who, the bet in big type, why, and where it's at; a live one shows how far along it is
@@ -4427,8 +4498,12 @@ function pricesSettings(s){
   if (!FEAT().prices) return "";
   const P = S.state.prices || {};
   const left = (v, what) => v !== "" && v != null && !isNaN(+v) ? " " + Math.round(+v) + " " + what + "." : "";
+  const A = S.state.account || {}, signed = !!A.signed_in;
   return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">DraftKings and Bet365 come through ESPN by themselves. Add your own free keys to compare more bookies. The tips then show the best price for each bet and which bookie has it.</div>' +
-    '<div class="label" style="margin-top:0">The Odds API key</div><input class="inp" id="koa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.odds_api_key || "") + '">' +
+    '<div class="label" style="margin-top:0">Arbifold key</div><input class="inp" id="karb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.arbifold_key || "") + '">' +
+    '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Bet365, PointsBet, Betr and the other Aussie bookies: head to head, line and total, and player bets where they\'re up, the NBL, AFL and NRL included. Free at arbifold.com: 500 credits a month, and the app spreads them over the month. Free plan prices are about 5 minutes behind.' + (P.arbifold_error ? "" : left(P.arbifold_left, "credits left")) + '</div>' +
+    (P.arbifold_error ? '<div class="err" style="margin-top:4px">' + esc(P.arbifold_error) + '</div>' : '') +
+    '<div class="label">The Odds API key</div><input class="inp" id="koa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.odds_api_key || "") + '">' +
     '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Neds and the other Aussie bookies, and NBL player lines for the matchups. The free plan at the-odds-api.com has 500 credits a month, and the app spreads them over the month.' + (P.odds_api_error ? "" : left(P.odds_api_left, "credits left")) + '</div>' +
     (P.odds_api_error ? '<div class="err" style="margin-top:4px">' + esc(P.odds_api_error) + '</div>' : '') +
     (s.odds_api_key ? '<div style="margin-top:12px">' + tog("aup", "Player bets from the Aussie bookies", "When you open a game's tips, and NBL lines for the matchups. Each read costs a few credits.", s.au_props) + '</div>' : '') +
@@ -4436,7 +4511,8 @@ function pricesSettings(s){
     '<div class="small muted" style="margin-top:6px">Adds Pinnacle, whose prices are the sharpest around, plus FanDuel and others for player bets. Free at prop-line.com, 1,000 reads a day.' + (P.propline_error ? "" : left(P.propline_left, "reads left today")) + '</div>' +
     (P.propline_error ? '<div class="err" style="margin-top:4px">' + esc(P.propline_error) + '</div>' : '') +
     '<button class="btn small primary" id="ksave" style="margin-top:12px">Save keys</button><div class="err" id="kerr" style="margin-top:6px"></div>' +
-    '<div class="small muted" style="margin-top:10px">Keys stay on this ' + (WEB ? "browser" : "phone") + ' and only go to the service they belong to.</div></div>';
+    '<div class="small muted" style="margin-top:10px">' + (signed ? "Your keys follow your sign-in, so they work in the app and on the website. Each one only goes to the service it belongs to."
+      : "Keys stay on this " + (WEB ? "browser" : "phone") + " and only go to the service they belong to. Sign in under Your account and they follow you to the app and the website.") + '</div></div>';
 }
 function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
@@ -4523,7 +4599,7 @@ function bindNewSettings(s){
   if (ks) ks.onclick = async () => {
     ks.disabled = true;
     try{
-      await api("/api/settings", {odds_api_key:$("koa").value.trim(), propline_key:$("kpl").value.trim()});
+      await api("/api/settings", {arbifold_key:$("karb").value.trim(), odds_api_key:$("koa").value.trim(), propline_key:$("kpl").value.trim()});
       S.feed = null; S.multi = null; S.tips = {};
       await loadState(); renderSettings();
       toast({kind:"event", title:"Keys saved", body:"Prices from them show up next time the tips are read"});
@@ -6479,20 +6555,287 @@ function renderSheetSides(){
   $("sheetin").querySelectorAll("[data-side]").forEach(b => { b.textContent = capText({stat:x.stat, side:b.dataset.side, line:parseFloat(x.line) || 0, sport:g.sport, game:gm}); });
 }
 
+/* ---------- 7.7: home page, guides, sport multi, new version note ---------- */
+S.smQ = LS.get("smQ", {sport: "", legs: 3}); S.homeView = null;
+// Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
+const WHATS_NEW = [
+  "A home page, with how to, sports and an FAQ",
+  "Sport multi: pick a sport and get the day's best bets in one multi",
+  "Arbifold for Sportsbet, TAB and the other Aussie bookies' prices, and your price keys follow your sign-in",
+  "A note at the top when there's a new version",
+  "A quicker website",
+  "Cricket: a batter out short of his runs is a loss straight away"
+];
+function homeSoon(g){ const t = Date.parse(g.start || ""); return g.state === "pre" && t > Date.now() && t - Date.now() < 24 * 3600e3; }
+function homeTile(tab, n, cls, label, sub){
+  return '<button data-htab="' + tab + '"><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span></button>';
+}
+function homeLinks(){
+  const L = [["games", "Games", "Scores, box scores and bookie lines for every game"]];
+  if (FEAT().matchups) L.push(["elite", "Elite picks", "Today's best matchups, graded against the bookie's line"]);
+  if (FEAT().screener) L.push(["sportmulti", "Sport multi", "Pick a sport, get the day's best bets in one multi"], ["ladder", "Plays", "Tips, the multi builder, the ladder and the screener"]);
+  L.push(["picks", "My picks", "Follow your bets and slips live, or add them from a screenshot"]);
+  if (FEAT().matchups) L.push(["bets", "Daily bets", "Every bet the app has posted, and how it went"]);
+  return L;
+}
+function renderHome(fromPoll){
+  const el = $("tab-home");
+  if (S.homeView){ if (!fromPoll) renderGuide(el, S.homeView); return; }
+  // today's elite picks, read the way the Games tab does: a few seconds in, so the games come first
+  if (FEAT().matchups && !S.muDayLoading && (!S.muDay || Date.now() - (S.muDayAt || 0) > 5 * 60e3) && !S.muDayKick && Date.now() - (S.muDayTry || 0) > 60e3){
+    S.muDayKick = setTimeout(() => { S.muDayKick = null; S.muDayTry = Date.now(); if ((S.tab === "home" || S.tab === "games") && !S.muDayLoading) loadMuDay(); }, S.muDay ? 0 : 6000);
+  }
+  const st = S.state, G = S.games || [], P = st ? st.picks : [];
+  const live = G.filter(g => g.state === "in").length, soon = G.filter(homeSoon).length;
+  const open = P.filter(p => !p.final), going = open.filter(p => p.status === "live").length;
+  const landed = open.filter(p => p.status === "hit").length;
+  const D = S.muDay, elite = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")).length : null;
+  // the poll redraws only when a number on the page has moved
+  const sig = [!!S.games, live, soon, open.length, going, landed, elite, st ? st.version : "", WEB, JSON.stringify(FEAT())].join("|");
+  if (fromPoll && sig === S.homeSig) return;
+  S.homeSig = sig;
+  let h = '<div class="home-hero"><h2>Welcome to Overline</h2><p>Live tracking for your player props, multis and slips, and picks built on matchups, form and the bookies\' own prices.</p>' +
+    '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">' +
+    (WEB ? '<a class="btn small primary" href="Overline.apk" download>Get the Android app</a><button class="btn small" data-hgo="howto">How it works</button>'
+      : '<button class="btn small primary" data-hgo="howto">How it works</button>') + '</div></div>';
+  h += '<div class="today">' +
+    homeTile("games", S.games ? live : "...", live ? "live" : "", "Live now", S.games ? (soon ? soon + " more in the next 24 hours" : "Nothing else in the next 24 hours") : "Reading the games") +
+    homeTile("picks", open.length, going ? "live" : open.length ? "good" : "", "Your picks", open.length ? (landed ? landed + " landed, " : "") + (open.length - landed) + " to go" : "Add one from a game") +
+    (FEAT().matchups ? homeTile("elite", elite == null ? "..." : elite, "gold", "Elite to come", elite == null ? "Reading today's matchups" : "Today's best matchups") : '') + '</div>';
+  h += '<div class="hgrid">' + homeLinks().map(([k, t, s]) => '<button data-hlink="' + k + '"><b>' + esc(t) + '</b><small>' + esc(s) + '</small></button>').join("") + '</div>';
+  h += '<div class="hlist">' +
+    '<button data-hgo="howto"><span><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="sports"><span><b>Sports and bets</b><small>Every league covered and what you can follow</small></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="faq"><span><b>FAQ</b><small>Prices, keys, the app and the website</small></span><span class="chev">&#8250;</span></button>' +
+    (WEB ? '<a href="Overline.apk" download><span><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span><span class="chev">&#8250;</span></a>'
+      : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><b>Open the website</b><small>The same Overline on any computer</small></span><span class="chev">&#8250;</span></a>') +
+    '</div>';
+  h += '<div class="card whatsnew"><b>New in ' + esc(st ? st.version : "this version") + '</b><ul>' + WHATS_NEW.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+  h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div>';
+  el.innerHTML = h;
+  bindHome(el);
+}
+function goHomeLink(k){
+  if (k === "sportmulti"){ S.playsSeg = "sportmulti"; LS.set("playsSeg", "sportmulti"); return setTab("ladder"); }
+  if (k === "bets"){ S.muView = "bets"; LS.set("muView", "bets"); return setTab("elite"); }
+  setTab(k);
+}
+function bindHome(el){
+  el.querySelectorAll("[data-htab]").forEach(b => b.onclick = () => goHomeLink(b.dataset.htab));
+  el.querySelectorAll("[data-hlink]").forEach(b => b.onclick = () => goHomeLink(b.dataset.hlink));
+  el.querySelectorAll("[data-hgo]").forEach(b => b.onclick = () => { S.homeView = b.dataset.hgo; renderHome(); window.scrollTo(0, 0); });
+}
+const GUIDES = {
+  howto: {title: "How to use Overline", body: [
+    ["ol", [
+      "<b>Pick your sports.</b> Settings, Leagues turns leagues on and off. Games lists them for the next few days, live ones first.",
+      "<b>Add a pick.</b> Open a game, tap a player (or Match), choose the stat, the line and over or under. It's followed live from there, with the bookie's line and price where there is one.",
+      "<b>Follow a slip.</b> On My picks, tap Make a slip and choose the legs you backed, or add the bets straight off a screenshot of your bookie's slip. The app tells you when it lands, or when it's one leg away.",
+      "<b>Get alerts.</b> In the app, allow notifications and let it run in the background. On the website, turn notifications on, or keep the page open during games.",
+      "<b>Find a bet.</b> Elite has today's best matchups. Plays has the tips, the multi builder, Sport multi, the ladder and the screener.",
+      "<b>Keep it everywhere.</b> Sign in with your email under Settings, Your account, and your picks, slips and price keys follow you to the app and the website."
+    ]],
+    ["p", "Tap the pill at the top of any page to see how the live feed is going."]
+  ]},
+  sports: {title: "Sports and bets", body: [
+    ["h", "Basketball"], ["p", "NBA and NBL (WNBA when it's on). Points, rebounds, assists, threes and their combos, steals, blocks, double doubles, and the NBA's first basket."],
+    ["h", "American football"], ["p", "NFL. Passing, rushing and receiving yards, completions, catches and anytime touchdowns, with the weather in the chances."],
+    ["h", "Ice hockey"], ["p", "NHL. Goals, assists, points, shots on goal, blocked shots, hits and saves."],
+    ["h", "Soccer"], ["p", "The Premier League, Championship and the English cups, LaLiga, Serie A, the Bundesliga, Ligue 1, the Champions League, Europa League and Conference League, the A-League, MLS and more. Goals, shots, shots on target, assists, cards and saves, plus both teams to score and corners."],
+    ["h", "Aussie rules"], ["p", "AFL. Disposals, goals, marks, tackles, kicks, handballs, hitouts, clearances and goal assists."],
+    ["h", "Rugby league"], ["p", "NRL. Tries, run metres, tackles, points, try assists, line breaks and offloads."],
+    ["h", "Cricket"], ["p", "The Big Bash. Runs, fours, sixes, balls faced, wickets, runs conceded and top team batter. A batter who's out short of his runs is a loss straight away."],
+    ["h", "Tennis"], ["p", "ATP and WTA. Games won, to win a set, the first set, total games, total sets and a tiebreak in the match."],
+    ["h", "Every sport"], ["p", "Head to head, the line, the total, each side's score, and halves or quarters where they're played."],
+    ["p", "Turn leagues on and off under Settings, Leagues."]
+  ]},
+  faq: {title: "FAQ", body: [
+    ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
+    ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Weather forecasts come from Open-Meteo."],
+    ["q", "Where do the prices come from?"], ["p", "DraftKings comes through ESPN for most US leagues, and Bet365 for soccer, for free. For Sportsbet, TAB, Ladbrokes and the other Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
+    ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
+    ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
+    ["q", "What does Elite mean?"], ["p", "It's a matchup grade. His average at that stat is near the top for his position, and the defence he's up against gives up near the most to his position. Great is a step down."],
+    ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
+    ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay."],
+    ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
+    ["q", "Betting responsibly"], ["p", "Set a weekly limit under Settings. If betting stops being fun, Gambling Help Online is free and open any time on 1800 858 858, or at gamblinghelponline.org.au."]
+  ]}
+};
+function renderGuide(el, v){
+  const G = GUIDES[v];
+  if (!G){ S.homeView = null; return renderHome(); }
+  let h = '<button class="linkbtn guideback" id="gback">&#8249; Home</button><div class="guide"><h2 class="gt">' + esc(G.title) + '</h2>';
+  for (const [k, x] of G.body){
+    if (k === "ol") h += '<ol>' + x.map(i => '<li>' + i + '</li>').join("") + '</ol>';
+    else if (k === "h") h += '<h3>' + esc(x) + '</h3>';
+    else if (k === "q") h += '<h3>' + esc(x) + '</h3>';
+    else h += '<p>' + esc(x) + '</p>';
+  }
+  h += '</div><div class="hlist" style="margin-top:18px">' + Object.keys(GUIDES).filter(k => k !== v).map(k => '<button data-hgo="' + k + '"><span><b>' + esc(GUIDES[k].title) + '</b></span><span class="chev">&#8250;</span></button>').join("") + '</div>';
+  el.innerHTML = h;
+  $("gback").onclick = () => { S.homeView = null; renderHome(); window.scrollTo(0, 0); };
+  el.querySelectorAll("[data-hgo]").forEach(b => b.onclick = () => { S.homeView = b.dataset.hgo; renderHome(); window.scrollTo(0, 0); });
+}
+
+/* a new version: a note at the top of every page (Al: "inform people within the site/apk when the apk and
+   website have been updated and they need to redownload or refresh") */
+function renderUpdate(){
+  const bar = $("updbar"); if (!bar) return;
+  const u = S.state && S.state.update;
+  const hide = !u || LS.get("updHide", "") === u.version;
+  if (hide){ if (bar.innerHTML) bar.innerHTML = ""; return; }
+  const sig = u.version + (WEB ? "w" : "a");
+  if (bar.dataset.sig === sig && bar.innerHTML) return;
+  bar.dataset.sig = sig;
+  bar.innerHTML = '<div class="upd"><div class="grow"><b>Overline ' + esc(u.version) + ' is out</b><small>' + esc(u.notes || (WEB ? "Refresh the page to get it." : "Download the new app and install it over this one. Your picks stay.")) + '</small></div>' +
+    (WEB ? '<button class="btn small primary" id="updgo">Refresh</button>' : '<a class="btn small primary" id="updgo" href="' + esc(u.apk) + '" target="_blank" rel="noopener">Download</a>') +
+    '<button class="updx" id="updx" aria-label="Hide this">&#x2715;</button></div>';
+  if (WEB) $("updgo").onclick = async () => {
+    $("updgo").disabled = true; $("updgo").textContent = "Refreshing...";
+    // fetch the page past the browser's copy first, so the reload can't come back with the old one
+    try{ await fetch(location.pathname, {cache: "reload"}); await fetch("engine.js?v=" + encodeURIComponent(u.version), {cache: "reload"}); }catch(e){}
+    location.reload();
+  };
+  $("updx").onclick = () => { LS.set("updHide", u.version); bar.innerHTML = ""; };
+}
+
+/* Sport multi (Al: "a page where you pick a sport and it gives the best bets of the day in a multi") */
+async function loadSportMulti(){
+  if (S.smLoading) return;
+  S.smLoading = true; S.smErr = "";
+  const q = S.smQ, want = JSON.stringify(q);
+  try{
+    S.sm = await api("/api/sportmulti?legs=" + q.legs + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : ""));
+    S.smFor = want; S.smAt = Date.now();
+    const opts = S.sm.options || [];
+    if (q.sport && opts.length && !opts.some(o => o.key === q.sport)){
+      // the saved sport has nothing on today: go to the first that has
+      S.smQ.sport = opts[0].key; S.smLoading = false; return loadSportMulti();
+    }
+    if (!q.sport && S.sm.sport){ S.smQ.sport = S.sm.sport; S.smFor = JSON.stringify(S.smQ); }
+  }catch(e){ S.smErr = e.message; }
+  S.smLoading = false;
+  clearTimeout(S.smTimer);
+  // still reading: look again shortly, while the page is up
+  if (S.sm && S.sm.reading) S.smTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "sportmulti") loadSportMulti(); }, 3000);
+  if (S.tab === "ladder" && S.playsSeg === "sportmulti" && !busyTyping()) renderLadder();
+}
+// a leg's two lines, worded as the tips are: the bet, or the player then the bet
+function smWords(l){
+  const label = l.label || "", lab = l.title && label.indexOf(l.title + ": ") === 0 ? label.slice(l.title.length + 2) : label;
+  return l.athlete_id === "match" || lab.indexOf(l.name || "\u0000") === 0 ? [lab, ""] : [l.name || "", lab];
+}
+function smLeg(l){
+  const w = smWords(l), tier = l.tier === "elite" || l.tier === "great" ? '<span class="mutier ' + l.tier + '" style="margin-right:6px">' + TIER_NAME[l.tier] + '</span>' : '';
+  return '<div class="leg"><div class="l1"><span>' + tier + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : '') + '</span></div>' +
+    (w[1] ? '<div class="l2">' + esc(w[1]) + '</div>' : '') +
+    '<div class="l3">' + esc(l.game || "") + (l.time ? " · " + esc(l.time) : "") + (l.book ? " · " + esc(l.book) : "") + " · " + pct(l.p) + ' chance</div></div>';
+}
+function smText(M, name){
+  return "🎯 **" + name + " multi, " + M.legs.length + " legs @ $" + (+M.price).toFixed(2) + "** (" + pct(M.p) + " chance all land)\n" +
+    M.legs.map(l => { const w = smWords(l); return "• **" + w[0] + "**" + (w[1] ? " " + w[1] : "") + (l.price ? " @ $" + (+l.price).toFixed(2) : "") + " (" + l.game + ")"; }).join("\n") +
+    "\n_Chances are estimates, not locks. Bet what you can afford._";
+}
+function renderSportMulti(el){
+  const top = playsTop(), q = S.smQ, M = S.sm;
+  if (!S.smLoading && !S.smErr && (!M || S.smFor !== JSON.stringify(q) || Date.now() - (S.smAt || 0) > 5 * 60e3)) loadSportMulti();
+  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">Pick a sport and get the day\'s best bets in one multi. The NBA is the 5am post\'s matchup overs; the rest are the best bets post\'s tips. The multi is the likeliest of them.</div>';
+  const opts = M && M.options ? M.options : [];
+  if (opts.length) h += '<div class="fchips smsports">' + opts.map(o => '<button data-sms="' + esc(o.key) + '" class="' + (q.sport === o.key || (!q.sport && M.sport === o.key) ? "on" : "") + '">' + esc(o.name) + ' <span class="n">' + o.games + '</span></button>').join("") + '</div>';
+  h += '<div class="fchips">' + [2, 3, 4, 5].map(n => '<button data-sml="' + n + '" class="' + (+q.legs === n ? "on" : "") + '">' + n + ' legs</button>').join("") + '</div>';
+  const mine = M && S.smFor === JSON.stringify(q);
+  if (!mine){
+    h += S.smErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.smErr) + '</div><button class="btn block" id="smretry">Try again</button>' : '<div class="spin"></div>';
+  } else if (M.none && !(M.picks || []).length && !M.reading){
+    h += '<div class="empty"><b>No multi to show</b>' + esc(M.none) + '</div>';
+  } else {
+    const name = (opts.find(o => o.key === M.sport) || {name: M.sport}).name;
+    if (M.reading && !(M.picks || []).length) h += '<div class="spin"></div><div class="empty" style="padding-top:0">' + (M.sport === "nba" ? "Reading the NBA matchups" : "Reading " + esc(name) + "'s games" + (M.total ? ": " + (M.done || 0) + " of " + M.total : "")) + '.<br>The first look can take a minute.</div>';
+    if (M.multi){
+      const ML = M.multi, done = ML.legs.every(legTracked);
+      h += '<div class="card play"><div class="top"><div><span class="badge best">' + esc(name) + ' · ' + ML.legs.length + ' legs</span><div class="kind">At <span class="price" style="color:var(--text)">' + money(ML.price) + '</span>' + (ML.sgm ? ' · same game legs in it' : '') + '</div></div>' +
+        '<div class="chance">' + pct(ML.p) + '<small>all land</small></div></div>' + ML.legs.map(smLeg).join("") +
+        '<div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" id="smtrack"' + (done ? " disabled" : "") + '>' + (done ? "Following all legs" : "Track all " + ML.legs.length + " legs") + '</button>' +
+        (HOOK() ? '<button class="btn small" id="smpost">Post</button>' : '') + '<button class="btn small" id="smref">Read again</button></div></div>';
+      h += '<div class="small muted" style="margin:0 2px 12px">The price is the legs multiplied. Bookies price a same game multi themselves, and sometimes pay a little less on multis, so go by the price on your slip.</div>';
+    } else if (M.none && (M.picks || []).length) h += '<div class="empty"><b>No multi yet</b>' + esc(M.none) + '</div>';
+    const picks = M.picks || [];
+    if (picks.length){
+      S.tipMap = {};
+      h += '<h2 class="smh">The day\'s best ' + esc(name) + ' bets</h2><div class="list">' + picks.map(feedRow).join("") + '</div>';
+    }
+  }
+  h += '<div class="card small muted">' + esc(pricesNote()) + '</div>';
+  el.innerHTML = h;
+  bindSegs(el, "ps", setPlaysSeg);
+  const upd = (k, v) => { S.smQ[k] = v; LS.set("smQ", S.smQ); S.sm = M; S.smErr = ""; loadSportMulti(); renderLadder(); };
+  el.querySelectorAll("[data-sms]").forEach(b => b.onclick = () => upd("sport", b.dataset.sms));
+  el.querySelectorAll("[data-sml]").forEach(b => b.onclick = () => upd("legs", +b.dataset.sml));
+  const rt = $("smretry"); if (rt) rt.onclick = () => { S.smErr = ""; loadSportMulti(); renderLadder(); };
+  const rf = $("smref"); if (rf) rf.onclick = async () => { rf.disabled = true; try{ S.sm = await api("/api/sportmulti?refresh=1&legs=" + q.legs + "&sport=" + encodeURIComponent(q.sport || "")); }catch(e){} S.smAt = 0; loadSportMulti(); };
+  const mp = $("smpost"); if (mp && M && M.multi) mp.onclick = () => postDiscord({text:smText(M.multi, (opts.find(o => o.key === M.sport) || {name: M.sport}).name)}, mp);
+  el.querySelectorAll("[data-ftip]").forEach(r => r.onclick = e => {
+    if (e.target.closest("button")) return;
+    const t = S.tipMap[r.dataset.ftip];
+    if (t){ S.gview = "tips"; openGame(t.game_id); }
+  });
+  el.querySelectorAll("[data-fadd]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    const t = S.tipMap[b.dataset.fadd];
+    if (legTracked(t)) { setTab("picks"); return; }
+    const pk = await trackTip(t, b); if (!pk) return;
+    await loadState(); renderLadder();
+    toast({kind:"event", title:"Tracking it", body:smWords(t).filter(Boolean).join(" ") + (t.price ? " @ " + money(t.price) : "")});
+  });
+  const mt = $("smtrack");
+  if (mt && M && M.multi) mt.onclick = async () => {
+    mt.disabled = true; mt.textContent = "Adding...";
+    const ids = [];
+    for (const l of M.multi.legs){
+      const have = S.state && S.state.picks.find(p => !p.final && p.game_id === l.game_id && p.athlete_id === l.athlete_id && p.stat === l.stat && p.side === l.side && Math.abs((+p.line || 0) - (+l.line || 0)) < 1e-6);
+      if (have){ ids.push(have.id); continue; }
+      const pk = await trackTip(l, null);
+      if (pk) ids.push(pk.id);
+    }
+    await loadState();
+    renderLadder();
+    if (FEAT().slips && ids.length === M.multi.legs.length) openSlipSheet(ids, null);
+    else toast({kind:"event", title:"Tracking the multi", body:ids.length + " legs added"});
+  };
+}
+
+/* the website shows the last games list at once while it reads them again (7.7: a quicker website) */
+function cacheGames(){
+  if (!WEB || !S.games) return;
+  try{
+    const keep = S.games.filter(g => g.state !== "post" || Date.now() - Date.parse(g.start || 0) < 12 * 3600e3);
+    const s = JSON.stringify({at: Date.now(), games: keep});
+    if (s.length < 1500000) LS.set("gamesCache", JSON.parse(s));
+  }catch(e){}
+}
+function cachedGames(){
+  if (!WEB) return null;
+  const c = LS.get("gamesCache", null);
+  return c && Array.isArray(c.games) && Date.now() - (c.at || 0) < 6 * 3600e3 ? c.games : null;
+}
+
 /* ---------- loops ---------- */
+{ const c = cachedGames(); if (c && !S.games){ S.games = c; S.gamesStale = true; } }
+setTab(S.tab);
 loadState(); loadGames();
 setInterval(loadState, 3000);
-setInterval(() => { if (S.tab === "games" && !S.gameId && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
+setInterval(() => { if ((S.tab === "games" || (S.tab === "home" && !S.homeView)) && !S.gameId && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
 setInterval(() => { if (S.gameId && !S.sheet && document.activeElement !== $("psearch")) refreshGame(); }, 10000);
 setInterval(() => { if (S.state) setFeed(S.state.feed); }, 5000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadState(); if (S.tab === "games") loadGames(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadState(); if (S.tab === "games" || S.tab === "home") loadGames(); } });
 </script>
 <div id="othertab" style="display:none;position:fixed;inset:0;z-index:90;background:#090f1c;align-items:center;justify-content:center;padding:24px;text-align:center"><div style="max-width:340px"><div style="font-weight:700;font-size:18px;margin-bottom:8px">Overline is open in another tab</div><div style="color:#8d9ab2;font-size:15px">Use that one, or close it and this tab takes over.</div></div></div>
 <script>
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.6.8";
+    s.src = "engine.js?v=7.7.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
@@ -6514,7 +6857,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
   // picks packed into the part of the link after #, which never leaves their browser. The new site
   // unpacks them before the engine starts, and the engine folds them in.
   var OLD = "alistairunie.github.io", SITE = "https://overlinestats.com/";
-  var LEAVE = /^(pt:data\..*|photos-v1|pt:moveid|pt:moved-in)$/; // caches refill by themselves
+  var LEAVE = /^(pt:data\..*|photos-v1|pt:moveid|pt:moved-in|gamesCache)$/; // caches refill by themselves
   var zip = typeof CompressionStream === "function" && typeof DecompressionStream === "function";
   function b64u(bytes){
     var s = "";
