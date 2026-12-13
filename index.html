@@ -1042,6 +1042,17 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .guide h2{font:800 32px/1.05 var(--num);margin:4px 0 14px}
 .guide h3{font-size:15px;font-weight:700;margin:18px 0 4px}
 .guide p{margin:0 0 10px;color:var(--muted);max-width:62ch}
+/* 7.9.2: the update log */
+.ulog{margin:4px 0 6px}
+.ulogv{padding:13px 0 12px;border-top:1px solid var(--line)}
+.ulogv:first-child{border-top:0;padding-top:4px}
+.ulogh{display:flex;align-items:baseline;gap:8px}
+.ulogh b{font:800 22px/1 var(--num);letter-spacing:.2px}
+.ulogon{font-size:11.5px;font-weight:700;color:var(--green);background:rgba(47,224,138,.12);padding:2px 7px;border-radius:999px}
+.ulogd{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ulogt{font-weight:700;font-size:14.5px;margin-top:5px}
+.ulogv ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;max-width:62ch}
+.ulogv li+li{margin-top:3px}
 .guide ol{margin:0 0 12px;padding-left:20px}
 .guide ol li{margin-bottom:10px;color:var(--muted);max-width:62ch}
 .guide ol b{color:var(--text)}
@@ -2540,7 +2551,8 @@ function renderSettings(){
   h += '<h2>Update speed</h2><div class="card toggle"><div><b>Check live stats every</b><div class="small muted">Faster means quicker alerts</div></div><select id="interval">' +
     [10,15,20,30].map(v => '<option value="' + v + '"' + (s.interval == v ? " selected" : "") + '>' + v + ' sec</option>').join("") + '</select></div>';
   h += '<h2>Try it out</h2><div class="card"><div class="small muted" style="margin-bottom:10px">Runs a fake three minute basketball game in fast motion. Add a few picks from it and you\'ll get real alerts, so you can check everything works before a real game.</div><button class="btn block" id="demo">Start demo game</button></div>';
-  h += '<h2>About</h2><div class="card small muted">Live stats come from ESPN\'s public feeds and can lag the broadcast by up to a minute. Bookies settle on official stats, which occasionally differ. Soccer picks settle on 90 minutes, so extra time doesn\'t count. NFL yardage picks can still drop on a loss, so they only settle at full time. Weather forecasts come from Open-Meteo. Overline ' + esc(S.state.version) + (WEB ? ', web version' : '') + '.' + (WEB ? ' Your picks, slips and settings are saved in this browser only.' : '') + '</div>';
+  h += '<h2>About</h2><div class="card small muted">Live stats come from ESPN\'s public feeds and can lag the broadcast by up to a minute. Bookies settle on official stats, which occasionally differ. Soccer picks settle on 90 minutes, so extra time doesn\'t count. NFL yardage picks can still drop on a loss, so they only settle at full time. Weather forecasts come from Open-Meteo. Overline ' + esc(S.state.version) + (WEB ? ', web version' : '') + '.' + (WEB ? ' Your picks, slips and settings are saved in this browser only.' : '') +
+    '<div style="margin-top:8px"><button class="btn small" id="aboutlog">See every update</button></div></div>';
   el.innerHTML = h;
   bindAccount();
   if (APP) bindAppSettings(s);
@@ -2548,6 +2560,7 @@ function renderSettings(){
   bindExtraSettings(s);
   bindNewSettings(s);
   const rs = $("rsave"); if (rs) rs.onclick = saveRules;
+  const al = $("aboutlog"); if (al) al.onclick = openUpdateLog;
   const ct = $("copytopic"); if (ct) ct.onclick = async () => { try{ await navigator.clipboard.writeText(s.ntfy_topic); ct.textContent = "Copied"; }catch(e){ ct.textContent = "Select it above to copy"; } };
   if (!APP && !WEB) $("testpush").onclick = async () => { $("testpush").disabled = true; $("testpush").textContent = "Sent, check your phone"; await api("/api/test", {}); setTimeout(async () => { await loadState(); const b = $("testpush"); if (b) { b.disabled = false; b.textContent = "Send test alert"; } if (S.state.feed.push_error) renderSettings(); }, 4000); };
   if (!APP && !WEB) $("pushon").onclick = async () => { await api("/api/settings", {ntfy_on: !s.ntfy_on}); await loadState(); renderSettings(); };
@@ -6857,17 +6870,117 @@ function renderSheetSides(){
 /* ---------- 7.7: home page, guides, sport multi, new version note ---------- */
 S.smQ = {sport: LS.get("smQ", {}).sport || ""}; S.homeView = null;
 // Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
-const WHATS_NEW = [
-  "Sport multi: the day's 5 best player props, no head to heads, lines or totals",
-  "A slip on a game ESPN hasn't started says so, with Check again and a way to settle each leg yourself",
-  "NBL player lines for everyone: Overline reads the Aussie bookies' lines from the day before each game, no key needed, and keeps them after tip-off",
-  "A cleaner look: tighter games list, sharper cards and type",
-  "New charts: bars against the line, tap a bar for the game and his minutes",
-  "The 5am NBA post holds the 3 likeliest overs, and its multi is 2 legs",
-  "Best bets go likeliest first",
-  "NFL picks are elite only",
-  "You can change the post size and the multi legs in Settings"
+// Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
+// Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
+const UPDATES = [
+  ["7.9.2", "13 Dec 2026", "Update log", ["Every update to Overline in one place, newest first. It's on Home and in Settings."]],
+  ["7.9.1", "13 Dec 2026", "Slips on games ESPN hasn't started, and a player prop multi", [
+    "A slip on a game ESPN hasn't started says so and keeps checking",
+    "Check again reads the game fresh from ESPN, and Settle it myself lets you mark each leg landed or missed",
+    "Sport multi is the day's 5 best player props, one leg per player, with no head to heads, lines or totals",
+    "A game ESPN is running late on no longer keeps your phone awake"]],
+  ["7.9.0", "13 Dec 2026", "NBL lines for everyone", [
+    "Overline reads the Aussie bookies' NBL player lines for everyone from the day before each game, so you don't need a key",
+    "NBL matchups are graded on those lines, and the lines stay after tip-off"]],
+  ["7.8.0", "13 Dec 2026", "A cleaner look, and posts that land more", [
+    "Tighter type and spacing, and one compact row a game on the games list",
+    "New charts: bars against the line with his number on each. Tap a bar for the opponent, the date and his minutes",
+    "Player cards lead with his average or projection and how far it sits from the line",
+    "The 5am NBA post holds its 3 likeliest bets and a 2 leg multi, best bets go likeliest first, and NFL picks are elite only"]],
+  ["7.7.0", "13 Dec 2026", "A home page, sport multi and Aussie bookie prices", [
+    "A home page with what's live, your picks, today's elite picks, how to use Overline, the sports it covers and an FAQ",
+    "Sport multi in Plays: pick a sport and get the day's best bets in one multi",
+    "Add a free Arbifold key for Sportsbet, TAB, Ladbrokes and the other Aussie bookies. Signed in, your price keys follow you",
+    "A note at the top when a new version is out, and a quicker website",
+    "In cricket, a batter out short of his runs is a loss straight away"]],
+  ["7.6.8", "10 Dec 2026", "A feed pill you can trust", [
+    "Tap the pill at the top to see how the live feed is going, what failed and since when",
+    "One game that won't load no longer flags the whole feed, and the pill clears itself once things load"]],
+  ["7.6.7", "9 Dec 2026", "Sharper NBA matchups", [
+    "Points and pts + reb picks need an elite matchup",
+    "A hot run is now 7 of his last 10 over the line, since the bookies have caught up by then"]],
+  ["7.6.6", "9 Dec 2026", "Bets checked again after each game", [
+    "An hour after a posted bet is ticked, its game is read again, and a stat correction is put right on the post",
+    "Elite head to heads go up with the game's price"]],
+  ["7.6.5", "9 Dec 2026", "Discord posts update within a minute while the app is open", []],
+  ["7.6.4", "9 Dec 2026", "A one-off fix that put the 9 Dec NBA post back up", []],
+  ["7.6.3", "9 Dec 2026", "The night post fix shows as soon as Daily bets or Settings opens", []],
+  ["7.6.2", "9 Dec 2026", "A night NBA post counts for its games' day", ["An NBA post put up the night before is titled by the day of its games, and a spare morning post comes down"]],
+  ["7.6.1", "9 Dec 2026", "A Discord channel for each post, and cleaner posts", [
+    "Each daily post can go to its own channel",
+    "Bets are numbered with their price, and the results, the day's units and the running total go on the same post"]],
+  ["7.6.0", "9 Dec 2026", "Elite picks at 11pm", ["The day's elite matchups and head to heads go up as their own post at 11pm"]],
+  ["7.5.9", "8 Dec 2026", "No bet posted twice", ["A daily post leaves out any bet already up in another open post"]],
+  ["7.5.8", "8 Dec 2026", "Two daily posts, and Daily bets", [
+    "The NBA overs go up at 5am and the best bets across every sport at 10pm, ticked as they land",
+    "Daily bets on the Elite tab logs every posted bet at 1 unit each"]],
+  ["7.5.7", "8 Dec 2026", "Same game multis", ["The morning multi can take legs from the same game, and says so"]],
+  ["7.5.6", "8 Dec 2026", "Morning picks from the NBA matchups", ["The morning post's top 5 are elite and great NBA overs on the bookie's line"]],
+  ["7.5.5", "8 Dec 2026", "Copy your results for a spreadsheet", []],
+  ["7.5.4", "8 Dec 2026", "A sharper morning top 5, units and a running total", [
+    "The top 5 go on a chance built from the bookie's price",
+    "A void leg comes out of a multi and the rest stand, the way the bookies settle it",
+    "Results in units and dollars, with a running total"]],
+  ["7.5.3", "8 Dec 2026", "Old team note", ["An NBA player's card says when he's up against a team he used to play for"]],
+  ["7.5.2", "7 Dec 2026", "The Big Bash League", ["Live BBL scores, each side's XI, and player and match bets that settle the way the bookies do"]],
+  ["7.5.1", "6 Dec 2026", "NFL weather in touchdowns, matchups and totals", []],
+  ["7.5.0", "6 Dec 2026", "The Elite tab", [
+    "A gold Elite tab with the day's elite and great picks across every sport",
+    "A cleaner look, tags on games with picks, and each game's best spots up top",
+    "NBA guards, and NFL quarterbacks and tight ends, need an elite matchup to be picked"]],
+  ["7.4.11", "4 Dec 2026", "Sharper elite and great picks in the NBA, NHL and NFL", []],
+  ["7.4.10", "4 Dec 2026", "NBA elite and great picks tuned on what lands against the bookies", []],
+  ["7.4.9", "4 Dec 2026", "NBL bookie lines and squads", ["NBL lines with your own price key, and each side's squad from its last game"]],
+  ["7.4.8", "4 Dec 2026", "NBL squads from box scores, and NBL matchups on their own settings", []],
+  ["7.4.7", "2 Dec 2026", "A sharper great tier", ["Spots waiting on a bookie's line are listed, and threes attempted aren't graded"]],
+  ["7.4.6", "2 Dec 2026", "Tomorrow's elite picks from 6pm", []],
+  ["7.4.5", "2 Dec 2026", "The ladder's chance is backed by a backtest", []],
+  ["7.4.4", "2 Dec 2026", "The ladder sticks to the NBA and NFL", []],
+  ["7.4.3", "30 Nov 2026", "Head to heads and lines in Tips, Multi and the Ladder", []],
+  ["7.4.2", "30 Nov 2026", "An All sports board, and the line on Elite rows", []],
+  ["7.4.1", "30 Nov 2026", "NHL player matchups top out at great", []],
+  ["7.4", "30 Nov 2026", "Stricter Elite", ["Elite picks need a bookie's line and carry a confidence", "Elite head to heads"]],
+  ["7.3.3", "30 Nov 2026", "Bonus bets on slips", []],
+  ["7.3.2", "30 Nov 2026", "Discord results say what each bet got", []],
+  ["7.3.1", "30 Nov 2026", "Fouls and cards are off the matchups", []],
+  ["7.3", "29 Nov 2026", "NFL weather", ["The forecast for each outdoor game cuts passing and catching chances and the projected score"]],
+  ["7.2", "29 Nov 2026", "TD chance and combos", ["A TD chance tab in Plays, and combos for NFL touchdowns and NRL tries"]],
+  ["7.1", "29 Nov 2026", "First basket and touchdowns", ["NBA first basket and NFL touchdown models, and first basket bets that settle live"]],
+  ["7.0.2", "29 Nov 2026", "Elite player cards flip in with a holo shimmer", []],
+  ["7.0.1", "29 Nov 2026", "Elite matchups show as A+ on a gold player card", []],
+  ["7.0", "29 Nov 2026", "Top plays up front", [
+    "The Games tab opens with the best plays for the next day and a half",
+    "Sharper elite matchups, quarter by quarter on player cards, threes attempted, fouls, NFL targets, and double and triple doubles",
+    "Add legs to a slip, better team lists, matchups by date, and alerts with Overline closed"]],
+  ["6.1", "26 Nov 2026", "Tips by prop and prices from screenshots", ["Hit rates against tonight's opponent, and teammates who aren't playing"]],
+  ["6.0", "25 Nov 2026", "Accounts", ["Sign in with a code sent to your email, and your picks follow you"]],
+  ["5.2", "25 Nov 2026", "Overline moves to overlinestats.com", []],
+  ["5.1", "24 Nov 2026", "A picture for every player", []],
+  ["5.0", "24 Nov 2026", "Player cards", ["A new graph, who's on court, and streak flames"]],
+  ["4.12", "24 Nov 2026", "Discord posts carry the Overline name and logo", []],
+  ["4.11", "24 Nov 2026", "ClutchUp is now Overline", ["A new name, logo and icons, on the web and in the Android app"]],
+  ["4.10", "24 Nov 2026", "Prices on picks, and today's elite matchups", ["Prices on picks and slip legs, Plays across every sport, and the elite record over time"]],
+  ["4.9", "23 Nov 2026", "Projections and matchups", ["Projections against the line, matchups on games and the pick sheet, soccer matchups and a hit rate chart"]],
+  ["4.8", "23 Nov 2026", "Void slip legs, and a matchups board", ["Void a leg and type in the new price"]],
+  ["4.7.1", "23 Nov 2026", "Team lists sorted by each side's last game", []],
+  ["4.7", "23 Nov 2026", "Live slip value and team news", ["What a slip's worth during the games, team news, quiet hours, a results breakdown and a Discord recap"]],
+  ["4.6.2", "23 Nov 2026", "Slip legs tick once they're over the line", []],
+  ["4.6.1", "23 Nov 2026", "A fix for the Android app running out of memory", []],
+  ["4.6", "23 Nov 2026", "Sub on, play on for soccer", ["Only the app's own bets go to Discord"]],
+  ["4.5", "23 Nov 2026", "Check a bet", ["Better slip reading, and picks in start order"]],
+  ["4.4", "22 Nov 2026", "Tips feed and multi builder", ["The tips feed and its record, the multi builder, the morning Discord post, price comparison, and the AFL and NRL"]],
+  ["4.3", "22 Nov 2026", "Tips for every game", []],
+  ["4.2.1", "22 Nov 2026", "The web version", ["Overline, then called ClutchUp, comes to the browser: track your props live with nothing to install"]]
 ];
+// Home's what's new: the last few updates by name, with the whole log a tap away
+const WHATS_NEW = UPDATES.slice(0, 4).map(u => u[0] + ": " + u[2]);
+function updateLog(){
+  const cur = S.state ? S.state.version : "";
+  return '<div class="ulog">' + UPDATES.map(([v, d, t, items]) => '<div class="ulogv' + (v === cur ? " cur" : "") + '"><div class="ulogh"><b>' + esc(v) + '</b>' +
+    (v === cur ? '<span class="ulogon">You\'re on this one</span>' : '') + '<span class="ulogd">' + esc(d) + '</span></div><div class="ulogt">' + esc(t) + '</div>' +
+    (items.length ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : '') + '</div>').join("") + '</div>';
+}
+function openUpdateLog(){ if (S.tab !== "home") setTab("home"); S.homeView = "updates"; renderHome(); window.scrollTo(0, 0); }
 function homeSoon(g){ const t = Date.parse(g.start || ""); return g.state === "pre" && t > Date.now() && t - Date.now() < 24 * 3600e3; }
 function homeTile(tab, n, cls, label, sub){
   return '<button data-htab="' + tab + '"><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span></button>';
@@ -6909,10 +7022,12 @@ function renderHome(fromPoll){
     '<button data-hgo="howto"><span><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="sports"><span><b>Sports and bets</b><small>Every league covered and what you can follow</small></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="faq"><span><b>FAQ</b><small>Prices, keys, the app and the website</small></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="updates"><span><b>Update log</b><small>Every update, newest first</small></span><span class="chev">&#8250;</span></button>' +
     (WEB ? '<a href="Overline.apk" download><span><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span><span class="chev">&#8250;</span></a>'
       : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><b>Open the website</b><small>The same Overline on any computer</small></span><span class="chev">&#8250;</span></a>') +
     '</div>';
-  h += '<div class="card whatsnew"><b>New in ' + esc(st ? st.version : "this version") + '</b><ul>' + WHATS_NEW.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+  h += '<div class="card whatsnew"><b>New in ' + esc(st ? st.version : "this version") + '</b><ul>' + WHATS_NEW.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' +
+    '<button class="btn small" data-hgo="updates" style="margin-top:10px">See every update</button></div>';
   h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div>';
   el.innerHTML = h;
   bindHome(el);
@@ -6959,10 +7074,13 @@ const GUIDES = {
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
     ["q", "What does Elite mean?"], ["p", "It's a matchup grade. His average at that stat is near the top for his position, and the defence he's up against gives up near the most to his position. Great is a step down."],
     ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
-    ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay."],
+    ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay. The update log on Home lists what changed in each one."],
     ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
     ["q", "My slip isn't tracking"], ["p", "Overline tracks from ESPN's live feed, so a game ESPN doesn't start can't track. The slip says so and keeps checking. Tap Check again to read it fresh, or Settle it myself to mark each leg landed or missed."],
     ["q", "Betting responsibly"], ["p", "Set a weekly limit under Settings. If betting stops being fun, Gambling Help Online is free and open any time on 1800 858 858, or at gamblinghelponline.org.au."]
+  ]},
+  updates: {title: "Update log", body: [
+    ["p", "Every update to Overline, newest first."], ["log", ""]
   ]}
 };
 function renderGuide(el, v){
@@ -6973,6 +7091,7 @@ function renderGuide(el, v){
     if (k === "ol") h += '<ol>' + x.map(i => '<li>' + i + '</li>').join("") + '</ol>';
     else if (k === "h") h += '<h3>' + esc(x) + '</h3>';
     else if (k === "q") h += '<h3>' + esc(x) + '</h3>';
+    else if (k === "log") h += updateLog();
     else h += '<p>' + esc(x) + '</p>';
   }
   h += '</div><div class="hlist" style="margin-top:18px">' + Object.keys(GUIDES).filter(k => k !== v).map(k => '<button data-hgo="' + k + '"><span><b>' + esc(GUIDES[k].title) + '</b></span><span class="chev">&#8250;</span></button>').join("") + '</div>';
@@ -7137,7 +7256,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.1";
+    s.src = "engine.js?v=7.9.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
