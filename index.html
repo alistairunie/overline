@@ -4476,7 +4476,8 @@ function blRow(x){
   const r = BL_RES[x.r || ""] || BL_RES[""];
   let sub;
   if (x.m) sub = (x.legs || []).map(l => '<span class="' + (l.r === "won" ? "pos" : l.r === "lost" ? "neg" : "") + '">' + esc(l.t) + '</span>').join(" + ") + (x.sgm ? " (" + esc(x.sgm) + ")" : "");
-  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt].filter(Boolean).join(", "));
+  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt, x.f ? "fair price" : ""].filter(Boolean).join(", "));
+  if (x.m && x.f) sub += ", fair price";
   return '<div class="murr"><span class="res ' + r[0] + '">' + r[1] + '</span><span class="grow">' + esc(x.m ? "Multi" : x.t) + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' +
     '<span class="pr">' + (x.o ? "$" + (+x.o).toFixed(2) : "") + '</span><span class="bu' + blCls(x.u) + '">' + blUnits(x.u) + '</span></div>';
 }
@@ -4500,7 +4501,7 @@ function renderBetsLog(el){
     (L.started ? ' Counted from ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ', when the total was last started.' : '') + '</div><div class="blt">' + ks.map(blTile).join("") + '</div></div>';
   h += '<div class="fchips">' + [["all", "All posts"]].concat(ks.map(k => [k.kind, k.name])).map(([k, l]) => '<button data-blk="' + k + '" class="' + (f === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   const ps = (L.posts || []).filter(p => f === "all" || p.kind === f);
-  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
+  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night, and the NFL plays on Mondays. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
   else h += ps.map(blPost).join("");
   el.innerHTML = h;
   bindMu(el);
@@ -4798,11 +4799,11 @@ function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
   const posts = (S.state.posts || []), notes = S.state.post_notes || {};
   // 7.5.8: the daily posts, each with its own time and buttons (7.6.0: the elite picks as well)
-  const IDS = {nba:"mon", best:"bon", elite:"eon"}, NOW = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now"};
-  const kind = (k, title, sub, on, tid, at) => {
+  const IDS = {nba:"mon", best:"bon", elite:"eon", nfl:"non"}, NOW = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"};
+  const kind = (k, title, sub, on, tid, at, extra) => {
     const open = posts.some(p => p.kind === k && p.can_scrap);
     let h = tog(IDS[k], title, sub, on);
-    if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>' +
+    if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>' + (extra || "") +
       // 7.6.1: each post in a channel of its own
       '<input class="inp" id="hk_' + k + '" type="url" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Webhook link for its own channel" value="' + esc(s[k + "_webhook"] || "") + '">' +
       '<div class="small muted" style="margin-top:4px">' + (s[k + "_webhook"] ? "Posts to its own channel." : "Empty, it posts to the main Discord link above.") + ' Change it and the open post goes up in the new channel and carries on there.</div>';
@@ -4814,7 +4815,12 @@ function morningSettings(s){
   let h = '<div class="label" style="margin-top:16px">Daily posts</div>' +
     kind("nba", "NBA overs", "The day's likeliest NBA matchup overs on the bookie's line and a " + (+(s.nba_multi_legs || 2) >= 3 ? 3 : 2) + " leg multi from them. Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one, and a 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
-    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>';
+    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
+    // 7.9.4: the NFL plays, the sport multi's way
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The day's 5 likeliest NFL player props from every game, overs and X+, and a multi of all 5. ESPN has no NFL prices, so they're at the fair price from DraftKings' line. Tracked in units like the rest.",
+      s.nfl_on, "ntime", s.nfl_time || "03:00",
+      '<div class="rule"><span>Post on</span><select id="ndays"><option value="mon"' + (s.nfl_days !== "all" ? " selected" : "") + '>Mondays (the Sunday games)</option><option value="all"' + (s.nfl_days === "all" ? " selected" : "") + '>Every day with NFL games</option></select></div>' +
+      '<div class="rule"><span>Each leg from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.2) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + (f === 1.2 ? " (as the sport multi)" : "") + '</option>').join("") + '</select></div>') + '</div>';
   if (s.morning_on || s.best_on){
     h += '<div class="rule" style="margin-top:12px"><span>Bets in the NBA overs and best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+(s.morning_count || 3) === n ? " selected" : "") + '>' + n + (n === 3 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
@@ -4873,7 +4879,7 @@ function limitSettings(s){
 }
 function bindNewSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
-  t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("eon", "elite_on"); t("mmulti", "morning_multi");
+  t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("eon", "elite_on"); t("non", "nfl_on"); t("mmulti", "morning_multi");
   const mm = $("mmu"); if (mm) mm.onclick = async () => { await api("/api/settings", {morning_mu: s.morning_mu === false}); await loadState(); renderSettings(); };
   const mr = $("mrecap"); if (mr) mr.onclick = async () => { await api("/api/settings", {morning_recap: s.morning_recap === false}); await loadState(); renderSettings(); };
   const ks = $("ksave");
@@ -4889,6 +4895,9 @@ function bindNewSettings(s){
   const mt = $("mtime"); if (mt) mt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(mt.value)) return; await api("/api/settings", {morning_time:mt.value}); await loadState(); };
   const bt = $("btime"); if (bt) bt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(bt.value)) return; await api("/api/settings", {best_time:bt.value}); await loadState(); };
   const et = $("etime"); if (et) et.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(et.value)) return; await api("/api/settings", {elite_time:et.value}); await loadState(); };
+  const nt = $("ntime"); if (nt) nt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(nt.value)) return; await api("/api/settings", {nfl_time:nt.value}); await loadState(); };
+  const nd = $("ndays"); if (nd) nd.onchange = async () => { await api("/api/settings", {nfl_days:nd.value}); await loadState(); renderSettings(); };
+  const nm = $("nmin"); if (nm) nm.onchange = async () => { await api("/api/settings", {nfl_min:+nm.value}); await loadState(); };
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
   const ml = $("mlegs"); if (ml) ml.onchange = async () => { await api("/api/settings", {nba_multi_legs:+ml.value}); await loadState(); };
   const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
@@ -4910,12 +4919,12 @@ function bindNewSettings(s){
     catch(e){ sc.disabled = false; toast({kind:"bust", title:"Couldn't scrap it", body:e.message}); }
   });
   document.querySelectorAll("[data-mnow]").forEach(mn => mn.onclick = async () => {
-    const k = mn.dataset.mnow, label = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now"}[k];
+    const k = mn.dataset.mnow, label = {nba:"Post NBA overs now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"}[k];
     if (mn.dataset.again === "1" && mn.dataset.sure !== "1"){ mn.dataset.sure = "1"; mn.textContent = "Tap again: scraps the open post"; return; }
-    mn.disabled = true; mn.textContent = k === "best" ? "Reading the games..." : "Reading the matchups...";
+    mn.disabled = true; mn.textContent = k === "best" ? "Reading the games..." : k === "nfl" ? "Reading the NFL plays..." : "Reading the matchups...";
     try{
       await api("/api/morning/now", {kind: k});
-      toast({kind:"event", title:{nba:"Posting the NBA overs", best:"Posting the best bets", elite:"Posting the elite picks"}[k], body:"It reads the games first, so give it a minute or two"});
+      toast({kind:"event", title:{nba:"Posting the NBA overs", best:"Posting the best bets", elite:"Posting the elite picks", nfl:"Posting the NFL plays"}[k], body:"It reads the games first, so give it a minute or two"});
       setTimeout(async () => { await loadState(); if (S.tab === "settings") renderSettings(); }, 90000);
     }catch(e){ mn.disabled = false; mn.textContent = label; toast({kind:"bust", title:"Couldn't post", body:e.message}); }
   });
@@ -6873,6 +6882,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["7.9.4", "14 Dec 2026", "NFL plays in Discord", [
+    "A new daily post: the 5 likeliest NFL player props from every game at 3am on Mondays, for the Sunday games",
+    "A multi of all 5, two a game at most, at the fair price from DraftKings' line since ESPN has no NFL prices",
+    "Ticked off as they land, with the day's units and its own running total, and in Daily bets",
+    "Set its time, channel, days and shortest leg price in Settings, Discord, or post one now"]],
   ["7.9.3", "14 Dec 2026", "Sport multi: the best plays from every game", [
     "Every player prop across the sport's games on the over or X+, whatever the matchup, likeliest first, one a player",
     "Pick the shortest price for each leg: $1.10, $1.20, $1.30 or $1.50",
@@ -7267,7 +7281,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.3";
+    s.src = "engine.js?v=7.9.4";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
