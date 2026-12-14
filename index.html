@@ -4476,7 +4476,7 @@ function blRow(x){
   const r = BL_RES[x.r || ""] || BL_RES[""];
   let sub;
   if (x.m) sub = (x.legs || []).map(l => '<span class="' + (l.r === "won" ? "pos" : l.r === "lost" ? "neg" : "") + '">' + esc(l.t) + '</span>').join(" + ") + (x.sgm ? " (" + esc(x.sgm) + ")" : "");
-  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt, x.f ? "fair price" : ""].filter(Boolean).join(", "));
+  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt, x.f ? "fair price" : "", x.pa ? "price added after: " + x.pa : ""].filter(Boolean).join(", "));
   if (x.m && x.f) sub += ", fair price";
   return '<div class="murr"><span class="res ' + r[0] + '">' + r[1] + '</span><span class="grow">' + esc(x.m ? "Multi" : x.t) + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' +
     '<span class="pr">' + (x.o ? "$" + (+x.o).toFixed(2) : "") + '</span><span class="bu' + blCls(x.u) + '">' + blUnits(x.u) + '</span></div>';
@@ -4827,7 +4827,7 @@ function morningSettings(s){
       '<div style="margin-top:6px">' + tog("mmulti", "Add a multi", "The likeliest of the post's bets together. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>' +
       (s.morning_multi ? '<div class="rule"><span>Legs in the NBA overs multi</span><select id="mlegs">' + [2, 3].map(n => '<option value="' + n + '"' + (+(s.nba_multi_legs || 2) === n ? " selected" : "") + '>' + n + (n === 2 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' : '');
   }
-  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. Every posted bet is in Elite, Daily bets.</div>';
+  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. A bet that went up without a bookie\'s price (ESPN has none for the NFL) looks for one every hour until its game starts, then at the bookies\' closing prices with your Arbifold key. Once it has one, the post shows it, says whose price it is, and counts its units. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
@@ -6882,6 +6882,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["7.9.5", "14 Dec 2026", "Prices added to posted bets", [
+    "A posted bet that went up without a price now looks for one every hour until its game starts",
+    "From the start it takes the bookies' closing price (needs your free Arbifold key)",
+    "The post shows the price and whose it is, and the bet's units count in the day and the running total",
+    "Done for every post since 8 Dec, and each post's running total now says what it was at that post"]],
   ["7.9.4", "14 Dec 2026", "NFL plays in Discord", [
     "A new daily post: the 5 likeliest NFL player props from every game at 3am on Mondays, for the Sunday games",
     "A multi of all 5, two a game at most, at the fair price from DraftKings' line since ESPN has no NFL prices",
@@ -7281,7 +7286,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.4";
+    s.src = "engine.js?v=7.9.5";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
