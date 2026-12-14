@@ -4501,11 +4501,25 @@ function renderBetsLog(el){
     (L.started ? ' Counted from ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ', when the total was last started.' : '') + '</div><div class="blt">' + ks.map(blTile).join("") + '</div></div>';
   h += '<div class="fchips">' + [["all", "All posts"]].concat(ks.map(k => [k.kind, k.name])).map(([k, l]) => '<button data-blk="' + k + '" class="' + (f === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   const ps = (L.posts || []).filter(p => f === "all" || p.kind === f);
+  // 7.9.6: the shown posts' bets as rows for the tracker sheet (date, bet, price, result, stake, type, sport, game, chance)
+  if (ps.length) h += '<div class="row" style="gap:8px;margin:2px 0 10px;flex-wrap:wrap;align-items:center"><button class="btn small" id="blcopy">Copy ' + esc(f === "all" ? "every post" : (ks.find(k => k.kind === f) || {name: "these"}).name) + ' for the sheet</button><span class="small muted">The last 31 days, a row a bet</span></div>';
   if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night, and the NFL plays on Mondays. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
   else h += ps.map(blPost).join("");
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => { S.blKind = b.dataset.blk; renderMu(); });
+  const bc = $("blcopy");
+  if (bc) bc.onclick = async () => {
+    try{
+      const r = await api("/api/morning/rows", {days: 31, kind: f});
+      if (!r.rows){ toast({kind:"event", title:"Nothing to copy", body:"Bets show up here once a post has gone"}); return; }
+      if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(r.rows);
+      else await navigator.clipboard.writeText(r.rows);
+      const n = r.rows.trim().split("\n").length;
+      bc.textContent = "Copied";
+      toast({kind:"event", title:n + (n === 1 ? " bet copied" : " bets copied"), body:"Paste them in your tracker, or send them to Claude to add"});
+    }catch(e){ toast({kind:"bust", title:"Couldn't copy", body:e.message || "Try again"}); }
+  };
 }
 
 function renderMatchups(el){
@@ -4827,7 +4841,7 @@ function morningSettings(s){
       '<div style="margin-top:6px">' + tog("mmulti", "Add a multi", "The likeliest of the post's bets together. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>' +
       (s.morning_multi ? '<div class="rule"><span>Legs in the NBA overs multi</span><select id="mlegs">' + [2, 3].map(n => '<option value="' + n + '"' + (+(s.nba_multi_legs || 2) === n ? " selected" : "") + '>' + n + (n === 2 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' : '');
   }
-  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. A bet that went up without a bookie\'s price (ESPN has none for the NFL) looks for one every hour until its game starts, then at the bookies\' closing prices with your Arbifold key. Once it has one, the post shows it, says whose price it is, and counts its units. Every posted bet is in Elite, Daily bets.</div>';
+  h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. A bet that went up without a bookie\'s price (ESPN has none for the NFL) looks for one every hour until its game starts, then at the bookies\' closing prices with your Arbifold key (on the nearest line if they closed on another), and failing all else the fair price, so every bet has one. Once it has one, the post shows it, says whose price it is, and counts its units. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
@@ -6882,6 +6896,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["7.9.6", "14 Dec 2026", "A price on every posted bet", [
+    "No exact line at the close: the bookies' closing price on the nearest line they had, and the post says which",
+    "No bookie had it at all: the fair price, from DraftKings' line for NFL yards and catches",
+    "Bets 7.9.5 couldn't price get another go, and the posts and units are put right",
+    "Daily bets can copy any post's bets as rows for your tracker sheet"]],
   ["7.9.5", "14 Dec 2026", "Prices added to posted bets", [
     "A posted bet that went up without a price now looks for one every hour until its game starts",
     "From the start it takes the bookies' closing price (needs your free Arbifold key)",
@@ -7286,7 +7305,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.5";
+    s.src = "engine.js?v=7.9.6";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

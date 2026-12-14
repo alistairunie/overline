@@ -1,1 +1,1 @@
-{"version": "7.9.5", "apk": "7.9.5", "notes": "Posted bets that went up without a price now get one: every hour before the game, then the bookies' closing price. Done for every post since 8 Dec."}
+{"version": "7.9.6", "apk": "7.9.6", "notes": "Every posted bet gets a price: the closing price on the nearest line when the bookies had another, else the fair price. Daily bets can copy bets for your sheet."}
