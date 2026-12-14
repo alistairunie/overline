@@ -4503,7 +4503,7 @@ function renderBetsLog(el){
   const ps = (L.posts || []).filter(p => f === "all" || p.kind === f);
   // 7.9.6: the shown posts' bets as rows for the tracker sheet (date, bet, price, result, stake, type, sport, game, chance)
   if (ps.length) h += '<div class="row" style="gap:8px;margin:2px 0 10px;flex-wrap:wrap;align-items:center"><button class="btn small" id="blcopy">Copy ' + esc(f === "all" ? "every post" : (ks.find(k => k.kind === f) || {name: "these"}).name) + ' for the sheet</button><span class="small muted">The last 31 days, a row a bet</span></div>';
-  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night, and the NFL plays on Mondays. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
+  if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night, and the NFL plays the night before NFL game days. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
   else h += ps.map(blPost).join("");
   el.innerHTML = h;
   bindMu(el);
@@ -4809,6 +4809,21 @@ function pricesSettings(s){
     '<div class="small muted" style="margin-top:10px">' + (signed ? "Your keys follow your sign-in, so they work in the app and on the website. Each one only goes to the service it belongs to."
       : "Keys stay on this " + (WEB ? "browser" : "phone") + " and only go to the service they belong to. Sign in under Your account and they follow you to the app and the website.") + '</div></div>';
 }
+const NFL_WEEK = ["mon","tue","wed","thu","fri","sat","sun"];
+// 7.9.7: the NFL plays' game days as Settings keeps them ("fri,mon,tue", or "all")
+function nflDayList(s){
+  const v = String(s.nfl_days || "fri,mon,tue").toLowerCase();
+  if (v === "all") return NFL_WEEK.slice();
+  const got = NFL_WEEK.filter(d => v.split(/[,\s]+/).some(x => x.slice(0, 3) === d));
+  return got.length ? got : ["mon","tue","fri"];
+}
+function nflDaysRow(s){
+  const on = nflDayList(s), t = String(s.nfl_time || "22:00"), night = +t.split(":")[0] >= 12;
+  return '<div class="rule" style="align-items:flex-start"><span>Game days</span><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
+    NFL_WEEK.map(d => '<button class="chip-btn' + (on.includes(d) ? ' on' : '') + '" data-nday="' + d + '">' + d[0].toUpperCase() + d.slice(1) + '</button>').join("") + '</span></div>' +
+    '<div class="small muted" style="margin:2px 0 6px">Our time: Friday is Thursday night\'s US game, Monday the Sunday games, Tuesday Monday night\'s. ' +
+    (night ? 'It posts the night before each one at the time above.' : 'With a morning time it posts on the day itself; a time from midday posts the night before.') + '</div>';
+}
 function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
   const posts = (S.state.posts || []), notes = S.state.post_notes || {};
@@ -4831,9 +4846,10 @@ function morningSettings(s){
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one, and a 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 7.9.4: the NFL plays, the sport multi's way
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The day's 5 likeliest NFL player props from every game, overs and X+, and a multi of all 5. ESPN has no NFL prices, so they're at the fair price from DraftKings' line. Tracked in units like the rest.",
-      s.nfl_on, "ntime", s.nfl_time || "03:00",
-      '<div class="rule"><span>Post on</span><select id="ndays"><option value="mon"' + (s.nfl_days !== "all" ? " selected" : "") + '>Mondays (the Sunday games)</option><option value="all"' + (s.nfl_days === "all" ? " selected" : "") + '>Every day with NFL games</option></select></div>' +
+    // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The 5 likeliest NFL player props from a game day's games, overs and X+, and a multi of all 5. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). ESPN has no NFL prices, so they're at the fair price from DraftKings' line. Tracked in units like the rest.",
+      s.nfl_on, "ntime", s.nfl_time || "22:00",
+      nflDaysRow(s) +
       '<div class="rule"><span>Each leg from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.2) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + (f === 1.2 ? " (as the sport multi)" : "") + '</option>').join("") + '</select></div>') + '</div>';
   if (s.morning_on || s.best_on){
     h += '<div class="rule" style="margin-top:12px"><span>Bets in the NBA overs and best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+(s.morning_count || 3) === n ? " selected" : "") + '>' + n + (n === 3 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' +
@@ -4910,7 +4926,12 @@ function bindNewSettings(s){
   const bt = $("btime"); if (bt) bt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(bt.value)) return; await api("/api/settings", {best_time:bt.value}); await loadState(); };
   const et = $("etime"); if (et) et.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(et.value)) return; await api("/api/settings", {elite_time:et.value}); await loadState(); };
   const nt = $("ntime"); if (nt) nt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(nt.value)) return; await api("/api/settings", {nfl_time:nt.value}); await loadState(); };
-  const nd = $("ndays"); if (nd) nd.onchange = async () => { await api("/api/settings", {nfl_days:nd.value}); await loadState(); renderSettings(); };
+  document.querySelectorAll("[data-nday]").forEach(b => b.onclick = async () => {
+    // 7.9.7: the game days, one or more
+    const on = new Set(nflDayList(S.state.settings || {}));
+    if (on.has(b.dataset.nday)) { if (on.size === 1) return; on.delete(b.dataset.nday); } else on.add(b.dataset.nday);
+    await api("/api/settings", {nfl_days:[...on].join(",")}); await loadState(); renderSettings();
+  });
   const nm = $("nmin"); if (nm) nm.onchange = async () => { await api("/api/settings", {nfl_min:+nm.value}); await loadState(); };
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
   const ml = $("mlegs"); if (ml) ml.onchange = async () => { await api("/api/settings", {nba_multi_legs:+ml.value}); await loadState(); };
@@ -6896,6 +6917,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["7.9.7", "14 Dec 2026", "NFL plays the night before", [
+    "The NFL plays now go up at 10pm the night before the Friday, Monday and Tuesday games, our time",
+    "Pick the game days and the time in Settings, Discord. A morning time posts on the day instead",
+    "It waits up to 2 hours for every game's lines before posting, reading them again every 20 minutes",
+    "Every NFL game's lines are read, even on a busy night with lots of other games on",
+    "Copying the NFL plays for your sheet gives each bet's prop"]],
   ["7.9.6", "14 Dec 2026", "A price on every posted bet", [
     "No exact line at the close: the bookies' closing price on the nearest line they had, and the post says which",
     "No bookie had it at all: the fair price, from DraftKings' line for NFL yards and catches",
@@ -7305,7 +7332,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.6";
+    s.src = "engine.js?v=7.9.7";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
