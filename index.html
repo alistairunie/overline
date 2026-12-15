@@ -4479,7 +4479,7 @@ const pjf = v => { v = +v || 0; return v < 3 ? String(+v.toFixed(2)) : fmt(v); }
 // What a graded spot projects to, against the line where there is one.
 function muProj(m, line){
   if (!m || m.proj == null) return "";
-  const conf = m.tier === "elite" && m.conf != null ? ". Confidence " + pct(m.conf) : "";
+  const conf = (m.tier === "elite" || m.tier === "great") && m.conf != null ? ". Confidence " + pct(m.conf) : "";
   if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more" + conf;
   const ln = parseFloat(line);
   if (isNaN(ln)) return "Projects " + pjf(m.proj) + conf;
@@ -4493,6 +4493,8 @@ const MU_MISS = {line:"Elite matchup, waiting on a bookie's line", season:"Elite
 // the reason, with the sport's own wording where the rule differs (7.4.11)
 function muMiss(x){
   if (!x.miss) return "";
+  // 8.2: an NBA grade (it carries its matchup's own grade, mt) needs a main line priced both ways
+  if (x.miss === "line" && x.mt) return (x.mt === "great" ? "Great" : "Elite") + " matchup, waiting on a bookie's line priced both ways";
   if (x.miss === "hot"){
     const l10 = Array.isArray(x.l10) ? x.l10 : [], over = x.line == null ? 0 : l10.filter(v => v > x.line).length;
     return (x.struct ? "Elite" : "Great") + " matchup, but he's gone over " + (x.line != null && l10.length ? fmt(x.line) + " in " + over + " of his last " + l10.length : "this line in most of his last 10") +
@@ -4515,7 +4517,8 @@ function muLine(t){
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
   const pj = muProj(m, t.line);
   if (m.team) return '<div class="t3 mut elite">' + tierGem("elite") + '<b>Elite pick.</b> ' + esc(m.text) + '</div>';
-  return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + TIER_NAME[m.tier] + ' matchup.</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
+  // 8.2: own = the grade is the stat's own record (NBA steals and blocks), not this matchup's
+  return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + (m.own ? (m.tier === "tough" ? "Avoid" : TIER_NAME[m.tier]) + '.' : TIER_NAME[m.tier] + ' matchup.') + '</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
 }
 function feedRow(t){
   const k = "fd" + Object.keys(S.tipMap).length;
@@ -4635,7 +4638,7 @@ async function loadMatchups(){
   if (muHere("board") && !busyTyping()) renderMu();
 }
 function muKey(){
-  return '<div class="mukey">' + [["elite", "Elite: a soft defence, a top player, and the bookie's line backs it"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Tough"]]
+  return '<div class="mukey">' + [["elite", "Elite: the best spots, on a bookie's line"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Avoid"]]
     .map(([k, l]) => '<span><i style="background:var(--mu-' + k + ')"></i>' + esc(l) + '</span>').join("") + '</div>';
 }
 function muPick(x){
@@ -4645,7 +4648,7 @@ function muPick(x){
 }
 // One graded spot: who, why, and on the right the grade with what he projects to against the line (or his average).
 function muRow(x, i, attr, inGame, lg){
-  const once = x.chance != null, conf = x.tier === "elite" && x.conf != null;
+  const once = x.chance != null, conf = (x.tier === "elite" || x.tier === "great") && x.conf != null;
   let sub;
   // elite: the confidence, and the bookie's line it's on with where he projects
   if (conf) sub = '<span class="pl">confidence</span>' + (x.line != null ? '<span class="pl ' + (x.proj > x.line ? "up" : x.proj < x.line ? "down" : "") + '">line ' + fmt(x.line) +
@@ -4657,7 +4660,7 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
+    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
@@ -4851,7 +4854,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<details class="card how"><summary>How picks are chosen</summary><div class="small muted">Each player\'s best spot in a game counts once, judged on the bookie\'s line. Elite needs one of the softest defences, a top player and a bookie\'s line that backs it: in the NBA the over at even money or shorter on a main line, and not a line he\'s already cleared in 7 of his last 10; elsewhere his season average over the line and the over at 45% or better. Great is a strong matchup short of that, on a line the bookie also backs. NBA guards, NBA points and pts + reb need an elite matchup, and the NFL shows elite only: their great spots haven\'t paid. Confidence is the bookie\'s chance plus what elite spots in that sport have beaten it by. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div></details>';
+  h += '<details class="card how"><summary>How picks are chosen</summary><div class="small muted">Each player\'s best spot in a game counts once, judged on the bookie\'s line. In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team\'s chance of winning (overs for outsiders\' players have landed more often than their price, favourites\' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie\'s chance moved by that lift. Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div></details>';
   const first = !S.pkShown || S.pkShown !== (D.day || "") + S.tab;
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
@@ -4915,7 +4918,7 @@ function renderMuRecord(el){
   if (rec.length) h += '<h2>Latest</h2><div class="card">' + rec.map(x => '<div class="murr"><span class="res ' + esc(x.result) + '">' + (x.result === "won" ? "Hit" : x.result === "lost" ? "Miss" : "Void") + '</span>' +
     '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name : "over " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc(TIER_NAME[x.tier] + ", " + x.game) + '</span></span>' +
     '<span class="v">' + (x.score ? esc(x.score) : x.v == null ? "-" : fmt(x.v)) + '</span></div>').join("") + '</div>';
-  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, saved before the start and marked after it, on the bookie\'s line. Before 7.4 a spot with no line was judged on the x.5 just under his average; those show as His average.</div>';
+  h += '<div class="card small muted" style="margin-top:12px">Each player\'s best spot in a game counts once, saved before the start and marked after it, on the bookie\'s line. Before 7.4 a spot with no line was judged on the x.5 just under his average; those show as His average. The NBA\'s grades were rebuilt on 16 Dec (8.2), so its spots before then were picked by the old rules.</div>';
   el.innerHTML = h;
   bindMu(el);
 }
@@ -5056,10 +5059,12 @@ function renderMatchups(el){
       S.muList = spots;
       if (R.lines_note) h += '<div class="small muted" style="margin:0 4px 10px">' + esc(R.lines_note) + '</div>';
       if (spots.length) h += '<div class="list">' + spots.map((x, i) => muRow(x, i)).join("") + '</div>';
+      // 8.2: NBA steals and blocks list nothing, and the board says why
+      else if (R.note) h += '<div class="empty"><b>No spots for this stat</b>' + esc(R.note) + '</div>';
       else h += '<div class="empty"><b>Nothing stands out</b>' + (q.prop || q.pos ? "Try all stats or all positions." : "No player has a soft spot in this slate.") + '</div>';
     }
     h += '<div class="card small muted" style="margin-top:12px">From the last ' + Math.round(R.days / 7) + ' weeks of box scores (' + R.games_read + ' games). A defence\'s number is what players at that position put up against it, a game. A player\'s rank is his own average at his position' +
-      (R.sport === "soccer" ? ", from his starts" : "") + '. Elite means both are near the top. The big number is the projection: his average, moved by how much this defence gives up. Green line means he projects over it. Tap one to pick a line.</div>';
+      (R.sport === "soccer" ? ", from his starts" : "") + (R.model ? '. The grade is how far the defence, his team\'s chance of winning and the stat move an over past its price, for players in the top half at their position. The big number is the projection: his average, moved part of the way by how much this defence gives up.' : '. Elite means both are near the top. The big number is the projection: his average, moved by how much this defence gives up.') + ' Green line means he projects over it. Tap one to pick a line.</div>';
   }
   el.innerHTML = h;
   bindMu(el); bindDays();
@@ -6565,7 +6570,7 @@ function fbCard(d, g){
   h += '<div class="basis">' + (F.starters === "named" ? "The starting fives as named. " : "Likely starters until the line-ups are out. ") +
     "From each starter's recent starts and the tip-off, then " + Number(F.sims).toLocaleString("en-AU") + " simulated openings. " +
     (fbFt() ? "Free throws count, as set in Settings. " : "The first field goal, the way DraftKings settles it. Settings has the switch if your bookie counts free throws. ") +
-    (F.priced && !fbFt() ? "A quarter of DraftKings' chance is mixed in. " : "") + 'Tested on this season\'s games so far: about level with DraftKings\' prices on its own, and a touch sharper mixed with them.</div>';
+    (F.priced && !fbFt() ? "Half of each chance is DraftKings' own. " : "") + 'Tested on this season\'s games so far: about level with DraftKings\' prices on its own, and a touch sharper mixed with them.</div>';
   return h;
 }
 function fbWhy(r){
@@ -6631,7 +6636,7 @@ function bestSpots(g){
   return '<div class="bshead"><span>Best spots in this game</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
     '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
       const bet = x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
-      const num = x.tier === "elite" && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
+      const num = (x.tier === "elite" || x.tier === "great") && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
       return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
         '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
         '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small></span></button>';
@@ -7391,6 +7396,16 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.2.0", "16 Dec 2026", "Models rebuilt on a stricter test", [
+    "Every model was scored on games played after it was last tuned. The NBA matchup grades fell short: their rules had been picked on the same weeks they were tested on, and once those weeks ran out the picks landed about as often as their prices said (19 of 36). So the grades have been rebuilt",
+    "NBA grades now come from what held up on every line this season, with each day graded only on the days before it: how much the defence gives up at his position, his team's chance of winning (overs for outsiders' players land more often than their price, favourites' less often), the stat, and guards a little behind",
+    "Elite and Great are rarer and both carry a confidence. On that test their spots went over 5 to 8 points more often than their prices said, and the day's three likeliest landed 67% at $1.63 (67 picks). Plan on about 60%",
+    "Gone from the NBA rules because they didn't hold up on the wider test: points and pts + reb needing an elite matchup, the hot run rule, the projection gap, and the over having to be the favourite",
+    "Team predictions go by the bookie's line when there is one. Recent form had been mixed in and it pulled totals the wrong way: those calls said 53% and landed 48% over two NBA seasons",
+    "NHL points and assists chances now count the team's chance of winning, which the prices underrate. The NBA's team lean is in the tips, the ladder, the bet checker and the SGM builder too, and the SGM builder no longer flatters legs with a good grade",
+    "Steals and blocks overs now read Avoid whatever the matchup. They have landed 44% of the time where their prices said 48%, and the matchup made no difference, so the ladder, the bet checker and the SGM builder mark their overs down and their unders up",
+    "Smaller fixes: touchdown long shots were being called 2 points too low, the first basket chance leans more on the bookie's price, NFL receiving and rushing yard rungs are refitted on opening lines, and the NBL's home edge is 1.5 points, not 3",
+    "Tested on fresh games and left alone because they held up: the best bets and ladder chances, the touchdown model, the NFL X+ plays, NHL Great picks and the NBL projections"]],
   ["8.1.0", "16 Dec 2026", "New player cards and more photos", [
     "Every grade has its own gem and colour: Elite is glossy gold with a slow shine, Great is green, Good is blue, Even is grey, and a tough matchup is red and reads as Avoid",
     "Elite and Great picks are proper cards: his photo, the bet in big type, the one number that matters, then the price, where he projects, the bookie's chance and his last 10 in a row underneath",
@@ -7644,7 +7659,7 @@ const GUIDES = {
     ["q", "Where do the prices come from?"], ["p", "DraftKings comes through ESPN for most US leagues, and Bet365 for soccer, for free. ESPN has none for the NBL, so Overline reads Sportsbet, TAB, Ladbrokes and the other Aussie bookies' NBL player lines for everyone, from the day before each game, and keeps them after tip-off. For the Aussie bookies' prices on everything else, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
-    ["q", "What does Elite mean?"], ["p", "It's a matchup grade. His average at that stat is near the top for his position, and the defence he's up against gives up near the most to his position. Great is a step down."],
+    ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
     ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
     ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay. The update log on Home lists what changed in each one."],
     ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
@@ -7948,9 +7963,9 @@ function renderSgm(el){
     h += '<div class="row" style="gap:7px;margin:10px 0"><button class="btn small" id="sgref">Read the lines again</button></div>';
   }
   h += '<details class="card how"><summary>How it\'s built</summary><div class="small muted">' +
-    '<p style="margin:0 0 8px">Each leg\'s chance is its price with the bookie\'s margin taken out, then nudged by how legs like it landed this season: overs a little less often than their prices said, unders more often, legs with an elite or great matchup well above their prices, and a little more often when his last 10 games sat on the bet\'s side of the line. ESPN has no NFL prices, so an NFL leg\'s chance comes from DraftKings\' line and its price is the fair one less a typical margin.</p>' +
+    '<p style="margin:0 0 8px">Each leg\'s chance is its price with the bookie\'s margin taken out, then nudged by how legs like it landed this season: overs a little less often than their prices said, unders more often, and a little more often when his last 10 games sat on the bet\'s side of the line. An NBA leg with a matchup grade moves by that grade\'s own lift: the defence at his position, his team\'s chance of winning and the stat. Steals and blocks go by their own record: their overs have landed 4 points less often than priced all season, so they come down and their unders go up. ESPN has no NFL prices, so an NFL leg\'s chance comes from DraftKings\' line and its price is the fair one less a typical margin.</p>' +
     '<p style="margin:0 0 8px">Legs that go together count together, like one player\'s points and rebounds, or a quarterback\'s yards with his receivers\'. Bookies price those lower in a same game multi, and so does this. Different NBA players\' numbers moved together about as if unrelated. Two legs a player at most, and none that share a stat.</p>' +
-    '<p style="margin:0 0 8px">It looks through the mixes of 2 to 6 legs for the likeliest one at your price. Replayed on 351 NBA games this season at DraftKings\' opening prices, the $10 multis it would have built said 8.3% and landed 11.7% on overs (41 of 351), and said 10.3% and landed 11.1% with unders in (39). From $5 to $30 they said 250 wins and got 254. NFL, 146 games from DraftKings\' lines: said 82 wins, got 83.</p>' +
+    '<p style="margin:0 0 8px">It looks through the mixes of 2 to 6 legs for the likeliest one at your price. Replayed on 376 NBA games this season at DraftKings\' opening prices, the $10 multis it would have built said 8.9% and landed 10.4% on overs (39 of 376), and said 10.6% and landed 9.8% with unders in (37). From $5 to $20 they said 256 wins and got 252. NFL, 146 games from DraftKings\' lines: said 82 wins, got 81.</p>' +
     '<p style="margin:0">The fair price is where the multi breaks even by these chances. Most come in under it at the bookie\'s price, which is where a boost helps. Your bookie prices its own same game multis, so go by the price on your slip.</p></div></details>';
   h += '<div class="card small muted">' + esc(M && M.no_price ? "ESPN has no NFL prices, so these legs are at the fair price from DraftKings' line, less a typical margin. Your bookie's will differ." : pricesNote()) + '</div>';
   el.innerHTML = h;
@@ -8045,7 +8060,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.1.0";
+    s.src = "engine.js?v=8.2.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

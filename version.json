@@ -1,1 +1,1 @@
-{"version": "8.1.0", "apk": "8.1.0", "notes": "New player cards: every grade has its own gem and colour, Elite picks are gloss gold cards, hits turn green and misses red, live picks stack the number over the line, and there are more player photos."}
+{"version": "8.2.0", "apk": "8.2.0", "notes": "Models rebuilt on a stricter test: NBA grades now come from what held up on every line this season, team predictions go by the bookie's line, NHL chances count the team's chance of winning, and the SGM builder's leg chances are truer."}
