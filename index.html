@@ -1562,6 +1562,338 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 }
 </style>
 
+<style id="v81">
+/*
+  8.1, the card pass. Every grade has a colour and a gem of its own: Elite is a solid gold bar with dark ink on it and the only one
+  that moves, Great is vibrant green, Good is blue, Even is grey, Tough is red and reads as Avoid. Green also means landed, red bust,
+  amber live, and orange your own actions. Everything that moves here moves by transform or opacity, so a phone keeps up.
+*/
+:root{
+  --mu-great:#2fe693;--mu-good:#66b6ff;
+  --gold-1:#fff4c8;--gold-2:#f6d365;--gold-3:#e3ae2f;--gold-4:#9c6c10;
+  --grt-1:#e3fff1;--grt-2:#7df5bf;--grt-3:#2fe08a;--grt-4:#0e8a56;
+  --spring:cubic-bezier(.3,1.45,.5,1);
+  --foil-gold:linear-gradient(135deg,var(--gold-1),var(--gold-3) 20%,rgba(156,108,16,.5) 46%,var(--gold-2) 74%,var(--gold-4));
+  --foil-great:linear-gradient(135deg,rgba(227,255,241,.95),rgba(47,224,138,.85) 22%,rgba(14,138,86,.35) 48%,rgba(125,245,191,.9) 76%,rgba(14,138,86,.6));
+  --gold-pill:linear-gradient(135deg,#ffe9a0,#f2c94c 55%,#d9a92f);
+}
+/* the sheens now slide by transform */
+@keyframes sheen{0%,70%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(440%) skewX(-18deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(-20deg)}12%{opacity:1;transform:scale(1) rotate(0deg)}24%{opacity:0;transform:scale(.3) rotate(20deg)}}
+
+/* ---- the gems ---- */
+.tgem{width:16px;height:16px;flex:none;display:block}
+.tbadge{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 9px 4px 6px;border-radius:999px;font:750 11.5px/1 var(--ui);letter-spacing:.01em;white-space:nowrap;background:rgba(148,170,210,.1);color:var(--muted)}
+.tbadge .tgem{width:14px;height:14px}
+.tbadge.elite{color:#241a00;background:var(--gold-pill);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 10px -3px rgba(242,201,76,.6);font-weight:800}
+.tbadge.elite .tgem{--g1:#7a5200;--g2:#4a3200;--g3:#2f2000;--g4:#160e00}
+.tbadge.great{color:var(--grt-2);background:rgba(47,224,138,.15);box-shadow:inset 0 0 0 1px rgba(47,224,138,.4)}
+.tbadge.good{color:var(--mu-good);background:rgba(102,182,255,.13);box-shadow:inset 0 0 0 1px rgba(102,182,255,.24)}
+.tbadge.even{color:var(--muted)}
+.tbadge.tough{color:#ff8e9b;background:rgba(255,107,125,.12)}
+.tbadge.inl{margin-right:6px;vertical-align:-3px;padding:3px 8px 3px 5px}
+.tmark{position:relative;display:inline-flex;align-items:center;gap:7px;font:800 13px/1 var(--ui);letter-spacing:.02em}
+.tmark .tgem{width:21px;height:21px}
+.tmark b{font-weight:800}
+.tmark.elite b{background:linear-gradient(100deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tmark.great b{background:linear-gradient(100deg,var(--grt-1),var(--grt-2) 45%,var(--grt-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tmark.good b{color:var(--mu-good)}.tmark.even b{color:var(--muted)}.tmark.tough b{color:#ff8e9b}
+.tmark.elite::after{content:"";position:absolute;left:13px;top:-4px;width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle 3.4s ease-in-out 1s infinite}
+
+/* ---- the portrait: a taller window in his team's colour, his head just over the top of it ---- */
+.av.big{width:68px;height:82px;flex:none}
+.av.big .face{border-radius:16px;overflow:visible;clip-path:inset(-20px 0 0 0 round 0 0 16px 16px);background:linear-gradient(165deg,#25324f,#141d33)}
+.av.big .face.haspic{background:linear-gradient(165deg,var(--tc,#2b3a5e) 0%,#101829 118%)}
+.av.big .face::before{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.av.big .face img.cut{height:122%;bottom:0}
+.av.big .face img.pic{border-radius:16px}
+.av.big .face .jsy{left:12%;top:17%;width:76%;height:76%}
+.av.big .mono{font-size:22px}
+.av.big .tm{right:-6px;bottom:-6px;width:24px;height:24px;box-shadow:0 0 0 2px #121b2e}
+.av.big .tm img{left:3px;top:3px;width:18px;height:18px}
+.av.big.pair{height:68px}
+.av.big.pair .tlogo{width:46px;height:46px}
+.av.big.pair .tlogo + .tlogo{top:22px;left:22px}
+.av.big.pair .tlogo .mono{font-size:14px}
+.t-elite .av.big .face::before{box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.8)}
+.t-great .av.big .face::before{box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.6)}
+
+/* ---- the pick card on the Elite tab ---- */
+.tip.pk{background:linear-gradient(180deg,#151f36,#101828);border-radius:22px;padding:12px 14px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px var(--line);isolation:isolate}
+.pk-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px;margin-bottom:12px}
+.pk-top{align-items:flex-end;gap:13px}
+.pk-who{min-width:0}
+.pk-who b.t1{display:block;font:750 16px/1.2 var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-bet{margin-top:9px;min-width:0}
+.pk-bet b{display:block;font:800 28px/.95 var(--num);letter-spacing:.005em}
+.pk-bet span{display:block;font:650 13px/1.25 var(--ui);color:var(--muted);margin-top:3px}
+.pk-num{flex:none;text-align:right;align-self:flex-end}
+.pk-num .ol{display:block;width:26px;height:4px;border-radius:2px;margin:0 0 7px auto;background:var(--line2)}
+.pk-num b{display:block;font:800 40px/.86 var(--num);font-variant-numeric:tabular-nums}
+.pk-num.long b{font-size:24px;line-height:1}
+.pk-num small{display:block;font:650 11px/1.2 var(--ui);color:var(--muted);margin-top:5px}
+.t-elite .pk-num .ol{background:linear-gradient(90deg,var(--gold-1),var(--gold-3))}
+.t-great .pk-num .ol{background:linear-gradient(90deg,var(--grt-1),var(--grt-3))}
+.t-elite .pk-num b{color:var(--gold-2)}
+.t-great .pk-num b{color:var(--grt-2)}
+/* what he has, over the line */
+.pk-num.stk b{color:var(--text)}
+.pk-num.stk em{display:block;font:800 19px/1 var(--num);font-style:normal;color:var(--muted);margin-top:7px;padding-top:6px;border-top:3px solid var(--accent);min-width:34px;font-variant-numeric:tabular-nums}
+.won .pk-num.stk b{color:var(--green)}.won .pk-num.stk em{border-top-color:var(--green)}
+.lost .pk-num.stk b{color:var(--red)}.lost .pk-num.stk em{border-top-color:var(--red)}
+.void .pk-num.stk em{border-top-color:var(--line2)}
+.pk-stats{display:flex;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.pk-stats > div{flex:1 1 0;min-width:0;padding:0 11px}
+.pk-stats > div:first-child{padding-left:1px}
+.pk-stats > div + div{border-left:1px solid var(--line)}
+.pk-stats b{display:block;font:800 19px/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-stats small{display:block;font:600 10.5px/1.2 var(--ui);color:var(--muted);margin-top:4px;white-space:nowrap}
+.pk-why{font-size:12.5px;margin-top:10px}
+.pk-live{display:flex;align-items:center;gap:12px;margin-top:14px}
+.pk-live .track{flex:1;margin:0}
+.pk-live .chip{margin:0;padding:6px 10px;font-size:12px}
+.pk-prog{height:10px;overflow:visible;background:var(--sunk)}
+.pk-prog i{height:auto;background:linear-gradient(90deg,#ffb347,var(--accent));transition:width .8s var(--ease)}
+/* the frames */
+.tip.pk::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tip.pk.t-elite{background:radial-gradient(95% 80% at 0 0,rgba(242,201,76,.14),transparent 58%),linear-gradient(180deg,#19233b,#111a2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px var(--line)}
+.tip.pk.t-elite::before{opacity:1;padding:1.5px;background:var(--foil-gold)}
+.tip.pk.t-great{background:radial-gradient(95% 80% at 0 0,rgba(47,224,138,.17),transparent 58%),radial-gradient(80% 70% at 100% 100%,rgba(47,224,138,.05),transparent 70%),linear-gradient(180deg,#14223a,#0f1828);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -20px rgba(47,224,138,.5)}
+.tip.pk.t-great::before{opacity:1;padding:1.5px;background:var(--foil-great)}
+/* a result takes the whole card, whatever its grade: green landed, red missed. The grade stays on its mark, on a dark pill */
+.tip.dayrow.pk.won{--text:#f2fff8;--muted:rgba(226,255,240,.82);--faint:rgba(226,255,240,.6);--line:rgba(226,255,240,.2);--line2:rgba(226,255,240,.32);color:#f2fff8;
+  background:radial-gradient(120% 100% at 0 0,rgba(52,235,152,.52),transparent 62%),linear-gradient(160deg,rgba(22,158,98,.74),rgba(11,96,60,.62)),linear-gradient(180deg,#14223a,#0f1828);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(52,235,152,.5),0 16px 36px -16px rgba(52,235,152,.7)}
+.tip.dayrow.pk.won::before{opacity:1;padding:2px;background:linear-gradient(135deg,#d2ffe8,#34eb98 30%,rgba(52,235,152,.5) 60%,#34eb98)}
+/* an Elite pick that landed keeps a hint of its gold: a rim that runs gold into green, and a gold glow in the top corner */
+.tip.dayrow.pk.t-elite.won{background:radial-gradient(115% 95% at 0 0,rgba(246,211,101,.6),rgba(246,211,101,.14) 44%,transparent 62%),linear-gradient(160deg,rgba(22,158,98,.74),rgba(11,96,60,.62)),linear-gradient(180deg,#14223a,#0f1828);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(242,201,76,.4),0 16px 36px -16px rgba(52,235,152,.7)}
+.tip.dayrow.pk.t-elite.won::before{padding:2.5px;background:linear-gradient(135deg,#fff4c8,#f6d365 20%,#e3ae2f 40%,#34eb98 70%,#34eb98)}
+.tip.dayrow.pk.lost{opacity:1;--text:#fff1f3;--muted:rgba(255,226,231,.8);--faint:rgba(255,226,231,.58);--line:rgba(255,226,231,.18);--line2:rgba(255,226,231,.28);color:#fff1f3;
+  background:radial-gradient(120% 100% at 0 0,rgba(255,81,105,.42),transparent 62%),linear-gradient(160deg,rgba(158,36,60,.66),rgba(92,22,40,.58)),linear-gradient(180deg,#14223a,#0f1828);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,81,105,.45)}
+.tip.dayrow.pk.lost::before{opacity:1;padding:2px;background:linear-gradient(135deg,#ffd0d6,#ff5169 30%,rgba(255,81,105,.4) 60%,#ff5169)}
+.tip.dayrow.pk.won .tmark,.tip.dayrow.pk.lost .tmark{padding:5px 11px 5px 7px;border-radius:999px;background:rgba(5,12,24,.55)}
+.tip.dayrow.pk.won .tmark.elite::after,.tip.dayrow.pk.lost .tmark.elite::after{left:20px;top:1px}
+.tip.dayrow.pk.won .av.big .face::before,.tip.dayrow.pk.lost .av.big .face::before{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
+.tip.dayrow.pk.won .pk-num b{color:#f2fff8;background:none}
+.tip.dayrow.pk.won .pk-num.stk em{border-top-color:#b6ffdb;color:rgba(226,255,240,.86)}
+.tip.dayrow.pk.lost .pk-num b{color:#fff1f3;background:none}
+.tip.dayrow.pk.lost .pk-num.stk em{border-top-color:#ff8e9b;color:rgba(255,226,231,.84)}
+.tip.dayrow.pk .dchip.won,.tip.dayrow.pk .dchip.lost{padding:5px 11px;font:800 12px/1.25 var(--ui);letter-spacing:.04em;text-transform:uppercase}
+.tip.dayrow.pk .dchip.won{background:#eafff4;color:#06472b}
+.tip.dayrow.pk .dchip.lost{background:#ffe6ea;color:#7c1023}
+.tip.dayrow.pk.lost .av.big,.tip.dayrow.pk.lost .pk-who{opacity:.86}
+.tip.pk.void .av.big,.tip.pk.void .pk-who{opacity:.62}
+/* elite only: a light that runs the top and bottom edges, and the slow sheen */
+.pk-fx{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.pk-fx i{position:absolute;left:0;height:2.5px;width:26%;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;will-change:transform}
+.pk-fx i:nth-child(1){top:0;animation:edge-a 6.4s linear infinite}
+.pk-fx i:nth-child(2){bottom:0;animation:edge-b 6.4s linear 3.2s infinite}
+@keyframes edge-a{0%{transform:translateX(-100%);opacity:0}6%{opacity:1}38%{opacity:1}46%,100%{transform:translateX(420%);opacity:0}}
+@keyframes edge-b{0%{transform:translateX(420%);opacity:0}6%{opacity:1}38%{opacity:1}46%,100%{transform:translateX(-100%);opacity:0}}
+.pk.t-elite::after,.bs.t-elite::after,.pbanner.gold::after,.tp.elite::after,.tip.mu-elite::after{will-change:transform}
+/* status chips up top */
+.dchip{padding:4px 9px;font:750 11px/1.25 var(--ui)}
+.dchip.live{background:rgba(255,197,61,.14);color:var(--amber)}
+.dchip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:6px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
+/* the day's header and the section names */
+.pkh-n .g b{color:var(--grt-2)}
+.pksec{margin:20px 2px 11px;gap:8px}
+.pksec:before{display:none}
+.pksec .tgem{width:20px;height:20px}
+.pksec.great span{color:var(--grt-2)}
+
+/* ---- rows that carry a grade: the board, tips, the checker ---- */
+.tip.mu-great{box-shadow:inset 3px 0 0 var(--mu-great);background:linear-gradient(100deg,rgba(47,224,138,.08),transparent 55%)}
+.tip.pk.mu-great{background:radial-gradient(95% 80% at 0 0,rgba(47,224,138,.17),transparent 58%),radial-gradient(80% 70% at 100% 100%,rgba(47,224,138,.05),transparent 70%),linear-gradient(180deg,#14223a,#0f1828)}
+.tip.mu-good{box-shadow:none}
+.tip.mu-tough{box-shadow:inset 3px 0 0 rgba(255,107,125,.75)}
+.tip.mu-tough .av,.tip.mu-tough .t1{opacity:.7}
+.mut.great b{color:var(--mu-great)}.mut.good b{color:var(--mu-good)}
+.mut .tgem{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.mutier.tbadge{font-size:11px;padding:4px 9px 4px 6px}
+.mutier.great,.pk-tier.great,.muchip.great,.gtag.great,.rtag.great{background:rgba(47,224,138,.15);color:var(--grt-2)}
+.mutier.good{background:rgba(102,182,255,.13);color:var(--mu-good)}
+.mubox.great .t{color:var(--mu-great)}.mubox.good .t{color:var(--mu-good)}
+.card.ckleg.mu-great,.mubox.great{box-shadow:inset 3px 0 0 var(--mu-great)}
+.card.ckleg.mu-good,.mubox.good{box-shadow:0 0 0 1px var(--line)}
+/* a board row with a result, and the recap's rows: hit and miss in solid colour */
+.tip.rwon{box-shadow:inset 4px 0 0 var(--green);background:linear-gradient(100deg,rgba(47,224,138,.22),rgba(47,224,138,.05) 72%)}
+.tip.rlost{box-shadow:inset 4px 0 0 var(--red);background:linear-gradient(100deg,rgba(255,81,105,.2),rgba(255,81,105,.04) 72%)}
+.tip.rlost .av,.tip.rlost .t1{opacity:.8}
+.mures{margin-top:5px;padding:5px 10px;font:800 12.5px/1 var(--ui)}
+.mures.won{background:var(--green);color:#04301c}
+.mures.lost{background:var(--red);color:#fff}
+.mures.won::before{width:14px;height:9px;margin-right:5px;vertical-align:0}
+.murr .res{width:44px;font-size:11px;line-height:1.7}
+.murr .res.won{background:var(--green);color:#04301c}
+.murr .res.lost{background:var(--red);color:#fff}
+.murr .res.won ~ .v{color:var(--green)}.murr .res.lost ~ .v{color:var(--red)}
+.mgrade.t-great > b{background:linear-gradient(150deg,#8ff7c6,#1fbf74);color:#03301c}
+.mgrade.t-good > b{background:linear-gradient(150deg,#a9d5ff,#3d8fe6);color:#04203f}
+
+/* ---- My picks: what he has over the line, the track beside it, and the moment it lands ---- */
+.card.pick{border-radius:20px}
+.numrow.pmeter{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-top:13px}
+.pmeter .stk{display:flex;flex-direction:column;align-items:flex-start;min-width:50px}
+.pick .stk .val{font-size:48px;line-height:.86;transform-origin:0 100%}
+.pick .stk .of{display:block;margin-top:8px;padding:6px 0 0;border-top:3px solid var(--line2);min-width:36px;font:800 20px/1 var(--num);color:var(--muted);font-variant-numeric:tabular-nums}
+.pick.live .stk .of{border-top-color:var(--accent)}
+.pick.hit .stk .of,.pick.won .stk .of{border-top-color:var(--green)}
+.pick.bust .stk .of,.pick.lost .stk .of{border-top-color:var(--red)}
+.pick.hit .stk .val,.pick.won .stk .val{color:var(--green)}
+.pick.bust .stk .val,.pick.lost .stk .val{color:var(--red)}
+.pick.waiting .stk .val{color:var(--faint)}
+.pm-r{display:flex;flex-direction:column;gap:11px;min-width:0}
+.pm-r .chip{align-self:flex-end;margin:0}
+.pm-r .track{margin:0 0 3px}
+.pm-r:empty{display:none}
+/* over the line: the line stays a line, and the bar runs through it and on out the other side, like the mark.
+   Green when being over wins, red when it's an under that has gone. */
+.pick .track.over i{border-radius:999px 0 0 999px}
+.pick .track u{position:absolute;top:-1.5px;bottom:-1.5px;border-radius:0 999px 999px 0;text-decoration:none;pointer-events:none;transform-origin:0 50%}
+/* any other state that's past the line (a void pick, say) keeps a plain bar through it, so the fill never looks stopped at the line */
+.pick .track u{background:linear-gradient(90deg,var(--accent),#ffcf8a)}
+.pick.void .track u{background:var(--faint)}
+.pick.hit .track u,.pick.won .track u{background:linear-gradient(90deg,var(--green),#b6ffdb);filter:drop-shadow(0 0 6px rgba(52,235,152,.8))}
+.pick.bust .track u,.pick.lost .track u{background:linear-gradient(90deg,var(--red),#ffc2ca);filter:drop-shadow(0 0 6px rgba(255,81,105,.65))}
+.pick .track.over b{top:-9px;bottom:-9px;width:4px;margin-left:-2px;box-shadow:0 0 0 2.5px var(--card)}
+.pick.hit{box-shadow:var(--hi),inset 0 0 0 1.5px rgba(52,235,152,.42)}
+.pick.won{box-shadow:var(--hi),inset 0 0 0 1px rgba(52,235,152,.28)}
+/* landing: the number jumps, the bar breaks out past the line with a flash on the line and sparks thrown forward, the chip stamps after it */
+.pick.landed .stk .val{animation:valpop .75s var(--spring) both}
+@keyframes valpop{0%{transform:scale(.7)}50%{transform:scale(1.3)}100%{transform:none}}
+.pick.landed .track u{animation:breakout .62s var(--spring) .08s both}
+@keyframes breakout{0%{transform:scaleX(0);opacity:.3}100%{transform:none;opacity:1}}
+.pick.landed .track.over b{animation:linehit .55s ease-out .08s both}
+@keyframes linehit{0%{transform:scaleY(1)}30%{transform:scaleY(1.55)}100%{transform:none}}
+.pick.landed .track.over::after{content:"";position:absolute;left:var(--at,50%);top:-20px;bottom:-20px;width:10px;margin-left:-5px;border-radius:5px;background:linear-gradient(180deg,transparent,#fff 30%,#fff 70%,transparent);pointer-events:none;animation:lineflash .7s ease-out .08s both}
+@keyframes lineflash{0%{opacity:0;transform:scaleY(.4)}16%{opacity:.95;transform:scaleY(1.1)}100%{opacity:0;transform:scaleY(1)}}
+.pick.landed .chip{animation:stamp .5s var(--spring) .22s both}
+@keyframes stamp{0%{transform:scale(1.9) rotate(-9deg);opacity:0}100%{transform:none;opacity:1}}
+.sparks{position:absolute;top:50%;width:0;height:0;pointer-events:none}
+.sparks i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--green);animation:spark .85s var(--ease) .1s both}
+.sparks i:nth-child(3n){background:#b8ffe0;width:4px;height:4px}
+.sparks i:nth-child(4n){background:var(--gold-2)}
+@keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* Over, and Hit on the Elite tab and the board, carry the mark in place of a tick: a bar gone past its line */
+.chip.ovr::before,.dchip.won::before,.mures.won::before{content:"";display:inline-block;width:17px;height:11px;margin-right:6px;vertical-align:-1px;background:currentColor;
+  clip-path:polygon(0 36.4%,58.8% 36.4%,58.8% 0,70.6% 0,70.6% 36.4%,100% 36.4%,100% 63.6%,70.6% 63.6%,70.6% 100%,58.8% 100%,58.8% 63.6%,0 63.6%)}
+.dchip.won::before{width:15px;height:10px;margin-right:5px}
+
+/* ---- the player card: only Elite is a full foil card, the rest are navy with their grade's colour of trim ---- */
+.pc-tier{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:5px 10px 5px 7px;border-radius:999px;background:rgba(255,255,255,.08);font:800 12px/1 var(--ui);letter-spacing:.02em;color:#fff}
+.flame.lg + .pc-tier{margin-left:8px}
+.pc-tier .tgem{width:17px;height:17px}
+.pc-tier.elite{background:rgba(20,14,0,.84);box-shadow:inset 0 0 0 1px rgba(255,244,200,.35)}
+.pc-tier.elite b{background:linear-gradient(100deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-tier.great{background:rgba(47,224,138,.16);box-shadow:inset 0 0 0 1px rgba(47,224,138,.4)}
+.pc-tier.good{background:rgba(102,182,255,.14);box-shadow:inset 0 0 0 1px rgba(102,182,255,.3)}
+.pc-tier.great b{color:var(--grt-2)}.pc-tier.good b{color:var(--mu-good)}.pc-tier.even b{color:var(--muted)}.pc-tier.tough b{color:#ff9aa6}
+.pcard:not(.t-none) .pc-mark{top:56px}
+.pcard.t-great{--pc-bg:radial-gradient(120% 95% at 0 0,rgba(47,224,138,.34),transparent 58%),radial-gradient(90% 70% at 100% 100%,rgba(47,224,138,.12),transparent 70%),linear-gradient(150deg,#1b3a40 0%,#13263a 55%,#101829 100%);
+  --pc-glow:rgba(47,224,138,.42);--pc-ink:#fff;--pc-glass:rgba(255,255,255,.14);--pc-band:rgba(9,15,28,.36);--pc-rule:rgba(255,255,255,.16)}
+.pcard.t-good{--pc-bg:radial-gradient(110% 85% at 0 0,rgba(102,182,255,.26),transparent 58%),radial-gradient(90% 70% at 100% 100%,rgba(102,182,255,.08),transparent 70%),linear-gradient(150deg,#1f3152 0%,#152038 55%,#101829 100%);
+  --pc-glow:rgba(102,182,255,.3);--pc-ink:#fff;--pc-glass:rgba(255,255,255,.12);--pc-band:rgba(9,15,28,.34);--pc-rule:rgba(255,255,255,.14)}
+.pcard.t-even,.pcard.t-none{--pc-bg:linear-gradient(150deg,#23314f 0%,#172138 55%,#101829 100%);--pc-glow:rgba(0,0,0,.6)}
+.pcard.t-tough{--pc-bg:radial-gradient(110% 85% at 0 0,rgba(255,107,125,.18),transparent 58%),linear-gradient(150deg,#292338 0%,#191d31 55%,#101829 100%);--pc-glow:rgba(0,0,0,.6);--pc-ink:#fff}
+.pcard.t-great::before,.pcard.t-good::before,.pcard.t-tough::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pcard.t-great::before{background:var(--foil-great)}
+.pcard.t-good::before{padding:1.5px;background:linear-gradient(135deg,rgba(190,224,255,.9),rgba(102,182,255,.7) 22%,rgba(102,182,255,.1) 48%,rgba(102,182,255,.6))}
+.pcard.t-tough::before{padding:1px;background:linear-gradient(135deg,rgba(255,107,125,.75),rgba(255,107,125,.08) 46%,rgba(255,107,125,.4))}
+.pcard.t-tough::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,107,125,.85) 0 9px,transparent 9px 18px)}
+.pcard.t-great .pc-ol{background:linear-gradient(90deg,var(--grt-1),var(--grt-3))}
+.pcard.t-good .pc-ol{background:var(--mu-good)}
+.pcard.t-tough .pc-ol{background:var(--mu-tough)}
+.pcard.t-great .pc-hero b{color:var(--grt-1)}
+@keyframes landed{0%{box-shadow:0 0 0 2px rgba(47,224,138,.9),0 0 34px rgba(47,224,138,.35)}100%{box-shadow:var(--hi),inset 0 0 0 1.5px rgba(52,235,152,.42)}}
+.pick .foot{margin-top:11px}
+
+/* ---- the same grades on the smaller pieces: game tags, the Home rail, best spots, the recap ---- */
+.gtag{gap:4px;padding:3px 8px 3px 5px;font:750 10.5px/1 var(--ui)}
+.gtag .tgem{width:12px;height:12px}
+.gtag.elite{background:var(--gold-pill);color:#241a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);font-weight:800}
+.gtag.elite .tgem,.rtag.elite .tgem{--g1:#7a5200;--g2:#4a3200;--g3:#2f2000;--g4:#160e00}
+.gtag.great{background:rgba(47,224,138,.15);color:var(--grt-2);box-shadow:inset 0 0 0 1px rgba(47,224,138,.36)}
+.rtag{display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;vertical-align:-3px}
+.rtag .tgem{width:11px;height:11px}
+.rtag.elite{background:var(--gold-pill);color:#241a00}
+.rtag.great{background:rgba(47,224,138,.15);color:var(--grt-2)}
+.tp .stamp{gap:5px;padding:4px 9px 4px 6px;font-weight:750}
+.tp .stamp .tgem{width:13px;height:13px}
+.tp .stamp.plain{box-shadow:none;padding:4px 9px}
+.tp.elite::before,.bs.t-elite::before,.bs.t-great::before,.pbanner.gold::before,.tip.mu-elite::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:var(--foil-gold);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tip.mu-elite::before{padding:1px}
+.bs.t-great{background:radial-gradient(95% 80% at 0 0,rgba(47,224,138,.16),transparent 60%),var(--card);box-shadow:0 12px 26px -20px rgba(47,224,138,.5)}
+.bs.t-great::before{padding:1.5px;background:var(--foil-great)}
+.bs.t-great .bs-num b{color:var(--grt-2)}
+
+/* ---- gold: an Elite pick is a gold bar with dark ink on it, wherever it shows ---- */
+.tip.pk.t-elite.up,.tip.pk.t-elite.live,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost),.tp.elite,.bs.t-elite,.pbanner.gold{--text:#241a00;--muted:rgba(36,26,0,.76);--faint:rgba(36,26,0,.58);--line:rgba(36,26,0,.17);--line2:rgba(36,26,0,.3);--green:#0a6a3c;--red:#a5142c;--amber:#6b4300;--accent:#241a00;--accent2:#5a3a00;--blue:#0c4f9e;--mu-elite:#241a00;color:#241a00;background:repeating-linear-gradient(118deg,rgba(255,255,255,.06) 0 1.5px,transparent 1.5px 6px),linear-gradient(115deg,transparent 18%,rgba(255,255,255,.3) 31%,rgba(255,255,255,.07) 41%,transparent 52%),linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.1) 30%,transparent 47%),radial-gradient(125% 110% at 100% 100%,rgba(13,20,36,.21),transparent 56%),linear-gradient(150deg,rgba(255,226,140,.95) 0%,rgba(247,205,88,.92) 30%,rgba(240,191,62,.9) 58%,rgba(216,162,38,.86) 100%),linear-gradient(180deg,#1a2540,#111a2c)}
+.tip.pk.t-elite.up,.tip.pk.t-elite.live,.tp.elite,.bs.t-elite,.pbanner.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(122,82,8,.3),0 16px 34px -18px rgba(242,201,76,.75)}
+.tip.mu-elite:not(.pk):not(.rwon):not(.rlost){box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(122,82,8,.3);border-radius:var(--r)}
+.tip.pk.t-elite.up::before,.tip.pk.t-elite.live::before,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost)::before,.tp.elite::before,.bs.t-elite::before,.pbanner.gold::before{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,244,200,.3) 28%,rgba(122,82,8,.55) 62%,rgba(255,236,160,.8))}
+.tip.pk.t-elite.up::after,.tip.pk.t-elite.live::after,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost)::after,.tp.elite::after,.bs.t-elite::after,.pbanner.gold::after{background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.3) 50%,transparent 68%);opacity:1}
+.tip.pk.t-elite.up .tbadge.elite,.tip.pk.t-elite.live .tbadge.elite,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .tbadge.elite,.tp.elite .tbadge.elite,.bs.t-elite .tbadge.elite,.pbanner.gold .tbadge.elite{color:var(--gold-2);background:#1f1602;box-shadow:inset 0 0 0 1px rgba(255,244,200,.28)}
+.tip.pk.t-elite.up .tbadge.elite .tgem,.tip.pk.t-elite.live .tbadge.elite .tgem,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .tbadge.elite .tgem,.tp.elite .tbadge.elite .tgem,.bs.t-elite .tbadge.elite .tgem,.pbanner.gold .tbadge.elite .tgem{--g1:#fff4c8;--g2:#f6d365;--g3:#e3ae2f;--g4:#9c6c10}
+.tip.pk.t-elite.up .mut .tgem,.tip.pk.t-elite.live .mut .tgem,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .mut .tgem,.tp.elite .mut .tgem,.bs.t-elite .mut .tgem,.pbanner.gold .mut .tgem{--g1:#7a5200;--g2:#4a3200;--g3:#2f2000;--g4:#160e00}
+.tip.pk.t-elite.up .add,.tip.pk.t-elite.live .add,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .add,.tp.elite .add,.bs.t-elite .add,.pbanner.gold .add{background:rgba(36,26,0,.13);color:#241a00;box-shadow:none}
+.tip.pk.t-elite.up .flame,.tip.pk.t-elite.live .flame,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .flame,.tp.elite .flame,.bs.t-elite .flame,.pbanner.gold .flame{color:#ffd36b;background:#1f1602;box-shadow:none}
+.tip.pk.t-elite.up .chip,.tip.pk.t-elite.live .chip,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .chip,.tp.elite .chip,.bs.t-elite .chip,.pbanner.gold .chip{background:rgba(36,26,0,.13);color:#241a00}
+.tip.pk.t-elite.up .chip.live,.tip.pk.t-elite.live .chip.live,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .chip.live,.tp.elite .chip.live,.bs.t-elite .chip.live,.pbanner.gold .chip.live{background:#1f1602;color:#ffd257}
+.tip.pk.t-elite.up .dchip,.tip.pk.t-elite.live .dchip,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .dchip,.tp.elite .dchip,.bs.t-elite .dchip,.pbanner.gold .dchip{background:rgba(36,26,0,.13);color:#241a00}
+.tip.pk.t-elite.up .dchip.live,.tip.pk.t-elite.live .dchip.live,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .dchip.live,.tp.elite .dchip.live,.bs.t-elite .dchip.live,.pbanner.gold .dchip.live{background:#1f1602;color:#ffd257}
+.tip.pk.t-elite.up .dchip.live::before,.tip.pk.t-elite.live .dchip.live::before,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .dchip.live::before,.tp.elite .dchip.live::before,.bs.t-elite .dchip.live::before,.pbanner.gold .dchip.live::before{background:#ffc84a}
+.tip.pk.t-elite.up .dchip.won,.tip.pk.t-elite.live .dchip.won,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .dchip.won,.tp.elite .dchip.won,.bs.t-elite .dchip.won,.pbanner.gold .dchip.won{background:#0c5132;color:#c9ffe2}
+.tip.pk.t-elite.up .ring .bg,.tip.pk.t-elite.live .ring .bg,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .ring .bg,.tp.elite .ring .bg,.bs.t-elite .ring .bg,.pbanner.gold .ring .bg{stroke:rgba(36,26,0,.18)}
+.tip.pk.t-elite.up .av .tm,.tip.pk.t-elite.live .av .tm,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .av .tm,.tp.elite .av .tm,.bs.t-elite .av .tm,.pbanner.gold .av .tm{box-shadow:0 0 0 2px #2a1f05}
+.tip.pk.t-elite.up .av.pair .tlogo,.tip.pk.t-elite.live .av.pair .tlogo,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .av.pair .tlogo,.tp.elite .av.pair .tlogo,.bs.t-elite .av.pair .tlogo,.pbanner.gold .av.pair .tlogo{box-shadow:0 0 0 2px #2a1f05}
+.tip.pk.t-elite.up .mures.won,.tip.pk.t-elite.live .mures.won,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .mures.won,.tp.elite .mures.won,.bs.t-elite .mures.won,.pbanner.gold .mures.won{background:#0c5132;color:#c9ffe2}
+.tip.pk.t-elite.up .mures.lost,.tip.pk.t-elite.live .mures.lost,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .mures.lost,.tp.elite .mures.lost,.bs.t-elite .mures.lost,.pbanner.gold .mures.lost{background:#7a0f20;color:#ffd9de}
+.tip.pk.t-elite.up .inj,.tip.pk.t-elite.live .inj,.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .inj,.tp.elite .inj,.bs.t-elite .inj,.pbanner.gold .inj{box-shadow:0 0 0 1px rgba(36,26,0,.25)}
+.tip.pk.t-elite.up .tmark.elite,.tip.pk.t-elite.live .tmark.elite{padding:5px 11px 5px 7px;border-radius:999px;background:#1f1602;box-shadow:inset 0 0 0 1px rgba(255,244,200,.28)}
+.tip.pk.t-elite.up .tmark.elite::after,.tip.pk.t-elite.live .tmark.elite::after{left:20px;top:1px}
+.tip.pk.t-elite.up .pk-who small,.tip.pk.t-elite.live .pk-who small{color:var(--muted)}
+.tip.pk.t-elite.up .pk-num .ol,.tip.pk.t-elite.live .pk-num .ol{background:#241a00}
+.tip.pk.t-elite.up .pk-num b,.tip.pk.t-elite.live .pk-num b{color:#241a00}
+.tip.pk.t-elite.up .av.big .face::before,.tip.pk.t-elite.live .av.big .face::before{box-shadow:inset 0 0 0 1.5px rgba(36,26,0,.62)}
+.tip.pk.t-elite.up .pk-prog,.tip.pk.t-elite.live .pk-prog{background:rgba(36,26,0,.2);box-shadow:none}
+.tip.pk.t-elite.up .pk-prog i,.tip.pk.t-elite.live .pk-prog i{background:linear-gradient(90deg,#6b4a00,#241a00)}
+.tip.pk.t-elite.up .pk-prog b,.tip.pk.t-elite.live .pk-prog b{background:#241a00;box-shadow:0 0 0 2px rgba(255,236,160,.8)}
+.tp.elite .stamp,.bs.t-elite .stamp,.pbanner.gold .stamp{color:var(--gold-2);background:#1f1602;box-shadow:inset 0 0 0 1px rgba(255,244,200,.28)}
+.tp.elite .bs-num b,.bs.t-elite .bs-num b,.pbanner.gold .bs-num b{color:#241a00}
+.tip.mu-elite:not(.pk):not(.rwon):not(.rlost) .mupj .pj{color:#241a00}
+/* ---- foil on the numbers that matter ---- */
+.pkh-n .e b{background:linear-gradient(180deg,var(--gold-1) 8%,var(--gold-2) 48%,var(--gold-3) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-great .pk-num:not(.stk) b,.bs.t-great .bs-num b,.pkh-n .g b{background:linear-gradient(180deg,var(--grt-1) 6%,var(--grt-2) 46%,var(--grt-3) 94%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* a pick landing on the Elite tab */
+.pk.landed{animation:pkland 1.2s var(--ease) 1}
+@keyframes pkland{0%{transform:scale(.98)}35%{transform:scale(1.015)}100%{transform:none}}
+.pk.landed .pk-num.stk b{transform-origin:100% 100%;animation:valpop .75s var(--spring) both}
+.pk.landed .dchip{animation:stamp .5s var(--spring) .22s both}
+.pc-cred{white-space:nowrap}
+@media (prefers-reduced-motion: reduce){
+  .tmark.elite::after,.pk-fx,.sparks,.pick.landed .track.over::after{display:none}
+  .pick.landed .stk .val,.pick.landed .track b,.pick.landed .track u,.pick.landed .chip,.pk.landed,.pk.landed .pk-num.stk b,.pk.landed .dchip,.dchip.live::before{animation:none}
+}
+
+/* ---- the rest of the app, to match: the same depth on every card ---- */
+.card{background:linear-gradient(180deg,#131c31,#0f1727)}
+.list{background:linear-gradient(180deg,#131c31,#0f1727)}
+/* a browser too old to cut a frame out of a gradient gets a plain ring in its place */
+@supports not ((-webkit-mask-composite:xor) or (mask-composite:exclude)){
+  .tip.pk::before,.pcard.t-great::before,.pcard.t-good::before,.pcard.t-tough::before,.tp.elite::before,.bs.t-elite::before,.bs.t-great::before,.pbanner.gold::before,.tip.mu-elite::before{display:none}
+  .tip.pk.t-great,.bs.t-great,.pcard.t-great{box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.6)}
+  .pcard.t-good{box-shadow:inset 0 0 0 1px rgba(102,182,255,.5)}
+  .tip.dayrow.pk.won{box-shadow:inset 0 0 0 2px rgba(47,224,138,.8)}.tip.dayrow.pk.lost{box-shadow:inset 0 0 0 2px rgba(255,81,105,.7)}
+}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1582,7 +1914,7 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff4f3a"/></linearGradient><linearGradient id="g-flame-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><symbol id="i-flame" viewBox="0 0 16 20"><path fill="url(#g-flame)" d="M8.2.6c.5 3.3 3.1 4.9 4.6 7.3 1.3 2 1.9 4 1.5 6.2-.6 3.3-3.3 5.5-6.4 5.5S2 17.3 1.7 13.9c-.2-2.2.7-4.3 2.2-5.9.1 1.4.7 2.5 1.7 3.1-.4-3.9.6-7.5 2.6-10.5z"/><path fill="url(#g-flame-in)" d="M8.1 9.8c.4 1.6 2.6 2.6 2.6 4.8 0 1.5-1.2 2.6-2.7 2.6s-2.6-1.1-2.6-2.5c0-1.2.6-2 1.4-2.6.1.7.4 1.1.8 1.3-.2-1.3.1-2.6.5-3.6z"/></symbol><symbol id="i-mark" viewBox="0 0 40 63"><path fill="currentColor" fill-rule="evenodd" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="currentColor" d="M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z"/><path fill="currentColor" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="t-elite" viewBox="0 0 24 24"><path style="fill:var(--g1,#fff4c8)" d="M8.6 3.5h6.8l1.2 5.8H7.4z"/><path style="fill:var(--g2,#f6d365)" d="M6.2 3.5h2.4L7.4 9.3H1.5z"/><path style="fill:var(--g3,#e3ae2f)" d="M15.4 3.5h2.4l4.7 5.8h-5.9z"/><path style="fill:var(--g3,#e3ae2f)" d="M1.5 9.3h5.9L12 21.5z"/><path style="fill:var(--g2,#f6d365)" d="M7.4 9.3h9.2L12 21.5z"/><path style="fill:var(--g4,#9c6c10)" d="M16.6 9.3h5.9L12 21.5z"/></symbol><symbol id="t-great" viewBox="0 0 24 24"><path style="fill:var(--g1,#e3fff1)" d="M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z"/><path style="fill:var(--g2,#7df5bf)" d="M12 2.5l8.5 4.75-4.2 2.25L12 7z"/><path style="fill:var(--g3,#2fe08a)" d="M20.5 7.25v9.5l-4.2-2.25v-5z"/><path style="fill:var(--g4,#0e8a56)" d="M20.5 16.75L12 21.5V17l4.3-2.5z"/><path style="fill:var(--g3,#2fe08a)" d="M12 21.5l-8.5-4.75 4.2-2.25L12 17z"/><path style="fill:var(--g2,#7df5bf)" d="M3.5 16.75v-9.5l4.2 2.25v5z"/><path style="fill:var(--g1,#e3fff1)" d="M3.5 7.25L12 2.5V7L7.7 9.5z"/></symbol><symbol id="t-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" style="fill:var(--g2,#66b6ff)"/><path style="fill:var(--g1,#e6f3ff)" d="M7.7 10.6a4.5 4.5 0 014.6-3.3 5.4 5.4 0 00-3.1 4.2z"/></symbol><symbol id="t-even" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6" fill="none" style="stroke:var(--g2,#6b7892)" stroke-width="2.4"/></symbol><symbol id="t-tough" viewBox="0 0 24 24"><path style="fill:var(--g2,#ff6b7d)" d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><rect x="7" y="10.4" width="10" height="3.2" rx="1" style="fill:var(--g1,#fff)"/></symbol><defs><linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff4f3a"/></linearGradient><linearGradient id="g-flame-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><symbol id="i-flame" viewBox="0 0 16 20"><path fill="url(#g-flame)" d="M8.2.6c.5 3.3 3.1 4.9 4.6 7.3 1.3 2 1.9 4 1.5 6.2-.6 3.3-3.3 5.5-6.4 5.5S2 17.3 1.7 13.9c-.2-2.2.7-4.3 2.2-5.9.1 1.4.7 2.5 1.7 3.1-.4-3.9.6-7.5 2.6-10.5z"/><path fill="url(#g-flame-in)" d="M8.1 9.8c.4 1.6 2.6 2.6 2.6 4.8 0 1.5-1.2 2.6-2.7 2.6s-2.6-1.1-2.6-2.5c0-1.2.6-2 1.4-2.6.1.7.4 1.1.8 1.3-.2-1.3.1-2.6.5-3.6z"/></symbol><symbol id="i-mark" viewBox="0 0 40 63"><path fill="currentColor" fill-rule="evenodd" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="currentColor" d="M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z"/><path fill="currentColor" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></symbol></svg>
 <div class="wrap" id="main">
   <header class="top">
     <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Home</h1></div>
@@ -1899,9 +2231,15 @@ function darkLogo(url){ return /\/i\/teamlogos\/(?!countries\/)[a-z0-9_.-]+\/500
 // ESPN has headshots for the NBA, WNBA, NFL, NHL, tennis and some soccer players. For everyone else the engine finds
 // the photo on the player's Wikipedia page, once, and it's kept here. No photo to be had: his team's jersey and number.
 // Kept a month (a week for players with none), so new photos get picked up.
-const PHOTOS = (() => { const o = LS.get("photos-v1", {}), now = Date.now(); for (const k in o){ const v = o[k]; if (!v || !v.t || now - v.t > (v.u ? 30 : 7) * 864e5) delete o[k]; } return o; })();
+// 8.1: more places to look. A player ESPN has no headshot for in its own leagues (a rookie, a call-up, a qualifier in the
+// tennis) is looked up too; the engine searches Wikipedia when his page isn't at his plain name and asks Wikidata for the
+// Commons picture when his page has none. Kept under a new name, as Wikipedia moved its thumbnails in 2026 and the photos
+// and misses kept before then were mostly that fault.
+try { localStorage.removeItem("photos-v1"); } catch (e) {}
+const PHOTOS = (() => { const o = LS.get("photos-v2", {}), now = Date.now(); for (const k in o){ const v = o[k]; if (!v || !v.t || now - v.t > (v.u ? 30 : 7) * 864e5) delete o[k]; } return o; })();
 // Photos that wouldn't load this time (offline, say): the jersey for now, try again next time.
 const photoDead = {}, espnMiss = {};
+let espnLooks = 0;
 const photoQ = [];
 let photoBusy = false, photoPause = 0;
 const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : lg === "bbl" ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
@@ -1909,13 +2247,21 @@ const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : lg ===
 // {u: the picture, kind: "cut" for an ESPN cut-out or "pic" for a photo, fk: the key to fill in later, want: look it up}
 function photoFor(league, id, w){
   if (!/^\d+$/.test(String(id || "")) || !league || league === "demo") return {u:""};
-  if (FACES[league]) return {u:faceUrl(league, id, w), kind:"cut"};
-  const k = league + ":" + id, v = PHOTOS[k];
+  const k = league + ":" + id, v = PHOTOS[k], espn = !!FACES[league];
+  // ESPN's own leagues: its headshot first, every time (one turns up for a rookie in a week or two)
+  if (espn && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
   if (photoDead[k]) return {u:"", fk:k};
-  if (v) return v.u ? {u:v.u, kind:"pic", page:v.p, fk:k} : {u:"", fk:k};
-  if ((String(league).includes(".") || league === "bbl") && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
-  return {u:"", fk:k, want:true};
+  if (v && v.u) return {u:v.u, kind:"pic", page:photoPage(v), fk:k};
+  // soccer and the Big Bash: ESPN's until it's missed
+  if (!espn && (String(league).includes(".") || league === "bbl") && !v && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
+  return v ? {u:"", fk:k} : {u:"", fk:k, want:true};
 }
+// where a photo's credit points: the Commons file for a picture from there, else his Wikipedia page
+function photoPage(v){
+  const m = /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?]+)/.exec(v.u || "");
+  return m ? "https://commons.wikimedia.org/wiki/File:" + m[1] : v.p || "";
+}
+function photoCredit(u){ return /^https:\/\/commons\.wikimedia\.org\//.test(u || "") ? "Photo: Wikimedia Commons" : "Photo: Wikipedia"; }
 function needPhoto(league, sport, id, name, first){
   const k = league + ":" + id;
   if (!name || !sport || !/^\d+$/.test(String(id || "")) || PHOTOS[k] !== undefined || Date.now() < photoPause) return;
@@ -1943,7 +2289,7 @@ async function pumpPhotos(){
     }
   } finally { photoBusy = false; }
 }
-function savePhotos(){ clearTimeout(savePhotos.t); savePhotos.t = setTimeout(() => LS.set("photos-v1", PHOTOS), 400); }
+function savePhotos(){ clearTimeout(savePhotos.t); savePhotos.t = setTimeout(() => LS.set("photos-v2", PHOTOS), 400); }
 // A photo turned up: put it in every face waiting for it, and redraw the card if it's his.
 function showPhoto(k){
   const v = PHOTOS[k];
@@ -1968,7 +2314,11 @@ function faceErr(img){
   const v = PHOTOS[k];
   if (v && v.u && src === v.u){ photoDead[k] = true; return; }
   if (/espncdn\.com/.test(src || "")) espnMiss[k] = true;
-  if (v === undefined){ const i = k.indexOf(":"); needPhoto(k.slice(0, i), img.getAttribute("data-sp"), k.slice(i + 1), img.getAttribute("data-nm") || ""); }
+  const i = k.indexOf(":"), lg = k.slice(0, i);
+  // a photo found for him before: show it now. Not looked up yet: look. ESPN's own leagues are only short a handful of
+  // headshots, so a dozen lookups a visit is plenty (and if it's ESPN's pictures that are down, Wikipedia isn't asked for everyone)
+  if (v && v.u && !photoDead[k]) showPhoto(k);
+  else if (v === undefined && (!FACES[lg] || espnLooks++ < 12)) needPhoto(lg, img.getAttribute("data-sp"), k.slice(i + 1), img.getAttribute("data-nm") || "");
 }
 // The jersey: his team's colour, a singlet for basketball and footy, a shirt for the rest, his number on it.
 const KIT = {
@@ -2006,8 +2356,8 @@ function logoHtml(logo, color, label, flag){
     (src ? (flag ? '<img src="' + esc(src) + '" alt="" ' + NOIMG + '>' : logoImg(logo, 64)) : '') + '</span>';
 }
 function teamLogo(t, sport){ return logoHtml(t.logo, t.color, sport === "tennis" ? initials(t.name) : t.abbr, sport === "tennis"); }
-function avatarHtml(p){
-  const g = p.game || {}, tennis = (p.sport || g.sport) === "tennis";
+function avatarHtml(p, big){
+  const g = p.game || {}, tennis = (p.sport || g.sport) === "tennis", bg = big ? " big" : "";
   if (isComboPick(p)){
     const lg = p.league || String(p.game_id || "").split(":")[0];
     const faces = (p.group || []).slice(0, 2).map(m => {
@@ -2016,14 +2366,14 @@ function avatarHtml(p){
       return '<span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + (st ? ' style="--tc:' + st + '"' : '') + '>' + fi.html + '</span>';
     }).join("");
     const more = (p.group || []).length - 2;
-    return '<span class="av combo">' + faces + (more > 0 ? '<span class="more">+' + more + '</span>' : '') + '</span>';
+    return '<span class="av combo' + bg + '">' + faces + (more > 0 ? '<span class="more">+' + more + '</span>' : '') + '</span>';
   }
-  if (p.athlete_id === "match") return '<span class="av pair">' + logoHtml(g.home_logo, g.home_color, tennis ? initials(g.home_name) : g.home, tennis) + logoHtml(g.away_logo, g.away_color, tennis ? initials(g.away_name) : g.away, tennis) + '</span>';
+  if (p.athlete_id === "match") return '<span class="av pair' + bg + '">' + logoHtml(g.home_logo, g.home_color, tennis ? initials(g.home_name) : g.home, tennis) + logoHtml(g.away_logo, g.away_color, tennis ? initials(g.away_name) : g.away, tennis) + '</span>';
   const side = p.team && p.team === g.home ? "home" : p.team && p.team === g.away ? "away" : "";
   const logo = side ? small(g[side + "_logo"], tennis ? 80 : 48) : "", st = side ? tint(g[side + "_color"]) : "", raw = side ? g[side + "_logo"] : "";
   const lg = p.league || String(p.game_id || "").split(":")[0] || (g.demo ? "demo" : "");
-  const fi = faceInner(g.demo ? "demo" : lg, p.sport || g.sport || sportOf(lg), p.athlete_id, p.name, 128, side ? g[side + "_color"] : "", p.jersey);
-  return '<span class="av"><span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + (st ? ' style="--tc:' + st + '"' : '') + '>' + fi.html + '</span>' +
+  const fi = faceInner(g.demo ? "demo" : lg, p.sport || g.sport || sportOf(lg), p.athlete_id, p.name, big ? 260 : 128, side ? g[side + "_color"] : "", p.jersey);
+  return '<span class="av' + bg + '"><span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + (st ? ' style="--tc:' + st + '"' : '') + '>' + fi.html + '</span>' +
     (logo ? '<span class="tm' + (tennis ? " flag" : "") + '">' + (tennis ? '<img src="' + esc(logo) + '" alt="" onerror="this.parentNode.remove()">' : logoImg(raw, 48).replace(NOIMG, 'onerror="var a=this.getAttribute(\'data-alt\');if(a){this.removeAttribute(\'data-alt\');this.src=a}else{this.parentNode.remove()}"')) + '</span>' : '') + '</span>';
 }
 function setDone(s){ const hi = Math.max(s[0], s[1]), lo = Math.min(s[0], s[1]); return (hi >= 6 && hi - lo >= 2) || (hi === 7 && lo === 6); }
@@ -2084,8 +2434,8 @@ function gameCard(g, showDay){
   const st = gameStatus(g, showDay);
   const lgName = g.demo ? "Demo" : (tennis && g.round ? g.league_short + " " + g.round : g.league_short);
   const pk = gamePicks()[g.id], gx = [];
-  if (pk && pk.e) gx.push('<span class="gtag elite">' + pk.e + ' elite</span>');
-  if (pk && pk.g) gx.push('<span class="gtag great">' + pk.g + ' great</span>');
+  if (pk && pk.e) gx.push('<span class="gtag elite">' + tierGem("elite") + pk.e + ' elite</span>');
+  if (pk && pk.g) gx.push('<span class="gtag great">' + tierGem("great") + pk.g + ' great</span>');
   if (picks.length) gx.push('<span class="mine">' + picks.length + ' pick' + (picks.length > 1 ? "s" : "") + '</span>');
   else if (followed) gx.push('<span>Score alerts</span>');
   return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
@@ -2187,7 +2537,7 @@ function gaugeHtml(p, label){
 function topCard(t, k){
   const elite = t.mu && t.mu.tier === "elite", done = legTracked(t), match = t.athlete_id === "match";
   const lab = match ? "Head to head" : t.label && t.name && t.label.indexOf(t.name) === 0 ? t.label.slice(t.name.length).trim() : t.label;
-  const stamp = elite ? '<span class="stamp">&#9733; Elite ' + (match ? "pick" : "matchup") + '</span>' : t.kind_tip === "dd" ? '<span class="stamp plain">' + (t.stat === "TD" ? "Triple double" : "Double double") + '</span>' : t.kind_tip === "value" ? '<span class="stamp plain">Value</span>' : '<span class="stamp plain">Best bet</span>';
+  const stamp = elite ? '<span class="stamp">' + tierGem("elite") + 'Elite ' + (match ? "pick" : "matchup") + '</span>' : t.kind_tip === "dd" ? '<span class="stamp plain">' + (t.stat === "TD" ? "Triple double" : "Double double") + '</span>' : t.kind_tip === "value" ? '<span class="stamp plain">Value</span>' : '<span class="stamp plain">Best bet</span>';
   return '<div class="tp' + (elite ? " elite" : "") + '" data-top="' + k + '">' + stamp +
     '<button class="iconbtn add' + (done ? " on" : "") + '" data-topadd="' + k + '" aria-label="' + (done ? "Tracking" : "Track this") + '">' + (done ? "&#10003;" : "+") + '</button>' +
     '<div class="who">' + avatarHtml(feedPick(t)) + '<div style="min-width:0"><div class="nm">' + esc(match ? t.label : t.name) + '</div><div class="gm">' + esc(feedGame(t)) + '</div></div></div>' +
@@ -2329,7 +2679,7 @@ function pickChip(p){
     const need = p.side === "more" ? Math.floor(p.line) + 1 - p.value : Math.ceil(p.line) - 1 - p.value;
     return '<span class="chip live">' + (p.side === "more" ? "Needs " + fmt(need) : (need > 0 ? fmt(need) + " to spare" : "On the edge")) + '</span>';
   }
-  return '<span class="chip ' + esc(p.status) + '">' + esc(map[p.status] || p.status) + '</span>';
+  return '<span class="chip ' + esc(p.status) + (map[p.status] === "Over" ? " ovr" : "") + '">' + esc(map[p.status] || p.status) + '</span>';
 }
 function shortName(p){ return p.short || p.name || ""; }
 function isComboPick(p){ return String(p.athlete_id || "").startsWith("grp:"); }
@@ -2367,7 +2717,7 @@ function cricketScore(t, live){
   return '<span class="cscore">' + (live && t.batting ? '<i class="bat" aria-label="Batting"></i>' : '') + '<b>' + esc(m[1]) + '</b>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</span>';
 }
 // The line track: the fill is where the stat is now, the tick is the line. Win picks centre the tick at level.
-function trackHtml(p){
+function trackHtml(p, landed){
   const g = p.game || {};
   if (isCap(p) && p.line != null){
     const v = +p.value || 0, span = {basketball:16, football:17, soccer:3, hockey:3, tennis:8, aussie:30, league:12}[g.sport || p.sport] || 10;
@@ -2380,8 +2730,17 @@ function trackHtml(p){
     return '<div class="track mid"><i style="left:' + (v >= 0 ? 50 : 50 - w).toFixed(1) + '%;width:' + w.toFixed(1) + '%"></i><b></b></div>';
   }
   if (p.line == null) return '';
-  const v = Math.max(0, +p.value || 0), line = +p.line, max = Math.max(line * 1.25, v * 1.05, 1);
-  return '<div class="track"><i style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><b style="left:' + Math.min(100, line / max * 100).toFixed(1) + '%"></b></div>';
+  const v = Math.max(0, +p.value || 0), line = +p.line, max = Math.max(line * 1.25, v * 1.05, 1), atn = Math.min(100, line / max * 100), at = atn.toFixed(1);
+  // 8.1: over the line shows as over the line, even by a whisker: the bar is drawn at least an eighth of the track past it
+  const over = v > line, end = over ? Math.min(100, Math.max(v / max * 100, atn + 12)) : Math.min(100, v / max * 100);
+  return '<div class="track' + (over ? ' over' : '') + '" style="--at:' + at + '%"><i style="width:' + (over ? at : end.toFixed(1)) + '%"></i>' +
+    (over ? '<u style="left:' + at + '%;width:' + (end - atn).toFixed(1) + '%"></u>' : '') + '<b style="left:' + at + '%"></b>' + (landed ? sparksHtml(at) : '') + '</div>';
+}
+// 8.1: the burst when a pick lands, eight sparks thrown forward from the line as the bar breaks through it
+function sparksHtml(at){
+  let h = '<span class="sparks" style="left:' + at + '%" aria-hidden="true">';
+  for (let k = 0; k < 8; k++){ const a = (k / 7 - 0.5) * 1.9, r = 26 + (k % 3) * 11; h += '<i style="--dx:' + (Math.cos(a) * r).toFixed(1) + 'px;--dy:' + (Math.sin(a) * r).toFixed(1) + 'px;animation-delay:' + (k % 2 ? 40 : 0) + 'ms"></i>'; }
+  return h + '</span>';
 }
 function pickCard(p){
   const g = p.game || {};
@@ -2403,15 +2762,16 @@ function pickCard(p){
   const sel = S.selecting && !p.final;
   const who = p.athlete_id === "match" ? (String(p.name || "").includes(" v ") ? p.name : "Match") : p.name;
   const prev = S.prevVals[p.id], bump = prev != null && prev !== p.value && p.value > prev && !p.final ? " bump" : "";
-  const was = (S.prevStatus || {})[p.id], landed = was != null && was !== p.status && (p.status === "hit" || p.status === "won") ? " landed" : "";
-  const of = isComboPick(p) ? '<span class="of">of ' + Math.round(+p.line + 0.5) + '</span>' : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of">/ ' + fmt(p.line) + '</span>' : '';
+  const was = (S.prevStatus || {})[p.id], landed = was != null && was !== p.status && was !== "hit" && was !== "won" && (p.status === "hit" || p.status === "won") ? " landed" : "";
+  // 8.1: what he has stacked over the line, the rule between them in the pick's colour
+  const of = isComboPick(p) ? '<span class="of">of ' + Math.round(+p.line + 0.5) + '</span>' : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of" aria-label="the line">' + fmt(p.line) + '</span>' : '';
   return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
     '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : '') + '</div>' +
     '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div></div>' +
-    '<div class="numrow"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + pickChip(p) + '</div>' +
-    (trackHtml(p) || '<div style="height:10px"></div>') + paceHtml(p) +
+    '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
+    '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>' + paceHtml(p) +
     '<div class="foot">' + foot.join("") + '</div></div>';
 }
 // Live: on the floor or not. Before and during: the streak it was added on.
@@ -4107,6 +4467,12 @@ function feedSports(){
 function feedGame(t){ return (t.away_abbr || t.away_name) + " @ " + (t.home_abbr || t.home_name) + " · " + startText(t.start) + " · " + t.league_short; }
 // The matchup grade on a tip: the row's border, and one line on why.
 const TIER_NAME = {elite:"Elite", great:"Great", good:"Good", even:"Even", tough:"Tough"};
+// 8.1: every grade has its own gem, so a tier reads by shape and metal as well as by its word. Tough reads as Avoid.
+const TIER_BADGE = {elite:"Elite", great:"Great", good:"Good", even:"Even", tough:"Avoid"};
+function tierGem(t, cls){ return '<svg class="tgem' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#t-' + esc(t) + '"/></svg>'; }
+// the small pill for rows, and the mark for the head of a card
+function tierBadge(t, cls){ return TIER_BADGE[t] ? '<span class="tbadge ' + t + (cls ? " " + cls : "") + '">' + tierGem(t) + TIER_BADGE[t] + '</span>' : ''; }
+function tierMark(t){ return TIER_BADGE[t] ? '<span class="tmark ' + t + '">' + tierGem(t) + '<b>' + TIER_BADGE[t] + '</b></span>' : ''; }
 function muClass(t){ const m = t.mu; return m && ["elite", "great", "good", "tough"].includes(m.tier) ? " mu-" + m.tier : ""; }
 // small projections keep two places: 0.43 goals, not 0.4
 const pjf = v => { v = +v || 0; return v < 3 ? String(+v.toFixed(2)) : fmt(v); };
@@ -4148,8 +4514,8 @@ function muLine(t){
   const m = t.mu;
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
   const pj = muProj(m, t.line);
-  if (m.team) return '<div class="t3 mut elite"><b>Elite pick.</b> ' + esc(m.text) + '</div>';
-  return '<div class="t3 mut ' + m.tier + '"><b>' + TIER_NAME[m.tier] + ' matchup.</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
+  if (m.team) return '<div class="t3 mut elite">' + tierGem("elite") + '<b>Elite pick.</b> ' + esc(m.text) + '</div>';
+  return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + TIER_NAME[m.tier] + ' matchup.</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
 }
 function feedRow(t){
   const k = "fd" + Object.keys(S.tipMap).length;
@@ -4287,13 +4653,13 @@ function muRow(x, i, attr, inGame, lg){
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
   else sub = '<span class="pl">' + (x.no_book ? "no bookie line" : "no line yet") + '</span>';
-  return '<div class="tip mu-' + esc(x.tier) + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
+  return '<div class="tip mu-' + esc(x.tier) + (x.landed != null ? (x.landed ? " rwon" : " rlost") : "") + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
-    '<div class="mupj"><span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span><span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
-    (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "✓ " : "✗ ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
+    '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
+    (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
 function muTable(T){
   const max = Math.max(...T.rows.map(r => r.allowed), 0.1);
@@ -4325,7 +4691,12 @@ function bindMu(el){
 async function loadMuDay(){
   if (S.muDayLoading) return;
   S.muDayLoading = true;
-  try{ S.muDay = await api("/api/matchups/today"); S.muDayErr = ""; S.muDayAt = Date.now(); }
+  try{
+    const was = {}; ((S.muDay && S.muDay.rows) || []).forEach(x => { was[mudKey(x)] = x.status; });
+    S.muDay = await api("/api/matchups/today"); S.muDayErr = ""; S.muDayAt = Date.now();
+    S.dayLanded = S.dayLanded || {};
+    ((S.muDay && S.muDay.rows) || []).forEach(x => { const k = mudKey(x); if (x.status === "won" && was[k] === "live") S.dayLanded[k] = Date.now(); });
+  }
   catch(e){ S.muDayErr = e.message; }
   S.muDayLoading = false;
   clearTimeout(S.muDayTimer);
@@ -4339,32 +4710,57 @@ async function loadMuDay(){
   else if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
-// 7.5: one pick on the Elite tab. Who, the bet in big type, why, and where it's at; a live one shows how far along it is
+// 8.1: one pick on the Elite tab, as a card worth pulling. The grade's gem and when it's on across the top; his portrait,
+// who, the bet in big type and the one number that matters; then the small numbers in a row and the why.
+// A live one stacks what he has over the line with the track under it; a finished one keeps to the result.
+function mudKey(x){ return x.game_id + "|" + x.athlete_id + "|" + (x.stat || ""); }
 function muDayRow(x, i){
   const team = x.athlete_id === "match", tier = !team && x.tier === "great" ? "great" : "elite";
   const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
-  const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + ", " + (st === "upcoming" ? startText(x.start) + ", " : "") + (x.league_short || "");
+  const done = st === "won" || st === "lost" || st === "void", going = st === "live";
+  const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + (x.league_short ? " · " + x.league_short : "");
   const bet = team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
-  let big, small;
-  if (st === "won" || st === "lost" || st === "void"){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
-  else if (st === "live"){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = team ? (x.detail || "live") : "so far"; }
-  else if (x.conf != null){ big = pct(x.conf); small = "confidence"; }
-  else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; }
-  else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; }
-  else { big = esc(pjf(x.proj)); small = "projects"; }
-  let prog = "";
-  if (st === "live" && !team && x.mark != null){
-    const v = +x.value || 0, need = x.yes ? 1 : Math.floor(+x.mark) + 1;
-    prog = '<div class="pk-prog" role="img" aria-label="' + esc(fmt(v) + " of " + need) + '"><i style="width:' + Math.min(100, Math.round(v / need * 100)) + '%"></i></div>';
+  // the number on the right: what he has over the line once it's on, the chance before
+  const stack = !team && !x.yes && x.mark != null && (done || going);
+  let num, shown = "";
+  if (stack){
+    num = '<div class="pk-num stk"><b>' + esc(fmt(+x.value || 0)) + '</b><em>' + esc(fmt(x.mark)) + '</em><small>' + (st === "won" ? "landed" : st === "lost" ? "missed" : st === "void" ? "void" : "so far") + '</small></div>';
+  } else {
+    let big, small;
+    if (done){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
+    else if (going){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = team ? (x.detail || "live") : "so far"; }
+    else if (x.conf != null){ big = pct(x.conf); small = "confidence"; shown = "conf"; }
+    else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; shown = "pm"; }
+    else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; shown = "chance"; }
+    else { big = esc(pjf(x.proj)); small = "projects"; shown = "proj"; }
+    num = '<div class="pk-num' + (String(big).length > 5 ? " long" : "") + '"><i class="ol"></i><b>' + big + '</b><small>' + esc(small) + '</small></div>';
   }
-  const chip = '<span class="dchip ' + S0[1] + '">' + esc(st === "upcoming" ? startText(x.start) : S0[0]) + '</span>';
-  const pj = st === "upcoming" && !team && !x.yes && x.proj != null && x.mark != null ? '<span class="pk-pj ' + (x.proj > x.mark ? "up" : "") + '">Projects ' + esc(pjf(x.proj)) + '</span>' : '';
-  return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
-    '<div class="pk-top">' + avatarHtml(muPick(x)) + '<div class="grow pk-who"><div class="tk">' + (team ? "Head to head" : esc(x.stat_name)) + '</div><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(sub) + '</small></div>' +
-    '<span class="pk-tier ' + tier + '">' + (tier === "elite" ? "Elite" : "Great") + '</span></div>' +
-    '<div class="pk-mid"><div class="pk-bet">' + bet + '</div><div class="pk-num"><b>' + big + '</b><small>' + esc(small) + '</small></div></div>' +
-    (x.why ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + prog +
-    '<div class="pk-foot">' + chip + pj + '</div></div>';
+  // the small numbers: the price, where he projects, the chances not already up top, his last ten
+  const cells = [];
+  if (x.price > 1) cells.push([money(x.price), "price"]);
+  if (!team && !x.yes && x.proj != null && shown !== "proj" && !done) cells.push([esc(pjf(x.proj)), "projects"]);
+  if (x.conf != null && shown !== "conf") cells.push([pct(x.conf), "confidence"]);
+  if (x.p_mkt != null && shown !== "pm") cells.push([pct(x.p_mkt), "bookie"]);
+  if (x.l10n && !done) cells.push([esc(x.l10 + "/" + x.l10n), "last " + x.l10n]);
+  const strip = cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '';
+  let prog = "";
+  if (going && !team && x.mark != null){
+    const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
+    prog = '<div class="pk-live"><div class="track pk-prog" role="img" aria-label="' + esc(fmt(v) + " of " + need) + '"><i style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><b style="left:' + Math.min(100, line / max * 100).toFixed(1) + '%"></b></div>' +
+      '<span class="chip live">Needs ' + esc(fmt(Math.max(0, need - v))) + '</span></div>';
+  }
+  const when = st === "upcoming" ? '<span class="dchip up">' + esc(startText(x.start)) + '</span>'
+    : going ? '<span class="dchip live">' + esc(!team && x.detail ? "Live · " + x.detail : "Live") + '</span>'
+    : '<span class="dchip ' + S0[1] + '">' + esc(S0[0]) + '</span>';
+  // the first draw after it lands gets the moment (loadMuDay notes when)
+  const at = (S.dayLanded || {})[mudKey(x)], landed = st === "won" && at && Date.now() - at < 2600 ? " landed" : "";
+  return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + landed + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
+    (tier === "elite" && !done ? '<span class="pk-fx" aria-hidden="true"><i></i><i></i></span>' : '') +
+    '<div class="pk-hd">' + tierMark(tier) + when + '</div>' +
+    '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? "Head to head" + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
+    '<div class="pk-bet">' + bet + '</div></div>' + num + '</div>' +
+    prog + strip +
+    (x.why && !done ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + '</div>';
 }
 // the top of a day: how many of each, and how they've gone so far
 function pkHero(word, D, rows, nextDay){
@@ -4378,7 +4774,7 @@ function pkHero(word, D, rows, nextDay){
 }
 function pkSection(name, cls, list, from){
   if (!list.length) return "";
-  return '<div class="pksec ' + cls + '"><span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
+  return '<div class="pksec ' + cls + '">' + tierGem(cls) + '<span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
 }
 // elite on the matchup, no bookie's line yet (7.4.7)
 function muWaitRow(x, i){
@@ -4450,7 +4846,7 @@ function renderMuToday(el){
       const ls = R.rows.filter(x => x.status === k);
       if (!ls.length) return "";
       return '<div class="recg"><div class="small muted" style="margin:10px 0 2px">' + esc(title) + '</div>' + ls.map(x => '<div class="murr"><span class="res ' + esc(k === "upcoming" || k === "live" ? "" : k) + '">' + esc(k === "won" ? "Hit" : k === "lost" ? "Miss" : k === "void" ? "Void" : "Open") + '</span>' +
-        '<span class="grow" style="min-width:0">' + (x.athlete_id !== "match" && x.tier === "great" ? '<i class="rtag great">Great</i>' : '<i class="rtag elite">Elite</i>') + esc((x.short || x.name) + " " + (x.yes ? String(x.stat_name).toLowerCase() : "over " + fmt(x.mark) + " " + String(x.stat_name).toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
+        '<span class="grow" style="min-width:0">' + (x.athlete_id !== "match" && x.tier === "great" ? '<i class="rtag great">' + tierGem("great") + 'Great</i>' : '<i class="rtag elite">' + tierGem("elite") + 'Elite</i>') + esc((x.short || x.name) + " " + (x.yes ? String(x.stat_name).toLowerCase() : "over " + fmt(x.mark) + " " + String(x.stat_name).toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
         '<span class="v">' + (x.score ? esc(x.score) : x.value == null ? "-" : fmt(x.value)) + '</span></div>').join("") + '</div>';
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
@@ -5145,7 +5541,7 @@ function chkLegCard(l, i){
     '<div><small>Your price</small><b><span class="row ckpx" style="gap:2px;justify-content:center"><span class="muted">$</span><input data-ckpx="' + i + '" type="number" inputmode="decimal" step="0.01" min="1.01" value="' + (+l.odds > 1 ? (+l.odds).toFixed(2) : "") + '" placeholder="' + (+l.best > 1 ? (+l.best).toFixed(2) : "-") + '" aria-label="Your price for this leg"></span></b></div>' +
     '<div><small>Value</small><b id="ckev' + i + '" class="' + (v.ev == null ? '' : v.ev >= 0 ? 'pos' : 'neg') + '">' + (v.ev == null ? '-' : evText(v.ev)) + '</b></div></div>' +
     '<div class="small muted ckbest" id="ckbest' + i + '">' + best + '</div>';
-  const m = l.mu, mu = m && TIER_NAME[m.tier] ? '<div class="ckmu"><span class="mutier ' + esc(m.tier) + '">' + esc(TIER_NAME[m.tier]) + '</span><span>' +
+  const m = l.mu, mu = m && TIER_NAME[m.tier] ? '<div class="ckmu">' + tierBadge(m.tier, "mutier") + '<span>' +
     esc(m.team ? m.text : m.text + ". " + (muProj(m, l.line) || m.me) + ".") + '</span></div>' : '';
   return '<div class="card ckleg' + (m && ["elite", "great", "good", "tough"].includes(m.tier) ? " mu-" + m.tier : "") + '">' + '<div class="row" style="gap:10px;align-items:flex-start" data-gopen="' + esc(l.game_id || "") + '" data-aid="' + esc(l.athlete_id || "") + '">' + avatarHtml(feedPick(l)) +
     '<div class="grow" style="min-width:0"><div class="t1">' + esc(l.athlete_id === "match" ? l.label : l.name) + '</div>' + (l.athlete_id === "match" ? '' : '<div class="t2">' + esc(l.label) + '</div>') +
@@ -6236,7 +6632,7 @@ function bestSpots(g){
     '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
       const bet = x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
       const num = x.tier === "elite" && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
-      return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + '<span class="pk-tier ' + esc(x.tier) + '">' + (x.tier === "elite" ? "Elite" : "Great") + '</span></span>' +
+      return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
         '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
         '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small></span></button>';
     }).join("") + '</div>';
@@ -6518,9 +6914,10 @@ function cardInner(x, pr){
       (ph.u && ph.kind === "cut" ? '<img class="pc-face" src="' + esc(ph.u) + '" alt="" onerror="faceErr(this)" data-nm="' + esc(p.name) + '" data-sp="' + esc(g.sport) + '">'
         : ph.u ? '<figure class="pc-photo"><img src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.remove()"></figure>'
         : jerseySvg(tc, p.jersey || initials(p.name), g.sport, "pc-jsy")) + '</div>' +
-    (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">Photo: Wikipedia</a>' : '<span class="pc-cred">Photo: Wikipedia</span>')
+    (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + photoCredit(ph.u) + '</a>' : '<span class="pc-cred">' + photoCredit(ph.u) + '</span>')
       : '<svg class="pc-mark" viewBox="0 0 40 63" aria-hidden="true"><use href="#i-mark"/></svg>') +
-    '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") + '</div>' +
+    '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") +
+      (m && TIER_BADGE[tier] ? '<span class="pc-tier ' + esc(tier) + '">' + tierGem(tier) + '<b>' + TIER_BADGE[tier] + '</b></span>' : '') + '</div>' +
     '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
     '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol"></span><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short && !mc && !statIn ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span>' + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
     (foot.length ? '<div class="pc-foot">' + foot.join("") + '</div>' : '') +
@@ -6994,6 +7391,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.1.0", "16 Dec 2026", "New player cards and more photos", [
+    "Every grade has its own gem and colour: Elite is glossy gold with a slow shine, Great is green, Good is blue, Even is grey, and a tough matchup is red and reads as Avoid",
+    "Elite and Great picks are proper cards: his photo, the bet in big type, the one number that matters, then the price, where he projects, the bookie's chance and his last 10 in a row underneath",
+    "Live picks show what he has stacked over the line with the track beside it. When a pick lands the number jumps and the bar runs on past the line, like the Overline mark",
+    "On the Elite tab a pick that lands turns green and one that misses turns red, the whole card, and the Board and the recap mark their hits and misses the same way",
+    "On the player card only Elite is the full gold card. Great, Good and Avoid are navy with their own colour of trim, so the grades are easy to tell apart",
+    "More player photos. Wikipedia moved its pictures this year and the app had been missing them, which is fixed. It also searches for a player whose page isn't at his plain name, uses the Wikimedia Commons photo when his page has none, and covers tennis, NFL and NHL players ESPN has no headshot for"]],
   ["8.0.0", "16 Dec 2026", "Truer chances on the tips and the checker", [
     "Each tip with a price now shows its chance from the price: the bookie's margin out, nudged by how tips like it landed this season. Tested on every NBA and NHL tip since 20 October, the old number said 60% on NBA tips that landed 55% (NHL 57% for 50%), and the new one says 55% and 50%",
     "So the edges and fair prices on the tips are honest too: most tips no longer show an edge that wasn't there, and the tips go likeliest first on a game's page",
@@ -7348,7 +7752,7 @@ function smWords(l){
   return l.athlete_id === "match" || lab.indexOf(l.name || "\u0000") === 0 ? [lab, ""] : [l.name || "", lab];
 }
 function smLeg(l){
-  const w = smWords(l), tier = l.tier === "elite" || l.tier === "great" ? '<span class="mutier ' + l.tier + '" style="margin-right:6px">' + TIER_NAME[l.tier] + '</span>' : '';
+  const w = smWords(l), tier = l.tier === "elite" || l.tier === "great" ? tierBadge(l.tier, "mutier inl") : '';
   return '<div class="leg"><div class="l1"><span>' + tier + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : l.fair ? 'fair ' + money(l.fair) : '') + '</span></div>' +
     (w[1] ? '<div class="l2">' + esc(w[1]) + '</div>' : '') +
     '<div class="l3">' + esc(l.game || "") + (l.time ? " · " + esc(l.time) : "") + (l.book ? " · " + esc(l.book) : "") + " · " + pct(l.p) + ' chance</div></div>';
@@ -7473,7 +7877,7 @@ function sgWhy(l){
   const mu = (l.tier === "elite" || l.tier === "great" || l.tier === "good") && l.tier_text ? l.tier_text : "";
   return [l.why, mu].filter(Boolean).join(". ");
 }
-function sgTier(l){ return l.tier === "elite" || l.tier === "great" ? '<span class="mutier ' + l.tier + '" style="margin-right:6px">' + TIER_NAME[l.tier] + '</span>' : ''; }
+function sgTier(l){ return l.tier === "elite" || l.tier === "great" ? tierBadge(l.tier, "mutier inl") : ''; }
 function sgLeg(l, kept){
   const w = smWords(l), why = sgWhy(l);
   return '<div class="leg"><div class="l1"><span>' + sgTier(l) + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : l.est ? 'about ' + money(l.est) : '') + '</span></div>' +
@@ -7641,7 +8045,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.0.0";
+    s.src = "engine.js?v=8.1.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
