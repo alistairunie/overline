@@ -1489,6 +1489,32 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .hlist{border-radius:var(--r)}
 .upd{border-radius:12px}
 
+/* 7.9.8: the SGM builder */
+.sglbl{align-self:center;margin-right:2px;font-size:12px;color:var(--muted);flex:none;font-weight:600}
+.sggames button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;line-height:1.2}
+.sggames button small{font-size:10.5px;font-weight:600;opacity:.75}
+.sgb .sgprice{font:800 27px/1.05 var(--num);font-variant-numeric:tabular-nums;margin-top:9px;color:var(--text)}
+.sgb .sgprice small{display:block;font:600 12px var(--ui);color:var(--muted);margin-bottom:3px}
+.sgb .chance{font-size:34px}
+.sgb .leg .l2{display:flex;justify-content:space-between;gap:8px}
+.sgb .leg .l2 .pc{color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+.sgb .sgact{display:flex;gap:16px;margin-top:6px}
+.sgb .sgact .linkbtn{padding:0;font-size:12.5px}
+.sgb .sgact .linkbtn.on{color:var(--green)}
+.sgval{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;line-height:1.45}
+.sgval b{color:var(--text)}
+.sgboost{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.sgboost input{width:92px;padding:7px 9px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);color:var(--text);font:700 14px var(--num)}
+.sgboost .v{font-weight:700}
+.sgboost .v.pos{color:var(--green)}
+.sgboost .v.neg{color:var(--red)}
+.sgkept{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sgkept button{padding:6px 10px;border-radius:999px;background:rgba(255,122,26,.15);color:var(--accent2);font-size:12px;font-weight:700}
+.sgpool .leg{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sgpool .leg:first-child{border-top:0;padding-top:2px}
+.sgpool .leg .grow{min-width:0;flex:1}
+.sgpool .leg .l1{font-weight:700}
+
 @media (max-width:360px){
   #ptitle{font-size:24px}
   .card.game{grid-template-columns:52px minmax(0,1fr)}
@@ -1593,7 +1619,7 @@ const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.p
             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 S.filter = LS.get("filter", "all");
 S.picksSeg = ["picks","slips","results"].includes(LS.get("picksSeg", "picks")) ? LS.get("picksSeg", "picks") : "picks";
-S.playsSeg = ["tips","tds","matchups","multi","check","ladder","screener","pickem","perfect"].includes(LS.get("playsSeg", "tips")) ? LS.get("playsSeg", "tips") : "tips";
+S.playsSeg = ["tips","tds","matchups","multi","sportmulti","sgm","check","ladder","screener","pickem","perfect"].includes(LS.get("playsSeg", "tips")) ? LS.get("playsSeg", "tips") : "tips";
 S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
@@ -2944,6 +2970,7 @@ function renderLadder(){
   if (FEAT().matchups && S.playsSeg === "matchups") return renderMatchups(el);
   if (FEAT().screener && S.playsSeg === "multi") return renderMulti(el);
   if (FEAT().sportmulti && S.playsSeg === "sportmulti") return renderSportMulti(el);
+  if (FEAT().sgm && S.playsSeg === "sgm") return renderSgm(el);
   if (FEAT().screener && S.playsSeg === "check") return renderCheck(el);
   if (FEAT().screener && S.playsSeg === "screener") return renderScreener(el);
   if (FEAT().screener && S.playsSeg === "pickem") return renderPickem(el);
@@ -3482,6 +3509,7 @@ function playsList(){
   if (FEAT().tds) list.push(["tds", "TD chance"]);
   if (FEAT().multi) list.push(["multi", "Multi"]);
   if (FEAT().sportmulti) list.push(["sportmulti", "Sport multi"]);
+  if (FEAT().sgm) list.push(["sgm", "SGM"]);
   if (FEAT().check) list.push(["check", "Check"]);
   list.push(["ladder", "Ladder"], ["screener", "Screener"], ["pickem", "Pick'em"]);
   if (FEAT().perfect) list.push(["perfect", "100%"]);
@@ -6059,6 +6087,8 @@ function tipsHtml(g){
   const sg = d.sgm || [];
   if (sg.length) h += '<h3>Same game multi</h3>' + sg.map(sgmCard).join("") + '<div class="basis">' + (sg[0].joint ? "The chance counts how the legs move together. " : "Legs in one game often move together, so the real chance can sit either side of these. ") +
     'Bookies price same game multis below the legs multiplied, so go by the price on your slip.</div>';
+  // 7.9.8: the SGM builder for this game
+  if (FEAT().sgm && (g.league === "nba" || g.league === "nfl") && g.state === "pre") h += '<button class="btn block" data-sggo="1" style="margin:2px 0 14px">Build a $10+ same game multi from the data</button>';
   if (!best.length && !sg.length && !(d.notes || []).length) h += '<div class="small muted" style="margin:4px 4px 12px">No player bets stand out for this game yet.</div>';
   const notes = (d.notes || []).concat(d.basis ? [d.basis] : []);
   if (notes.length) h += '<div class="basis">' + notes.map(esc).join(" ") + ' Chances are estimates, not promises.</div>';
@@ -6215,6 +6245,7 @@ function bindTips(w, g){
     if (!x || !S.game) return;
     for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat); }
   });
+  w.querySelectorAll("[data-sggo]").forEach(b => b.onclick = () => openSgmFor(g));
   w.querySelectorAll("[data-sgm]").forEach(b => b.onclick = async () => {
     const s = S.tipMap[b.dataset.sgm];
     b.disabled = true; b.textContent = "Adding...";
@@ -6917,6 +6948,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "", min: LS.get("smQ", {}).min || 1.2
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["7.9.8", "15 Dec 2026", "The SGM builder", [
+    "Plays, SGM: pick an NBA or NFL game and a price from $5 to $50, and get the likeliest same game multi from that game's player props",
+    "Each leg shows its price, its chance and the data behind it: his last 10 and the matchup",
+    "Legs that go together count together, the way bookies price them, so the chance and the price stay honest",
+    "The fair price shows what a boosted price has to beat. Type your boosted price in to check it",
+    "Keep a leg to build around it, swap one out, pick how many legs, or let unders in",
+    "Track all the legs and the slip opens for your price and stake. Each NBA and NFL game's page has a button for it too"]],
   ["7.9.7", "14 Dec 2026", "NFL plays the night before", [
     "The NFL plays now go up at 10pm the night before the Friday, Monday and Tuesday games, our time",
     "Pick the game days and the time in Settings, Discord. A morning time posts on the day instead",
@@ -7058,7 +7096,9 @@ function homeTile(tab, n, cls, label, sub){
 function homeLinks(){
   const L = [["games", "Games", "Scores, box scores and bookie lines for every game"]];
   if (FEAT().matchups) L.push(["elite", "Elite picks", "Today's best matchups, graded against the bookie's line"]);
-  if (FEAT().screener) L.push(["sportmulti", "Sport multi", "Pick a sport, get the day's 5 best player props in one multi"], ["ladder", "Plays", "Tips, the multi builder, the ladder and the screener"]);
+  if (FEAT().screener) L.push(["sportmulti", "Sport multi", "Pick a sport, get the day's 5 best player props in one multi"]);
+  if (FEAT().sgm) L.push(["sgm", "Same game multi", "Pick an NBA or NFL game and a price, get the likeliest SGM from the data"]);
+  if (FEAT().screener) L.push(["ladder", "Plays", "Tips, the multi builder, the ladder and the screener"]);
   L.push(["picks", "My picks", "Follow your bets and slips live, or add them from a screenshot"]);
   if (FEAT().matchups) L.push(["bets", "Daily bets", "Every bet the app has posted, and how it went"]);
   return L;
@@ -7104,6 +7144,7 @@ function renderHome(fromPoll){
 }
 function goHomeLink(k){
   if (k === "sportmulti"){ S.playsSeg = "sportmulti"; LS.set("playsSeg", "sportmulti"); return setTab("ladder"); }
+  if (k === "sgm"){ S.playsSeg = "sgm"; LS.set("playsSeg", "sgm"); return setTab("ladder"); }
   if (k === "bets"){ S.muView = "bets"; LS.set("muView", "bets"); return setTab("elite"); }
   setTab(k);
 }
@@ -7119,7 +7160,7 @@ const GUIDES = {
       "<b>Add a pick.</b> Open a game, tap a player (or Match), choose the stat, the line and over or under. It's followed live from there, with the bookie's line and price where there is one.",
       "<b>Follow a slip.</b> On My picks, tap Make a slip and choose the legs you backed, or add the bets straight off a screenshot of your bookie's slip. The app tells you when it lands, or when it's one leg away.",
       "<b>Get alerts.</b> In the app, allow notifications and let it run in the background. On the website, turn notifications on, or keep the page open during games.",
-      "<b>Find a bet.</b> Elite has today's best matchups. Plays has the tips, the multi builder, Sport multi, the ladder and the screener.",
+      "<b>Find a bet.</b> Elite has today's best matchups. Plays has the tips, the multi builder, Sport multi, the SGM builder, the ladder and the screener.",
       "<b>Keep it everywhere.</b> Sign in with your email under Settings, Your account, and your picks, slips and price keys follow you to the app and the website."
     ]],
     ["p", "Tap the pill at the top of any page to see how the live feed is going."]
@@ -7302,6 +7343,188 @@ function renderSportMulti(el){
   };
 }
 
+/* The SGM builder (7.9.8, Al: "a section in the app that can make same game multis for each sport. Fully backed on
+   data. So you can target one game and use promotions such as jetboost. Have this for NFL and NBA first.
+   They should be multis of probably $10+ that are backed on data") */
+S.sgQ = Object.assign({sport:"", game:"", target:10, legs:0, sides:"overs", lock:[], drop:[]}, LS.get("sgQ", {}));
+S.sgBoost = {};
+const pct1 = v => { const x = (+v || 0) * 100; return (x < 10 ? x.toFixed(1) : String(Math.round(x))) + "%"; };
+function sgUrl(q, extra){
+  let u = "/api/sgm?target=" + (+q.target || 10) + "&sides=" + (q.sides === "both" ? "both" : "overs");
+  if (q.sport) u += "&sport=" + encodeURIComponent(q.sport);
+  if (q.game) u += "&game=" + encodeURIComponent(q.game);
+  if (+q.legs) u += "&legs=" + (+q.legs);
+  if ((q.lock || []).length) u += "&lock=" + encodeURIComponent(q.lock.join(","));
+  if ((q.drop || []).length) u += "&drop=" + encodeURIComponent(q.drop.join(","));
+  return u + (extra || "");
+}
+async function loadSgm(extra){
+  if (S.sgLoading) return;
+  S.sgLoading = true; S.sgErr = "";
+  const q = S.sgQ, want = JSON.stringify(q);
+  try{
+    const r = await api(sgUrl(q, extra));
+    S.sg = r; S.sgFor = want; S.sgAt = Date.now();
+    // the saved sport or game is gone: the server picked the next one, and the kept legs were that game's
+    let moved = false;
+    if (r.sport && r.sport !== q.sport){ q.sport = r.sport; moved = true; }
+    if (r.game && r.game !== q.game){ q.game = r.game; q.lock = []; q.drop = []; moved = true; }
+    if (moved){ LS.set("sgQ", q); S.sgFor = JSON.stringify(q); }
+  }catch(e){ S.sgErr = e.message; }
+  S.sgLoading = false;
+  clearTimeout(S.sgTimer);
+  // still reading the game, or the matchup grades: look again shortly, while the page is up
+  if (S.sg && (S.sg.reading || S.sg.matchups === "reading")) S.sgTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "sgm" && !S.sgLoading) loadSgm(); }, S.sg.reading ? 2500 : 8000);
+  if (S.tab === "ladder" && S.playsSeg === "sgm" && !busyTyping()) renderLadder();
+}
+function sgGame(M){ return (M.games || []).find(x => x.id === M.game) || {}; }
+function sgText(s, M){
+  return "SGM: " + (sgGame(M).matchup || "") + ", " + s.n + " legs at " + (s.about ? "about " : "") + money(s.price) + " (" + pct1(s.p) + " chance all land)\n" +
+    s.legs.map(l => { const w = smWords(l); return "• " + w.filter(Boolean).join(" ") + (l.price ? " ($" + (+l.price).toFixed(2) + ")" : ""); }).join("\n") +
+    "\nFair price " + money(s.fair) + " by Overline's numbers. Chances are estimates, not locks.";
+}
+function sgWhy(l){
+  const mu = (l.tier === "elite" || l.tier === "great" || l.tier === "good") && l.tier_text ? l.tier_text : "";
+  return [l.why, mu].filter(Boolean).join(". ");
+}
+function sgTier(l){ return l.tier === "elite" || l.tier === "great" ? '<span class="mutier ' + l.tier + '" style="margin-right:6px">' + TIER_NAME[l.tier] + '</span>' : ''; }
+function sgLeg(l, kept){
+  const w = smWords(l), why = sgWhy(l);
+  return '<div class="leg"><div class="l1"><span>' + sgTier(l) + esc(w[0]) + '</span><span class="price">' + (l.price ? money(l.price) : l.est ? 'about ' + money(l.est) : '') + '</span></div>' +
+    (w[1] ? '<div class="l2"><span>' + esc(w[1]) + '</span><span class="pc">' + pct(l.p) + '</span></div>' : '') +
+    (why ? '<div class="why">' + esc(why) + '</div>' : '') +
+    '<div class="sgact"><button class="linkbtn' + (kept ? ' on' : '') + '" data-sglock="' + esc(l.id) + '">' + (kept ? '&#10003; Kept' : 'Keep') + '</button>' +
+    '<button class="linkbtn" data-sgdrop="' + esc(l.id) + '">Swap out</button></div></div>';
+}
+function sgBoostText(s, v){
+  if (!(v > 1)) return ["", ""];
+  const e = s.p * v - 1;
+  return e >= 0 ? ["pos", "Value: +" + Math.round(e * 100) + "% by our numbers"] : ["neg", Math.round(-e * 100) + "% short of fair"];
+}
+function sgKey(s){ return s.legs.map(l => l.id).sort().join(","); }
+function sgCard(s, i, M){
+  const done = s.legs.every(legTracked), kept = new Set(S.sgQ.lock || []), g = sgGame(M);
+  let h = '<div class="card play sgb"><div class="top"><div><span class="badge best">' + esc(g.matchup || "") + ' · ' + s.n + ' legs</span>' +
+    '<div class="sgprice"><small>' + (i === 0 ? 'Likeliest at your price' : 'Another way there') + '</small>' + (s.about ? '<span style="font-size:15px;font-weight:700">about </span>' : '') + money(s.price) + '</div>' +
+    '<div class="kind">' + (s.cut ? 'The legs multiplied come to ' + money(s.product) + ', less for legs that go together' : s.about ? 'The fair prices less a typical margin' : 'The legs multiplied') + '</div></div>' +
+    '<div class="chance">' + pct1(s.p) + '<small>chance all land</small></div></div>';
+  h += s.legs.map(l => sgLeg(l, kept.has(l.id))).join("");
+  h += '<div class="sgval">Fair price <b>' + money(s.fair) + '</b>, so it\'s worth it at that or more. ' + (s.edge < 0
+    ? 'At ' + (s.about ? 'about ' : '') + money(s.price) + ' it\'s ' + Math.max(1, Math.round(-s.edge * 100)) + '% short of fair: that\'s what a boost is for.'
+    : 'At ' + money(s.price) + ' it\'s already value, +' + Math.round(s.edge * 100) + '% by our numbers.') + '</div>';
+  const b = S.sgBoost[sgKey(s)] || "", bt = sgBoostText(s, parseFloat(b));
+  h += '<div class="sgboost"><span>Your boosted price</span><input type="number" inputmode="decimal" step="0.01" min="1" placeholder="' + (+s.fair).toFixed(2) + '" value="' + esc(b) + '" data-sgboost="' + i + '"><span class="v ' + bt[0] + '" id="sgbv' + i + '">' + esc(bt[1]) + '</span></div>';
+  h += '<div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" data-sgtrack="' + i + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Following all legs' : 'Track all ' + s.legs.length + ' legs') + '</button>' +
+    '<button class="btn small" data-sgcopy="' + i + '">Copy legs</button></div></div>';
+  return h;
+}
+function sgPoolRow(l){
+  const w = smWords(l), kept = (S.sgQ.lock || []).includes(l.id);
+  return '<div class="leg"><div class="grow"><div class="l1">' + sgTier(l) + esc(w[0]) + '</div><div class="why">' + esc([w[1], l.price ? money(l.price) : l.est ? 'about ' + money(l.est) : '', pct(l.p) + ' chance'].filter(Boolean).join(' · ')) + '</div></div>' +
+    '<button class="btn small' + (kept ? ' primary' : '') + '" data-sglock="' + esc(l.id) + '">' + (kept ? 'Kept' : 'Keep') + '</button></div>';
+}
+function renderSgm(el){
+  const top = playsTop(), q = S.sgQ, M = S.sg;
+  if (!S.sgLoading && !S.sgErr && (!M || S.sgFor !== JSON.stringify(q) || Date.now() - (S.sgAt || 0) > 3 * 60e3)) loadSgm();
+  let h = top + '<div class="small muted" style="margin:-4px 2px 10px">Pick a game and a price. Overline finds the likeliest same game multi from that game\'s player props, each leg\'s chance from this season\'s data, and the fair price a boost needs to beat.</div>';
+  const opts = M && M.options ? M.options : [];
+  if (opts.length) h += '<div class="fchips">' + opts.map(o => '<button data-sgs="' + esc(o.key) + '" class="' + (M.sport === o.key ? "on" : "") + '">' + esc(o.name) + ' <span class="n">' + o.games + '</span></button>').join("") + '</div>';
+  const games = M && M.games ? M.games : [];
+  if (games.length) h += '<div class="fchips sggames">' + games.map(g => '<button data-sgg="' + esc(g.id) + '" class="' + (M.game === g.id ? "on" : "") + '">' + esc(g.matchup) + '<small>' + esc((g.day || "").slice(0, 3) + " " + (g.time || "")) + '</small></button>').join("") + '</div>';
+  const tg = (M && M.targets) || [5, 10, 20, 30, 50];
+  h += '<div class="fchips"><span class="sglbl">At least</span>' + tg.map(t => '<button data-sgt="' + t + '" class="' + ((+q.target || 10) === +t ? "on" : "") + '">$' + t + '</button>').join("") + '</div>';
+  h += '<div class="fchips"><span class="sglbl">Legs</span>' + [0, 2, 3, 4, 5, 6].map(k => '<button data-sgk="' + k + '" class="' + ((+q.legs || 0) === k ? "on" : "") + '">' + (k ? k : "Any") + '</button>').join("") + '</div>';
+  h += '<div class="fchips"><span class="sglbl">Bets</span><button data-sgside="overs" class="' + (q.sides !== "both" ? "on" : "") + '">Overs and X+</button><button data-sgside="both" class="' + (q.sides === "both" ? "on" : "") + '">Unders too</button></div>';
+  const mine = M && S.sgFor === JSON.stringify(q);
+  const keptN = (q.lock || []).length, dropN = (q.drop || []).length;
+  if (!mine){
+    h += S.sgErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.sgErr) + '</div><button class="btn block" id="sgretry">Try again</button>' : '<div class="spin"></div>';
+  } else if (!M.at && M.game){
+    h += '<div class="spin"></div><div class="empty" style="padding-top:0">Reading the game\'s lines and every player\'s recent games.<br>The first look takes a few seconds.</div>';
+  } else if (M.none && !(M.sgms || []).length){
+    h += '<div class="empty"><b>No multi to show</b>' + esc(M.none) + '</div>';
+    if (keptN || dropN) h += '<button class="btn block" id="sgclear">Clear the kept and swapped legs</button>';
+  } else {
+    const pool = M.pool || [];
+    if (keptN) h += '<div class="sgkept">' + pool.filter(l => (q.lock || []).includes(l.id)).map(l => '<button data-sglock="' + esc(l.id) + '">' + esc(smWords(l).filter(Boolean).join(" ")) + ' &#10005;</button>').join("") + '</div>';
+    if (dropN) h += '<div class="small muted" style="margin:0 2px 10px">' + dropN + (dropN === 1 ? ' leg' : ' legs') + ' swapped out. <button class="linkbtn" id="sgundrop">Bring them back</button></div>';
+    if (M.matchups === "reading") h += '<div class="small muted" style="margin:0 2px 10px">The matchup grades are still loading, so the chances will sharpen in a moment.</div>';
+    h += (M.sgms || []).map((s, i) => sgCard(s, i, M)).join("");
+    if (pool.length){
+      const all = S.sgPoolAll || pool.length <= 10, rows = all ? pool : pool.slice(0, 10);
+      h += '<h2 class="smh">Build around a leg</h2><div class="small muted" style="margin:-4px 2px 8px">Keep a leg and every multi has it. Best value first, by our chance against the price.</div>' +
+        '<div class="card sgpool">' + rows.map(sgPoolRow).join("") + '</div>' + (all ? '' : '<button class="btn block" id="sgmore">Show all ' + pool.length + ' legs</button>');
+    }
+    h += '<div class="row" style="gap:7px;margin:10px 0"><button class="btn small" id="sgref">Read the lines again</button></div>';
+  }
+  h += '<details class="card how"><summary>How it\'s built</summary><div class="small muted">' +
+    '<p style="margin:0 0 8px">Each leg\'s chance is its price with the bookie\'s margin taken out, then nudged by how legs like it landed this season: overs a little less often than their prices said, unders more often, legs with an elite or great matchup well above their prices, and a little more often when his last 10 games sat on the bet\'s side of the line. ESPN has no NFL prices, so an NFL leg\'s chance comes from DraftKings\' line and its price is the fair one less a typical margin.</p>' +
+    '<p style="margin:0 0 8px">Legs that go together count together, like one player\'s points and rebounds, or a quarterback\'s yards with his receivers\'. Bookies price those lower in a same game multi, and so does this. Different NBA players\' numbers moved together about as if unrelated. Two legs a player at most, and none that share a stat.</p>' +
+    '<p style="margin:0 0 8px">It looks through the mixes of 2 to 6 legs for the likeliest one at your price. Replayed on 351 NBA games this season at DraftKings\' opening prices, the $10 multis it would have built said 8.3% and landed 11.7% on overs (41 of 351), and said 10.3% and landed 11.1% with unders in (39). From $5 to $30 they said 250 wins and got 254. NFL, 146 games from DraftKings\' lines: said 82 wins, got 83.</p>' +
+    '<p style="margin:0">The fair price is where the multi breaks even by these chances. Most come in under it at the bookie\'s price, which is where a boost helps. Your bookie prices its own same game multis, so go by the price on your slip.</p></div></details>';
+  h += '<div class="card small muted">' + esc(M && M.no_price ? "ESPN has no NFL prices, so these legs are at the fair price from DraftKings' line, less a typical margin. Your bookie's will differ." : pricesNote()) + '</div>';
+  el.innerHTML = h;
+  bindSegs(el, "ps", setPlaysSeg);
+  const upd = o => { Object.assign(S.sgQ, o); LS.set("sgQ", S.sgQ); S.sgErr = ""; loadSgm(); renderLadder(); };
+  el.querySelectorAll("[data-sgs]").forEach(b => b.onclick = () => { if (S.sgQ.sport !== b.dataset.sgs) upd({sport:b.dataset.sgs, game:"", lock:[], drop:[]}); });
+  el.querySelectorAll("[data-sgg]").forEach(b => b.onclick = () => { if (S.sgQ.game !== b.dataset.sgg) upd({game:b.dataset.sgg, lock:[], drop:[]}); });
+  el.querySelectorAll("[data-sgt]").forEach(b => b.onclick = () => upd({target:+b.dataset.sgt}));
+  el.querySelectorAll("[data-sgk]").forEach(b => b.onclick = () => upd({legs:+b.dataset.sgk}));
+  el.querySelectorAll("[data-sgside]").forEach(b => b.onclick = () => upd({sides:b.dataset.sgside}));
+  el.querySelectorAll("[data-sglock]").forEach(b => b.onclick = () => {
+    const id = b.dataset.sglock, L = (S.sgQ.lock || []).slice(), i = L.indexOf(id);
+    if (i >= 0) L.splice(i, 1); else L.push(id);
+    upd({lock:L, drop:(S.sgQ.drop || []).filter(x => x !== id)});
+  });
+  el.querySelectorAll("[data-sgdrop]").forEach(b => b.onclick = () => { const id = b.dataset.sgdrop; upd({drop:(S.sgQ.drop || []).concat([id]), lock:(S.sgQ.lock || []).filter(x => x !== id)}); });
+  const ub = $("sgundrop"); if (ub) ub.onclick = () => upd({drop:[]});
+  const uc = $("sgclear"); if (uc) uc.onclick = () => upd({drop:[], lock:[]});
+  const rt = $("sgretry"); if (rt) rt.onclick = () => { S.sgErr = ""; loadSgm(); renderLadder(); };
+  const mo = $("sgmore"); if (mo) mo.onclick = () => { S.sgPoolAll = true; renderLadder(); };
+  const rf = $("sgref"); if (rf) rf.onclick = () => { rf.disabled = true; rf.textContent = "Reading..."; S.sgAt = 0; loadSgm("&refresh=1"); };
+  el.querySelectorAll("[data-sgboost]").forEach(inp => {
+    const s = (M.sgms || [])[+inp.dataset.sgboost], v = $("sgbv" + inp.dataset.sgboost);
+    if (!s || !v) return;
+    inp.oninput = () => { S.sgBoost[sgKey(s)] = inp.value; const t = sgBoostText(s, parseFloat(inp.value)); v.className = "v " + t[0]; v.textContent = t[1]; };
+  });
+  el.querySelectorAll("[data-sgcopy]").forEach(b => b.onclick = async () => {
+    const s = (M.sgms || [])[+b.dataset.sgcopy]; if (!s) return;
+    const text = sgText(s, M);
+    try{
+      if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(text);
+      else await navigator.clipboard.writeText(text);
+      b.textContent = "Copied";
+      toast({kind:"event", title:"Legs copied", body:"Paste them wherever you build the slip"});
+    }catch(e){ toast({kind:"bust", title:"Couldn't copy", body:e.message || "Try again"}); }
+  });
+  el.querySelectorAll("[data-sgtrack]").forEach(b => b.onclick = async () => {
+    const s = (M.sgms || [])[+b.dataset.sgtrack]; if (!s) return;
+    b.disabled = true; b.textContent = "Adding...";
+    const ids = [];
+    for (const l of s.legs){
+      const have = S.state && S.state.picks.find(p => !p.final && p.game_id === l.game_id && p.athlete_id === l.athlete_id && p.stat === l.stat && p.side === l.side && Math.abs((+p.line || 0) - (+l.line || 0)) < 1e-6);
+      if (have){ ids.push(have.id); continue; }
+      const pk = await trackTip(l, null);
+      if (pk) ids.push(pk.id);
+    }
+    await loadState();
+    renderLadder();
+    if (FEAT().slips && ids.length === s.legs.length) openSlipSheet(ids, null);
+    else toast({kind:"event", title:"Tracking the multi", body:ids.length + " legs added"});
+  });
+}
+// a game's page sends you here with that game picked
+function openSgmFor(g){
+  if (!g) return;
+  if (S.gameId) closeGame();
+  Object.assign(S.sgQ, {sport:g.league, game:g.id, lock:[], drop:[]});
+  LS.set("sgQ", S.sgQ);
+  S.playsSeg = "sgm"; LS.set("playsSeg", "sgm");
+  S.sgFor = ""; S.sgAt = 0;
+  setTab("ladder");
+  window.scrollTo(0, 0);
+}
+
 /* the website shows the last games list at once while it reads them again (7.7: a quicker website) */
 function cacheGames(){
   if (!WEB || !S.games) return;
@@ -7332,7 +7555,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.7";
+    s.src = "engine.js?v=7.9.8";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
