@@ -4208,7 +4208,7 @@ function renderFeed(el){
   if (all.length > show.length) h += '<button class="showall" id="fdmore">Show ' + Math.min(30, all.length - show.length) + ' more</button>';
   if (!all.length && !F.building) h += '<div class="empty"><b>' + (F.total ? "Nothing stands out yet" : "No games coming up") + '</b>' +
     (F.total ? (q.sport || q.kind || q.min || q.prop ? "Try all sports, all props, any price, or every kind of tip." : "More prices go up closer to game time, so check back later.") : "Turn on more leagues in Settings, or check back later.") + '</div>';
-  if (all.length) h += '<div class="card small muted" style="margin-top:12px">Up to three tips a game here. Tap one to see the rest of that game. ' + esc(pricesNote()) + ' Chances are estimates, not promises.</div>';
+  if (all.length) h += '<div class="card small muted" style="margin-top:12px">Up to three tips a game here. Tap one to see the rest of that game. A tip with a price shows its chance from the price, with the bookie\'s margin out and a nudge for how tips like it landed this season. ' + esc(pricesNote()) + ' Chances are estimates, not promises.</div>';
   el.innerHTML = h;
   bindSegs(el, "ps", setPlaysSeg);
   const save = () => { LS.set("feedQ", S.feedQ); S.feedShow = 30; renderLadder(); };
@@ -6994,6 +6994,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.0.0", "16 Dec 2026", "Truer chances on the tips and the checker", [
+    "Each tip with a price now shows its chance from the price: the bookie's margin out, nudged by how tips like it landed this season. Tested on every NBA and NHL tip since 20 October, the old number said 60% on NBA tips that landed 55% (NHL 57% for 50%), and the new one says 55% and 50%",
+    "So the edges and fair prices on the tips are honest too: most tips no longer show an edge that wasn't there, and the tips go likeliest first on a game's page",
+    "Check a bet goes on the price the same way when there is one, with his form shown but not mixed in",
+    "Retested to 14 December and left as they are: the 5am NBA overs (their top 3 landed 73% at $1.73), the 10pm best bets, the NFL plays (85% landed where they said 83%) and the ladder"]],
   ["7.9.9", "15 Dec 2026", "A tidier Plays tab and a sharper look", [
     "Plays is one bar that slides, in a new order: Tips, SGM, Multi, TD chance, 100%, Screener, Ladder and Pick'em",
     "Multi and Sport multi are one tab: All sports for the likeliest multi across every game, or pick a sport for its best player props",
@@ -7636,7 +7641,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=7.9.9";
+    s.src = "engine.js?v=8.0.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
