@@ -7841,6 +7841,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.4.1", "16 Dec 2026", "More NBL lines, and NBL tips on the bookies' prices", [
+    "Overline's server can now read NBL lines from The Odds API as well as Arbifold: Sportsbet and the other Aussie bookies it carries, on the same looks, with the best price each way kept",
+    "NBL tips now show the bookie's price on each line a player keeps clearing, where the bookie has that same line (3+ assists, 15+ points and so on)",
+    "A priced NBL tip's chance starts from that price, the way every priced tip's has since 8.0, so short milestones don't show as value when they aren't. Lines no bookie has keep their fair price",
+    "When new NBL lines come in, the game's tips are read again on them straight away"
+  ]],
   ["8.4.0", "16 Dec 2026", "Minutes alerts, closing line value, bankroll and share cards", [
     "Minutes alerts on players you're holding in the NBA, WNBA and NBL: a starter who's sat 8 minutes or more, foul trouble (2 in the first, 3 by half time, then one short of fouling out), and a blowout where the starters are likely to sit. Each one once. They're in Settings under Extra alerts",
     "The pace on a live basketball pick now goes by his minutes: what he's doing a minute on the floor, times the minutes he's likely to get from here. A faint bar shows where that has him finishing",
@@ -8524,7 +8530,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.4.0";
+    s.src = "engine.js?v=8.4.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
