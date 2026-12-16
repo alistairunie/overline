@@ -4444,8 +4444,9 @@ function tdRow(gm, r){
   const t = {game_id:gm.game_id, athlete_id:r.id, name:r.name, team:r.team, stat:"ATD", side:"more", line:0.5, price:r.price || null};
   const tracked = legTracked(t), key = S.tdsKeys.push(t) - 1;
   const bits = ['2+ ' + pct(r.p_two), 'first TD ' + pct(r.p_first)];
-  if (r.price) bits.push((r.edge >= 0.15 ? '<b class="pos">Value</b> ' : '') + 'DraftKings ' + money(r.price));
+  if (r.price) bits.push((r.edge >= 0.15 ? '<b class="pos">Value</b> ' : '') + esc(r.book || 'DraftKings') + ' ' + money(r.price));
   else if (r.fair) bits.push('fair price ' + money(r.fair));
+  if (r.dk) bits.push('DraftKings ' + money(r.dk));
   return '<div class="pf" data-tdp="' + esc(gm.game_id) + '" data-tdpid="' + esc(r.id) + '">' + faceHtml(r.name, "nfl", r.id, r.home ? gm.home_color : gm.away_color) +
     '<div class="grow"><div class="l1">' + esc(r.name) + ' <span class="muted small">' + esc(r.team) + '</span></div><div class="l3">' + bits.map(b => '<span>' + b + '</span>').join("") + '</div></div>' +
     '<div class="pr"><span class="price">' + pct(r.p) + '</span>' +
@@ -4874,8 +4875,8 @@ function feedRow(t){
 }
 function pricesNote(){
   const s = (S.state && S.state.settings) || {};
-  return s.odds_api_key || s.propline_key || s.arbifold_key ? "Each price is the best one found across the bookies, and the chance takes their margin out."
-    : "Prices are DraftKings and Bet365 via ESPN, so your bookie's will differ a little. Add a free key under Settings, Prices to compare the Aussie bookies.";
+  return s.odds_api_key || s.propline_key || s.arbifold_key ? "Each price is Sportsbet's where it has the bet, else the best found across the bookies, with every bookie's under it. The chance takes their margin out."
+    : "Prices are Sportsbet's where Overline has them, else DraftKings' and Bet365's through ESPN, with DraftKings' shown beside Sportsbet's. Add a free key under Settings, Prices to compare more Aussie bookies.";
 }
 function readingHtml(F, what){
   return '<div class="feedhead"><span class="small muted">' + esc(what) + F.done + ' of ' + F.total + (F.total === 1 ? " game" : " games") + '</span></div>' +
@@ -5001,7 +5002,7 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div>' +
-    (x.landed == null ? booksLine(x, conf ? x.conf : x.p_mkt) : '') + '</div>';
+    (x.landed == null ? booksLine(x, conf ? x.conf : x.p_mkt) + dkLine(x) : '') + '</div>';
 }
 function muTable(T){
   const max = Math.max(...T.rows.map(r => r.allowed), 0.1);
@@ -5079,13 +5080,13 @@ function muDayRow(x, i){
   }
   // the small numbers: the price, where he projects, the chances not already up top, his last ten
   const cells = [];
-  if (x.price > 1) cells.push([money(x.price), "price"]);
+  if (x.price > 1) cells.push([money(x.price), x.book ? esc(x.book) : "price"]);
   if (!team && !x.yes && x.proj != null && shown !== "proj" && !done) cells.push([esc(pjf(x.proj)), "projects"]);
   if (x.conf != null && shown !== "conf") cells.push([pct(x.conf), "confidence"]);
   if (x.p_mkt != null && shown !== "pm") cells.push([pct(x.p_mkt), "bookie"]);
   if (x.l10n && !done) cells.push([esc(x.l10 + "/" + x.l10n), "last " + x.l10n]);
   const strip = (cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '') +
-    (st === "upcoming" ? booksLine(x, x.conf != null ? x.conf : x.p_mkt) : '');
+    (st === "upcoming" ? booksLine(x, x.conf != null ? x.conf : x.p_mkt) + dkLine(x) : '');
   let prog = "";
   if (going && !team && x.mark != null){
     const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
@@ -5619,7 +5620,7 @@ function pricesSettings(s){
   const P = S.state.prices || {};
   const left = (v, what) => v !== "" && v != null && !isNaN(+v) ? " " + Math.round(+v) + " " + what + "." : "";
   const A = S.state.account || {}, signed = !!A.signed_in;
-  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">DraftKings and Bet365 come through ESPN by themselves, and Overline reads the Aussie bookies\' NBL player lines for everyone, no key needed. Add your own free keys to compare more bookies. The tips then show the best price for each bet and which bookie has it.</div>' +
+  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">Overline reads Sportsbet\'s lines for everyone, no key needed: the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues. DraftKings and Bet365 still come through ESPN and show beside them. Add your own free keys to compare more bookies. The tips then show each bookie\'s price for each bet.</div>' +
     '<div class="label" style="margin-top:0">Arbifold key</div><input class="inp" id="karb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.arbifold_key || "") + '">' +
     '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Bet365, PointsBet, Betr and the other Aussie bookies: head to head, line and total, and player bets where they\'re up, the NBL, AFL and NRL included. Free at arbifold.com: 500 credits a month, and the app spreads them over the month. Free plan prices are about 5 minutes behind.' + (P.arbifold_error ? "" : left(P.arbifold_left, "credits left")) + '</div>' +
     (P.arbifold_error ? '<div class="err" style="margin-top:4px">' + esc(P.arbifold_error) + '</div>' : '') +
@@ -5676,7 +5677,7 @@ function morningSettings(s){
       (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
     // 7.9.4: the NFL plays, the sport multi's way
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The 5 likeliest NFL player props from a game day's games, overs and X+, and a multi of all 5. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). ESPN has no NFL prices, so they're at the fair price from DraftKings' line. Tracked in units like the rest.",
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The 5 likeliest NFL player props from a game day's games, overs and X+, and a multi of all 5. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices where Overline has them, else the fair price from DraftKings' line (ESPN has no NFL prices). Tracked in units like the rest.",
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
       '<div class="rule"><span>Each leg from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.2) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + (f === 1.2 ? " (as the sport multi)" : "") + '</option>').join("") + '</select></div>') + '</div>';
@@ -7021,6 +7022,12 @@ function booksLine(x, p){
     bs.slice(1, 3).map(b => '<span>' + money(b.p) + ' ' + esc(b.b) + '</span>').join("") + (bs.length > 3 ? '<span>+' + (bs.length - 3) + ' more</span>' : '') +
     (fair > 1 ? '<span class="bk-fair' + (best.p > fair ? ' val' : '') + '">fair ' + money(fair) + '</span>' : '') + '</div>';
 }
+// 8.5: DraftKings' line beside Sportsbet's, when it's on another number (on the same one it's in the bookies' prices above)
+function dkLine(x){
+  const d = x.dk, ln = x.line != null ? x.line : x.mark;
+  if (!d || x.book !== "Sportsbet" || d.line == null || ln == null || +d.line === +ln) return "";
+  return '<div class="books"><span>' + esc(d.b || "DraftKings") + ' ' + esc(fmt(d.line)) + (d.price > 1 ? ' at ' + money(d.price) : '') + '</span></div>';
+}
 // 8.4: teammate out boosts. When a regular's out, each teammate's averages in games he played and games he missed.
 function withoutOn(g){ return g && g.sport === "basketball" && ["nba", "nbl", "wnba"].includes(g.league) && !g.demo; }
 async function loadWithout(g){
@@ -7749,7 +7756,9 @@ function renderSheet(){
   } else {
     ctl += '<div class="seg"><button class="more' + (x.side === "more" ? " on" : "") + '" data-side="more">Yes</button><button class="less' + (x.side === "less" ? " on" : "") + '" data-side="less">No</button></div>';
   }
-  const chips = x.chips.length ? '<div class="label">' + ((gameLines() || {}).provider ? 'Lines from ' + esc(gameLines().provider) : 'Lines') + '</div><div class="lchips">' + x.chips.map((c, i) => '<button class="lchip' + (Math.abs(c.line - parseFloat(x.line)) < 1e-6 && c.side === x.side ? " on" : "") + '" data-lc="' + i + '">' + esc(c.label) + '<small>' + money(c.price) + '</small></button>').join("") + '</div>' + marketNote(x.market, pr)
+  const mkb = (x.market && x.market.book) || (gameLines() || {}).provider, mdk = x.market && x.market.dk;
+  const chips = x.chips.length ? '<div class="label">' + (mkb ? 'Lines from ' + esc(mkb) : 'Lines') + '</div><div class="lchips">' + x.chips.map((c, i) => '<button class="lchip' + (Math.abs(c.line - parseFloat(x.line)) < 1e-6 && c.side === x.side ? " on" : "") + '" data-lc="' + i + '">' + esc(c.label) + '<small>' + money(c.price) + '</small></button>').join("") + '</div>' +
+    (mdk && mdk.line != null ? '<div class="small muted" style="margin-top:6px">' + esc(mdk.b || "DraftKings") + ': ' + esc(fmt(mdk.line)) + (mdk.over ? ', over ' + money(mdk.over) : '') + (mdk.under ? ', under ' + money(mdk.under) : '') + '</div>' : '') + marketNote(x.market, pr)
     : (S.game && S.game.lines_note && !live ? '<div class="small muted" style="margin-top:10px">' + esc(S.game.lines_note) + '</div>' : '');
   if (cardOn){
     h += '<div class="cpanel"><div id="formbox">' + formInner(x, pr) + '</div><div class="cctl">' + ctl + '</div>' + (!pr.yesno ? '<div class="small muted cnote">Clear the line to just get alerts with no target.</div>' : '') + '</div>';
@@ -7841,6 +7850,15 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.0", "16 Dec 2026", "Sportsbet is Overline's bookie now", [
+    "Overline's server now reads Sportsbet's lines for everyone: the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues, from the day before each game, with a last look in the 20 minutes before the start",
+    "Tips, Elite picks, spots, the ladder and multis go on Sportsbet's line and price wherever Sportsbet has the bet, and on DraftKings' where it hasn't. Each price says whose it is",
+    "DraftKings still shows beside Sportsbet: in the bookies' prices under a bet, and on its own when it's on another number",
+    "Discord posts go up at Sportsbet's prices, Elite head to heads too. A bet Sportsbet hasn't got goes up at DraftKings' price and says so",
+    "NFL props on real prices: where Sportsbet has an NFL player's line, the plays, multis and touchdown chances use its price instead of the fair one from DraftKings' line",
+    "AFL, NRL and BBL game pages show Sportsbet's player lines where the server has them",
+    "Closing line value for a bet posted at Sportsbet's price is measured against Sportsbet's last price before the start, like for like"
+  ]],
   ["8.4.1", "16 Dec 2026", "More NBL lines, and NBL tips on the bookies' prices", [
     "Overline's server can now read NBL lines from The Odds API as well as Arbifold: Sportsbet and the other Aussie bookies it carries, on the same looks, with the best price each way kept",
     "NBL tips now show the bookie's price on each line a player keeps clearing, where the bookie has that same line (3+ assists, 15+ points and so on)",
@@ -8125,7 +8143,7 @@ const GUIDES = {
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
     ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Weather forecasts come from Open-Meteo."],
-    ["q", "Where do the prices come from?"], ["p", "DraftKings comes through ESPN for most US leagues, and Bet365 for soccer, for free. ESPN has none for the NBL, so Overline reads Sportsbet, TAB, Ladbrokes and the other Aussie bookies' NBL player lines for everyone, from the day before each game, and keeps them after tip-off. For the Aussie bookies' prices on everything else, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
+    ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free, and show beside Sportsbet's. Where Sportsbet hasn't got a bet, it goes on DraftKings'. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
     ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
@@ -8432,7 +8450,7 @@ function renderSgm(el){
     h += '<div class="row" style="gap:7px;margin:10px 0"><button class="btn small" id="sgref">Read the lines again</button></div>';
   }
   h += '<details class="card how"><summary>How it\'s built</summary><div class="small muted">' +
-    '<p style="margin:0 0 8px">Each leg\'s chance is its price with the bookie\'s margin taken out, then nudged by how legs like it landed this season: overs a little less often than their prices said, unders more often, and a little more often when his last 10 games sat on the bet\'s side of the line. An NBA leg with a matchup grade moves by that grade\'s own lift: the defence at his position, his team\'s chance of winning and the stat. Steals and blocks go by their own record: their overs have landed 4 points less often than priced all season, so they come down and their unders go up. ESPN has no NFL prices, so an NFL leg\'s chance comes from DraftKings\' line and its price is the fair one less a typical margin.</p>' +
+    '<p style="margin:0 0 8px">Each leg\'s chance is its price with the bookie\'s margin taken out, then nudged by how legs like it landed this season: overs a little less often than their prices said, unders more often, and a little more often when his last 10 games sat on the bet\'s side of the line. An NBA leg with a matchup grade moves by that grade\'s own lift: the defence at his position, his team\'s chance of winning and the stat. Steals and blocks go by their own record: their overs have landed 4 points less often than priced all season, so they come down and their unders go up. An NFL leg goes on Sportsbet\'s price where Overline has it. ESPN has no NFL prices, so one with only DraftKings\' line takes its chance from that line and its price is the fair one less a typical margin.</p>' +
     '<p style="margin:0 0 8px">Legs that go together count together, like one player\'s points and rebounds, or a quarterback\'s yards with his receivers\'. Bookies price those lower in a same game multi, and so does this. Different NBA players\' numbers moved together about as if unrelated. Two legs a player at most, and none that share a stat.</p>' +
     '<p style="margin:0 0 8px">It looks through the mixes of 2 to 6 legs for the likeliest one at your price. Replayed on 376 NBA games this season at DraftKings\' opening prices, the $10 multis it would have built said 8.9% and landed 10.4% on overs (39 of 376), and said 10.6% and landed 9.8% with unders in (37). From $5 to $20 they said 256 wins and got 252. NFL, 146 games from DraftKings\' lines: said 82 wins, got 81.</p>' +
     '<p style="margin:0">The fair price is where the multi breaks even by these chances. Most come in under it at the bookie\'s price, which is where a boost helps. Your bookie prices its own same game multis, so go by the price on your slip.</p></div></details>';
@@ -8530,7 +8548,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.4.1";
+    s.src = "engine.js?v=8.5.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
