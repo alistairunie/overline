@@ -7831,6 +7831,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.2", "17 Dec 2026", "Sportsbet for head to heads, lines and totals", [
+    "Head to heads are at Sportsbet's price from the day before. Overline's server now keeps a game's head to head even before its player lines are up, which is why some picks were still going up at DraftKings' prices",
+    "Game lines and totals are at Sportsbet's price when it has the bet on the same number. On another number it stays at the other bookie's price and says whose. Soccer handicaps stay as they were for now",
+    "Fresher prices: each game's Sportsbet lines are read again every three hours in its last 18, as well as 8 hours, 90 minutes and 20 minutes before the start",
+    "Fixed: NHL head to heads were showing Sportsbet's price for the result after 60 minutes, about 30 cents too long on the favourite. They're on its real head to head now",
+    "Fixed: with your own Arbifold key, a soccer game's corners and shots totals could be read as lines of its goals total"
+  ]],
   ["8.5.1", "16 Dec 2026", "One price a bet, and the Board's rows fixed", [
     "Fixed the Elite tab's Board: with two bookies' prices on a row, the text was squeezed down to a sliver",
     "Each bet now shows one price: Sportsbet's, or the bookie that has it (DraftKings, mostly) where Sportsbet hasn't. No more Best label and list of bookies under it",
@@ -8534,7 +8541,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.1";
+    s.src = "engine.js?v=8.5.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
