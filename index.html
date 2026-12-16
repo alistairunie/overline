@@ -259,6 +259,7 @@ nav.tabs svg{width:22px;height:22px}
 .alert.ladder .stripe{background:var(--green)}
 .alert.line .stripe{background:var(--blue)}
 .alert.pace .stripe{background:var(--amber)}
+.alert.elite .stripe{background:linear-gradient(180deg,#ffe28a,#e0a91c);box-shadow:0 0 0 4px rgba(255,204,77,.16)}
 .alert .ttl{font-weight:650}
 .alert .body{white-space:pre-line;color:var(--muted);font-size:13.5px;margin-top:3px}
 .toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;max-width:616px;margin:0 auto;background:#203051;border-radius:18px;padding:12px 14px 12px 36px;box-shadow:0 14px 36px rgba(3,7,16,.6);transform:translateY(-150%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
@@ -1755,6 +1756,50 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 /* over the line: the line stays a line, and the bar runs through it and on out the other side, like the mark.
    Green when being over wins, red when it's an under that has gone. */
 .pick .track.over i{border-radius:999px 0 0 999px}
+.track em.ghost{position:absolute;top:0;bottom:0;border-radius:0 999px 999px 0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 4px,transparent 4px 7px)}
+.track em.ghost.on{background:repeating-linear-gradient(90deg,rgba(52,235,152,.45) 0 4px,transparent 4px 7px)}
+.track em.ghost.off{background:repeating-linear-gradient(90deg,rgba(255,179,71,.45) 0 4px,transparent 4px 7px)}
+.track s.pmark{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;text-decoration:none;pointer-events:none;background:var(--amber)}
+.track s.pmark.on{background:var(--green)}
+.card.bank .bank-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card.bank .bank-in label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.bankchart{position:relative;margin:12px 0 4px;cursor:pointer}
+.bankchart svg{display:block;width:100%;height:120px}
+.bc-base{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.bc-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.bc-line.up{stroke:var(--green)}.bc-line.down{stroke:var(--red)}
+.bc-fill.up{fill:rgba(52,235,152,.10)}.bc-fill.down{fill:rgba(255,81,105,.10)}
+.bc-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:2px}
+.bc-tip{position:absolute;top:-4px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--text);white-space:nowrap;pointer-events:none}
+.bank-unit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bank-unit>div{display:flex;flex-direction:column;gap:2px;background:var(--card2);border-radius:12px;padding:8px 10px}
+.bank-unit small{color:var(--muted);font-size:11.5px}.bank-unit b{font:800 18px/1.1 var(--num)}
+.pk-hd .dchip{margin-left:auto}
+.pk-hd .pk-share{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);padding:0}
+.pk-hd .pk-share svg{width:16px;height:16px}
+.pk.t-elite .pk-hd .pk-share{border-color:rgba(0,0,0,.15);background:rgba(0,0,0,.06);color:var(--text)}
+.shareov{position:fixed;inset:0;z-index:90;background:rgba(3,6,12,.82);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.shareov[hidden]{display:none}
+.share-in{max-width:min(420px,100%);width:100%}
+.share-in img{display:block;width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bt .clv{color:var(--muted)}.bt .clv.pos{color:var(--green)}.bt .clv.neg{color:var(--red)}
+.books{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.books span{white-space:nowrap;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.books .bk-best{color:var(--text);font-weight:700;background:rgba(255,255,255,.1)}
+.books .bk-fair{background:none;padding-left:2px}
+.books .bk-fair.val{color:var(--green)}
+.pk.t-elite .books span{background:rgba(0,0,0,.08)}
+.card.wo .wo-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.card.wo .wo-out{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.wo-st{font-size:11px;font-weight:700;color:var(--red);background:rgba(255,81,105,.12);padding:1px 7px;border-radius:999px;margin-left:4px}
+.wo-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.wo-row{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--text);font:inherit}
+.wo-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.wo-top b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo-cs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:70%}
+.wo-c{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wo-c.up{background:rgba(52,235,152,.14);color:var(--green)}
+.wo-c.down{background:rgba(255,81,105,.12);color:var(--red)}
 .pick .track u{position:absolute;top:-1.5px;bottom:-1.5px;border-radius:0 999px 999px 0;text-decoration:none;pointer-events:none;transform-origin:0 50%}
 /* any other state that's past the line (a void pick, say) keeps a plain bar through it, so the fill never looks stopped at the line */
 .pick .track u{background:linear-gradient(90deg,var(--accent),#ffcf8a)}
@@ -2397,7 +2442,13 @@ function render(fromPoll){
   renderUpdate();
   if (S.tab === "games" && !fromPoll) renderGames();
   if (S.tab === "elite" && !fromPoll) renderElite();
-  if (S.tab === "picks") renderPicks();
+  // 8.4: not while you're typing in one of its boxes (a stake, a slip's price): the refresh would take the keyboard
+  // away. Results only changes when it's read again (each minute), so a refresh there just reads it when it's due.
+  if (S.tab === "picks"){
+    const typing = fromPoll && document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && $("main") && $("main").contains(document.activeElement);
+    if (fromPoll && S.picksSeg === "results"){ if (!S.resLoading && Date.now() - (S.resAt || 0) > 60e3) loadResults(); }
+    else if (!typing) renderPicks();
+  }
   if (S.tab === "alerts") renderAlerts();
   if (S.tab === "settings" && !fromPoll) renderSettings();
   if (S.tab === "settings" && fromPoll) updateAcctSay();
@@ -2743,10 +2794,17 @@ function trackHtml(p, landed){
     return '<div class="track mid"><i style="left:' + (v >= 0 ? 50 : 50 - w).toFixed(1) + '%;width:' + w.toFixed(1) + '%"></i><b></b></div>';
   }
   if (p.line == null) return '';
-  const v = Math.max(0, +p.value || 0), line = +p.line, max = Math.max(line * 1.25, v * 1.05, 1), atn = Math.min(100, line / max * 100), at = atn.toFixed(1);
+  // 8.4: while it's on, a faint bar on from where he is to where he's on pace to finish, and a tick there
+  const pc = p.pace, proj = g.state === "in" && pc && pc.proj != null && !p.final && !p.yesno ? +pc.proj : NaN;
+  const v = Math.max(0, +p.value || 0), line = +p.line, max = Math.max(line * 1.25, v * 1.05, isNaN(proj) ? 0 : proj * 1.05, 1), atn = Math.min(100, line / max * 100), at = atn.toFixed(1);
   // 8.1: over the line shows as over the line, even by a whisker: the bar is drawn at least an eighth of the track past it
   const over = v > line, end = over ? Math.min(100, Math.max(v / max * 100, atn + 12)) : Math.min(100, v / max * 100);
-  return '<div class="track' + (over ? ' over' : '') + '" style="--at:' + at + '%"><i style="width:' + (over ? at : end.toFixed(1)) + '%"></i>' +
+  let ghost = "";
+  if (!isNaN(proj) && !over && proj > v){
+    const pe = Math.min(100, proj / max * 100), more = p.side !== "less", good = more ? proj > line : proj < line;
+    ghost = '<em class="ghost ' + (good ? 'on' : 'off') + '" style="left:' + end.toFixed(1) + '%;width:' + Math.max(0, pe - end).toFixed(1) + '%"></em><s class="pmark ' + (good ? 'on' : 'off') + '" style="left:' + pe.toFixed(1) + '%" title="On pace for ' + fmt(proj) + '"></s>';
+  }
+  return '<div class="track' + (over ? ' over' : '') + (ghost ? ' paced' : '') + '" style="--at:' + at + '%">' + ghost + '<i style="width:' + (over ? at : end.toFixed(1)) + '%"></i>' +
     (over ? '<u style="left:' + at + '%;width:' + (end - atn).toFixed(1) + '%"></u>' : '') + '<b style="left:' + at + '%"></b>' + (landed ? sparksHtml(at) : '') + '</div>';
 }
 // 8.1: the burst when a pick lands, eight sparks thrown forward from the line as the bar breaks through it
@@ -2767,6 +2825,7 @@ function pickCard(p){
   const mv = FEAT().pace ? moveHtml(p) : "";
   if (mv) foot.push(mv);
   if (p.alerts === "key") foot.push('<span>Result alerts only</span>');
+  if (!S.selecting) foot.push('<button class="linkbtn" data-pshare="' + esc(p.id) + '">Share</button>');
   if (!p.final && !S.selecting) foot.push('<button class="linkbtn" data-pprice="' + esc(p.id) + '">' + (p.odds ? "Change price" : "Add price") + '</button>');
   if (p.sub_on != null && !p.sub && !p.final && !S.selecting) foot.push('<button class="linkbtn' + (p.sub_on ? " subon" : "") + '" data-psub="' + esc(p.id) + '">' + (p.sub_on ? "&#10003; Sub on, play on" : "No sub cover") + '</button>');
   if (p.sub && p.sub_split && p.sub_split[1] != null) foot.push('<span>' + esc(shortName(p)) + ' ' + fmt(p.sub_split[0]) + ' + ' + esc(p.sub.short) + ' ' + fmt(p.sub_split[1]) + '</span>');
@@ -2889,6 +2948,11 @@ function renderPicks(){
     e.stopPropagation();
     const p = (S.state.picks || []).find(x => x.id === b.dataset.pprice);
     if (p) openPriceSheet(p);
+  });
+  el.querySelectorAll("[data-pshare]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const p = (S.state.picks || []).find(x => x.id === b.dataset.pshare);
+    if (p) openShare(sharePick(p));
   });
   updateSlipBar();
   el.querySelectorAll("[data-del]").forEach(b => b.onclick = async e => {
@@ -3073,13 +3137,13 @@ window.__ptAlert = function(kind, title, body, tag){
   if (!WEB || notifPerm() !== "granted") return;
   if (document.visibilityState === "visible" && kind !== "info") return;
   // with alerts switched on for when it's closed, the server sends these, so this device doesn't double up
-  if (LS.get("pushOn", false) && PUSHED_KINDS.includes(kind)) return;
+  if (LS.get("pushOn", false) && (PUSHED_KINDS.includes(kind) || (kind === "pace" && String(tag || "").includes("|mins")))) return;
   try{ navigator.serviceWorker.ready.then(r => r.showNotification(title, {body:body || "", tag:tag || undefined, renotify:!!tag, icon:"icon-192.png", badge:"badge-96.png"})).catch(() => {}); }catch(e){}
 };
 /* ---------- alerts with Overline closed (web push) ---------- */
 // A browser can't track with the page shut (an iPhone stops it the moment it's off screen), so the
 // alerts server does: it reads the picks saved to your account and sends pick, slip and result alerts.
-const PUSHED_KINDS = ["hit", "bust", "final", "slip", "ladder"];
+const PUSHED_KINDS = ["hit", "bust", "final", "slip", "ladder", "elite"];
 function pushSupported(){ try{ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }catch(e){ return false; } }
 function b64uBytes(s){ const t = s.replace(/-/g, "+").replace(/_/g, "/"); const b = atob(t + "===".slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
 async function pushSub(){ try{ const r = await navigator.serviceWorker.ready; return await r.pushManager.getSubscription(); }catch(e){ return null; } }
@@ -3159,7 +3223,7 @@ function accountCard(){
     h += '<div class="acct-who"><span class="acct-mark">' + esc((a.email || "?").charAt(0).toUpperCase()) + '</span><div class="grow"><b>' + esc(a.email) + '</b>' +
       '<div class="small ' + (a.error ? "err" : "muted") + '" id="acsay">' + esc(acctSay(a)) + '</div></div></div>' +
       '<div class="row" style="gap:8px;margin-top:14px"><button class="btn small" id="acsync">Save now</button><button class="btn small" id="acout">Sign out</button></div>' +
-      '<div class="small muted" style="margin-top:12px">Your picks, slips, results, ladder and most settings are saved to your account, so they show up wherever you sign in. Your Discord webhook and price keys stay on this device. ' + privacyLink("Accounts and privacy") + '</div>' +
+      '<div class="small muted" style="margin-top:12px">Your picks, slips, results, ladder, bankroll setup and most settings, alert choices included, are saved to your account, so they show up wherever you sign in. Your Discord webhook and price keys stay on this device. ' + privacyLink("Accounts and privacy") + '</div>' +
       '<button class="linkbtn acdel" id="acdel">Delete my account</button>';
   } else if (step === "code" && email){
     h += '<b>Check your email</b><div class="small muted" style="margin-top:4px">We sent a code to <b>' + esc(email) + '</b>. It can take a minute to arrive.</div><div class="small" style="margin-top:6px;color:var(--amber)">Not there? Look in your junk or spam folder, and mark it as not spam so the next one comes straight to your inbox.</div>' +
@@ -3518,6 +3582,8 @@ function paceHtml(p){
   if (/^(Landed|Gone over)$/.test(raw)) return "";
   const parts = /^ESPN gives it/.test(raw) ? ["ESPN's win chance"]
     : raw.replace(/\s*·?\s*\d+% chance$/, "").split(" · ").filter(t => t && !/^needs |to spare$|^next one busts it$/.test(t));
+  // 8.4: in basketball, his minutes behind the pace
+  if (pc.mins != null && (p.game || {}).state === "in") parts.push(fmtMin(pc.mins) + " played, about " + Math.round(pc.mins_more) + " more (usually " + pc.mins_usual + ")");
   return '<div class="pace ' + cls + '">' + parts.map(t => '<span>' + esc(t) + '</span>').join("") + (pc.chance != null ? '<span class="pc">' + (c >= 1 ? 100 : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)))) + '%<small>chance</small></span>' : '') + '</div>';
 }
 function moveHtml(p){
@@ -3857,6 +3923,7 @@ async function loadResults(){
   if (S.resLoading) return;
   S.resLoading = true;
   try{ S.results = await api("/api/results?days=" + (S.resDays || 0)); S.resErr = ""; }catch(e){ S.resErr = e.message; }
+  try{ S.bank = await api("/api/bankroll"); }catch(e){ S.bank = null; }
   S.resAt = Date.now(); S.resLoading = false;
   if (S.tab === "picks" && S.picksSeg === "results") renderPicks();
 }
@@ -3869,7 +3936,7 @@ function renderResults(el, top){
     return;
   }
   const sl = R.slips, pk = R.picks, L = R.ladder || {};
-  let h = top + '<div class="segs" style="margin-bottom:10px">' + [["0", "All time"], ["30", "Last 30 days"], ["7", "Last 7 days"]].map(v => '<button data-rdays="' + v[0] + '" class="' + (String(S.resDays || 0) === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  let h = top + bankHtml(S.bank) + '<div class="segs" style="margin-bottom:10px">' + [["0", "All time"], ["30", "Last 30 days"], ["7", "Last 7 days"]].map(v => '<button data-rdays="' + v[0] + '" class="' + (String(S.resDays || 0) === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (!sl.n && !pk.n && !L.total_runs){
     h += S.resDays ? '<div class="empty"><b>Nothing settled in the last ' + S.resDays + ' days</b>Switch to All time to see everything.</div>'
       : '<div class="empty"><b>No results yet</b>Finished picks and settled slips add up here: profit, your hit rate on each market, and how your ladder runs went.</div>';
@@ -3911,6 +3978,7 @@ function renderResults(el, top){
   }
   el.innerHTML = h;
   bindSegs(el, "ks", setPicksSeg);
+  bindBank(el);
   el.querySelectorAll("[data-rdays]").forEach(b => b.onclick = () => { S.resDays = +b.dataset.rdays; S.results = null; S.resAt = 0; renderPicks(); });
   const rc = $("resclear");
   if (rc) rc.onclick = async () => {
@@ -3918,6 +3986,263 @@ function renderResults(el, top){
     S.armed = null; await api("/api/results/clear", {}); S.results = null; S.resAt = 0; renderPicks();
   };
 }
+
+/* ---------- 8.4: the bankroll, from your own settled slips ---------- */
+// dollars for the bankroll: whole dollars with commas from $1,000, cents below that
+const bmoney = v => { const a = Math.abs(+v || 0); return (v < 0 ? "-" : "") + (a >= 1000 ? "$" + Math.round(a).toLocaleString("en-AU") : "$" + a.toFixed(2)); };
+const bsmoney = v => (v < 0 ? "-" : "+") + bmoney(Math.abs(+v || 0));
+function bankChart(B){
+  const pts = (B.series || []).map(p => [+p[0], +p[1]]).filter(p => !isNaN(p[0]) && !isNaN(p[1]));
+  if (pts.length < 2) return "";
+  const W = 320, H = 120, L = 4, R = 4, T = 10, Bm = 16;
+  const t0 = pts[0][0], t1 = pts[pts.length - 1][0] || t0 + 1;
+  const vs = pts.map(p => p[1]).concat([B.start]), lo = Math.min(...vs), hi = Math.max(...vs), pad = Math.max(1, (hi - lo) * 0.08);
+  const y = v => T + (H - T - Bm) * (1 - (v - (lo - pad)) / ((hi + pad) - (lo - pad))), x = i => L + (W - L - R) * (pts.length === 1 ? 0 : i / (pts.length - 1));
+  const d = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+  const up = pts[pts.length - 1][1] >= B.start;
+  const date = t => { const dt = new Date(t * 1000); return dt.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getMonth()]; };
+  S.bankPts = pts.map((p, i) => ({x: x(i) / W, v: p[1], t: p[0]}));
+  return '<div class="bankchart" id="bankchart"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Bankroll over time, from ' + bmoney(B.start) + ' to ' + bmoney(B.now) + '">' +
+    '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(B.start).toFixed(1) + '" y2="' + y(B.start).toFixed(1) + '" class="bc-base"/>' +
+    '<path d="' + d + ' L' + x(pts.length - 1).toFixed(1) + ' ' + (H - Bm) + ' L' + x(0).toFixed(1) + ' ' + (H - Bm) + ' Z" class="bc-fill ' + (up ? "up" : "down") + '"/>' +
+    '<path d="' + d + '" class="bc-line ' + (up ? "up" : "down") + '" vector-effect="non-scaling-stroke"/></svg>' +
+    '<div class="bc-axis"><span>' + esc(date(t0)) + '</span><span>Start ' + bmoney(B.start) + '</span><span>' + esc(date(t1)) + '</span></div><div class="bc-tip" id="bctip" hidden></div></div>';
+}
+function bankHtml(B){
+  if (!B || !B.ok) return "";
+  const edit = S.bankEdit || !B.set;
+  let h = '<h2>Bankroll</h2><div class="card bank">';
+  if (edit){
+    // what's been typed survives the page's refreshes until it's saved
+    const D = S.bankDraft || {}, pct = S.bankPct || +B.pct;
+    h += '<div class="small muted" style="margin-bottom:10px">Put in what you started with and Overline keeps the running total from your settled slips, suggests a stake, and shows where the money comes from.</div>' +
+      '<div class="bank-in"><label><span>Starting bankroll</span><input class="inp" id="bkstart" inputmode="decimal" placeholder="500" value="' + esc(D.start != null ? D.start : B.start > 0 ? B.start : "") + '"></label>' +
+      '<label><span>From (optional)</span><input class="inp" id="bkfrom" type="date" value="' + esc(D.from != null ? D.from : B.from || "") + '"></label></div>' +
+      '<div class="label">Stake each bet</div><div class="seg">' + [1, 2, 3, 5].map(v => '<button data-bkpct="' + v + '" class="' + (pct === v ? "on" : "") + '">' + v + '%</button>').join("") + '</div>' +
+      '<div class="small muted" style="margin-top:6px">Of what\'s in the bankroll now. 1 to 2% is the usual advice for steady betting.</div>' +
+      '<div class="row" style="gap:8px;margin-top:12px"><button class="btn small primary" id="bksave">Save</button>' + (B.set ? '<button class="btn small" id="bkcancel">Cancel</button>' : '') + '</div><div class="err" id="bkerr" style="margin-top:6px">' + esc(S.bankErr || "") + '</div>';
+    return h + '</div>';
+  }
+  const KN = {single:"Singles", multi:"Multis", sgm:"Same game multis", ladder:"Ladder steps"};
+  h += '<div class="statgrid"><div><small>Bankroll now</small><span class="big2 ' + (B.now >= B.start ? "pos" : "neg") + '">' + bmoney(B.now) + '</span></div>' +
+    '<div><small>Profit</small><span class="big2 ' + (B.profit >= 0 ? "pos" : "neg") + '">' + bsmoney(B.profit) + '</span></div>' +
+    '<div><small>Return on stake</small><span class="big2">' + (B.roi == null ? "-" : (B.roi > 0 ? "+" : "") + B.roi + "%") + '</span></div></div>' +
+    bankChart(B) +
+    '<div class="bank-unit"><div><small>Next stake</small><b>' + money(B.unit || 0) + '</b><span class="small muted">' + B.pct + '% of ' + bmoney(B.now) + '</span></div>' +
+    '<div><small>Peak</small><b>' + bmoney(B.peak) + '</b><span class="small muted">' + (B.drawdown > 0 ? "biggest drop " + bmoney(B.drawdown) : "no drop yet") + '</span></div></div>' +
+    '<div class="small muted" style="margin-top:6px">' + B.n + (B.n === 1 ? " slip" : " slips") + ' since ' + (B.from ? esc(B.from) : "the start") + ', ' + bmoney(B.staked) + ' staked. Voids and bonus bet stakes left out.</div>';
+  const table = (rows, key, name) => rows && rows.length > 1 ? '<table class="mk" style="margin-top:12px"><tr><th>' + name + '</th><th>Slips</th><th>On stake</th><th>Profit</th></tr>' +
+    rows.map(k => '<tr><td>' + esc(key(k)) + '</td><td>' + k.n + '</td><td>' + (k.roi == null ? "-" : (k.roi > 0 ? "+" : "") + k.roi + "%") + '</td><td class="' + (k.profit >= 0 ? "pos" : "neg") + '">' + bsmoney(k.profit) + '</td></tr>').join("") + '</table>' : "";
+  h += table(B.kinds, k => KN[k.kind] || k.kind, "Bet type");
+  h += table(B.sports, k => k.sport === "mixed" ? "Mixed sports" : k.sport === "other" ? "Other" : SPORT_NAME(k.sport), "Sport");
+  h += table((B.props || []).slice(0, 8), k => k.prop, "Singles by bet");
+  h += '<button class="linkbtn" id="bkedit" style="margin-top:10px">Change bankroll</button>';
+  return h + '</div>';
+}
+function bindBank(el){
+  const e = $("bkedit"); if (e) e.onclick = () => { S.bankEdit = true; S.bankDraft = null; S.bankPct = 0; renderPicks(); };
+  const c = $("bkcancel"); if (c) c.onclick = () => { S.bankEdit = false; S.bankDraft = null; S.bankPct = 0; renderPicks(); };
+  const bs = $("bkstart"), bf = $("bkfrom");
+  if (bs) bs.oninput = () => { S.bankDraft = Object.assign(S.bankDraft || {}, {start: bs.value}); if (S.bankErr){ S.bankErr = ""; $("bkerr").textContent = ""; } };
+  if (bf) bf.oninput = bf.onchange = () => { S.bankDraft = Object.assign(S.bankDraft || {}, {from: bf.value}); };
+  el.querySelectorAll("[data-bkpct]").forEach(b => b.onclick = () => { el.querySelectorAll("[data-bkpct]").forEach(x => x.classList.toggle("on", x === b)); S.bankPct = +b.dataset.bkpct; });
+  const sv = $("bksave");
+  if (sv) sv.onclick = async () => {
+    const v = parseFloat(($("bkstart").value || "").replace(/[$,\s]/g, ""));
+    if (!(v > 0)){ S.bankErr = "Put in your starting bankroll, like 500"; $("bkerr").textContent = S.bankErr; return; }
+    try{
+      await api("/api/settings", {bank_start: v, bank_from: $("bkfrom").value || "", bank_pct: S.bankPct || (S.bank && S.bank.pct) || 2});
+      S.bankEdit = false; S.bankDraft = null; S.bankPct = 0; S.bankErr = ""; S.bank = await api("/api/bankroll"); loadState(); renderPicks();
+    }catch(err){ S.bankErr = err.message; $("bkerr").textContent = err.message; }
+  };
+  const ch = $("bankchart");
+  if (ch) ch.onclick = ev => {
+    const r = ch.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, P = S.bankPts || [];
+    if (!P.length) return;
+    let best = P[0]; for (const p of P) if (Math.abs(p.x - fx) < Math.abs(best.x - fx)) best = p;
+    const tip = $("bctip"), dt = new Date(best.t * 1000);
+    tip.hidden = false; tip.style.left = Math.max(8, Math.min(92, best.x * 100)) + "%";
+    tip.textContent = bmoney(best.v) + " · " + dt.getDate() + "/" + (dt.getMonth() + 1);
+    clearTimeout(S.bcTimer); S.bcTimer = setTimeout(() => { tip.hidden = true; }, 4000);
+  };
+}
+
+/* ---------- 8.4: share cards, an image of a pick or a same game multi to drop in a chat ---------- */
+const SC_TIER = {elite:["Elite pick", "#ffcc4d", "#fff1c2"], great:["Great pick", "#2fe693", "#bff7dd"], good:["Good pick", "#66b6ff", "#cfe6ff"]};
+function scText(c, t, x, y, font, color, maxW){
+  c.font = font; c.fillStyle = color;
+  if (maxW){ let s = String(t); while (s.length > 3 && c.measureText(s).width > maxW) s = s.slice(0, -2); if (s !== String(t)) s = s.replace(/\s*$/, "") + "…"; t = s; }
+  c.fillText(t, x, y);
+  return c.measureText(t).width;
+}
+function scWrap(c, t, x, y, font, color, maxW, lh, maxLines){
+  c.font = font; c.fillStyle = color;
+  const words = String(t).split(" "), lines = [];
+  let cur = "";
+  for (const w of words){ const nx = cur ? cur + " " + w : w; if (c.measureText(nx).width > maxW && cur){ lines.push(cur); cur = w; } else cur = nx; }
+  if (cur) lines.push(cur);
+  const out = lines.slice(0, maxLines || 3);
+  if (lines.length > out.length) out[out.length - 1] = out[out.length - 1].replace(/\s*\S*$/, "") + "…";
+  out.forEach((l, i) => c.fillText(l, x, y + i * lh));
+  return out.length;
+}
+function scLines(c, t, font, maxW, maxLines){
+  c.font = font;
+  let n = 0, cur = "";
+  for (const w of String(t || "").split(" ")){ const nx = cur ? cur + " " + w : w; if (c.measureText(nx).width > maxW && cur){ n++; cur = w; } else cur = nx; }
+  if (cur) n++;
+  return Math.min(n, maxLines);
+}
+function scStamp(c, won, cx, cy, k, NUM){
+  c.save(); c.translate(cx, cy); c.rotate(-0.16); c.scale(k, k);
+  scRound(c, -150, -64, 300, 128, 24); c.fillStyle = won ? "#2fe693" : "#ff5169"; c.fill();
+  c.textAlign = "center"; scText(c, won ? "HIT" : "MISS", 0, 34, "800 96px " + NUM, "#06120c"); c.restore();
+}
+function scRound(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function scGem(c, x, y, r, col, hi){
+  c.save(); c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r * 0.9, y - r * 0.25); c.lineTo(x, y + r); c.lineTo(x - r * 0.9, y - r * 0.25); c.closePath();
+  const g = c.createLinearGradient(x - r, y - r, x + r, y + r); g.addColorStop(0, hi); g.addColorStop(1, col); c.fillStyle = g; c.fill();
+  c.beginPath(); c.moveTo(x - r * 0.9, y - r * 0.25); c.lineTo(x + r * 0.9, y - r * 0.25); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 2; c.stroke(); c.restore();
+}
+async function shareCanvas(card){
+  try { if (document.fonts && document.fonts.load) await Promise.all(["800 80px 'Big Shoulders'", "700 40px Figtree", "500 30px Figtree"].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), NUM = "'Big Shoulders','Barlow Condensed','Arial Narrow',sans-serif", UI = "Figtree,system-ui,sans-serif";
+  const T = SC_TIER[card.tier] || ["Overline pick", "#ff7a1a", "#ffd2ad"];
+  const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1626"); bg.addColorStop(1, "#060a12"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const glow = c.createRadialGradient(W * 0.85, 120, 10, W * 0.85, 120, 700); glow.addColorStop(0, T[1] + "55"); glow.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = glow; c.fillRect(0, 0, W, H);
+  const P = 84;
+  // the mark: a bar gone past its tick, over the name
+  c.fillStyle = "#ff7a1a"; scRound(c, P, 92, 150, 12, 6); c.fill(); c.fillStyle = "#ffffff"; c.fillRect(P + 108, 80, 5, 36);
+  scText(c, "Overline", P, 172, "800 64px " + NUM, "#ffffff");
+  // where the content ends, so a result stamp can go where there's room: above the numbers, else in the header
+  const done = card.result === "won" || card.result === "lost";
+  let end = 300;
+  if (card.legs) end += 150 + Math.min(6, card.legs.length) * 116 + 40 + (card.legs.length > 6 ? 50 : 0);
+  else {
+    end += 108 + scLines(c, card.name, "800 112px " + NUM, W - 2 * P, 2) * 104 + 10 + scLines(c, card.bet, "800 76px " + NUM, W - 2 * P, 2) * 74 + 40;
+    if (card.why) end += scLines(c, card.why, "500 32px " + UI, W - 2 * P, 3) * 44 + 30;
+  }
+  const cellsTop = Math.max(end, H - 470), inBand = done && cellsTop - end >= 170;
+  // the grade (or, when the stamp can't go lower down, the stamp)
+  if (done && !inBand) scStamp(c, card.result === "won", W - P - 105, 136, 0.62, NUM);
+  else if (card.tier || card.label){
+    c.font = "700 32px " + UI; const lw = c.measureText(card.label || T[0]).width + 92;
+    scRound(c, W - P - lw, 104, lw, 64, 32); c.fillStyle = "rgba(255,255,255,.08)"; c.fill(); c.strokeStyle = T[1] + "aa"; c.lineWidth = 2; c.stroke();
+    scGem(c, W - P - lw + 38, 136, 17, T[1], T[2]); scText(c, card.label || T[0], W - P - lw + 66, 147, "700 32px " + UI, T[2]);
+  }
+  let y = 300;
+  if (card.legs){
+    scText(c, card.legs.length + " legs", P, y, "700 34px " + UI, T[2]);
+    scText(c, card.game || "", P, y + 78, "800 84px " + NUM, "#ffffff", W - 2 * P);
+    y += 150;
+    const legs = card.legs.slice(0, 6);
+    legs.forEach((l, i) => {
+      const top = y + i * 116; scRound(c, P, top, W - 2 * P, 100, 22); c.fillStyle = "rgba(255,255,255,.06)"; c.fill();
+      if (l.bet){
+        scText(c, l.name, P + 32, top + 44, "700 34px " + UI, "#ffffff", W - 2 * P - 260);
+        scText(c, l.bet, P + 32, top + 82, "500 28px " + UI, "#aab6cc", W - 2 * P - 260);
+      } else scText(c, l.name, P + 32, top + 62, "700 34px " + UI, "#ffffff", W - 2 * P - 260);
+      if (l.price){ c.textAlign = "right"; scText(c, "$" + (+l.price).toFixed(2), W - P - 32, top + 67, "800 46px " + NUM, "#ffffff"); c.textAlign = "left"; }
+    });
+    y += legs.length * 116 + 40;
+    if (card.legs.length > legs.length){ scText(c, "+" + (card.legs.length - legs.length) + " more", P, y, "500 28px " + UI, "#aab6cc"); y += 50; }
+  } else {
+    scText(c, card.when || "", P, y, "600 34px " + UI, "#aab6cc", W - 2 * P);
+    const n = scWrap(c, card.name || "", P, y + 108, "800 112px " + NUM, "#ffffff", W - 2 * P, 104, 2);
+    y += 108 + n * 104 + 10;
+    const m = scWrap(c, card.bet || "", P, y, "800 76px " + NUM, T[1], W - 2 * P, 74, 2);
+    y += m * 74 + 40;
+    if (card.why) { const k = scWrap(c, card.why, P, y, "500 32px " + UI, "#c4cede", W - 2 * P, 44, 3); y += k * 44 + 30; }
+  }
+  // the numbers
+  const cells = (card.cells || []).slice(0, 3);
+  if (cells.length){
+    const cw = (W - 2 * P - (cells.length - 1) * 20) / cells.length, top = cellsTop;
+    cells.forEach((cl, i) => {
+      const x = P + i * (cw + 20); scRound(c, x, top, cw, 170, 26); c.fillStyle = "rgba(255,255,255,.07)"; c.fill();
+      scText(c, cl[0], x + 30, top + 98, "800 76px " + NUM, cl[2] || "#ffffff", cw - 50);
+      scText(c, cl[1], x + 30, top + 144, "600 28px " + UI, "#aab6cc", cw - 50);
+    });
+  }
+  if (inBand) scStamp(c, card.result === "won", W - P - 160, end + (cellsTop - end) / 2, 1, NUM);
+  c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(P, H - 150, W - 2 * P, 2);
+  scText(c, "overlinestats.com", P, H - 92, "700 32px " + UI, "#ffffff");
+  c.textAlign = "right"; scText(c, "18+ · Gamble responsibly", W - P, H - 92, "500 28px " + UI, "#8794ab"); c.textAlign = "left";
+  return cv;
+}
+function scFileName(card){ return ("overline-" + (card.name || card.game || "pick")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "overline-pick"; }
+async function openShare(card){
+  let cv;
+  try { cv = await shareCanvas(card); } catch (e) { toast({kind:"bust", title:"Couldn't make the card", body:e.message || "Try again"}); return; }
+  const url = cv.toDataURL("image/png"), name = scFileName(card);
+  let o = $("shareov");
+  if (!o){ o = document.createElement("div"); o.id = "shareov"; o.className = "shareov"; document.body.appendChild(o); }
+  o.innerHTML = '<div class="share-in"><img alt="' + esc(card.alt || "Share card") + '" src="' + url + '"><div class="row" style="gap:8px;justify-content:center;margin-top:12px">' +
+    '<button class="btn primary" id="scgo">Share</button><button class="btn" id="scsave">Save image</button><button class="btn" id="scclose">Close</button></div>' +
+    '<div class="small muted" style="text-align:center;margin-top:8px">Pick the chat or app to send it to.</div></div>';
+  o.hidden = false;
+  const close = () => { o.hidden = true; o.innerHTML = ""; };
+  $("scclose").onclick = close;
+  o.onclick = e => { if (e.target === o) close(); };
+  $("scsave").onclick = () => {
+    if (window.AndroidBridge && window.AndroidBridge.saveImage){
+      const ok = window.AndroidBridge.saveImage(url.split(",")[1], name);
+      toast(ok ? {kind:"event", title:"Saved to your pictures", body:"It's in Pictures, in the Overline folder"} : {kind:"bust", title:"Couldn't save it on this phone", body:"Tap Share and pick where it goes"});
+      return;
+    }
+    const a = document.createElement("a"); a.href = url; a.download = name + ".png"; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $("scgo").onclick = async () => {
+    const text = card.text || "";
+    if (window.AndroidBridge && window.AndroidBridge.shareImage){ window.AndroidBridge.shareImage(url.split(",")[1], text, name); return; }
+    try {
+      const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+      const file = new File([blob], name + ".png", {type:"image/png"});
+      if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text}); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    $("scsave").click();
+    toast({kind:"event", title:"Image saved", body:"This browser can't share pictures straight to an app, so it's saved for you to send."});
+  };
+}
+// the cards' words, from what each screen has
+function shareElite(x){
+  const team = x.athlete_id === "match";
+  const bet = team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
+  const cells = [];
+  if (x.price > 1) cells.push(["$" + (+x.price).toFixed(2), "price"]);
+  if (x.conf != null) cells.push([pct(x.conf), "confidence"]);
+  else if (x.p_mkt != null) cells.push([pct(x.p_mkt), "bookie"]);
+  if (x.l10n) cells.push([x.l10 + "/" + x.l10n, "last " + x.l10n]);
+  const game = (x.away_abbr || "") + " @ " + (x.home_abbr || "");
+  const res = x.status === "won" ? "won" : x.status === "lost" ? "lost" : "";
+  return {tier: x.tier || "elite", name: team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name, bet, cells, result: res,
+    when: [x.league_short, game, x.status === "upcoming" ? startText(x.start) : ""].filter(Boolean).join(" · "), why: team ? "" : x.def_text || x.why || "",
+    text: (team ? "" : x.name + " ") + bet + (x.price > 1 ? " @ $" + (+x.price).toFixed(2) : "") + " · " + game + " · via Overline", alt: (x.name || "") + " " + bet};
+}
+function sharePick(p){
+  const g = p.game || {}, bet = stripTags(pickWhat(p)).replace(/\s*@\s*\$[\d.]+\s*$/, "").trim();
+  const cells = [], live = g.state === "in", done = p.final || g.state === "post";
+  if (p.odds) cells.push(["$" + (+p.odds).toFixed(2), "price"]);
+  if (g.state !== "pre" && p.value != null && p.line != null && !p.yesno && !isWin(p) && !isCap(p)){
+    const good = p.result === "won" || (!p.final && p.status === "hit"), bad = p.result === "lost" || (!p.final && p.status === "bust");
+    cells.push([fmt(p.value), done ? "final" : "so far", good ? "#2fe693" : bad ? "#ff5169" : null]);
+  }
+  if (live && p.pace && p.pace.chance != null) cells.push([pct(p.pace.chance), "chance now"]);
+  const game = g.away && g.home ? g.away + " @ " + g.home : "";
+  const team = p.athlete_id === "match";
+  return {label: "My pick", name: team ? (String(p.name || "").includes(" v ") ? p.name : game) : p.name, bet, cells,
+    result: p.final && (p.result === "won" || p.result === "lost") ? p.result : "",
+    when: [g.league_short, game, g.state === "pre" ? startText(g.start) : live ? "Live " + (g.detail || "") : g.detail || ""].filter(Boolean).join(" · "),
+    text: (team ? "" : p.name + " ") + bet + (p.odds ? " @ $" + (+p.odds).toFixed(2) : "") + (game ? " · " + game : "") + " · via Overline", alt: (p.name || "") + " " + bet};
+}
+function shareSgm(s, M){
+  const g = sgGame(M);
+  return {tier: "", label: "Same game multi", game: g.matchup || "", legs: s.legs.map(l => { const w = smWords(l); return {name: w[0], bet: w[1] || "", price: l.price || l.est}; }),
+    cells: [["$" + (+s.price).toFixed(2), s.about ? "about" : "price"], [pct1(s.p), "chance all land"], ["$" + (+s.fair).toFixed(2), "fair price"]],
+    text: sgText(s, M) + "\nvia Overline", alt: "Same game multi on " + (g.matchup || "")};
+}
+function stripTags(h){ const d = document.createElement("div"); d.innerHTML = h; return d.textContent || ""; }
 
 /* ---------- plays tab: ladder, screener, pick'em ---------- */
 // 7.9.9 (Al): Tips first, then the SGM builder, one Multi (all sports or one sport), then the rest with the ladder
@@ -4543,7 +4868,7 @@ function feedRow(t){
   const why = t.why || t.note || "";
   return '<div class="tip' + muClass(t) + '" data-ftip="' + k + '">' + avatarHtml(feedPick(t)) + '<div class="grow">' + (tag ? '<div class="tk">' + esc(tag) + '</div>' : '') +
     '<div class="t1">' + (own ? esc(lab) : esc(t.name) + injBadge(t.injury)) + flameHtml(t.form && t.form.streak) + '</div>' + (own ? '' : '<div class="t2">' + esc(lab) + '</div>') +
-    '<div class="t3">' + esc(feedGame(t)) + '</div>' + (why ? '<div class="t3">' + esc(why) + '</div>' : '') + (wxLine(t) ? '<div class="t3">' + esc(wxLine(t)) + '</div>' : '') + muLine(t) + '</div>' +
+    '<div class="t3">' + esc(feedGame(t)) + '</div>' + (why ? '<div class="t3">' + esc(why) + '</div>' : '') + (wxLine(t) ? '<div class="t3">' + esc(wxLine(t)) + '</div>' : '') + muLine(t) + booksLine(t, t.p) + '</div>' +
     '<div class="r"><div class="pc' + (hi ? " hi" : "") + '">' + pct(t.p) + '</div><div class="pr">' + tipPrice(t) + '</div></div>' +
     '<button class="iconbtn add' + (done ? " on" : "") + '" data-fadd="' + k + '" aria-label="' + (done ? "Tracking" : "Track this") + '">' + (done ? "&#10003;" : "+") + '</button></div>';
 }
@@ -4675,7 +5000,8 @@ function muRow(x, i, attr, inGame, lg){
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
-    (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
+    (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div>' +
+    (x.landed == null ? booksLine(x, conf ? x.conf : x.p_mkt) : '') + '</div>';
 }
 function muTable(T){
   const max = Math.max(...T.rows.map(r => r.allowed), 0.1);
@@ -4758,7 +5084,8 @@ function muDayRow(x, i){
   if (x.conf != null && shown !== "conf") cells.push([pct(x.conf), "confidence"]);
   if (x.p_mkt != null && shown !== "pm") cells.push([pct(x.p_mkt), "bookie"]);
   if (x.l10n && !done) cells.push([esc(x.l10 + "/" + x.l10n), "last " + x.l10n]);
-  const strip = cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '';
+  const strip = (cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '') +
+    (st === "upcoming" ? booksLine(x, x.conf != null ? x.conf : x.p_mkt) : '');
   let prog = "";
   if (going && !team && x.mark != null){
     const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
@@ -4772,7 +5099,7 @@ function muDayRow(x, i){
   const at = (S.dayLanded || {})[mudKey(x)], landed = st === "won" && at && Date.now() - at < 2600 ? " landed" : "";
   return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + landed + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
     (tier === "elite" && !done ? '<span class="pk-fx" aria-hidden="true"><i></i><i></i></span>' : '') +
-    '<div class="pk-hd">' + tierMark(tier) + when + '</div>' +
+    '<div class="pk-hd">' + tierMark(tier) + when + '<button class="pk-share" data-mushare="' + i + '" aria-label="Share this pick">' + SHARE_ICON + '</button></div>' +
     '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? "Head to head" + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
     '<div class="pk-bet">' + bet + '</div></div>' + num + '</div>' +
     prog + strip +
@@ -4872,7 +5199,8 @@ function renderMuToday(el){
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
   bindMu(el);
-  el.querySelectorAll("[data-mud]").forEach(r => r.onclick = () => { const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
+  el.querySelectorAll("[data-mud]").forEach(r => r.onclick = e => { if (e.target.closest("[data-mushare]")) return; const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
+  el.querySelectorAll("[data-mushare]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = (S.muDayList || [])[+b.dataset.mushare]; if (x) openShare(shareElite(x)); });
 }
 // a hit-rate ring for a recap or the record
 function ringHtml(r, label){
@@ -4952,14 +5280,23 @@ function blTile(k){
   const n = (k.won || 0) + (k.lost || 0), staked = k.staked || 0;
   return '<div class="bt"><small>' + esc(k.name + ", " + k.time) + (k.on ? '' : ' (off)') + '</small>' +
     (staked ? '<b class="' + blCls(k.units).trim() + '">' + blUnits(k.units) + ' <i>units</i></b><span>' + k.won + ' of ' + n + ' singles' + (k.multi_n ? ', ' + k.multi_won + ' of ' + k.multi_n + ' multis' : '') + '</span>' +
-      '<span>ROI ' + (k.roi >= 0 ? "+" : "") + (k.roi * 100).toFixed(1) + '% on ' + staked + (staked === 1 ? ' bet' : ' bets') + '</span>'
+      '<span>ROI ' + (k.roi >= 0 ? "+" : "") + (k.roi * 100).toFixed(1) + '% on ' + staked + (staked === 1 ? ' bet' : ' bets') + '</span>' + clvSpan(k.clv)
       : '<b>-</b><span>None settled yet</span>') + '</div>';
+}
+// 8.4: closing line value, how often the price shortened after it went up
+function clvTxt(v){ return (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%"; }
+function clvSpan(c){
+  if (!c || !c.n) return "";
+  const good = c.avg != null ? c.avg > 0 : c.beat * 2 > c.n, bad = c.avg != null ? c.avg < 0 : c.beat * 2 < c.n;
+  return '<span class="clv ' + (good ? "pos" : bad ? "neg" : "") + '" title="Closing line value: how the price moved after it went up">Beat the close ' + c.beat + ' of ' + c.n + (c.avg != null ? ', CLV ' + clvTxt(c.avg) : '') + '</span>';
 }
 function blRow(x){
   const r = BL_RES[x.r || ""] || BL_RES[""];
   let sub;
   if (x.m) sub = (x.legs || []).map(l => '<span class="' + (l.r === "won" ? "pos" : l.r === "lost" ? "neg" : "") + '">' + esc(l.t) + '</span>').join(" + ") + (x.sgm ? " (" + esc(x.sgm) + ")" : "");
-  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt, x.f ? "fair price" : "", x.pa ? "price added after: " + x.pa : ""].filter(Boolean).join(", "));
+  else sub = esc([x.g, x.lg && x.lg !== "NBA" ? x.lg : "", x.gt, x.f ? "fair price" : "", x.pa ? "price added after: " + x.pa : "",
+    x.cl ? (x.cl_ln != null ? "closed on " + fmt(x.cl_ln) + (x.clm > 0 ? ", the line moved its way" : ", the line moved against it")
+      : "closed $" + (+x.cl).toFixed(2) + (x.clv != null ? " (CLV " + clvTxt(x.clv) + ")" : "")) : ""].filter(Boolean).join(", "));
   if (x.m && x.f) sub += ", fair price";
   return '<div class="murr"><span class="res ' + r[0] + '">' + r[1] + '</span><span class="grow">' + esc(x.m ? "Multi" : x.t) + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>' +
     '<span class="pr">' + (x.o ? "$" + (+x.o).toFixed(2) : "") + '</span><span class="bu' + blCls(x.u) + '">' + blUnits(x.u) + '</span></div>';
@@ -4988,6 +5325,8 @@ function renderBetsLog(el){
   if (ps.length) h += '<div class="row" style="gap:8px;margin:2px 0 10px;flex-wrap:wrap;align-items:center"><button class="btn small" id="blcopy">Copy ' + esc(f === "all" ? "every post" : (ks.find(k => k.kind === f) || {name: "these"}).name) + ' for the sheet</button><span class="small muted">The last 31 days, a row a bet</span></div>';
   if (!ps.length) h += '<div class="empty"><b>No posts yet</b>' + (S.state && S.state.settings && S.state.settings.discord_webhook ? "The NBA overs go up each morning, the best bets and the elite picks each night, and the NFL plays the night before NFL game days. They show here as they go." : "Add your Discord link in Settings and switch on the daily posts. Every bet they post shows here.") + '</div>';
   else h += ps.map(blPost).join("");
+  // 8.4: what the closing line value is
+  if (ks.some(k => k.clv && k.clv.n)) h += '<div class="card small muted" style="margin-top:12px">Beat the close: each single\'s price when it went up against the bookie\'s last price before the game. When the price shortened after it went up, it beat the close. CLV is by how much on average. It\'s the quickest honest sign the picks have an edge, long before the hit rate settles. A bet whose price was added after it went up isn\'t counted.</div>';
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => { S.blKind = b.dataset.blk; renderMu(); });
@@ -5295,6 +5634,7 @@ function pricesSettings(s){
     '<div class="small muted" style="margin-top:10px">' + (signed ? "Your keys follow your sign-in, so they work in the app and on the website. Each one only goes to the service it belongs to."
       : "Keys stay on this " + (WEB ? "browser" : "phone") + " and only go to the service they belong to. Sign in under Your account and they follow you to the app and the website.") + '</div></div>';
 }
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 const NFL_WEEK = ["mon","tue","wed","thu","fri","sat","sun"];
 // 7.9.7: the NFL plays' game days as Settings keeps them ("fri,mon,tue", or "all")
 function nflDayList(s){
@@ -5331,6 +5671,9 @@ function morningSettings(s){
     kind("nba", "NBA overs", "The day's likeliest NBA matchup overs on the bookie's line and a " + (+(s.nba_multi_legs || 2) >= 3 ? 3 : 2) + " leg multi from them. Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one, and a 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
+    // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
+    (s.elite_on && acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : true) +
+      (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
     // 7.9.4: the NFL plays, the sport multi's way
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
     '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The 5 likeliest NFL player props from a game day's games, overs and X+, and a multi of all 5. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). ESPN has no NFL prices, so they're at the fair price from DraftKings' line. Tracked in units like the rest.",
@@ -5396,6 +5739,7 @@ function limitSettings(s){
 function bindNewSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
   t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("eon", "elite_on"); t("non", "nfl_on"); t("mmulti", "morning_multi");
+  const esh = $("esh"); if (esh) esh.onclick = async () => { await api("/api/settings", {elite_share: !(s.elite_share != null ? !!s.elite_share : true)}); await loadState(); renderSettings(); };
   const mm = $("mmu"); if (mm) mm.onclick = async () => { await api("/api/settings", {morning_mu: s.morning_mu === false}); await loadState(); renderSettings(); };
   const mr = $("mrecap"); if (mr) mr.onclick = async () => { await api("/api/settings", {morning_recap: s.morning_recap === false}); await loadState(); renderSettings(); };
   const ks = $("ksave");
@@ -5845,7 +6189,9 @@ function extraSettings(s){
   if (FEAT().pace) h += '<h2>Extra alerts</h2><div class="card">' +
     tog("htc", "Half time check", "At the break, tells you which picks are well behind", s.halftime_check) +
     '<div style="height:12px"></div>' + tog("lna", "Price moves", "Before the game, tells you when the DraftKings price on a pick moves 8% or more", s.line_alerts) +
-    '<div style="height:12px"></div>' + tog("nws", "Team news", "Before the game, tells you if a player in your picks is ruled out or questionable, and in soccer if they're on the bench once the line-up is out", s.news_alerts !== false) + '</div>';
+    '<div style="height:12px"></div>' + tog("nws", "Team news", "Before the game, tells you if a player in your picks is ruled out or questionable, and in soccer if they're on the bench once the line-up is out", s.news_alerts !== false) +
+    '<div style="height:12px"></div>' + tog("mna", "Minutes alerts", "During NBA, WNBA and NBL games, on players you're holding: when a starter has sat 8 minutes or more, when he's in foul trouble early, and when it's a blowout and the starters are likely to sit", s.minutes_alerts !== false) +
+    '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) + '</div>';
   if (FEAT().quiet){
     h += '<h2>Quiet hours</h2><div class="card">' + tog("qon", "Only results overnight", "Between these times you're only notified when a game finishes or a slip settles. Everything else still shows on the Alerts tab.", s.quiet_on);
     if (s.quiet_on) h += '<div class="rule" style="margin-top:8px"><span>From</span><input id="qfrom" type="time" value="' + esc(s.quiet_from || "23:00") + '"></div>' +
@@ -5868,7 +6214,8 @@ function extraSettings(s){
 }
 function bindExtraSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
-  t("htc", "halftime_check"); t("lna", "line_alerts"); t("qon", "quiet_on");
+  t("htc", "halftime_check"); t("lna", "line_alerts"); t("qon", "quiet_on"); t("elp", "elite_push");
+  const mn = $("mna"); if (mn) mn.onclick = async () => { await api("/api/settings", {minutes_alerts: s.minutes_alerts === false}); await loadState(); renderSettings(); };
   const nw = $("nws"); if (nw) nw.onclick = async () => { await api("/api/settings", {news_alerts: s.news_alerts === false}); await loadState(); renderSettings(); };
   ["qfrom", "qto"].forEach(id => { const el = $(id); if (el) el.onchange = async () => {
     try{ await api("/api/settings", {[id === "qfrom" ? "quiet_from" : "quiet_to"]: el.value}); await loadState(); toast({kind:"event", title:"Quiet hours saved", body:"Only results notify from " + (S.state.settings.quiet_from || "23:00") + " until " + (S.state.settings.quiet_to || "06:00")}); }
@@ -6242,6 +6589,7 @@ function renderGame(keepSearch){
   if (!g.demo) h += '<div class="toggle" style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div><b>Score alerts</b><div class="small muted">' + followText(g.sport) + '</div></div><button class="switch' + (g.followed ? " on" : "") + '" id="follow"></button></div>';
   h += '</div>';
   h += bestSpots(g);
+  h += withoutHtml(g);
   const showTips = tipsOn(g);
   if (showTips) h += '<div class="segs gseg">' + [["tips", "Tips"], ["players", "Players"]].map(v => '<button data-gv="' + v[0] + '" class="' + (S.gview === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showTips && S.gview === "tips"){
@@ -6249,6 +6597,7 @@ function renderGame(keepSearch){
     w.innerHTML = h;
     bindGameTop(g);
     bindBestSpots(w, g);
+    bindWithout(w, g);
     bindTips(w, g);
     return;
   }
@@ -6300,6 +6649,7 @@ function renderGame(keepSearch){
   w.innerHTML = h;
   bindGameTop(g);
   bindBestSpots(w, g);
+  bindWithout(w, g);
   if (S.focusPlayer && S.game){
     const row = w.querySelector('[data-p="' + CSS.escape(S.focusPlayer) + '"]');
     S.focusPlayer = "";
@@ -6404,7 +6754,7 @@ function tipRow(t, title, extra){
   const l1 = (match || t.label.indexOf(t.name) === 0 ? esc(lab) : esc(t.name) + injBadge(t.injury)) + flameHtml(t.form && t.form.streak);
   const l2 = match || t.label.indexOf(t.name) === 0 ? '' : '<div class="t2">' + esc(t.label) + '</div>';
   return '<div class="tip' + muClass(t) + '" data-tip="' + k + '">' + avatarHtml(tipPick(t)) + '<div class="grow">' + (title ? '<div class="tk">' + esc(title) + '</div>' : '') +
-    '<div class="t1">' + l1 + '</div>' + l2 + sub.map(x => '<div class="t3">' + esc(x) + '</div>').join("") + muLine(t) +
+    '<div class="t1">' + l1 + '</div>' + l2 + sub.map(x => '<div class="t3">' + esc(x) + '</div>').join("") + muLine(t) + booksLine(t, t.p) +
     (title ? '<div class="meter' + (hi ? " hi" : "") + '"><i style="width:' + Math.round(t.p * 100) + '%"></i></div>' : '') + '</div>' +
     '<div class="r"><div class="pc' + (hi ? " hi" : "") + '">' + pct(t.p) + '</div><div class="pr">' + tipPrice(t) + '</div></div>' +
     '<button class="iconbtn add' + (done ? " on" : "") + '" data-tadd="' + k + '" aria-label="' + (done ? "Tracking" : "Track this") + '">' + (done ? "&#10003;" : "+") + '</button></div>';
@@ -6660,6 +7010,72 @@ function bindBestSpots(w, g){
     const x = (S.bsList || [])[+b.dataset.bs];
     if (!x || !S.game) return;
     for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat); }
+  });
+}
+// 8.4 best price across bookies: the best price for a bet from every bookie read for its game, and the fair price
+function booksLine(x, p){
+  const bs = x.books || [];
+  if (bs.length < 2) return "";
+  const best = bs[0], fair = p > 0.01 ? 1 / p : 0;
+  return '<div class="books" data-books="' + esc(JSON.stringify(bs).replace(/"/g, "'")) + '"><span class="bk-best">Best ' + money(best.p) + ' ' + esc(best.b) + '</span>' +
+    bs.slice(1, 3).map(b => '<span>' + money(b.p) + ' ' + esc(b.b) + '</span>').join("") + (bs.length > 3 ? '<span>+' + (bs.length - 3) + ' more</span>' : '') +
+    (fair > 1 ? '<span class="bk-fair' + (best.p > fair ? ' val' : '') + '">fair ' + money(fair) + '</span>' : '') + '</div>';
+}
+// 8.4: teammate out boosts. When a regular's out, each teammate's averages in games he played and games he missed.
+function withoutOn(g){ return g && g.sport === "basketball" && ["nba", "nbl", "wnba"].includes(g.league) && !g.demo; }
+async function loadWithout(g){
+  if (!withoutOn(g)) return;
+  S.wo = S.wo || {};
+  const c = S.wo[g.id];
+  if (c && (c.loading || (Date.now() - c.at < (c.r && c.r.reading ? 4000 : 120000)))) return;
+  S.wo[g.id] = {loading: true, at: Date.now(), r: c && c.r};
+  let r = null;
+  try { r = await api("/api/without?game=" + encodeURIComponent(g.id)); } catch (e) { r = c && c.r; }
+  S.wo[g.id] = {at: Date.now(), r};
+  if (S.game && S.game.game && S.game.game.id === g.id && (!r || !r.reading || !(c && c.r && c.r.reading))) renderGame(true);
+  if (r && r.reading) setTimeout(() => { if (S.game && S.game.game && S.game.game.id === g.id) loadWithout(g); }, 4500);
+}
+function woChip(d, k, label){
+  const v = +((d || {})[k] || 0);
+  return '<span class="wo-c' + (Math.abs(v) < 0.5 ? '' : v > 0 ? ' up' : ' down') + '">' + (v > 0 ? "+" : "") + fmt(v) + ' ' + label + '</span>';
+}
+function withoutHtml(g){
+  if (!withoutOn(g)) return "";
+  setTimeout(() => loadWithout(g), 0);
+  const c = (S.wo || {})[g.id], r = c && c.r;
+  if (!r) return "";
+  if (r.reading) return '<div class="card wo"><div class="wo-h"><b>Teammates out</b></div><div class="small muted">Reading each side\'s game logs for who\'s missing...</div></div>';
+  const teams = (r.teams || []).filter(t => (t.outs || []).length);
+  if (!teams.length) return "";
+  S.woList = [];
+  let h = '<div class="card wo"><div class="wo-h"><b>Teammates out</b><span class="small muted">This season, in games he played and games he missed</span></div>';
+  teams.forEach(t => {
+    h += '<div class="wo-out">' + (t.outs || []).map(o => '<div><b>' + esc(o.name) + '</b> <span class="wo-st">' + esc(o.status || "Out") + '</span><div class="small muted">' + esc(t.team) + ' · usually ' + fmt(o.min) + ' min, ' + fmt(o.pts) + ' pts, ' + fmt(o.reb) + ' reb, ' + fmt(o.ast) + ' ast' + (o.detail ? ' · ' + esc(o.detail) : '') + '</div></div>').join("") + '</div>';
+    if (t.note) h += '<div class="small muted" style="margin:2px 0 6px">' + esc(t.note) + '</div>';
+    const mates = (t.mates || []).slice(0, 6);
+    if (!mates.length){ h += '<div class="small muted" style="margin-bottom:8px">Not enough games without him this season to compare yet.</div>'; return; }
+    h += '<div class="wo-list">' + mates.map(m => {
+      const i = S.woList.push({m, t}) - 1;
+      return '<button class="wo-row" data-wo="' + i + '"><div class="wo-top"><b>' + esc(m.short || m.name) + '</b>' +
+        '<div class="wo-cs">' + woChip(m.diff, "PTS", "pts") + woChip(m.diff, "REB", "reb") + woChip(m.diff, "AST", "ast") + woChip(m.diff, "MIN", "min") + '</div></div>' +
+        '<div class="small muted">' + fmt(m.without.PTS) + ' pts a game in ' + m.n_without + ' without, ' + fmt(m.with.PTS) + ' in ' + m.n_with + ' with</div></button>';
+    }).join("") + '</div>';
+  });
+  return h + '<div class="small muted" style="margin-top:6px">Shown, not counted: small samples swing. Tap a player to see his games without them.</div></div>';
+}
+function bindWithout(w, g){
+  w.querySelectorAll("[data-wo]").forEach(b => b.onclick = () => {
+    const it = (S.woList || [])[+b.dataset.wo];
+    if (!it || !S.game) return;
+    const out = (it.t.outs || [])[0];
+    for (const tm of S.game.teams){
+      const p = tm.players.find(q => String(q.id) === String(it.m.id));
+      if (p){
+        openSheet(p, g, "PTS");
+        if (S.sheet && out){ S.sheet.ff = "without"; S.sheet.wo = String(out.id); loadForm(p, g, S.sheet.wo); }
+        return;
+      }
+    }
   });
 }
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
@@ -7209,7 +7625,7 @@ function minutesInner(x){
   if (!total && P.state !== "in") return "";
   const full = l => /^OT/.test(l) ? 5 : P.league === "nba" ? 12 : 10;
   let h = '<div class="minq"><div class="minq-hd"><b>Minutes</b><span>' + fmtMin(total) + (P.state === "post" ? " in all" : " so far") + '</span>';
-  if (P.state === "in") h += P.on_court ? '<em class="on">On the floor' + (P.stint != null ? ", " + fmtMin(P.stint) + " this stint" : "") + '</em>' : '<em class="off">On the bench</em>';
+  if (P.state === "in") h += P.on_court ? '<em class="on">On the floor' + (P.stint != null ? ", " + fmtMin(P.stint) + " this stint" : "") + '</em>' : '<em class="off">On the bench' + (P.bench != null && P.bench >= 0.5 ? ", " + fmtMin(P.bench) + (P.bench_from ? " since " + esc(P.bench_from) : "") : "") + '</em>';
   h += '</div><div class="minq-row" style="--n:' + rows.length + '">' + rows.map(r => '<div class="mq' + (r.now ? " now" : "") + '"><div class="mqbar"><i style="width:' + Math.min(100, Math.round(100 * r.v / full(r.label))) + '%"></i></div><b>' + fmtMin(r.v) + '</b><span>' + esc(r.label) + '</span></div>').join("") + '</div>';
   if (P.league === "nbl" && P.state === "in") h += '<div class="small muted" style="margin-top:4px">NBL minutes are close, not exact: some of its substitutions aren\'t logged. They\'re matched to the box score once the game ends.</div>';
   return h + '</div>';
@@ -7425,6 +7841,19 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.4.0", "16 Dec 2026", "Minutes alerts, closing line value, bankroll and share cards", [
+    "Minutes alerts on players you're holding in the NBA, WNBA and NBL: a starter who's sat 8 minutes or more, foul trouble (2 in the first, 3 by half time, then one short of fouling out), and a blowout where the starters are likely to sit. Each one once. They're in Settings under Extra alerts",
+    "The pace on a live basketball pick now goes by his minutes: what he's doing a minute on the floor, times the minutes he's likely to get from here. A faint bar shows where that has him finishing",
+    "Teammates out: on a game's page, when a regular is ruled out, how each teammate's points, rebounds, assists and minutes went in the games he played and the games he missed this season. A player who was traded in only counts his games for this side",
+    "Elite pick alerts: switch them on in Settings and each new Elite pick comes to you as it drops, instead of waiting for the Discord post",
+    "Closing line value on every bet the app posts, in Daily bets: each single's price when it went up against the bookie's last price before the game. Beating the close is the quickest honest sign the picks have an edge",
+    "Every game's player prop lines are now saved before the start (DraftKings for the NBA, WNBA, NFL, NHL and soccer, the Aussie bookies for the NBL), so alt lines, soccer props and the NBL can be tested on real pre-game lines from here on",
+    "Best price across bookies: with a price key in Settings, spots, Elite picks and tips show the bookies' prices for the bet, best first, next to the fair price",
+    "Bankroll in Results: put in your starting bankroll, the date to count from and your stake size. It charts your bankroll from your settled slips, with ROI by bet type, sport and bet, your peak, your biggest drop and your next stake",
+    "Share cards: tap Share on an Elite pick, an SGM or one of your picks for an image to drop in Discord or a group chat",
+    "Your bankroll setup and alert choices now follow your account to every phone and browser you sign in on",
+    "On a player's sheet during a game, it says how long he's been on the bench and since when"
+  ]],
   ["8.3.0", "16 Dec 2026", "Minutes by quarter", [
     "Each NBA and NBL player's minutes, quarter by quarter, on his player sheet, from the play-by-play",
     "While the game's on it says if he's on the floor or on the bench, and how long he's been on this stint",
@@ -7954,7 +8383,7 @@ function sgCard(s, i, M){
   const b = S.sgBoost[sgKey(s)] || "", bt = sgBoostText(s, parseFloat(b));
   h += '<div class="sgboost"><span>Your boosted price</span><input type="number" inputmode="decimal" step="0.01" min="1" placeholder="' + (+s.fair).toFixed(2) + '" value="' + esc(b) + '" data-sgboost="' + i + '"><span class="v ' + bt[0] + '" id="sgbv' + i + '">' + esc(bt[1]) + '</span></div>';
   h += '<div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" data-sgtrack="' + i + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Following all legs' : 'Track all ' + s.legs.length + ' legs') + '</button>' +
-    '<button class="btn small" data-sgcopy="' + i + '">Copy legs</button></div></div>';
+    '<button class="btn small" data-sgcopy="' + i + '">Copy legs</button><button class="btn small" data-sgshare="' + i + '">Share</button></div></div>';
   return h;
 }
 function sgPoolRow(l){
@@ -8026,6 +8455,7 @@ function renderSgm(el){
     if (!s || !v) return;
     inp.oninput = () => { S.sgBoost[sgKey(s)] = inp.value; const t = sgBoostText(s, parseFloat(inp.value)); v.className = "v " + t[0]; v.textContent = t[1]; };
   });
+  el.querySelectorAll("[data-sgshare]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.sgshare]; if (s) openShare(shareSgm(s, M)); });
   el.querySelectorAll("[data-sgcopy]").forEach(b => b.onclick = async () => {
     const s = (M.sgms || [])[+b.dataset.sgcopy]; if (!s) return;
     const text = sgText(s, M);
@@ -8094,7 +8524,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.3.0";
+    s.src = "engine.js?v=8.4.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
