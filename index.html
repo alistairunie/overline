@@ -1893,6 +1893,19 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
   .pcard.t-good{box-shadow:inset 0 0 0 1px rgba(102,182,255,.5)}
   .tip.dayrow.pk.won{box-shadow:inset 0 0 0 2px rgba(47,224,138,.8)}.tip.dayrow.pk.lost{box-shadow:inset 0 0 0 2px rgba(255,81,105,.7)}
 }
+.minq{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.minq-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px}
+.minq-hd span{color:var(--muted)}
+.minq-hd em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:auto}
+.minq-hd em.on{background:rgba(38,184,119,.16);color:var(--green)}
+.minq-hd em.off{background:rgba(255,255,255,.06);color:var(--muted)}
+.minq-row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;margin-top:8px}
+.mq{display:flex;flex-direction:column;gap:3px;font-size:12px;min-width:0}
+.mq b{font-variant-numeric:tabular-nums}
+.mq span{color:var(--muted)}
+.mqbar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.mqbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.mq.now b{color:var(--amber)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -7145,7 +7158,7 @@ function updateFormBox(){
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
   set("pcardbox", cardInner(x, pr));
   set("formbox", formInner(x, pr));
-  const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr);
+  const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
   set("l5box", l5); set("mubox2", mu); set("qbox", qs);
   const l5w = $("l5wrap"), muw = $("muwrap"), qw = $("qwrap");
   if (l5w) l5w.hidden = !l5;
@@ -7184,6 +7197,22 @@ function periodsInner(x, pr){
   }
   if (total > placed) bits.push(fmt(total - placed) + " not placed in a " + (x.g.sport === "soccer" ? "half" : "quarter") + " yet");
   return h + '<div class="small muted" style="margin-top:6px">' + bits.join(" · ") + '</div>';
+}
+
+// 8.3: his minutes, quarter by quarter, from the play-by-play, and while it's on whether he's on the floor
+function fmtMin(m){ const t = Math.max(0, Math.round(m * 60)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+function minutesInner(x){
+  const P = x.periods;
+  if (!P || !P.minutes || !P.periods || !P.periods.length) return "";
+  const rows = P.periods.map(q => ({label: q.label, v: +(q.stats || {}).MIN || 0, now: q.now}));
+  const total = rows.reduce((a, r) => a + r.v, 0);
+  if (!total && P.state !== "in") return "";
+  const full = l => /^OT/.test(l) ? 5 : P.league === "nba" ? 12 : 10;
+  let h = '<div class="minq"><div class="minq-hd"><b>Minutes</b><span>' + fmtMin(total) + (P.state === "post" ? " in all" : " so far") + '</span>';
+  if (P.state === "in") h += P.on_court ? '<em class="on">On the floor' + (P.stint != null ? ", " + fmtMin(P.stint) + " this stint" : "") + '</em>' : '<em class="off">On the bench</em>';
+  h += '</div><div class="minq-row" style="--n:' + rows.length + '">' + rows.map(r => '<div class="mq' + (r.now ? " now" : "") + '"><div class="mqbar"><i style="width:' + Math.min(100, Math.round(100 * r.v / full(r.label))) + '%"></i></div><b>' + fmtMin(r.v) + '</b><span>' + esc(r.label) + '</span></div>').join("") + '</div>';
+  if (P.league === "nbl" && P.state === "in") h += '<div class="small muted" style="margin-top:4px">NBL minutes are close, not exact: some of its substitutions aren\'t logged. They\'re matched to the box score once the game ends.</div>';
+  return h + '</div>';
 }
 
 // Hit rate tiles: last 5, last 10, the season and against tonight's side (this season and last). Averages when there's no line.
@@ -7309,14 +7338,14 @@ function renderSheet(){
   if (cardOn){
     h += '<div class="cpanel"><div id="formbox">' + formInner(x, pr) + '</div><div class="cctl">' + ctl + '</div>' + (!pr.yesno ? '<div class="small muted cnote">Clear the line to just get alerts with no target.</div>' : '') + '</div>';
     h += chips;
-    const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr);
+    const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
     h += '<div id="qwrap"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
     h += '<div id="l5wrap"' + (l5 ? '' : ' hidden') + '><h4 class="sh">Last five</h4><div id="l5box">' + l5 + '</div></div>';
     h += '<div id="muwrap"' + (mu ? '' : ' hidden') + '><h4 class="sh">Matchup</h4><div id="mubox2" class="card mcard">' + mu + '</div></div>';
   } else {
     h += chips + '<div class="label">' + (pr.yesno ? esc(pr.name) : 'Line') + '</div>' + ctl + (!pr.yesno ? '<div class="small muted" style="margin-top:6px">Clear the line to just get alerts with no target.</div>' : '');
     // the demo game has no past games for a card, but it does have its quarters
-    const qs = periodsInner(x, pr);
+    const qs = periodsInner(x, pr) + minutesInner(x);
     h += '<div id="qwrap" style="margin-top:14px"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
   }
   const subOk = FEAT().subs && g.sport === "soccer" && !p.isMatch && x.side === "more";
@@ -7396,6 +7425,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.3.0", "16 Dec 2026", "Minutes by quarter", [
+    "Each NBA and NBL player's minutes, quarter by quarter, on his player sheet, from the play-by-play",
+    "While the game's on it says if he's on the floor or on the bench, and how long he's been on this stint",
+    "NBA minutes match the box score to the minute. NBL minutes are close while it's on (some of its substitutions aren't logged) and are matched to the box score at full time"
+  ]],
   ["8.2.0", "16 Dec 2026", "Models rebuilt on a stricter test", [
     "Every model was scored on games played after it was last tuned. The NBA matchup grades fell short: their rules had been picked on the same weeks they were tested on, and once those weeks ran out the picks landed about as often as their prices said (19 of 36). So the grades have been rebuilt",
     "NBA grades now come from what held up on every line this season, with each day graded only on the days before it: how much the defence gives up at his position, his team's chance of winning (overs for outsiders' players land more often than their price, favourites' less often), the stat, and guards a little behind",
@@ -8060,7 +8094,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.2.0";
+    s.src = "engine.js?v=8.3.0";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
