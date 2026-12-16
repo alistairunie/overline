@@ -4813,9 +4813,11 @@ const pjf = v => { v = +v || 0; return v < 3 ? String(+v.toFixed(2)) : fmt(v); }
 // What a graded spot projects to, against the line where there is one.
 function muProj(m, line){
   if (!m || m.proj == null) return "";
-  const conf = (m.tier === "elite" || m.tier === "great") && m.conf != null ? ". Confidence " + pct(m.conf) : "";
-  if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more" + conf;
   const ln = parseFloat(line);
+  // 8.5.3: the grade's own line (DraftKings') can differ from the line in front of you (Sportsbet's): say which the confidence is for
+  const own = m.line != null && !isNaN(ln) && Math.abs(m.line - ln) > 1e-6 ? " on over " + fmt(m.line) : "";
+  const conf = (m.tier === "elite" || m.tier === "great") && m.conf != null ? ". Confidence " + pct(m.conf) + own : "";
+  if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more" + conf;
   if (isNaN(ln)) return "Projects " + pjf(m.proj) + conf;
   const gap = +(m.proj - ln).toFixed(1);
   return "Projects " + pjf(m.proj) + ", " + (gap === 0 ? "right on" : fmt(Math.abs(gap)) + (gap > 0 ? " over" : " under")) + " the line of " + fmt(ln) + conf;
@@ -5189,7 +5191,7 @@ function renderMuToday(el){
     };
     h += group("won", "Landed") + group("lost", "Missed") + group("void", "Void") + group("live", "Still going") + group("upcoming", "Still to play") + '</div>';
   }
-  h += '<details class="card how"><summary>How picks are chosen</summary><div class="small muted">Each player\'s best spot in a game counts once, judged on the bookie\'s line. In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team\'s chance of winning (overs for outsiders\' players have landed more often than their price, favourites\' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie\'s chance moved by that lift. Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div></details>';
+  h += '<details class="card how"><summary>How picks are chosen</summary><div class="small muted">Each player\'s best spot in a game counts once, judged on DraftKings\' line where it has a price (the line the grades were tested on) and shown at Sportsbet\'s price for the same bet where it has one. In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team\'s chance of winning (overs for outsiders\' players have landed more often than their price, favourites\' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie\'s chance moved by that lift. Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better. From 6pm, tomorrow\'s picks show here too. Tap a spot to pick a line.</div></details>';
   const first = !S.pkShown || S.pkShown !== (D.day || "") + S.tab;
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
@@ -5426,7 +5428,7 @@ function renderMatchups(el){
 async function openMatchup(x){
   await openPlayerGame(x.game_id, x.athlete_id);
   if (S.gameId !== x.game_id || !S.game) return;
-  for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, S.game.game, x.stat); }
+  for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, S.game.game, x.stat, pickAt(x)); }
 }
 
 /* the multi builder: one leg a game, picked for the best chance at the price you want */
@@ -6661,7 +6663,10 @@ function renderGame(keepSearch){
   w.querySelectorAll("[data-grp]").forEach(b => b.onclick = () => { S.open[b.dataset.grp] = !S.open[b.dataset.grp]; renderGame(); });
   w.querySelectorAll("[data-p]").forEach(r => r.onclick = e => {
     const chip = e.target.closest("[data-mustat]");
-    for (const t of S.game.teams){ const p = t.players.find(x => x.id === r.dataset.p); if (p) { openSheet(p, g, chip ? chip.dataset.mustat : undefined); break; } }
+    for (const t of S.game.teams){ const p = t.players.find(x => x.id === r.dataset.p); if (p) {
+      // the chip is his best spot: its sheet opens on the spot's own line (8.5.3)
+      const mb = chip && S.game.matchups && S.game.matchups.best ? S.game.matchups.best[p.id] : null;
+      openSheet(p, g, chip ? chip.dataset.mustat : undefined, mb && mb.stat === chip.dataset.mustat ? pickAt(mb) : null); break; } }
   });
 }
 // Groups on the team list that fold away once they're longer than this.
@@ -7004,7 +7009,7 @@ function bindBestSpots(w, g){
   w.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => {
     const x = (S.bsList || [])[+b.dataset.bs];
     if (!x || !S.game) return;
-    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat); }
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat, pickAt(x)); }
   });
 }
 // 8.5.1 (Al: "Dont need best label against bookie. Just show sportsbet. If not avaible show what is"): one price a bet, with
@@ -7108,7 +7113,7 @@ function bindTips(w, g){
   w.querySelectorAll("[data-gmu]").forEach(r => r.onclick = () => {
     const x = (S.gmuList || [])[+r.dataset.gmu];
     if (!x || !S.game) return;
-    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat); }
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat, pickAt(x)); }
   });
   w.querySelectorAll("[data-sggo]").forEach(b => b.onclick = () => openSgmFor(g));
   w.querySelectorAll("[data-sgm]").forEach(b => b.onclick = async () => {
@@ -7181,7 +7186,8 @@ function matchLineRow(g){
   if (m.AWIN && m.AWIN.over) bits.push('<b>' + esc(g.away.abbr) + '</b> ' + money(m.AWIN.over));
   if (m.TOTAL && m.TOTAL.line != null) bits.push('<b>Total</b> ' + fmt(m.TOTAL.line));
   if (!bits.length) return "";
-  return '<div class="lines" style="justify-content:center">' + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.provider || "") + '</span></div>';
+  // 8.5.3: the game's own prices are Sportsbet's where Overline's server has them (match_provider), whoever the players' lines are from
+  return '<div class="lines" style="justify-content:center">' + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.match_provider || L.provider || "") + '</span></div>';
 }
 const SUMMARY_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"], cricket:["R","6S","W"]};
 function lineSummary(eid, sport){
@@ -7669,13 +7675,22 @@ function dvpBox(base, x, pr){
 }
 
 /* ---------- pick sheet ---------- */
-function openSheet(p, g, stat){
+// 8.5.3: a pick is graded on DraftKings' line, which isn't always the line the sheet would open on (Sportsbet's main
+// one), so a sheet opened from a pick starts on the pick's own line, at the pick's price when the lines here haven't one.
+function pickAt(x){ return x && x.mark != null && x.mark_src !== "avg" && x.athlete_id !== "match" ? {line:+x.mark, price:x.price || null} : null; }
+function openSheet(p, g, stat, at){
   const sport = g.sport || "basketball";
   const list = (p.isMatch ? S.game.props.match : S.game.props.player) || [];
   const last = LS.get("last-" + sport + (p.isMatch ? "-m" : ""), {});
   const st = stat || (list.find(x => x.key === last.stat) ? last.stat : (list[0] || {}).key);
   S.sheet = {p, g, list, stat:st, side:last.side || "more", alerts:null, line:null, odds:null, market:null, chips:[], ff:"all", wo:"", n:10};
   setStat(st);
+  const pr0 = list.find(q => q.key === S.sheet.stat) || {};
+  if (at && at.line != null && !isNaN(at.line) && !pr0.yesno && S.sheet.stat === stat){
+    const x = S.sheet;
+    x.line = String(at.line); x.side = "more";
+    x.odds = (x.market ? priceAt(x.market, at.line, "more") : null) || at.price || null;
+  }
   renderSheet();
   loadPeriods(S.sheet);
   // NBA and NFL games before the start: the tips carry the first basket and touchdown chances for the card
@@ -7831,6 +7846,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.3", "17 Dec 2026", "Picks graded on DraftKings' line, priced at Sportsbet", [
+    "Elite and Great picks are graded on DraftKings' line again, the line the grades were built and tested on. Since 8.5.0 they'd been graded on Sportsbet's line where it had one, and about 1 line in 6 is a different number",
+    "The price on a pick is still Sportsbet's: its price for the same bet on the same line. Where Sportsbet hasn't got that bet, the pick shows DraftKings' price and says so",
+    "Tap a pick and its sheet opens on the pick's own line and price",
+    "A game's header shows Sportsbet's head to head and total before the start, where Overline's server has them"
+  ]],
   ["8.5.2", "17 Dec 2026", "Sportsbet for head to heads, lines and totals", [
     "Head to heads are at Sportsbet's price from the day before. Overline's server now keeps a game's head to head even before its player lines are up, which is why some picks were still going up at DraftKings' prices",
     "Game lines and totals are at Sportsbet's price when it has the bet on the same number. On another number it stays at the other bookie's price and says whose. Soccer handicaps stay as they were for now",
@@ -8136,7 +8157,7 @@ const GUIDES = {
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
     ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Weather forecasts come from Open-Meteo."],
-    ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
+    ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. Elite and Great picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
     ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
@@ -8541,7 +8562,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.2";
+    s.src = "engine.js?v=8.5.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
