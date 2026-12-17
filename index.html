@@ -5665,23 +5665,24 @@ function morningSettings(s){
     return h;
   };
   let h = '<div class="label" style="margin-top:16px">Daily posts</div>' +
-    kind("nba", "NBA overs", "The day's likeliest NBA matchup overs on the bookie's line and a " + (+(s.nba_multi_legs || 2) >= 3 ? 3 : 2) + " leg multi from them. Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
-    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one, and a 3 leg multi from them. Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
+    kind("nba", "NBA overs", "The day's best NBA matchup overs on the bookie's line, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi from them" : "") + ". Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 3 leg multi from them" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (s.elite_on && acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : true) +
       (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
     // 7.9.4: the NFL plays, the sport multi's way
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "The 5 likeliest NFL player props from a game day's games, overs and X+, and a multi of all 5. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices where Overline has them, else the fair price from DraftKings' line (ESPN has no NFL prices). Tracked in units like the rest.",
+    // 8.5.4 (Al, 17 Dec): singles from $1.50, 3 to 5 for a day of one or two games, one from each game of a full day, no multi
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one or two games (Friday's and Tuesday's) gets the best 3 to 5. A day with three or more (Monday's, the Sunday games) gets the best one from each game. No multi. It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
-      '<div class="rule"><span>Each leg from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.2) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + (f === 1.2 ? " (as the sport multi)" : "") + '</option>').join("") + '</select></div>') + '</div>';
+      '<div class="rule"><span>Each single from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.5) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + '</option>').join("") + '</select></div>') + '</div>';
   if (s.morning_on || s.best_on){
     h += '<div class="rule" style="margin-top:12px"><span>Bets in the NBA overs and best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+(s.morning_count || 3) === n ? " selected" : "") + '>' + n + (n === 3 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
-      '<div style="margin-top:6px">' + tog("mmulti", "Add a multi", "The likeliest of the post's bets together. NBA legs can share a game, as an SGM.", s.morning_multi) + '</div>' +
-      (s.morning_multi ? '<div class="rule"><span>Legs in the NBA overs multi</span><select id="mlegs">' + [2, 3].map(n => '<option value="' + n + '"' + (+(s.nba_multi_legs || 2) === n ? " selected" : "") + '>' + n + (n === 2 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' : '');
+      '<div style="margin-top:6px">' + tog("mmulti", "Add a multi", "The three likeliest of the best bets together. The NBA overs have none unless you pick one below.", s.morning_multi) + '</div>' +
+      (s.morning_multi ? '<div class="rule"><span>Multi in the NBA overs</span><select id="mlegs">' + [0, 2, 3].map(n => '<option value="' + n + '"' + ((+s.nba_multi_legs >= 3 ? 3 : +s.nba_multi_legs === 2 ? 2 : 0) === n ? " selected" : "") + '>' + (n ? n + " legs" : "None") + '</option>').join("") + '</select></div>' : '');
   }
   h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. A bet that went up without a bookie\'s price (ESPN has none for the NFL) looks for one every hour until its game starts, then at the bookies\' closing prices with your Arbifold key (on the nearest line if they closed on another), and failing all else the fair price, so every bet has one. Once it has one, the post shows it, says whose price it is, and counts its units. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
@@ -5698,8 +5699,8 @@ function ledgerCard(){
   if (L && L.days > 0 && L.staked > 0){
     h += '<div class="ldg-top"><div><b class="' + (L.units < 0 ? "neg" : "pos") + '">' + money(L.units * u) + '</b><span>NBA overs since ' + esc(L.from_title || L.from) + '</span></div>' +
       '<div><b>' + (L.roi == null ? "-" : (L.roi >= 0 ? "+" : "") + (L.roi * 100).toFixed(1) + "%") + '</b><span>ROI on $' + Math.round(L.staked * u).toLocaleString() + ' staked</span></div></div>' +
-      '<div class="small muted">' + L.won + ' of ' + (L.won + L.lost) + ' singles landed (' + money(L.singles * u) + ')' + (L.multi_n ? ', ' + L.multi_won + ' of ' + L.multi_n + ' multis (' + money(L.multis * u) + ')' : '') + '. $' + u + ' a unit on each single and the multi, at the price posted.</div>';
-  } else h += '<div class="small muted">The NBA overs\' running total starts with their first post that finishes: $' + u + ' on each single and on the multi, at the price posted.</div>';
+      '<div class="small muted">' + L.won + ' of ' + (L.won + L.lost) + ' singles landed (' + money(L.singles * u) + ')' + (L.multi_n ? ', ' + L.multi_won + ' of ' + L.multi_n + ' multis (' + money(L.multis * u) + ')' : '') + '. $' + u + ' a unit on each single, and on the multi when a post has one, at the price posted.</div>';
+  } else h += '<div class="small muted">The NBA overs\' running total starts with their first post that finishes: $' + u + ' on each single, at the price posted.</div>';
   h += '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="lcopy">Copy new results</button><button class="btn small" id="lweek">Copy the last 7 days</button>' +
     (L && L.days > 0 ? '<button class="btn small" id="lrestart">Start the total again</button>' : '') + '</div>' +
     '<div class="small muted" style="margin-top:6px">Copies each NBA overs bet as a row for your tracker (date, bet, price, result, stake, type, sport, game, chance). Paste it under the last bet. New results are the posts that have finished since your last copy.</div></div>';
@@ -5761,7 +5762,8 @@ function bindNewSettings(s){
   });
   const nm = $("nmin"); if (nm) nm.onchange = async () => { await api("/api/settings", {nfl_min:+nm.value}); await loadState(); };
   const mc = $("mcount"); if (mc) mc.onchange = async () => { await api("/api/settings", {morning_count:+mc.value}); await loadState(); };
-  const ml = $("mlegs"); if (ml) ml.onchange = async () => { await api("/api/settings", {nba_multi_legs:+ml.value}); await loadState(); };
+  // 8.5.4: drawn again, so the NBA overs' words follow the choice (none, or a 2 or 3 leg multi)
+  const ml = $("mlegs"); if (ml) ml.onchange = async () => { await api("/api/settings", {nba_multi_legs:+ml.value}); await loadState(); renderSettings(); };
   const mu = $("munit"); if (mu) mu.onchange = async () => { const v = parseFloat(mu.value); if (!(v >= 1)) return; try{ await api("/api/settings", {unit_size:v}); await loadState(); renderSettings(); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message}); } };
   bindLedger();
   // 7.6.1: each daily post's own channel
@@ -7846,6 +7848,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.4", "17 Dec 2026", "Singles from $1.50 in the NBA and NFL posts", [
+    "The NBA overs post is the day's 3 best bets on their own, with no multi. Each goes up at $1.50 or more. You can put a multi back under Settings, Discord, Daily posts",
+    "The NFL plays are singles from $1.50, with no multi. A game day with one or two games (Friday's and Tuesday's, our time) gets the best 3 to 5. A full day (Monday's, the Sunday games) gets the best one from each game",
+    "NFL plays go up at Sportsbet's price. A fair price from DraftKings' line is only used for a game Sportsbet hasn't priced",
+    "Overline's server reads Sportsbet's lines three to five times faster, so it gets through more games each round and the lines stay fresher"
+  ]],
   ["8.5.3", "17 Dec 2026", "Picks graded on DraftKings' line, priced at Sportsbet", [
     "Elite and Great picks are graded on DraftKings' line again, the line the grades were built and tested on. Since 8.5.0 they'd been graded on Sportsbet's line where it had one, and about 1 line in 6 is a different number",
     "The price on a pick is still Sportsbet's: its price for the same bet on the same line. Where Sportsbet hasn't got that bet, the pick shows DraftKings' price and says so",
@@ -8562,7 +8570,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.3";
+    s.src = "engine.js?v=8.5.4";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
