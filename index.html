@@ -51,6 +51,9 @@ h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
 .badge{display:inline-flex;align-items:center;gap:5px;font:650 12px/1 var(--ui);padding:5px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
 .badge.live{background:rgba(255,197,61,.13);color:var(--amber)}
 .badge.late{background:rgba(255,197,61,.13);color:var(--amber)}
+.offnote{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2,rgba(255,255,255,.04));font-size:13px;line-height:1.35;color:var(--muted)}
+.offnote.late{background:rgba(255,197,61,.08);color:var(--text)}
+.offnote .btn,.offnote .linkbtn{flex:none}
 .badge.live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 1.6s ease-in-out infinite}
 .badge.demo{background:rgba(92,168,255,.14);color:var(--blue)}
 .badge.lg{background:transparent;color:var(--faint);padding:5px 2px}
@@ -6583,6 +6586,7 @@ function renderGame(keepSearch){
       [0, 1].map(i => { const t = i ? g.away : g.home; return '<span class="nm">' + esc(t.short || t.name) + '</span>' + g.sets.map((x, k) => '<span class="' + (live && k === n - 1 && !setDone(x) ? "now" : setDone(x) && x[i] > x[1 - i] ? "w" : "") + '">' + x[i] + '</span>').join(""); }).join("") + '</div>';
   }
   h += matchLineRow(g);
+  h += offControl(g);
   if (FEAT().screener && ((S.game.plays || []).length || (S.game.winprob || []).length > 2)) h += '<div style="text-align:center;margin-top:8px"><button class="linkbtn" id="topbp" style="padding:0">Win chance and play by play</button></div>';
   if (S.game.lines_note && pre) h += '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(S.game.lines_note) + '</div>';
   const mp = (S.game.props && S.game.props.match) || [];
@@ -6712,10 +6716,47 @@ function shortDay(iso){
   const d = new Date(iso);
   return isNaN(d) ? "" : d.toLocaleDateString("en-AU", {weekday:"short", day:"numeric", month:"short"}).replace(",", "");
 }
+// 8.5.10 (Al: "Yes add mark as postponed"): a game that hasn't started marked postponed on this device, two taps; a
+// game ESPN hasn't started 20 minutes on says so with the button up top, one still to come has a quiet link; undo after
+function offControl(g){
+  if (!g || g.demo || g.sport === "tennis" || g.sport === "cricket") return "";
+  if (g.off_by === "you") return '<div class="offnote"><span>You marked this game ' + esc(String(g.detail || "Postponed").toLowerCase()) + ', so its picks and bets are void.</span><button class="linkbtn" id="offundo">Undo</button></div>';
+  if (g.state !== "pre") return "";
+  if (g.stuck) return '<div class="offnote late"><span>ESPN hasn\'t started this game (' + esc(timeText(g.start)) + '). If it\'s been postponed, mark it and its picks and bets go void.</span><button class="btn small" id="offmark">Mark as postponed</button></div>';
+  return '<div style="text-align:center;margin-top:8px"><button class="linkbtn" id="offmark" style="padding:0">Postponed? Mark it</button></div>';
+}
+async function markOff(id, word){
+  try {
+    await api("/api/games/off", {id, word});
+    toast({title: word ? "Marked postponed" : "Mark taken off", body: word ? "Its picks and bets are void, and its picks are off today's list." : "It's back to how ESPN has it. Anything already settled stays settled.", tap: false, ms: 6000});
+  } catch (e) {
+    toast({title: "Couldn't mark it", body: String((e && e.message) || e), tap: false, ms: 6000});
+  }
+  await refreshGame();
+  loadState();
+  if (typeof loadGames === "function") loadGames();
+}
+function bindOff(g){
+  const om = $("offmark");
+  if (om) om.onclick = () => {
+    if (om.dataset.sure !== "1"){
+      om.dataset.sure = "1";
+      const was = om.textContent;
+      om.textContent = "Tap again to mark it postponed";
+      setTimeout(() => { if (om.isConnected && om.dataset.sure === "1"){ om.dataset.sure = ""; om.textContent = was; } }, 5000);
+      return;
+    }
+    om.disabled = true;
+    markOff(g.id, "postponed");
+  };
+  const ou = $("offundo");
+  if (ou) ou.onclick = () => { ou.disabled = true; markOff(g.id, ""); };
+}
 // The parts of the game screen both views share: back, alerts switch, match bet buttons, the view switch.
 function bindGameTop(g){
   const w = $("gamewrap");
   $("gback").onclick = closeGame;
+  bindOff(g);
   const f = $("follow"); if (f) f.onclick = async () => { await api("/api/follow", {game_id:g.id, on:!g.followed}); await refreshGame(); loadState(); };
   w.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => openSheet(matchEntity(), g, b.dataset.mp));
   w.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => { S.gview = b.dataset.gv; renderGame(); if (S.gview === "tips") loadTips(g.id); });
@@ -7855,6 +7896,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.10", "18 Dec 2026", "Mark a game as postponed", [
+    "A game ESPN hasn't started 20 minutes after its start now says so on its page, with a Mark as postponed button. Tap it twice and the game is postponed on your device: its picks and bets go void, it drops out of today's picks, and the list says Postponed",
+    "A game still to come has a small Postponed? Mark it link on its page too, for one you know is off before ESPN does",
+    "Undo takes the mark off. Anything already settled stays settled",
+    "A mark is for the start the game had. If it gets a new date, it's a game to come again"]],
   ["8.5.9", "18 Dec 2026", "Postponed and cancelled games", [
     "A postponed or cancelled game now shows as Postponed or Cancelled in place of its start time, with no 0-0. Picks and posted bets on it are void, and its picks drop out of the day's picks to come",
     "ESPN can be slow to mark a game postponed, and sometimes misses a game that was played. So when ESPN hasn't started a game 20 minutes after its start, Overline's server checks the bookies' results. If they have it postponed or cancelled, the app does too",
@@ -8602,7 +8648,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.9";
+    s.src = "engine.js?v=8.5.10";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
