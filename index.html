@@ -2094,6 +2094,27 @@ h2.favh svg{color:var(--gold)}
 .gw-s{display:block;width:100%;text-align:left;margin:10px 0 2px;color:var(--text)}
 .gw-s b{font:750 14px var(--ui)}.gw-s small{display:block;font:600 11.5px var(--ui);color:var(--faint)}
 .gw-d{margin-top:4px}
+/* 8.5.16: a player's main stats on the game page: line, then projection */
+.pg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;margin-top:7px;max-width:340px}
+.pg-c{background:var(--sunk);border-radius:10px;padding:5px 3px 5px;text-align:center;min-width:0;box-shadow:inset 0 0 0 1px var(--line)}
+.pg-c span{display:block;font:650 10.5px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-c b{display:block;font:800 16px/1.15 var(--num);color:var(--text);font-variant-numeric:tabular-nums}
+.pg-c i{display:block;font:800 14px/1.15 var(--num);font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
+.pg-c i.up,.pgkey i.up{color:var(--green)}.pg-c i.dn,.pgkey i.dn{color:#ff7d90}
+.pg-c em{display:block;font:650 10.5px/1.2 var(--ui);font-style:normal;color:var(--muted);margin-top:1px}
+.pg-c em.up{color:var(--green)}
+.pgkey{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 2px 12px;font:600 11.5px var(--ui);color:var(--muted)}
+.pgkey b,.pgkey i{font:800 13px var(--num);font-style:normal;color:var(--text);margin-right:3px}
+.pgread{display:inline-flex;align-items:center;gap:6px}
+/* 8.5.16: the game card's foot: favourites and score alerts in one row; match bets folded */
+.gfoot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.gfoot .favrow{margin-top:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.gfoot .favrow::-webkit-scrollbar{display:none}
+.gfoot .favbtn.sm{flex:none}
+.alertbtn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:999px;background:var(--card2);color:var(--muted);font:700 12.5px var(--ui);box-shadow:inset 0 0 0 1px var(--line)}
+.alertbtn.on{background:rgba(255,122,26,.14);color:var(--accent2);box-shadow:inset 0 0 0 1px rgba(255,122,26,.4)}
+.gfoot-note{margin-top:6px;text-align:right}
+.mpmore{display:block;margin:8px auto 0;font-size:12.5px;color:var(--muted)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -2401,6 +2422,7 @@ const leagueName = k => { const l = S.state && S.state.leagues.find(x => x.key =
 /* 8.5.13 (Al, 19 Dec: "Favourites (players, teams, leagues at the top, alert when one has a pick)"): kept in the settings
    (favs: {p:[{id, n, lg, tm}], t:[{a, n, lg}], l:[league]}), so they follow the account. They go to the top of Games,
    Elite and Tips, and each Elite pick for one comes as an alert (fav_alerts). */
+const BELL = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const STAR = on => '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 function favs(){ const f = (S.state && S.state.settings && S.state.settings.favs) || {}; return {p:f.p || [], t:f.t || [], l:f.l || []}; }
 function hasFavs(){ const f = favs(); return f.p.length + f.t.length + f.l.length > 0; }
@@ -6990,29 +7012,46 @@ function renderGame(keepSearch){
   const mp = (S.game.props && S.game.props.match) || [];
   if (mp.length && !(tipsOn(g) && S.gview === "tips")){
     const nMatch = mine.filter(m => m.athlete_id === "match").length;
-    h += '<div class="small muted" style="margin-top:10px">Match bets' + (nMatch ? ' <span class="tracked">' + nMatch + ' tracked</span>' : '') + '</div><div class="mprops">' + mp.map(pr => {
-      // 8.5.13 (Al: "dim match bets with no bookie line"): before the start, a bet no bookie has priced is dimmed and says so
-      const np = pre && !matchPriced(pr);
-      return '<button data-mp="' + esc(pr.key) + '"' + (np ? ' class="np"' : '') + '>' + esc(pr.short) + '<small>' + (pre ? (np ? "No price yet" : matchHint(pr)) : esc(matchNow(pr))) + '</small></button>';
-    }).join("") + '</div>';
+    // 8.5.16 (Al: "Clean up these screens"): before the start, the priced ones; the rest behind one button
+    const unpriced = pre ? mp.filter(pr => !matchPriced(pr)) : [], showAll = !unpriced.length || (S.mpAll || {})[g.id];
+    const shownMp = showAll ? mp : mp.filter(pr => matchPriced(pr));
+    h += '<div class="small muted" style="margin-top:10px">Match bets' + (nMatch ? ' <span class="tracked">' + nMatch + ' tracked</span>' : '') + '</div>' +
+      (shownMp.length ? '<div class="mprops">' + shownMp.map(pr => {
+        // 8.5.13 (Al: "dim match bets with no bookie line"): before the start, a bet no bookie has priced is dimmed and says so
+        const np = pre && !matchPriced(pr);
+        return '<button data-mp="' + esc(pr.key) + '"' + (np ? ' class="np"' : '') + '>' + esc(pr.short) + '<small>' + (pre ? (np ? "No price yet" : matchHint(pr)) : esc(matchNow(pr))) + '</small></button>';
+      }).join("") + '</div>' : '') +
+      (unpriced.length ? '<button class="linkbtn mpmore" id="mpmore">' + (showAll ? "Hide the ones without a price" : (shownMp.length ? unpriced.length + " more without a price yet" : "No prices yet: show the " + unpriced.length + " bets")) + '</button>' : '');
   }
   if (!g.demo && (g.sport === "football" || g.sport === "league") && g.state !== "post" && (S.game.teams || []).some(t => t.players.length))
     h += '<div style="text-align:center;margin-top:10px"><button class="btn small" id="gcombo">' + (g.sport === "league" ? "Try" : "Touchdown") + ' combo: either player, or 2+ between them</button></div>';
   // 8.5.13: either team or the league into your favourites
   if (!g.demo && !tennis){
     const fb = (k, on, label) => '<button class="favbtn sm' + (on ? " on" : "") + '" data-gfav="' + k + '" aria-pressed="' + on + '">' + STAR(on) + '<span>' + esc(label) + '</span></button>';
-    h += '<div class="favrow"><span class="small muted">Favourites</span>' + fb("h", favTeam(g.league, g.home.abbr), g.home.short || g.home.abbr) + fb("a", favTeam(g.league, g.away.abbr), g.away.short || g.away.abbr) +
+    // short labels (CHA, OKC, NBA) so the three stars and the alerts fit one row on a phone
+    h += '<div class="gfoot"><div class="favrow" aria-label="Favourites">' + fb("h", favTeam(g.league, g.home.abbr), g.home.abbr || g.home.short) + fb("a", favTeam(g.league, g.away.abbr), g.away.abbr || g.away.short) +
       fb("l", favLeague(g.league), g.league_short || leagueName(g.league)) + '</div>';
-  }
-  if (!g.demo) h += '<div class="toggle" style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div><b>Score alerts</b><div class="small muted">' + followText(g.sport) + '</div></div><button class="switch' + (g.followed ? " on" : "") + '" id="follow"></button></div>';
+  } else if (!g.demo) h += '<div class="gfoot">';
+  // 8.5.16: score alerts as one button beside the stars (what it sends, under it when it's on)
+  if (!g.demo) h += '<button class="alertbtn' + (g.followed ? " on" : "") + '" id="follow" aria-pressed="' + !!g.followed + '" title="' + esc(followText(g.sport)) + '">' + BELL + '<span>' + (g.followed ? "Alerts on" : "Score alerts") + '</span></button></div>' +
+    (g.followed ? '<div class="small muted gfoot-note">' + esc(followText(g.sport)) + '</div>' : '');
   h += '</div>';
   h += bestSpots(g);
-  h += withoutHtml(g);
-  const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g);
+  const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g), showOut = withoutOn(g);
   // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTips || showCric ? [["players", "Players"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  // 8.5.16: Teammates out has a view of its own (it sat above the views and pushed them down)
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTips || showCric || showOut ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
   if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  if (showOut && gv === "out"){
+    const wo = withoutHtml(g), c = (S.wo || {})[g.id];
+    h += wo || (c && c.r && !c.loading ? '<div class="card"><div class="small muted">Nobody who usually plays is out for either side.</div></div>' : '<div class="card"><div class="cload"><div class="spin"></div>Reading each side\'s game logs for who\'s missing</div></div>');
+    w.innerHTML = h;
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindWithout(w, g);
+    return;
+  }
   if (showCric && gv === "preview"){
     h += cricOn(g) ? cricHtml(g) : nbaPrevHtml(g);
     w.innerHTML = h;
@@ -7032,6 +7071,12 @@ function renderGame(keepSearch){
     return;
   }
   h += '<input class="search" id="psearch" type="search" placeholder="Search players" value="' + esc(S.psearch) + '">';
+  if (PROJ_KEYS[g.sport] && !g.demo){
+    setTimeout(() => loadProj(g), 0);
+    const pj = (S.proj || {})[g.id], pd = pj && pj.d;
+    h += '<div class="pgkey"><span><b>21.5</b> the line</span><span><i class="up">23.4</i> projection over it</span><span><i class="dn">19.8</i> under it</span>' +
+      (pd && pd.reading ? '<span class="pgread"><span class="spin sm"></span>Working out projections</span>' : '') + '</div>';
+  }
   if (g.roster_only) h += '<div class="small muted" style="margin:4px 2px 10px">' + esc(rosterNote(g)) + '</div>';
   if (Object.values((S.game.matchups && S.game.matchups.best) || {}).some(b => b.tier === "elite" || b.tier === "great"))
     h += '<div class="small muted" style="margin:0 2px 10px">A gold or green tag is that player\'s best matchup in this game. Tap it to pick a line for that stat.</div>';
@@ -7064,14 +7109,14 @@ function renderGame(keepSearch){
       }
       if (big && !S.open[openKey]) return;
       const n = mine.filter(m => m.athlete_id === p.id).length;
-      const ls = pre || g.roster_only ? lineSummary(p.id, g.sport) : "";
+      const pgrid = propGrid(g, p);
       const tc = p.team === g.home.abbr ? g.home.color : p.team === g.away.abbr ? g.away.color : "";
       const fi = faceInner(g.demo ? "demo" : g.league, g.sport, p.id, p.name, 96, tc, tennis ? initials(p.name) : p.jersey || initials(p.name));
       const flag = tennis ? [g.home, g.away].find(x => String(x.id) === String(p.id)) : null;
       const mb = muBest[p.id], chip = mb && (mb.tier === "elite" || mb.tier === "great") ? '<span class="muchip ' + mb.tier + '" data-mustat="' + esc(mb.stat) + '" title="' + esc(TIER_NAME[mb.tier] + " matchup") + '">' + esc(mb.short) + '</span>' : '';
       h += '<div class="player' + (p.dnp ? " dnp" : "") + '" data-p="' + esc(p.id) + '"><div class="num"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</div><div class="grow"><div class="nm">' + (p.on ? '<span class="ondot" title="' + (g.sport === "basketball" ? "On court" : "On the pitch") + '"></span>' : '') + esc(p.name) +
         (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') + '</div>' +
-        (p.line ? '<div class="ln">' + esc(p.line) + '</div>' : '') + (p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '') + (ls ? '<div class="ln" style="color:var(--accent2)">' + esc(ls) + '</div>' : '') + '</div><span class="iconbtn" aria-hidden="true">+</span></div>';
+        (p.line ? '<div class="ln">' + esc(p.line) + '</div>' : '') + (p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '') + pgrid + '</div><span class="iconbtn" aria-hidden="true">+</span></div>';
     });
     h += '</div>';
   });
@@ -7193,6 +7238,7 @@ function bindGameTop(g){
   w.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => openSheet(matchEntity(), g, b.dataset.mp));
   w.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => { S.gview = b.dataset.gv; renderGame(); if (S.gview === "tips") loadTips(g.id); });
   const gc = $("gcombo"); if (gc) gc.onclick = () => openCombo(comboFromGame(g));
+  const mm = $("mpmore"); if (mm) mm.onclick = () => { S.mpAll = S.mpAll || {}; S.mpAll[g.id] = !S.mpAll[g.id]; renderGame(true); };
 }
 /* ---------- tips: the calls, the best bets and a same game multi for one game ---------- */
 function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo); }
@@ -7936,6 +7982,51 @@ function matchLineRow(g){
   return '<div class="lines" style="justify-content:center">' + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.match_provider || L.provider || "") + '</span></div>';
 }
 const SUMMARY_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"], cricket:["R","6S","W"]};
+/* ---------- 8.5.16: each player's main stats on the game page: the line, then the projection (Al: "display the line for
+   each prop. Then underneath display the projections. And label green is over line red if under") ----------
+   Projections from the engine (Proj): the grades' own where the league is graded, else his recent form. */
+const PROJ_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"], cricket:["R","6S","W"], hockey:["SOG","PTS","G","A"]};
+async function loadProj(g){
+  S.proj = S.proj || {};
+  const c = S.proj[g.id];
+  if (c && (c.loading || Date.now() - c.at < (c.d && c.d.reading ? 3000 : 300000))) return;
+  S.proj[g.id] = {loading: true, d: c && c.d, at: c ? c.at : 0};
+  let d = null;
+  try { d = await api("/api/proj?id=" + encodeURIComponent(g.id)); } catch (e) { d = c && c.d; }
+  const was = c && c.d ? JSON.stringify(c.d.p || {}) : "";
+  S.proj[g.id] = {d, at: Date.now()};
+  // redrawn when something's new (not on every look while it fills in)
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview !== "tips" && (JSON.stringify((d && d.p) || {}) !== was || !(d && d.reading))) renderGame(true);
+  if (d && d.reading) setTimeout(() => { if (S.game && S.game.game && S.game.game.id === g.id) loadProj(g); }, 3000);
+}
+// a stat's line as the list shows it: the main line, else the first X+ rung ("1+"), with the number to compare against
+function lineOf(m){
+  if (!m) return null;
+  if (m.yes && m.over) return {lab: "1+", at: 0.5};
+  if (m.line != null) return {lab: fmt(m.line), at: m.line};
+  const a = (m.alts || [])[0];
+  return a ? {lab: Math.ceil(a[0]) + "+", at: a[0]} : null;
+}
+function propGrid(g, p){
+  const keys = PROJ_KEYS[g.sport];
+  if (!keys || p.dnp || g.demo) return "";
+  const L = gameLines(), pm = (L && L.players && L.players[p.id]) || {}, props = (S.game.props && S.game.props.player) || [];
+  const pj = (((S.proj || {})[g.id] || {}).d || {}).p || {}, mine = pj[p.id] || {};
+  const live = g.state !== "pre" && p.stats && Object.keys(p.stats).length;
+  // where the bookies have lines up, only the players they've priced get the boxes (a deep bench of zeros is noise)
+  if (L && L.players && Object.keys(L.players).length && !keys.some(k => lineOf(pm[k]))) return "";
+  // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out
+  const cells = keys.filter(k => lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05)).slice(0, 4).map(k => {
+    const ln = lineOf(pm[k]), v = mine[k], pr = props.find(q => q.key === k);
+    const cls = v == null || !ln ? "" : v > ln.at ? "up" : v < ln.at ? "dn" : "";
+    const now = live && p.stats[k] != null ? +p.stats[k] : null;
+    // a projection that rounds to the line shows two places, so its colour never sits on the same number
+    const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : fmt(v);
+    return '<div class="pg-c"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b><i class="' + cls + '">' + esc(shown) + '</i>' +
+      (now != null ? '<em class="' + (ln && now > ln.at ? "up" : "") + '">' + esc(fmt(now)) + ' now</em>' : '') + '</div>';
+  });
+  return cells.length ? '<div class="pg" style="--n:' + cells.length + '">' + cells.join("") + '</div>' : "";
+}
 function lineSummary(eid, sport){
   const L = gameLines(), pm = L && L.players && L.players[eid];
   if (!pm) return "";
@@ -8621,6 +8712,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.16", "19 Dec 2026", "Tidier game pages: each stat's line and projection", [
+    "Every player on a game's page now shows his main stats as a row of boxes: the line, and under it our projection, green when it's over the line and red when it's under. Live, each box also says where he's at",
+    "Projections come from the matchup grades where the league has them (the NBA, NBL, WNBA, NFL, NHL and the big soccer leagues), else his recent form. They fill in as the page reads each player's games",
+    "Teammates out has its own tab beside Preview, so the players come straight after the best spots"
+  ]],
   ["8.5.15", "19 Dec 2026", "NBA referees, who guards whom, chances and on/off", [
     "An NBA game's page has a Preview: the referees, each against the league's average a game for fouls, free throws and points, and the crew together. ESPN names the crew around tip-off; before then you can pick tonight's crew from the list (the NBA posts them on its website at about 1am our time)",
     "Who guards whom on the Preview: each side's main scorers and who on tonight's other side guarded them most, with points a possession against what they score against everyone. From the NBA's matchup tracking for the last two seasons (the free copy has none of this season yet)",
@@ -9451,7 +9547,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.15";
+    s.src = "engine.js?v=8.5.16";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
