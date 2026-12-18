@@ -1957,6 +1957,81 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .mqbar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
 .mqbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .mq.now b{color:var(--amber)}
+/* 8.5.13: a view's filters behind one button, with what's showing beside it */
+.fbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line2);font-size:13.5px;font-weight:700;color:var(--text)}
+.fbtn svg{color:var(--muted)}
+.fbtn.on{box-shadow:0 0 0 1.5px var(--accent)}
+.fbtn.on svg{color:var(--accent)}
+.fbtn b{min-width:19px;height:19px;padding:0 6px;border-radius:999px;background:var(--accent);color:#1a0d02;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.fsum{min-width:0;flex:1;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .fchips.fwrap{flex-wrap:wrap;overflow:visible;margin-bottom:4px}
+.sheet .fchips.fwrap button{padding:8px 13px;font-size:13px}
+.frange{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.frange input{width:84px;padding:9px 10px;border-radius:12px;background:var(--sunk);border:0;box-shadow:0 0 0 1px var(--line2);text-align:center}
+.frange span{margin:0 4px}
+/* 8.5.13: on a laptop, the open game beside the list: the rail at the left edge, the list next to it, the game in the rest */
+@media (min-width:1240px){
+  body.gopen nav.tabs{left:12px}
+  body.gopen #main{max-width:540px;margin:0 0 0 244px}
+  body.gopen .panel.show{left:800px;border-left:1px solid var(--line);box-shadow:-18px 0 40px rgba(2,6,14,.35)}
+  body.gopen .panel .wrap{max-width:760px;margin:0 auto;padding-left:24px;padding-right:24px}
+  body.gopen .slipbar{left:244px;width:540px}
+  body.gopen .toast{left:256px;width:516px}
+  body.gopen .card.game.gsel{box-shadow:inset 0 0 0 1.5px var(--accent)}
+}
+/* 8.5.13: the report card in Daily bets */
+.rcard .rc-seg{margin:12px 0 4px}
+.rc-all{margin:10px 0 4px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.rc-all b{color:var(--text)}
+.rc-t{margin-top:14px}
+.rc-h,.rc-r{display:grid;grid-template-columns:minmax(0,1fr) 40px 44px 66px 56px;gap:6px;align-items:baseline}
+.rc-h{font-size:11.5px;color:var(--faint);font-weight:700;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.rc-h span:first-child{color:var(--muted);font-size:12.5px}
+.rc-h span:not(:first-child),.rc-r span:not(.nm){text-align:right;font-variant-numeric:tabular-nums}
+.rc-r{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rc-r:last-child{border-bottom:0}
+.rc-r .nm{min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-r .nm em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:1px}
+.rc-r.look .nm em{color:var(--red)}
+.rc-r.holding .nm em{color:var(--green)}
+.rc-r.few{color:var(--muted)}
+.rc-r small{display:block;font-size:11px;color:var(--faint)}
+.rcard .pos{color:var(--green)}.rcard .neg{color:var(--red)}
+/* 8.5.13: a line's history on the player card */
+.lhist{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.lh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);font-weight:650}
+.lh-top svg{flex:none}
+.lh-top path{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lh-top path.up{stroke:var(--green)}.lh-top path.down{stroke:var(--red)}
+.lhist ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.lhist li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:13px}
+.lhist li span{color:var(--muted);font-size:12px}
+.lhist li b{font-weight:700;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lhist li em{font-style:normal;color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+.lhist li.gap b{font-weight:600;color:var(--faint);font-size:12px}
+/* 8.5.13: a list from last time, while a fresh read comes in */
+.snapnote{margin:0 4px 10px;display:flex;align-items:center;gap:8px}
+.snapnote::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--amber);animation:snappulse 1.6s ease-in-out infinite}
+@keyframes snappulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.snapnote::before{animation:none}}
+/* 8.5.13: favourites */
+.favline{display:flex;margin:12px 0 2px}
+.favbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--card2);color:var(--muted);font-size:13.5px;font-weight:700}
+.favbtn svg{flex:none}
+.favbtn.on{color:var(--gold);background:rgba(242,201,76,.12)}
+.favbtn.sm{padding:6px 11px 6px 9px;font-size:12.5px}
+.favrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.favrow > .small{margin-right:2px}
+.favchips{display:flex;flex-wrap:wrap;gap:6px}
+.favchip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 10px;border-radius:999px;background:rgba(242,201,76,.12);color:var(--gold);font-size:12.5px;font-weight:700}
+.favchip i{font-style:normal;color:var(--muted);font-size:16px;line-height:1;margin-left:2px}
+h2.favh{display:flex;align-items:center;gap:7px}
+h2.favh svg{color:var(--gold)}
+.pksec.fav svg{color:var(--gold);width:18px;height:18px}
+/* 8.5.13: a match bet no bookie has priced yet */
+.mprops button.np{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--faint)}
+.mprops button.np small{color:var(--faint)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -2261,6 +2336,35 @@ async function loadGames(){
   if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
 }
 const leagueName = k => { const l = S.state && S.state.leagues.find(x => x.key === k); return l ? l.name : k; };
+/* 8.5.13 (Al, 19 Dec: "Favourites (players, teams, leagues at the top, alert when one has a pick)"): kept in the settings
+   (favs: {p:[{id, n, lg, tm}], t:[{a, n, lg}], l:[league]}), so they follow the account. They go to the top of Games,
+   Elite and Tips, and each Elite pick for one comes as an alert (fav_alerts). */
+const STAR = on => '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function favs(){ const f = (S.state && S.state.settings && S.state.settings.favs) || {}; return {p:f.p || [], t:f.t || [], l:f.l || []}; }
+function hasFavs(){ const f = favs(); return f.p.length + f.t.length + f.l.length > 0; }
+function favPlayer(id){ return id != null && id !== "" && favs().p.some(p => String(p.id) === String(id)); }
+function favTeam(lg, abbr){ return !!abbr && favs().t.some(t => t.a === abbr && (!t.lg || t.lg === lg)); }
+function favLeague(lg){ return !!lg && favs().l.includes(lg); }
+function favGame(g){
+  if (!g || !g.home || !g.away) return false;
+  const h = g.home.abbr, a = g.away.abbr;
+  return favLeague(g.league) || favTeam(g.league, h) || favTeam(g.league, a) || favs().p.some(p => p.tm && (!p.lg || p.lg === g.league) && (p.tm === h || p.tm === a));
+}
+// a pick or tip (athlete_id, team, league): one of yours
+function favRow(x){ return !!x && ((x.athlete_id !== "match" && favPlayer(x.athlete_id)) || favTeam(x.league, x.team) || favLeague(x.league)); }
+async function toggleFav(kind, item){
+  const f = favs(), list = f[kind].slice();
+  const same = kind === "p" ? (x => String(x.id) === String(item.id)) : kind === "t" ? (x => x.a === item.a && x.lg === item.lg) : (x => x === item);
+  const i = list.findIndex(same), on = i < 0;
+  if (on) list.push(item); else list.splice(i, 1);
+  try{ await api("/api/settings", {favs:Object.assign({}, f, {[kind]:list})}); await loadState(); }
+  catch(e){ toast({kind:"bust", title:"Couldn't change your favourites", body:e.message}); return; }
+  const name = kind === "l" ? leagueName(item) : item.n;
+  toast({kind:"event", title:on ? "Added to favourites" : "Out of your favourites", body:on ? name + " goes to the top of your lists, with an alert when there's an Elite pick for " + (kind === "p" ? "them" : "it") + "." : name});
+  if (S.sheet && S.sheet.p) renderSheet();
+  if (S.gameId && S.game) renderGame();
+  render();
+}
 
 /* ---------- crests, flags and faces (ESPN's image CDN, sized down) ---------- */
 const CDN = "https://a.espncdn.com";
@@ -2510,7 +2614,7 @@ function gameCard(g, showDay){
   if (pk && pk.g) gx.push('<span class="gtag great">' + tierGem("great") + pk.g + ' great</span>');
   if (picks.length) gx.push('<span class="mine">' + picks.length + ' pick' + (picks.length > 1 ? "s" : "") + '</span>');
   else if (followed) gx.push('<span>Score alerts</span>');
-  return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
+  return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + (S.gameId === g.id ? " gsel" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
     '<div class="gs"><span class="t ' + st.cls + (st.cls !== "live" && st.cls !== "late" && st.text.length >= 9 && !/\d/.test(st.text) ? " long" : "") + '">' + esc(st.text) + '</span>' + (st.day ? '<span class="d">' + esc(st.day) + '</span>' : '') + '<span class="lg">' + esc(lgName || "") + '</span></div>' +
     '<div class="gt">' + team(g.home, "home") + team(g.away, "away") + '</div>' +
     (gx.length ? '<div class="gx">' + gx.join("") + '</div>' : '') + '</div>';
@@ -2557,6 +2661,7 @@ function picksBanner(){
 function filterGames(){
   let gs = S.games || [];
   if (S.filter === "soccer" || S.filter === "tennis") gs = gs.filter(g => g.sport === S.filter || g.demo);
+  else if (S.filter === "fav") gs = gs.filter(g => favGame(g));
   else if (S.filter !== "all") gs = gs.filter(g => g.league === S.filter || g.demo);
   const q = norm(S.search.trim());
   if (q) gs = gs.filter(g => norm([g.home.name, g.away.name, g.home.abbr, g.away.abbr, g.league_short, g.event || ""].join(" ")).includes(q));
@@ -2643,12 +2748,18 @@ function wantTop(){
 }
 async function loadTop(){
   S.topLoading = true;
-  try{ S.feed = await api("/api/tips?hours=36"); S.feedErr = ""; S.feedAt = Date.now(); }catch(e){}
+  let got = null;
+  try{ got = await api("/api/tips?hours=36"); S.feedErr = ""; S.feedAt = Date.now(); }catch(e){}
   S.topLoading = false;
+  if (got){
+    // 8.5.13: the tips from last time stay up while this read is still short of them (loadFeed)
+    if (got.building && S.feed && S.feed.snap && (got.tips || []).length < (S.feed.tips || []).length) S.feed.reading2 = {done:got.done || 0, total:got.total || 0};
+    else { S.feed = got; if (!got.building && (got.tips || []).length) snapPut("feed", got); }
+  }
   // set the next poll before redrawing, so the redraw doesn't start another fetch straight away
   clearTimeout(S.topTimer); S.topTimer = 0;
-  if (S.feed && S.feed.building) S.topTimer = setTimeout(() => { S.topTimer = 0; if (S.tab === "games" || feedHere()) loadTop(); }, 3000);
-  if (S.tab === "games" && !S.gameId && !busyTyping() && topSig() !== S.topDrawn) renderGames();
+  if (got && got.building) S.topTimer = setTimeout(() => { S.topTimer = 0; if (S.tab === "games" || feedHere()) loadTop(); }, 3000);
+  if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping() && topSig() !== S.topDrawn) renderGames();
   if (feedHere() && feedSig() !== S.feedDrawn && !busyTyping()) renderLadder();
 }
 function bindTop(el){
@@ -2678,8 +2789,10 @@ function renderGames(){
   ["nbl","nba","wnba","nfl","nhl","afl","nrl","bbl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
   if (S.games.some(g => g.sport === "soccer") || on.some(k => k.includes("."))) chipsList.push(["soccer", "Soccer"]);
   if (S.games.some(g => g.sport === "tennis") || on.some(k => k === "atp" || k === "wta")) chipsList.push(["tennis", "Tennis"]);
+  // 8.5.13: your favourites' games on their own
+  if (hasFavs()) chipsList.splice(1, 0, ["fav", "Favourites"]);
   if (!chipsList.some(c => c[0] === S.filter)) S.filter = "all";
-  const liveCount = k => S.games.filter(g => g.state === "in" && (k === "all" || g.league === k || ((k === "soccer" || k === "tennis") && g.sport === k))).length;
+  const liveCount = k => S.games.filter(g => g.state === "in" && (k === "all" || g.league === k || (k === "fav" && favGame(g)) || ((k === "soccer" || k === "tennis") && g.sport === k))).length;
   let h = '<div class="chips">' + chipsList.map(([k, l]) => { const n = liveCount(k); return '<button class="chip-btn' + (S.filter === k ? " on" : "") + '" data-f="' + k + '">' + esc(l) + (n ? '<span class="n">' + n + ' live</span>' : '') + '</button>'; }).join("") + '</div>';
   h += '<input class="search" id="gsearch" type="search" placeholder="Search teams or players" value="' + esc(S.search) + '">';
   const gs = filterGames();
@@ -2693,6 +2806,11 @@ function renderGames(){
   const subOf = g => S.filter === "soccer" && g.sport === "soccer" ? leagueName(g.league) : S.filter === "tennis" && g.sport === "tennis" ? (g.event || leagueName(g.league)) : "";
   const grouped = list => { let out = "", last = null, buf = []; list.forEach(g => { const k = subOf(g); if (k !== last && buf.length){ out += block(buf); buf = []; } if (k && k !== last) out += '<h3>' + esc(k) + '</h3>'; last = k; buf.push(g); }); return out + block(buf); };
   const showTop = !S.search && S.filter === "all" && FEAT().tips !== false;
+  // 8.5.13: your favourites' games first (live and to come), then everything as before
+  if (S.filter === "all" && !S.search && hasFavs()){
+    const fv = gs.filter(g => favGame(g) && g.state !== "post" && !g.demo).slice(0, 6);
+    if (fv.length) h += '<h2 class="favh">' + STAR(true) + 'Your favourites</h2>' + block(fv);
+  }
   if (!S.search) h += picksBanner();
   if (showTop){ h += topRail(); S.topDrawn = topSig(); }
   if (live.length) h += '<h2>Live now</h2>' + grouped(live);
@@ -2704,7 +2822,8 @@ function renderGames(){
   });
   if (day.length) h += grouped(day);
   if (done.length) h += '<h2>Finished</h2>' + grouped(done);
-  if (!gs.length) h += '<div class="empty"><b>' + (S.search ? "No teams match that" : "No games in the next few days") + '</b>' + (S.search ? "" : "Turn on more leagues in Settings, or try the demo game.") + '</div>';
+  if (!gs.length) h += '<div class="empty"><b>' + (S.search ? "No teams match that" : S.filter === "fav" ? "No games for your favourites in the next few days" : "No games in the next few days") + '</b>' +
+    (S.search ? "" : S.filter === "fav" ? "Star a team or league on a game's page, or a player on their card." : "Turn on more leagues in Settings, or try the demo game.") + '</div>';
   const oldRail = el.querySelector(".rail"), railX = oldRail ? oldRail.scrollLeft : 0;
   el.innerHTML = h;
   const newRail = el.querySelector(".rail"); if (newRail && railX) newRail.scrollLeft = railX;
@@ -2982,8 +3101,7 @@ async function openPlayerGame(gid, aid){
   const player = aid && aid !== "match" && !String(aid).startsWith("grp:") ? String(aid) : "";
   S.gameId = gid; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.likelyAgain = null;
   S.gview = player ? "players" : "tips"; S.focusPlayer = player; S.keepOpen = player;
-  $("gamepanel").classList.add("show");
-  document.body.style.overflow = "hidden";
+  showGamePanel();
   renderGame();
   await refreshGame();
   if (S.gameId === gid && S.game && S.gview === "tips" && tipsOn(S.game.game)) loadTips(gid);
@@ -3054,6 +3172,7 @@ function renderSettings(){
     h += '<div class="label">' + esc(S.state.sports[sp]) + '</div><div class="lgrid">' + ls.map(l => '<button class="' + (s.leagues.includes(l.key) ? "on" : "") + '" data-lg="' + esc(l.key) + '"><span class="tick">' + (s.leagues.includes(l.key) ? "&#10003;" : "") + '</span>' + esc(l.name) + '</button>').join("") + '</div>';
   });
   h += '</div>';
+  h += favSettings(s);
   h += extraSettings(s);
   h += pricesSettings(s) + limitSettings(s);
   if (!APP && !WEB) h += '<h2>Open on your phone</h2><div class="card">';
@@ -3088,6 +3207,28 @@ function renderSettings(){
   });
   $("demo").onclick = async () => { $("demo").disabled = true; await api("/api/demo", {}); await loadGames(); openGame("demo"); };
   if ($("qr") && !APP && !WEB) drawQR(S.state.phone_url, 0);
+  bindFavSettings(el, s);
+}
+// 8.5.13: your favourites, the leagues to star, and their alerts
+function favSettings(s){
+  const f = favs(), on = s.fav_alerts !== false;
+  const chip = (kind, i, label) => '<button class="favchip" data-favx="' + kind + i + '" aria-label="Take ' + esc(label) + ' out of your favourites">' + STAR(true) + '<span>' + esc(label) + '</span><i aria-hidden="true">&times;</i></button>';
+  let h = '<h2>Favourites</h2><div class="card"><div class="small muted">Your favourites go to the top of Games, Elite and Tips. Star a player on their card, and a team or league on a game\'s page.</div>';
+  if (f.p.length) h += '<div class="label">Players</div><div class="favchips">' + f.p.map((x, i) => chip("p", i, x.n || x.id)).join("") + '</div>';
+  if (f.t.length) h += '<div class="label">Teams</div><div class="favchips">' + f.t.map((x, i) => chip("t", i, (x.n || x.a) + (x.lg ? " (" + (((S.state.leagues || []).find(l => l.key === x.lg) || {}).short || x.lg.toUpperCase()) + ")" : ""))).join("") + '</div>';
+  const lgs = (s.leagues || []).concat(f.l.filter(k => !(s.leagues || []).includes(k)));
+  if (lgs.length) h += '<div class="label">Leagues</div><div class="favchips">' + lgs.map(k => { const o = favLeague(k); return '<button class="favbtn sm' + (o ? " on" : "") + '" data-favl="' + esc(k) + '" aria-pressed="' + o + '">' + STAR(o) + '<span>' + esc(leagueName(k)) + '</span></button>'; }).join("") + '</div>';
+  h += '<div class="toggle" style="margin-top:12px"><div><b>Alerts for your favourites</b><div class="small muted">' + (hasFavs() ? "An alert when there's an Elite pick for one of them, even with Elite pick alerts off" : "Once you've a favourite, an alert when there's an Elite pick for one of them") + '</div></div><button class="switch' + (on ? " on" : "") + '" id="favalerts" aria-pressed="' + on + '"></button></div>';
+  return h + '</div>';
+}
+function bindFavSettings(el, s){
+  el.querySelectorAll("[data-favx]").forEach(b => b.onclick = () => {
+    const k = b.dataset.favx.charAt(0), i = +b.dataset.favx.slice(1), x = favs()[k][i];
+    b.disabled = true;
+    if (x) toggleFav(k, x);
+  });
+  el.querySelectorAll("[data-favl]").forEach(b => b.onclick = () => { b.disabled = true; toggleFav("l", b.dataset.favl); });
+  const fa = $("favalerts"); if (fa) fa.onclick = async () => { fa.disabled = true; try{ await api("/api/settings", {fav_alerts:!(s.fav_alerts !== false)}); await loadState(); }catch(e){} renderSettings(); };
 }
 const LADDER_KINDS = [["", "All bets"], ["match", "H2H and lines"], ["props", "Player props"]];
 // the NBA and NFL to start with (7.4.4), where the models are best
@@ -3464,7 +3605,7 @@ function renderLadder(){
   if (FEAT().perfect && S.playsSeg === "perfect") return renderPerfect(el);
   if (FEAT().tds && S.playsSeg === "tds") return renderTds(el);
   S.ladSig = ladSig();
-  const L = S.ladder, top = playsTop();
+  const L = S.ladder, top = playsTop(FEAT().screener);
   S.lplays = {};
   const card = ladderCard();
   if (!L){
@@ -3479,9 +3620,8 @@ function renderLadder(){
   let h = top + card + '<div class="gamehead" style="margin-top:6px"><span class="t" style="font-size:18px">' + (FEAT().slips ? "Best plays" : "$2 ladder") + '</span><button class="btn small" id="lref"' + (S.ladderLoading ? " disabled" : "") + '>' + (S.ladderLoading ? "Checking..." : "Refresh") + '</button></div>';
   const nn = (r.sports || "nba_nfl") !== "all";
   h += '<div class="small muted" style="margin:-4px 2px 12px">' + (nn ? "NBA and NFL games" : "Games") + ' starting in the next ' + r.hours + ' hours · checked ' + esc(clockText(L.updated)) + '</div>';
-  h += '<div class="fchips">' + LADDER_SPORTS.map(([k, l]) => '<button data-ls="' + k + '" class="' + ((r.sports || "nba_nfl") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
-  h += '<div class="fchips">' + LADDER_KINDS.map(([k, l]) => '<button data-lk="' + k + '" class="' + ((r.kind || "") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
-  h += '<div class="fchips">' + LADDER_SIDES.map(([k, l]) => '<button data-lsd="' + k + '" class="' + ((r.sides || "both") === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
+  // 8.5.13: its sports, bets and sides in the Filters sheet
+  h += filterBar("lfilt", ladderGroups());
   if (S.ladderErr) h += '<div class="card err">' + esc(S.ladderErr) + '</div>';
   if (L.best) h += playCard(L.best, "Best play", "best");
   if (L.best_double && !samePlay(L.best_double, L.best)) h += playCard(L.best_double, "Best $2 double", "dbl");
@@ -3500,28 +3640,27 @@ function renderLadder(){
     '<button class="btn small" id="lrules" style="margin-top:10px">Change rules</button></div>';
   el.innerHTML = h;
   $("lref").onclick = () => loadLadder(true);
-  el.querySelectorAll("[data-ls]").forEach(b => b.onclick = async () => {
-    if ((r.sports || "nba_nfl") === b.dataset.ls) return;
-    el.querySelectorAll("[data-ls]").forEach(x => x.classList.toggle("on", x === b));
-    try{ await api("/api/settings", {ladder_sports: b.dataset.ls}); await loadState(); }catch(e){ S.ladderErr = e.message; }
-    S.ladder = null; S.ladderAt = 0; loadLadder(false);
-  });
-  el.querySelectorAll("[data-lsd]").forEach(b => b.onclick = async () => {
-    if ((r.sides || "both") === b.dataset.lsd) return;
-    el.querySelectorAll("[data-lsd]").forEach(x => x.classList.toggle("on", x === b));
-    try{ await api("/api/settings", {ladder_sides: b.dataset.lsd}); await loadState(); }catch(e){ S.ladderErr = e.message; }
-    S.ladder = null; S.ladderAt = 0; loadLadder(false);
-  });
-  el.querySelectorAll("[data-lk]").forEach(b => b.onclick = async () => {
-    if ((r.kind || "") === b.dataset.lk) return;
-    el.querySelectorAll("[data-lk]").forEach(x => x.classList.toggle("on", x === b));
-    try{ await api("/api/settings", {ladder_kind: b.dataset.lk}); await loadState(); }catch(e){ S.ladderErr = e.message; }
-    S.ladder = null; S.ladderAt = 0; loadLadder(false);
-  });
+  const lf = $("lfilt"); if (lf) lf.onclick = () => openFilters({view:"ladder", title:"Filter the ladder", groups:ladderGroups,
+    reset:async () => { await ladderRules({ladder_sports:"nba_nfl", ladder_kind:"", ladder_sides:"both"}); if (FEAT().screener && !playsAll()) await togglePlaysAll(); }});
+  refreshFilters("ladder");
   $("lrules").onclick = () => { setTab("settings"); setTimeout(() => { const t = $("rulesh"); if (t) t.scrollIntoView({block:"start"}); }, 50); };
   const bi = $("lbal"); if (bi) bi.onchange = () => { const v = parseFloat(bi.value); if (v >= 1) LS.set("ladderBal", +v.toFixed(2)); renderLadder(); };
   el.querySelectorAll("[data-lx]").forEach(b => b.onclick = () => { S.lopen[b.dataset.lx] = !S.lopen[b.dataset.lx]; renderLadder(); });
   bindSegs(el, "ps", setPlaysSeg); bindLadderCard(); bindPlayButtons(el);
+}
+// 8.5.13: the ladder's rules as Filters (they're settings, so they follow you to the app and the site)
+async function ladderRules(o){
+  try{ await api("/api/settings", o); await loadState(); }catch(e){ S.ladderErr = e.message; }
+  S.ladder = null; S.ladderAt = 0; loadLadder(false);
+  renderLadder();
+}
+function ladderGroups(){
+  const st = (S.state && S.state.settings) || {}, r = (S.ladder && S.ladder.rules) || {};
+  const g = FEAT().screener ? [scopeGroup()] : [];
+  g.push({label:"Sports", always:true, opts:LADDER_SPORTS, cur:st.ladder_sports || r.sports || "nba_nfl", def:"nba_nfl", set:v => ladderRules({ladder_sports:v})},
+    {label:"Bets", opts:LADDER_KINDS, cur:st.ladder_kind != null ? st.ladder_kind : (r.kind || ""), def:"", set:v => ladderRules({ladder_kind:v})},
+    {label:"Sides", opts:LADDER_SIDES, cur:st.ladder_sides || r.sides || "both", def:"both", set:v => ladderRules({ladder_sides:v})});
+  return g;
 }
 async function trackPlay(play, btn){
   if (!play) return;
@@ -4267,13 +4406,82 @@ function playsList(){
   list.push(["screener", "Screener"], ["ladder", "Ladder"], ["pickem", "Pick'em"]);
   return list;
 }
-function playsTop(){
+function playsTop(noScope){
   if (!FEAT().screener) return crashCard();
   const list = playsList();
-  const all = !S.state || S.state.settings.plays_all !== false;
+  const all = playsAll();
   // 7.9.9: one row that slides, like the other tabs' bars, the one you're on brought into view
   return crashCard() + segs(list, S.playsSeg, "ps").replace('<div class="segs">', '<div class="segs' + (list.length > 4 ? " many slide" : "") + '">') +
-    '<div class="plscope"><span>' + (all ? "Reading every sport" : "Reading the leagues on your Games tab") + '</span><button class="linkbtn" id="plscope">' + (all ? "Just my leagues" : "Every sport") + '</button></div>';
+    // 8.5.13: a view with a Filters button has this in its sheet
+    (noScope ? '' : '<div class="plscope"><span>' + (all ? "Reading every sport" : "Reading the leagues on your Games tab") + '</span><button class="linkbtn" id="plscope">' + (all ? "Just my leagues" : "Every sport") + '</button></div>');
+}
+function playsAll(){ return !S.state || S.state.settings.plays_all !== false; }
+
+/* 8.5.13 (Al, 19 Dec: "Plays tab: fold four filter rows into one Filters button"): a view's filters in one sheet, with
+   one row in the view: the button (how many are changed) and what's showing. A group is a choice {label, opts:[[value,
+   text]], cur, def, set(v)}, switches {label, multi:true, opts:[[key, text, on, onByDefault, offText]], set(key)}, or a price
+   range {label, range:true, min, max, dmin, dmax, set(min, max)}. "always" names it in the bar even when unchanged. */
+const FILTER_ICO = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function fval(g){ return String(g.cur == null ? "" : g.cur); }
+function fOn(g){
+  if (g.multi) return g.opts.some(o => !!o[2] !== !!o[3]);
+  if (g.range) return +g.min !== +g.dmin || +g.max !== +g.dmax;
+  return fval(g) !== String(g.def == null ? "" : g.def);
+}
+function fText(g){
+  if (g.multi) return g.opts.filter(o => !!o[2] !== !!o[3]).map(o => o[2] ? o[1] : o[4] || "not " + o[1].toLowerCase()).join(", ");
+  if (g.range) return money(+g.min) + " to " + money(+g.max);
+  const o = g.opts.find(o => String(o[0]) === fval(g));
+  return o ? o[1] : "";
+}
+function filterBar(id, groups){
+  const on = groups.filter(fOn).length;
+  const sum = groups.filter(g => g.always || fOn(g)).map(fText).filter(Boolean).join(", ");
+  return '<div class="fbar"><button class="fbtn' + (on ? " on" : "") + '" id="' + id + '" aria-haspopup="dialog">' + FILTER_ICO + '<span>Filters</span>' + (on ? '<b>' + on + '</b>' : '') + '</button>' +
+    '<span class="fsum">' + esc(sum.charAt(0).toUpperCase() + sum.slice(1)) + '</span></div>';
+}
+// spec: {title, groups(): the groups as they stand, done(): the button's words, reset(): every group back at once}
+function openFilters(spec){
+  S.fsheet = spec;
+  S.sheet = {filters:true};
+  renderFilters();
+  openSheetPanel();
+}
+function renderFilters(){
+  const F = S.fsheet;
+  if (!F || !S.sheet || !S.sheet.filters) return;
+  const gs = F.groups();
+  let h = '<div class="sheethead"><div class="grow"><div style="font-weight:750;font-size:19px;line-height:1.2">' + esc(F.title) + '</div></div></div>';
+  gs.forEach((g, gi) => {
+    h += '<div class="label">' + esc(g.label) + '</div>';
+    if (g.range) h += '<div class="frange">$<input id="fr_min" type="number" step="0.05" min="1" inputmode="decimal" value="' + esc(String(g.min)) + '" aria-label="Lowest price"><span>to</span>$<input id="fr_max" type="number" step="0.05" min="1" inputmode="decimal" value="' + esc(String(g.max)) + '" aria-label="Highest price"></div>';
+    else h += '<div class="fchips fwrap">' + g.opts.map(o => {
+      const on = g.multi ? !!o[2] : String(o[0]) === fval(g);
+      return '<button data-fg="' + gi + '" data-fv="' + esc(String(o[0])) + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + esc(o[1]) + '</button>';
+    }).join("") + '</div>';
+  });
+  h += '<div class="sheetbar"><button class="btn" id="freset"' + (gs.some(fOn) ? "" : " disabled") + '>Reset</button><button class="btn primary grow" id="fdone">' + esc(F.done ? F.done() : "Done") + '</button></div>';
+  const sh = $("sheet"), keep = sh.scrollTop;
+  $("sheetin").innerHTML = h;
+  sh.scrollTop = keep;
+  $("sheetin").querySelectorAll("[data-fg]").forEach(b => b.onclick = async () => {
+    const g = gs[+b.dataset.fg];
+    if (!g || (!g.multi && b.dataset.fv === fval(g))) return;
+    await g.set(b.dataset.fv);
+    renderFilters();
+  });
+  const rg = gs.find(g => g.range);
+  if (rg) ["fr_min", "fr_max"].forEach(id => { const i = $(id); if (i) i.onchange = async () => {
+    const a = parseFloat($("fr_min").value), z = parseFloat($("fr_max").value);
+    if (a >= 1 && z >= a){ await rg.set(a, z); renderFilters(); }
+  }; });
+  $("freset").onclick = async () => { await F.reset(); renderFilters(); };
+  $("fdone").onclick = closeSheet;
+}
+// the sports Plays reads, as a group in a view's sheet
+function scopeGroup(){
+  return {label:"Sports to read", opts:[["all", "Every sport"], ["mine", "Just my leagues"]], cur:playsAll() ? "all" : "mine", def:"all",
+    set:async v => { if ((v === "all") !== playsAll()) await togglePlaysAll(); }};
 }
 async function togglePlaysAll(){
   const all = S.state.settings.plays_all !== false;
@@ -4364,18 +4572,25 @@ function pickBody(r, source){
   return {game_id:r.game_id, athlete_id:r.athlete_id, name:r.name, team:r.team, stat:r.stat, side:r.side, line:r.line,
           odds:source === "pickem" ? null : r.price, source, alerts:(r.stat === "HWIN" || r.stat === "AWIN") ? "key" : "all"};
 }
+// 8.5.13: the screener's filters, in their sheet (filterBar)
+const SCR_DEF = {league:"", prop:"", side:"", min_hit:80, avg:"1", main:"0", inj:"1", price_min:1.15, price_max:3, sort:"hit"};
+function scrSet(o){ Object.assign(S.scrQ, o); LS.set("scrQ", S.scrQ); S.scrOpen = null; loadScreener(false); }
+function scrGroups(){
+  const q = S.scrQ, R = S.scr;
+  return [scopeGroup(),
+    {label:"League", opts:[["", "All leagues"]].concat(((R && R.leagues) || []).map(l => [l.key, l.name])), cur:q.league, def:"", set:v => scrSet({league:v})},
+    {label:"Stat", opts:[["", "All stats"]].concat(((R && R.props) || []).map(p => [p.key, p.name])), cur:q.prop, def:"", set:v => scrSet({prop:v})},
+    {label:"Side", opts:[["", "Overs and unders"], ["more", "Overs"], ["less", "Unders"]], cur:q.side, def:"", set:v => scrSet({side:v})},
+    {label:"Hit rate, last 10 games", always:true, opts:[50, 60, 70, 80, 90, 100].map(v => [v, "Hit " + v + "%+"]), cur:+q.min_hit, def:80, set:v => scrSet({min_hit:+v})},
+    {label:"Order", opts:[["hit", "Best hit rate"], ["edge", "Biggest edge"], ["chance", "Best chance"], ["price", "Longest price"]], cur:q.sort, def:"hit", set:v => scrSet({sort:v})},
+    {label:"Price", range:true, min:q.price_min, max:q.price_max, dmin:SCR_DEF.price_min, dmax:SCR_DEF.price_max, set:(a, z) => scrSet({price_min:a, price_max:z})},
+    {label:"Only", multi:true, opts:[["avg", "Average past the line", q.avg === "1", true, "Any average"], ["main", "Main lines only", q.main === "1", false],
+      ["inj", "Hide injured", q.inj === "1", true, "Injured shown"]], set:k => scrSet({[k]:S.scrQ[k] === "1" ? "0" : "1"})}];
+}
 function renderScreener(el){
-  const top = playsTop(), q = S.scrQ, R = S.scr;
+  const top = playsTop(true), q = S.scrQ, R = S.scr;
   if (!R && !S.scrLoading && !S.scrErr) loadScreener(false);
-  const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + '>' + esc(l) + '</option>';
-  let h = top + '<div class="filters">' +
-    '<select id="fq_league">' + opt("", "All leagues", q.league) + ((R && R.leagues) || []).map(l => opt(l.key, l.name, q.league)).join("") + '</select>' +
-    '<select id="fq_prop">' + opt("", "All stats", q.prop) + ((R && R.props) || []).map(p => opt(p.key, p.name, q.prop)).join("") + '</select>' +
-    '<select id="fq_side">' + opt("", "Overs and unders", q.side) + opt("more", "Overs", q.side) + opt("less", "Unders", q.side) + '</select>' +
-    '<select id="fq_min_hit">' + [50, 60, 70, 80, 90, 100].map(v => opt(v, "Hit " + v + "%+ of last 10", q.min_hit)).join("") + '</select>' +
-    '<select id="fq_sort">' + opt("hit", "Best hit rate", q.sort) + opt("edge", "Biggest edge", q.sort) + opt("chance", "Best chance", q.sort) + opt("price", "Longest price", q.sort) + '</select>' +
-    '<span class="row small muted" style="gap:5px">$<input id="fq_price_min" type="number" step="0.05" inputmode="decimal" value="' + q.price_min + '">to $<input id="fq_price_max" type="number" step="0.05" inputmode="decimal" value="' + q.price_max + '"></span></div>' +
-    '<div class="fchips"><button data-fq="avg" class="' + (q.avg === "1" ? "on" : "") + '">Average past the line</button><button data-fq="main" class="' + (q.main === "1" ? "on" : "") + '">Main lines only</button><button data-fq="inj" class="' + (q.inj === "1" ? "on" : "") + '">Hide injured</button></div>';
+  let h = top + filterBar("fqfilt", scrGroups());
   if (!R){
     h += S.scrErr ? '<div class="empty"><b>Couldn\'t load props</b>' + esc(S.scrErr) + '</div><button class="btn block" id="scretry">Try again</button>'
       : '<div class="spin"></div><div class="empty" style="padding-top:0">Checking every prop and each player\'s last 10 games.<br>The first look can take up to a minute.</div>';
@@ -4387,10 +4602,10 @@ function renderScreener(el){
   }
   el.innerHTML = h;
   bindSegs(el, "ps", setPlaysSeg);
-  const upd = (k, v) => { S.scrQ[k] = v; LS.set("scrQ", S.scrQ); S.scrOpen = null; loadScreener(false); };
-  ["league", "prop", "side", "min_hit", "sort"].forEach(k => { const s = $("fq_" + k); if (s) s.onchange = () => upd(k, s.value); });
-  ["price_min", "price_max"].forEach(k => { const s = $("fq_" + k); if (s) s.onchange = () => { const v = parseFloat(s.value); if (v >= 1) upd(k, v); }; });
-  el.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => upd(b.dataset.fq, S.scrQ[b.dataset.fq] === "1" ? "0" : "1"));
+  const fq = $("fqfilt"); if (fq) fq.onclick = () => openFilters({view:"screener", title:"Filter the screener", groups:scrGroups,
+    done:() => S.scrLoading ? "Checking..." : S.scr ? "Show " + S.scr.total + (S.scr.total === 1 ? " prop" : " props") : "Done",
+    reset:async () => { S.scrQ = Object.assign({}, SCR_DEF); LS.set("scrQ", S.scrQ); S.scrOpen = null; if (!playsAll()) await togglePlaysAll(); loadScreener(false); }});
+  refreshFilters("screener");
   const rows = R ? R.rows : [];
   el.querySelectorAll("[data-sr]").forEach(c => c.onclick = e => { if (e.target.closest("button")) return; const i = +c.dataset.sr; S.scrOpen = S.scrOpen === i ? null : i; renderLadder(); });
   el.querySelectorAll("[data-strack]").forEach(b => b.onclick = async () => {
@@ -4738,15 +4953,21 @@ const SPORT_NAME = sp => (S.state && S.state.sports && S.state.sports[sp]) || sp
 const KIND_NAME = {call:"The calls", best:"Best bets", value:"Value picks", sgm:"Same game multis"};
 const fopt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + '>' + esc(l) + '</option>';
 function feedHere(){ return S.tab === "ladder" && (S.playsSeg === "tips" || (S.playsSeg === "multi" && multiAll())); }
-function feedSig(){ const F = S.feed; return F ? [F.building, F.done, F.total, (F.tips || []).length, F.at].join(":") : "e:" + S.feedErr; }
+function feedSig(){ const F = S.feed; return F ? [F.building, F.done, F.total, (F.tips || []).length, F.at, F.snap || "", F.reading2 ? F.reading2.done : ""].join(":") : "e:" + S.feedErr; }
 async function loadFeed(force){
   if (S.feedLoading) return;
   S.feedLoading = true;
-  try{ S.feed = await api("/api/tips?hours=36" + (force ? "&refresh=1" : "")); S.feedErr = ""; S.feedAt = Date.now(); }
+  let got = null;
+  try{ got = await api("/api/tips?hours=36" + (force ? "&refresh=1" : "")); S.feedErr = ""; S.feedAt = Date.now(); }
   catch(e){ S.feedErr = e.message; }
   S.feedLoading = false;
+  if (got){
+    // 8.5.13: the list from last time stays up while this read is still short of it
+    if (got.building && S.feed && S.feed.snap && (got.tips || []).length < (S.feed.tips || []).length) S.feed.reading2 = {done:got.done || 0, total:got.total || 0};
+    else { S.feed = got; if (!got.building && (got.tips || []).length) snapPut("feed", got); }
+  }
   clearTimeout(S.feedTimer);
-  if (S.feed && S.feed.building) S.feedTimer = setTimeout(() => { if (feedHere()) loadFeed(false); }, 2500);
+  if (got && got.building) S.feedTimer = setTimeout(() => { if (feedHere() || (S.feed && S.feed.snap)) loadFeed(false); }, 2500);
   if (!feedHere()) return;
   if (S.playsSeg === "multi" && multiAll() && S.feed && !S.feed.building){ S.multi = null; loadMulti(); return; }
   // while the games are being read, only redraw when there's something new to show
@@ -4893,8 +5114,28 @@ function readingHtml(F, what){
   return '<div class="feedhead"><span class="small muted">' + esc(what) + F.done + ' of ' + F.total + (F.total === 1 ? " game" : " games") + '</span></div>' +
     '<div class="readbar"><i style="width:' + (F.total ? Math.max(4, Math.round(F.done / F.total * 100)) : 4) + '%"></i></div>';
 }
+// 8.5.13: the tips' filters, in their sheet (filterBar)
+const FEED_DEF = {sport:"", sort:"picks", kind:"", min:1.3, prop:""};
+function feedGroups(){
+  const q = S.feedQ, sports = feedSports(), props = feedProps();
+  const save = () => { LS.set("feedQ", S.feedQ); S.feedShow = 30; renderLadder(); };
+  const g = [scopeGroup()];
+  if (sports.length > 1 || q.sport) g.push({label:"Sport", opts:[["", "All sports"]].concat(sports.map(sp => [sp, SPORT_NAME(sp)])), cur:q.sport, def:"", set:v => { S.feedQ.sport = v; save(); }});
+  if (props.length > 1 || q.prop) g.push({label:"Bet", opts:[["", "All props"]].concat(props.map(m => [m, propLabel(m)])), cur:q.prop, def:"", set:v => { S.feedQ.prop = v; save(); }});
+  g.push({label:"Order", always:true, opts:[["picks", "Best picks"], ["chance", "Best chance"], ["value", "Best value"], ["soon", "Starting soonest"]], cur:q.sort, def:"picks", set:v => { S.feedQ.sort = v; save(); }});
+  g.push({label:"Lowest price", always:true, opts:[[0, "Any price"], [1.3, "$1.30+"], [1.5, "$1.50+"], [2, "$2.00+"]], cur:+q.min, def:1.3, set:v => { S.feedQ.min = +v; save(); }});
+  g.push({label:"Kind of tip", opts:[["", "All tips"], ["best", "Best bets"], ["call", "The calls"], ["value", "Value picks"], ["dd", "Double doubles"]], cur:q.kind, def:"", set:v => { S.feedQ.kind = v; save(); }});
+  return g;
+}
+function openFeedFilters(){
+  openFilters({view:"tips", title:"Filter the tips", groups:feedGroups,
+    done:() => { const n = feedList().length; return n ? "Show " + n + (n === 1 ? " tip" : " tips") : "Done"; },
+    reset:async () => { S.feedQ = Object.assign({}, FEED_DEF); LS.set("feedQ", S.feedQ); S.feedShow = 30; if (!playsAll()) await togglePlaysAll(); else renderLadder(); }});
+}
+// a view drawn again under its open sheet: the sheet's counts too (not while a box in it is being typed in)
+function refreshFilters(view){ if (S.sheet && S.sheet.filters && S.fsheet && S.fsheet.view === view && !busyTyping()) renderFilters(); }
 function renderFeed(el){
-  const top = playsTop(), F = S.feed, q = S.feedQ;
+  const top = playsTop(true), F = S.feed, q = S.feedQ;
   if (!S.feedLoading && !S.feedErr && (!F || (!F.building && Date.now() - (S.feedAt || 0) > 10 * 60e3))) loadFeed(false);
   if (!S.score && !S.scoreLoading && !S.scoreErr) loadScore();
   S.tipMap = {};
@@ -4909,33 +5150,27 @@ function renderFeed(el){
   }
   const sports = feedSports();
   if (q.sport && !sports.includes(q.sport) && !F.building) q.sport = "";
-  if (sports.length > 1) h += '<div class="fchips"><button data-fs="" class="' + (!q.sport ? "on" : "") + '">All sports</button>' +
-    sports.map(sp => '<button data-fs="' + esc(sp) + '" class="' + (q.sport === sp ? "on" : "") + '">' + esc(SPORT_NAME(sp)) + '</button>').join("") + '</div>';
   const props = feedProps();
   if (q.prop && !props.includes(q.prop) && !F.building) q.prop = "";
-  if (props.length > 1 || q.prop) h += '<div class="fchips fprops"><button data-fp="" class="' + (!q.prop ? "on" : "") + '">All props</button>' +
-    props.map(m => '<button data-fp="' + esc(m) + '" class="' + (q.prop === m ? "on" : "") + '">' + esc(propLabel(m)) + '</button>').join("") + '</div>';
-  h += '<div class="filters f3"><select id="fd_sort">' + fopt("picks", "Best picks", q.sort) + fopt("chance", "Best chance", q.sort) + fopt("value", "Best value", q.sort) + fopt("soon", "Starting soonest", q.sort) + '</select>' +
-    '<select id="fd_min" aria-label="Lowest price">' + [[0, "Any price"], [1.3, "$1.30+"], [1.5, "$1.50+"], [2, "$2.00+"]].map(([v, l]) => fopt(v, l, +q.min)).join("") + '</select>' +
-    '<select id="fd_kind">' + fopt("", "All tips", q.kind) + fopt("best", "Best bets", q.kind) + fopt("call", "The calls", q.kind) + fopt("value", "Value picks", q.kind) + fopt("dd", "Double doubles", q.kind) + '</select></div>';
+  h += filterBar("fdfilt", feedGroups());
   h += recordCard();
-  if (F.building) h += readingHtml(F, "Reading games: ");
+  if (F.snap) h += snapNote(F.snap, F.reading2 && F.reading2.total ? "Reading the games again: " + F.reading2.done + " of " + F.reading2.total + "." : "Reading the games again.");
+  else if (F.building) h += readingHtml(F, "Reading games: ");
   else h += '<div class="feedhead"><span class="small muted">' + (F.total ? F.total + (F.total === 1 ? " game" : " games") + " in the next 36 hours" : "No games in the next 36 hours") + (F.at ? ", checked " + esc(clockText(F.at)) : "") + '</span>' +
     '<button class="btn small" id="fdref"' + (S.feedLoading ? " disabled" : "") + '>Refresh</button></div>';
-  const all = feedList(), show = all.slice(0, S.feedShow);
+  const all0 = feedList();
+  // 8.5.13: your favourites' tips first, under their own heading
+  const fvt = all0.filter(favRow), all = fvt.length ? all0.filter(t => !favRow(t)) : all0, show = all.slice(0, S.feedShow);
+  if (fvt.length) h += '<h2 class="favh">' + STAR(true) + 'Your favourites</h2><div class="list">' + fvt.map(feedRow).join("") + '</div>' + (show.length ? '<h2>Everything else</h2>' : '');
   if (show.length) h += '<div class="list">' + show.map(feedRow).join("") + '</div>';
   if (all.length > show.length) h += '<button class="showall" id="fdmore">Show ' + Math.min(30, all.length - show.length) + ' more</button>';
-  if (!all.length && !F.building) h += '<div class="empty"><b>' + (F.total ? "Nothing stands out yet" : "No games coming up") + '</b>' +
+  if (!all0.length && !F.building) h += '<div class="empty"><b>' + (F.total ? "Nothing stands out yet" : "No games coming up") + '</b>' +
     (F.total ? (q.sport || q.kind || q.min || q.prop ? "Try all sports, all props, any price, or every kind of tip." : "More prices go up closer to game time, so check back later.") : "Turn on more leagues in Settings, or check back later.") + '</div>';
-  if (all.length) h += '<div class="card small muted" style="margin-top:12px">Up to three tips a game here. Tap one to see the rest of that game. A tip with a price shows its chance from the price, with the bookie\'s margin out and a nudge for how tips like it landed this season. ' + esc(pricesNote()) + ' Chances are estimates, not promises.</div>';
+  if (all0.length) h += '<div class="card small muted" style="margin-top:12px">Up to three tips a game here. Tap one to see the rest of that game. A tip with a price shows its chance from the price, with the bookie\'s margin out and a nudge for how tips like it landed this season. ' + esc(pricesNote()) + ' Chances are estimates, not promises.</div>';
   el.innerHTML = h;
   bindSegs(el, "ps", setPlaysSeg);
-  const save = () => { LS.set("feedQ", S.feedQ); S.feedShow = 30; renderLadder(); };
-  el.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => { S.feedQ.sport = b.dataset.fs; save(); });
-  el.querySelectorAll("[data-fp]").forEach(b => b.onclick = () => { S.feedQ.prop = b.dataset.fp; save(); });
-  const so = $("fd_sort"); if (so) so.onchange = () => { S.feedQ.sort = so.value; save(); };
-  const ki = $("fd_kind"); if (ki) ki.onchange = () => { S.feedQ.kind = ki.value; save(); };
-  const mi = $("fd_min"); if (mi) mi.onchange = () => { S.feedQ.min = +mi.value; save(); };
+  const ff = $("fdfilt"); if (ff) ff.onclick = openFeedFilters;
+  refreshFilters("tips");
   const mo = $("fdmore"); if (mo) mo.onclick = () => { S.feedShow += 30; renderLadder(); };
   const rf = $("fdref"); if (rf) rf.onclick = () => { rf.disabled = true; loadFeed(true); };
   const rc = $("fdrec"); if (rc) rc.onclick = openRecord;
@@ -4982,9 +5217,15 @@ async function loadMatchups(){
   S.muLoading = false;
   // the day or a filter changed while this was loading: what came back is for the old one, so ask again
   if (S.muAgain || q !== muQuery()){ S.muAgain = false; return loadMatchups(); }
-  if (got){ S.mu = got; S.muErr = ""; S.muAt = Date.now(); } else S.muErr = err;
+  if (got){
+    // 8.5.13: with no filters, the every-sport list from last time stays up while this read still has fewer spots
+    const ns = d => ((d && d.spots) || []).length;
+    if (!q && (got.reading || []).length && S.mu && S.mu.snap && ns(got) < ns(S.mu)) S.mu.reading2 = got.reading;
+    else { S.mu = got; if (!q && !(got.reading || []).length && !got.building && ns(got)) snapPut("board", got); }
+    S.muErr = ""; S.muAt = Date.now();
+  } else S.muErr = err;
   clearTimeout(S.muTimer);
-  if (S.mu && S.mu.building) S.muTimer = setTimeout(() => { if (muHere("board")) loadMatchups(); }, 2500);
+  if (got && (got.building || (S.mu && S.mu.snap && (got.reading || []).length))) S.muTimer = setTimeout(() => { if (muHere("board")) loadMatchups(); }, 2500);
   if (muHere("board") && !busyTyping()) renderMu();
 }
 function muKey(){
@@ -5045,22 +5286,30 @@ function bindMu(el){
 async function loadMuDay(){
   if (S.muDayLoading) return;
   S.muDayLoading = true;
+  let got = null;
   try{
     const was = {}; ((S.muDay && S.muDay.rows) || []).forEach(x => { was[mudKey(x)] = x.status; });
-    S.muDay = await api("/api/matchups/today"); S.muDayErr = ""; S.muDayAt = Date.now();
+    got = await api("/api/matchups/today"); S.muDayErr = ""; S.muDayAt = Date.now();
+    // 8.5.13: today's picks from last time stay up while this read is still reading box scores and has fewer
+    const nr = d => ((d && d.rows) || []).length + ((d && d.next && d.next.rows) || []).length;
+    if ((got.reading || []).length && S.muDay && S.muDay.snap && nr(got) < nr(S.muDay)) S.muDay.reading2 = got.reading;
+    else {
+      S.muDay = got;
+      if (!(got.reading || []).length && nr(got)) snapPut("muday", got);
+    }
     S.dayLanded = S.dayLanded || {};
     ((S.muDay && S.muDay.rows) || []).forEach(x => { const k = mudKey(x); if (x.status === "won" && was[k] === "live") S.dayLanded[k] = Date.now(); });
   }
   catch(e){ S.muDayErr = e.message; }
   S.muDayLoading = false;
   clearTimeout(S.muDayTimer);
-  const D = S.muDay, busy = D && ((D.reading || []).length || (D.tally && D.tally.live));
+  const D = got || S.muDay, busy = D && ((D.reading || []).length || (D.tally && D.tally.live));
   const here = () => muHere("today");
   // 7.5: the Games tab's pick tags and the Elite count come from it too, so it keeps ticking over there
   S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games" || S.tab === "home") loadMuDay(); }, here() ? (busy ? 8000 : 60000) : 90000);
   eliteCount();
   if (here() && !busyTyping() && !S.sheet) renderMu();
-  else if (S.tab === "games" && !S.gameId && !busyTyping()) renderGames();
+  else if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping()) renderGames();
   else if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
@@ -5171,11 +5420,15 @@ function renderMuToday(el){
   const WT = D.waiting || [], WN = N ? (N.waiting || []) : [];
   const list = [], add = a => { const o = list.length; list.push(...a); return o; };
   const rd = D.reading || [];
-  if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
+  if (D.snap) h += snapNote(D.snap, (D.reading2 || []).length ? "Reading box scores again for " + D.reading2.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ") + "." : "Checking for anything new.");
+  else if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots show up here when that\'s done.</div>';
   // 7.5: elite first, then great
   const block = (word, DD, rs, W, nextDay, emptyB, emptyT) => {
     let b = pkHero(word, DD, rs, nextDay);
-    const el = rs.filter(x => x.tier !== "great"), gr = rs.filter(x => x.tier === "great");
+    // 8.5.13: your favourites' picks first, then the rest by grade
+    const fv = rs.filter(favRow), rest = rs.filter(x => !favRow(x));
+    const el = rest.filter(x => x.tier !== "great"), gr = rest.filter(x => x.tier === "great");
+    if (fv.length){ const fo = add(fv); b += '<div class="pksec fav">' + STAR(true) + '<span>Your favourites</span><b>' + fv.length + '</b></div><div class="pklist">' + fv.map((x, k) => muDayRow(x, fo + k)).join("") + '</div>'; }
     b += pkSection("Elite", "elite", el, add(el)) + pkSection("Great", "great", gr, add(gr));
     if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
     return b + muWaitHtml(W, add(W));
@@ -5318,6 +5571,39 @@ function blPost(p){
   return '<div class="card blp"><div class="blh"><b>' + esc(p.name) + '</b><span>' + esc(p.title || p.day) + (tail ? ", " + tail : "") + '</span>' +
     '<span class="bu' + blCls(p.staked ? p.units : null) + '">' + (p.staked ? blUnits(p.units) : "") + '</span></div>' + (p.bets || []).map(blRow).join("") + '</div>';
 }
+/* 8.5.13 (Al, 19 Dec: "A weekly report card: results and CLV by post, stat and price band, so we drop what isn't holding"):
+   the posted singles over the last week (or month), by kind of post, stat and price band */
+S.rcDays = LS.get("rcDays", 7) === 30 ? 30 : 7;
+async function loadReport(){
+  if (S.rcLoading) return;
+  S.rcLoading = true;
+  const days = S.rcDays;
+  try{ const r = await api("/api/morning/report", {days}); if (days === S.rcDays){ S.rc = r; S.rcAt = Date.now(); S.rcErr = ""; } }
+  catch(e){ S.rcErr = e.message; }
+  S.rcLoading = false;
+  if (muHere("bets") && !busyTyping()) renderMu();
+}
+function rcPct(v){ return v == null ? "-" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%"; }
+function rcTable(title, rows){
+  if (!rows || !rows.length) return "";
+  return '<div class="rc-t"><div class="rc-h"><span>' + esc(title) + '</span><span>Bets</span><span>Hit</span><span>Units</span><span>CLV</span></div>' +
+    rows.map(r => '<div class="rc-r' + (r.say ? " " + r.say : "") + '"><span class="nm">' + esc(r.name) + (r.say === "look" ? '<em>Look at this</em>' : r.say === "holding" ? '<em>Holding</em>' : '') + '</span>' +
+      '<span>' + r.n + '</span><span>' + (r.hit == null ? "-" : Math.round(r.hit * 100) + "%") + '</span>' +
+      '<span class="' + (r.units > 0 ? "pos" : r.units < 0 ? "neg" : "") + '">' + (r.units > 0 ? "+" : "") + (+r.units).toFixed(1) + '<small>' + rcPct(r.roi) + '</small></span>' +
+      '<span class="' + (r.clv > 0 ? "pos" : r.clv < 0 ? "neg" : "") + '">' + (r.clv == null ? "-" : rcPct(r.clv)) + '</span></div>').join("") + '</div>';
+}
+function reportCard(){
+  const R = S.rc;
+  if (!S.rcLoading && (!R || R.days !== S.rcDays || Date.now() - (S.rcAt || 0) > 5 * 60e3)) loadReport();
+  let h = '<div class="card rcard"><div class="rc-top"><div class="grow"><div style="font-weight:700;font-size:17px">Report card</div><div class="small muted">The posted singles by kind of post, stat and price, at a unit each. A group with 12 or more bets that\'s down over 10% and not beating the closing price is marked to look at.</div></div></div>' +
+    '<div class="segs rc-seg">' + [[7, "Last 7 days"], [30, "Last 30 days"]].map(([d, l]) => '<button data-rcd="' + d + '" class="' + (S.rcDays === d ? "on" : "") + '">' + l + '</button>').join("") + '</div>';
+  if (!R || R.days !== S.rcDays) return h + (S.rcErr ? '<div class="small err">' + esc(S.rcErr) + '</div>' : '<div class="spin" style="margin:14px auto"></div>') + '</div>';
+  const a = R.all || {};
+  if (!a.n) return h + '<div class="small muted" style="margin-top:10px">No posted singles settled in the last ' + R.days + ' days.</div></div>';
+  h += '<div class="rc-all"><b>' + a.won + ' of ' + a.n + '</b> landed (' + Math.round(a.hit * 100) + '%), <b class="' + (a.units >= 0 ? "pos" : "neg") + '">' + (a.units > 0 ? "+" : "") + (+a.units).toFixed(2) + ' units</b>, ROI ' + rcPct(a.roi) +
+    (a.clv != null ? ', closing line value ' + rcPct(a.clv) + ' over ' + a.clv_n + (a.clv_n === 1 ? ' bet' : ' bets') : '') + '</div>';
+  return h + rcTable("By post", R.kinds) + rcTable("By stat", R.stats) + rcTable("By price", (R.bands || []).filter(b => b.n)) + '</div>';
+}
 function renderBetsLog(el){
   const L = S.bl;
   if (!S.blLoading && (!L || Date.now() - (S.blAt || 0) > 60e3)) loadBetsLog();
@@ -5330,6 +5616,7 @@ function renderBetsLog(el){
   const f = S.blKind || "all", ks = L.kinds || [];
   h += '<div class="card"><div style="font-weight:700;font-size:17px">Daily bets</div><div class="small muted">Every bet the app has posted to Discord at 1 unit each: a winner pays its price less the stake, a loser is -1 and a void is 0.' +
     (L.started ? ' Counted from ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + ', when the total was last started.' : '') + '</div><div class="blt">' + ks.map(blTile).join("") + '</div></div>';
+  if ((L.posts || []).length) h += reportCard();
   h += '<div class="fchips">' + [["all", "All posts"]].concat(ks.map(k => [k.kind, k.name])).map(([k, l]) => '<button data-blk="' + k + '" class="' + (f === k ? "on" : "") + '">' + esc(l) + '</button>').join("") + '</div>';
   const ps = (L.posts || []).filter(p => f === "all" || p.kind === f);
   // 7.9.6: the shown posts' bets as rows for the tracker sheet (date, bet, price, result, stake, type, sport, game, chance)
@@ -5341,6 +5628,7 @@ function renderBetsLog(el){
   el.innerHTML = h;
   bindMu(el);
   el.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => { S.blKind = b.dataset.blk; renderMu(); });
+  el.querySelectorAll("[data-rcd]").forEach(b => b.onclick = () => { S.rcDays = +b.dataset.rcd; LS.set("rcDays", S.rcDays); loadReport(); renderMu(); });
   const bc = $("blcopy");
   if (bc) bc.onclick = async () => {
     try{
@@ -5390,7 +5678,8 @@ function renderMatchups(el){
     const rd = R.reading || [], spots = R.spots || [], C = R.counts || {};
     S.muList = spots;
     h += muKey();
-    if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots join the list when that\'s done.</div>';
+    if (R.snap) h += snapNote(R.snap, (R.reading2 || []).length ? "Reading box scores again for " + R.reading2.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ") + "." : "Checking for anything new.");
+    else if (rd.length) h += '<div class="small muted" style="margin:0 4px 10px">Still reading box scores for ' + esc(rd.map(r => r.short + (r.total ? " (" + r.done + " of " + r.total + ")" : "")).join(", ")) + '. Their spots join the list when that\'s done.</div>';
     if (spots.length && R.lines_note) h += '<div class="small muted" style="margin:0 4px 8px">' + esc(R.lines_note) + '</div>';
     if (spots.length) h += '<div class="small muted" style="margin:0 4px 8px">' + esc((C.elite ? C.elite + " elite, " : "No elite spots, ") + (C.great || 0) + " great and " + (C.good || 0) + " good across every sport. Elite first, most confident first.") + '</div>' +
       '<div class="list">' + spots.map((x, i) => muRow(x, i, null, false, true)).join("") + '</div>';
@@ -6187,9 +6476,33 @@ function marketNote(m, pr){
     const po = 1 / m.over, pu = 1 / m.under;
     bits.push("Fair price " + money((po + pu) / po) + " over, " + money((po + pu) / pu) + " under, with the margin out");
   }
-  if (m.open_line != null) bits.push("Line opened at " + fmt(m.open_line));
-  else if (m.open_over) bits.push((pr.yesno ? "Opened at " : "Over opened at ") + money(m.open_over));
-  return bits.length ? '<div class="small muted" style="margin-top:2px">' + esc(bits.join(" · ")) + '</div>' : "";
+  // 8.5.13: a line with its history says where it opened in the move list below instead
+  const H = (m.hist || []).length >= 2;
+  if (!H && m.open_line != null) bits.push("Line opened at " + fmt(m.open_line));
+  else if (!H && m.open_over) bits.push((pr.yesno ? "Opened at " : "Over opened at ") + money(m.open_over));
+  return (bits.length ? '<div class="small muted" style="margin-top:2px">' + esc(bits.join(" · ")) + '</div>' : "") + histNote(m, pr);
+}
+/* 8.5.13 (Al, 19 Dec: "Line history: where Sportsbet's line opened and how it moved"): Overline's server keeps each main
+   line it reads with where it opened and each move ([minute, line, over, under]); the card shows them, oldest first. */
+function histWhen(mn){
+  const d = new Date(mn * 60000), today = new Date().toDateString() === d.toDateString();
+  return (today ? "" : d.toLocaleDateString("en-AU", {weekday:"short"}) + " ") + d.toLocaleTimeString("en-AU", {hour:"numeric", minute:"2-digit"}).replace(" ", "").toLowerCase();
+}
+function histNote(m, pr){
+  const H = m && m.hist;
+  if (!H || H.length < 2) return "";
+  const win = pr && pr.yesno, lineMoves = !win && H.some(p => p[1] !== H[0][1]);
+  const what = p => win ? money(p[2]) : fmt(p[1]) + (p[2] ? " at " + money(p[2]) : "") + (p[3] ? ", under " + money(p[3]) : "");
+  // the line (or, where only the prices moved, the over's price) over time, as steps
+  const vals = H.map(p => lineMoves ? +p[1] : +p[2]), lo = Math.min(...vals), hi = Math.max(...vals), t0 = H[0][0], t1 = H[H.length - 1][0];
+  const W = 132, Hh = 30, x = t => t1 > t0 ? 2 + (t - t0) / (t1 - t0) * (W - 4) : W / 2, y = v => hi > lo ? Hh - 4 - (v - lo) / (hi - lo) * (Hh - 8) : Hh / 2;
+  let d = "M" + x(H[0][0]).toFixed(1) + " " + y(vals[0]).toFixed(1);
+  for (let i = 1; i < H.length; i++) d += "H" + x(H[i][0]).toFixed(1) + "V" + y(vals[i]).toFixed(1);
+  const up = vals[vals.length - 1] > vals[0], down = vals[vals.length - 1] < vals[0];
+  const rows = H.length <= 4 ? H : [H[0], null, ...H.slice(-2)];
+  return '<div class="lhist"><div class="lh-top"><span>' + esc(m.book ? m.book + "'s line so far" : "The line so far") + '</span><svg viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" aria-hidden="true"><path d="' + d + '" class="' + (up ? "up" : down ? "down" : "") + '"/></svg></div>' +
+    '<ol>' + rows.map((p, i) => p ? '<li><span>' + esc(i === 0 ? "Opened" : p === H[H.length - 1] ? "Now" : "Then") + '</span><b>' + esc(what(p)) + '</b><em>' + esc(histWhen(p[0])) + '</em></li>'
+      : '<li class="gap"><span></span><b>' + (H.length - 3) + ' more ' + (H.length - 3 === 1 ? "move" : "moves") + '</b><em></em></li>').join("") + '</ol></div>';
 }
 function ladSig(){ return JSON.stringify([S.state && S.state.ladder, ((S.state && S.state.slips) || []).filter(s => s.ladder).map(s => [s.id, s.status, s.tally])]); }
 
@@ -6542,10 +6855,26 @@ function renderScan(){
 }
 
 /* ---------- game view ---------- */
+// 8.5.13 (Al, 19 Dec: "Laptop layout: games left, open game right on wide screens"): on a wide screen the game opens
+// beside the list, which stays where it was and keeps updating; tap another game and it takes its place
+const SPLIT_MQ = window.matchMedia ? window.matchMedia("(min-width:1240px)") : null;
+function splitOn(){ return !!(SPLIT_MQ && SPLIT_MQ.matches); }
+function markOpenGame(){ document.querySelectorAll(".card.game").forEach(c => c.classList.toggle("gsel", !!S.gameId && c.dataset.game === S.gameId)); }
+function showGamePanel(){
+  const p = $("gamepanel"), was = p.classList.contains("show");
+  p.classList.add("show");
+  document.body.classList.add("gopen");
+  document.body.style.overflow = splitOn() ? "" : "hidden";
+  if (was) p.scrollTop = 0;
+  markOpenGame();
+}
+if (SPLIT_MQ){
+  const onSplit = () => { if (S.gameId) document.body.style.overflow = splitOn() ? "" : "hidden"; if (S.gameId && splitOn() && S.tab === "games") renderGames(); };
+  if (SPLIT_MQ.addEventListener) SPLIT_MQ.addEventListener("change", onSplit); else if (SPLIT_MQ.addListener) SPLIT_MQ.addListener(onSplit);
+}
 async function openGame(id){
   S.gameId = id; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.gview = "tips"; S.likelyAgain = null; S.keepOpen = "";
-  $("gamepanel").classList.add("show");
-  document.body.style.overflow = "hidden";
+  showGamePanel();
   renderGame();
   await refreshGame();
   if (S.gameId === id && S.game && tipsOn(S.game.game)) loadTips(id);
@@ -6553,7 +6882,9 @@ async function openGame(id){
 function closeGame(){
   S.gameId = null; S.game = null;
   $("gamepanel").classList.remove("show");
+  document.body.classList.remove("gopen");
   document.body.style.overflow = "";
+  markOpenGame();
   render();
 }
 async function refreshGame(){
@@ -6597,10 +6928,20 @@ function renderGame(keepSearch){
   const mp = (S.game.props && S.game.props.match) || [];
   if (mp.length && !(tipsOn(g) && S.gview === "tips")){
     const nMatch = mine.filter(m => m.athlete_id === "match").length;
-    h += '<div class="small muted" style="margin-top:10px">Match bets' + (nMatch ? ' <span class="tracked">' + nMatch + ' tracked</span>' : '') + '</div><div class="mprops">' + mp.map(pr => '<button data-mp="' + esc(pr.key) + '">' + esc(pr.short) + '<small>' + (pre ? matchHint(pr) : esc(matchNow(pr))) + '</small></button>').join("") + '</div>';
+    h += '<div class="small muted" style="margin-top:10px">Match bets' + (nMatch ? ' <span class="tracked">' + nMatch + ' tracked</span>' : '') + '</div><div class="mprops">' + mp.map(pr => {
+      // 8.5.13 (Al: "dim match bets with no bookie line"): before the start, a bet no bookie has priced is dimmed and says so
+      const np = pre && !matchPriced(pr);
+      return '<button data-mp="' + esc(pr.key) + '"' + (np ? ' class="np"' : '') + '>' + esc(pr.short) + '<small>' + (pre ? (np ? "No price yet" : matchHint(pr)) : esc(matchNow(pr))) + '</small></button>';
+    }).join("") + '</div>';
   }
   if (!g.demo && (g.sport === "football" || g.sport === "league") && g.state !== "post" && (S.game.teams || []).some(t => t.players.length))
     h += '<div style="text-align:center;margin-top:10px"><button class="btn small" id="gcombo">' + (g.sport === "league" ? "Try" : "Touchdown") + ' combo: either player, or 2+ between them</button></div>';
+  // 8.5.13: either team or the league into your favourites
+  if (!g.demo && !tennis){
+    const fb = (k, on, label) => '<button class="favbtn sm' + (on ? " on" : "") + '" data-gfav="' + k + '" aria-pressed="' + on + '">' + STAR(on) + '<span>' + esc(label) + '</span></button>';
+    h += '<div class="favrow"><span class="small muted">Favourites</span>' + fb("h", favTeam(g.league, g.home.abbr), g.home.short || g.home.abbr) + fb("a", favTeam(g.league, g.away.abbr), g.away.short || g.away.abbr) +
+      fb("l", favLeague(g.league), g.league_short || leagueName(g.league)) + '</div>';
+  }
   if (!g.demo) h += '<div class="toggle" style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div><b>Score alerts</b><div class="small muted">' + followText(g.sport) + '</div></div><button class="switch' + (g.followed ? " on" : "") + '" id="follow"></button></div>';
   h += '</div>';
   h += bestSpots(g);
@@ -6770,6 +7111,11 @@ function bindGameTop(g){
   $("gback").onclick = closeGame;
   bindOff(g);
   const f = $("follow"); if (f) f.onclick = async () => { await api("/api/follow", {game_id:g.id, on:!g.followed}); await refreshGame(); loadState(); };
+  w.querySelectorAll("[data-gfav]").forEach(b => b.onclick = () => {
+    b.disabled = true;
+    const k = b.dataset.gfav, t = k === "h" ? g.home : g.away;
+    if (k === "l") toggleFav("l", g.league); else toggleFav("t", {a:t.abbr, n:t.name || t.abbr, lg:g.league});
+  });
   w.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => openSheet(matchEntity(), g, b.dataset.mp));
   w.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => { S.gview = b.dataset.gv; renderGame(); if (S.gview === "tips") loadTips(g.id); });
   const gc = $("gcombo"); if (gc) gc.onclick = () => openCombo(comboFromGame(g));
@@ -7233,6 +7579,7 @@ function priceAt(m, line, side){
   const hit = ((side === "more" ? m.alts : m.alts_under) || []).find(a => Math.abs(a[0] - line) < 1e-6);
   return hit ? hit[1] : null;
 }
+function matchPriced(pr){ const m = marketFor("match", pr.key); return !!(m && ((m.yes && m.over) || m.line != null)); }
 function matchHint(pr){
   const m = marketFor("match", pr.key);
   if (!m) return esc(pr.name);
@@ -7802,6 +8149,8 @@ function renderSheet(){
       game:{home:g.home.abbr, away:g.away.abbr, home_logo:g.home.logo, away_logo:g.away.logo, home_color:g.home.color, away_color:g.away.color, home_name:g.home.short, away_name:g.away.short, sport:g.sport, demo:g.demo}});
     h += '<div class="sheethead">' + av + '<div class="grow"><div style="font-weight:750;font-size:19px;line-height:1.2">' + title + '</div><div class="subrow">' + sub.map(t => '<span>' + esc(t) + '</span>').join("") + '</div></div></div>';
   }
+  // 8.5.13: a player into your favourites, and out
+  if (!p.isMatch && !g.demo && p.id){ const fo = favPlayer(p.id); h += '<div class="favline"><button class="favbtn' + (fo ? " on" : "") + '" id="sfav" aria-pressed="' + fo + '">' + STAR(fo) + '<span>' + (fo ? "In your favourites" : "Add to favourites") + '</span></button></div>'; }
   h += '<div class="stabs" role="tablist" aria-label="Stat">' + x.list.map(q => '<button role="tab" aria-selected="' + (x.stat === q.key) + '" data-stat="' + esc(q.key) + '" class="' + (x.stat === q.key ? "on" : "") + '">' + esc(q.short) + '<small>' + (live ? "now " + fmt(curVal(p, q)) : statHint(p, q)) + '</small></button>').join("") + '</div>';
   x.chips = lineChips(x.market, pr);
   // the line and the side: under the graph on a player, so moving the line moves the bars
@@ -7878,6 +8227,7 @@ function renderSheet(){
   $("sheetin").querySelectorAll("[data-side]").forEach(b => b.onclick = () => { x.side = b.dataset.side; x.odds = x.market ? priceAt(x.market, pr.yesno ? 0.5 : parseFloat(x.line), x.side) : null; renderSheet(); });
   $("sheetin").querySelectorAll("[data-al]").forEach(b => b.onclick = () => { x.alerts = b.dataset.al; renderSheet(); });
   const ss = $("ssub"); if (ss) ss.onclick = () => { x.subs = !x.subs; renderSheet(); };
+  const sf = $("sfav"); if (sf) sf.onclick = () => { sf.disabled = true; toggleFav("p", {id:String(p.id), n:p.name, lg:g.league, tm:p.team || ""}); };
   $("scancel").onclick = closeSheet;
   $("sadd").onclick = async () => {
     const raw = pr.yesno ? "0.5" : (inp ? inp.value.trim() : "");
@@ -7908,6 +8258,17 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.13", "19 Dec 2026", "Favourites, faster opening and line history", [
+    "Favourites: star a player on their card, or a team or league on a game's page. They go to the top of Games, Elite and Tips, and you get an alert when one has an Elite pick, even with the other Elite alerts off. Manage them in Settings",
+    "Opening is quicker: Tips, Elite and the Board show the list from last time straight away, marked with when it's from, while the fresh one comes in. The website's games list did this already; the app does now too",
+    "Line history: a player's card shows where Sportsbet's line opened and each move since, with a small chart",
+    "Plays: Tips, the Screener and the Ladder each have one Filters button in place of rows of filters",
+    "On a game's page, match bets with no bookie price yet are dimmed and say so",
+    "On a laptop or a wide screen, a game opens beside the list instead of over it, and the list keeps updating",
+    "Daily bets has a report card: the posted bets by kind of post, stat and price, with how they landed, units and closing line value, and which to look at",
+    "The NBA overs post spreads its bets one a game where the slate allows. Tested on this season's posts: 66% landed against 64%",
+    "Posted bets are checked again 45 and 15 minutes before tip: a player ruled out or doubtful, or a price that's dropped under $1.40, is flagged in the post",
+    "The NBA grades can take a refit from the website without a new app. The first refit, on everything to 17 Dec, moved each number only a little"]],
   ["8.5.12", "18 Dec 2026", "Mark as postponed tidied up", [
     "Mark as postponed could lose its first tap when the game's page refreshed between your two taps, so it sometimes took three or four. The first tap now holds for 8 seconds",
     "Not started and Postponed were cut off in the games list (Not start, Postpone). They fit now, along with Cancelled and FT (pens)",
@@ -8639,8 +9000,25 @@ function openSgmFor(g){
 }
 
 /* the website shows the last games list at once while it reads them again (7.7: a quicker website) */
+/* 8.5.13 (Al, 19 Dec: "Faster opening: show the last list straight away, refresh behind"): the last full read of Tips,
+   Elite and the Board is kept on the device and shown at once the next time, said to be from earlier, until a fresh
+   read has as much to show. The games list was already kept on the website; the app keeps it too now. */
+S.snapAt = {};
+function snapPut(key, v){
+  if (Date.now() - (S.snapAt[key] || 0) < 60e3) return;
+  S.snapAt[key] = Date.now();
+  try{ const o = Object.assign({}, v); delete o.snap; delete o.reading2; const t = JSON.stringify({at:Date.now(), v:o}); if (t.length < 1500000) localStorage.setItem("snap_" + key, t); }catch(e){}
+}
+function snapGet(key, maxMs){
+  try{
+    const c = JSON.parse(localStorage.getItem("snap_" + key) || "null");
+    if (c && c.v && Date.now() - (c.at || 0) < maxMs){ c.v.snap = c.at; return c.v; }
+  }catch(e){}
+  return null;
+}
+function snapNote(at, rest){ return '<div class="snapnote small muted">' + esc("From " + clockText(at / 1000) + ". " + rest) + '</div>'; }
 function cacheGames(){
-  if (!WEB || !S.games) return;
+  if ((!WEB && !APP) || !S.games) return;
   try{
     const keep = S.games.filter(g => g.state !== "post" || Date.now() - Date.parse(g.start || 0) < 12 * 3600e3);
     const s = JSON.stringify({at: Date.now(), games: keep});
@@ -8648,17 +9026,45 @@ function cacheGames(){
   }catch(e){}
 }
 function cachedGames(){
-  if (!WEB) return null;
+  if (!WEB && !APP) return null;
   const c = LS.get("gamesCache", null);
   return c && Array.isArray(c.games) && Date.now() - (c.at || 0) < 6 * 3600e3 ? c.games : null;
 }
 
 /* ---------- loops ---------- */
 { const c = cachedGames(); if (c && !S.games){ S.games = c; S.gamesStale = true; } }
+// 8.5.13: Tips (games still to start), today's Elite picks (the same day) and the Board's every-sport list from last time
+{
+  const f = snapGet("feed", 3 * 3600e3);
+  if (f && !S.feed){ f.tips = (f.tips || []).filter(t => !t.start || Date.parse(t.start) > Date.now()); if (f.tips.length) S.feed = f; }
+  const d = snapGet("muday", 4 * 3600e3);
+  if (d && !S.muDay && new Date(d.snap).toDateString() === new Date().toDateString()) S.muDay = d;
+  const b = snapGet("board", 3 * 3600e3);
+  if (b && !S.mu && !muQuery() && (b.spots || []).length) S.mu = b;
+}
+// 8.5.13 (Al: "Less waiting: the server works out picks once"): the posting phone's lists from the server, where this
+// device has none of its own from the last few hours (or older ones): shown at once, like the device's own
+async function loadServerSnaps(){
+  let r = null;
+  try{ r = await api("/api/snaps"); }catch(e){ return; }
+  const sn = (r && r.snaps) || {}, now = Date.now(), fresh = x => x && x.body && x.at && now - x.at < 3 * 3600e3;
+  const newer = (cur, x) => !cur || (cur.snap && cur.snap < x.at);
+  let changed = false;
+  const t = sn.tips;
+  if (fresh(t) && newer(S.feed, t)){
+    const f = t.body; f.tips = (f.tips || []).filter(x => !x.start || Date.parse(x.start) > now);
+    if (f.tips.length){ f.snap = t.at; delete f._at; S.feed = f; changed = true; }
+  }
+  const d = sn.muday;
+  if (fresh(d) && newer(S.muDay, d) && new Date(d.at).toDateString() === new Date().toDateString()){ d.body.snap = d.at; delete d.body._at; S.muDay = d.body; changed = true; }
+  const b = sn.board;
+  if (fresh(b) && !muQuery() && newer(S.mu, b) && (b.body.spots || []).length){ b.body.snap = b.at; delete b.body._at; S.mu = b.body; changed = true; }
+  if (changed && !busyTyping()){ if (S.tab === "elite" || S.tab === "ladder") renderMu(); else if (S.tab === "games" && !S.gameId) renderGames(); else if (S.tab === "home" && !S.homeView) renderHome(true); eliteCount(); }
+}
 setTab(S.tab);
-loadState(); loadGames();
+loadState(); loadGames(); loadServerSnaps();
 setInterval(loadState, 3000);
-setInterval(() => { if ((S.tab === "games" || (S.tab === "home" && !S.homeView)) && !S.gameId && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
+setInterval(() => { if ((S.tab === "games" || (S.tab === "home" && !S.homeView)) && (!S.gameId || splitOn()) && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
 setInterval(() => { if (S.gameId && !S.sheet && document.activeElement !== $("psearch")) refreshGame(); }, 10000);
 setInterval(() => { if (S.state) setFeed(S.state.feed); }, 5000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadState(); if (S.tab === "games" || S.tab === "home") loadGames(); } });
@@ -8668,7 +9074,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.12";
+    s.src = "engine.js?v=8.5.13";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
