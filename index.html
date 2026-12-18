@@ -805,7 +805,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .stabs button.on small{color:#4a5670}
 .cpanel{background:var(--card);border-radius:22px;padding:14px 14px 14px;margin-top:12px;box-shadow:var(--hi)}
 .rtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.rtiles.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.rtiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rtiles.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.rtiles.n3,.rtiles.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rt{padding:8px 2px 7px;border-radius:13px;background:var(--sunk);text-align:center;min-width:0;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s,background .15s}
 .rt span{display:block;font:700 11px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt b{display:block;font:800 19px/1.05 var(--num);margin-top:3px;font-variant-numeric:tabular-nums}
@@ -2032,6 +2032,44 @@ h2.favh svg{color:var(--gold)}
 /* 8.5.13: a match bet no bookie has priced yet */
 .mprops button.np{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--faint)}
 .mprops button.np small{color:var(--faint)}
+/* 8.5.14: BBL Preview: the ground and batter v bowler */
+.cg-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.cg-h b{font:800 16px var(--ui)}.cg-h span{font:650 12.5px var(--ui);color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-sum.csum{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.cg-chart{margin:12px 0 4px}
+.cgc{display:block;width:100%;height:auto;overflow:visible}
+.cgc .cg-band{fill:rgba(150,172,212,.045)}
+.cgc .cg-grid{stroke:rgba(150,172,212,.08);stroke-width:1}
+.cgc .cg-yl{font:650 9.5px var(--ui);fill:var(--faint);text-anchor:end}
+.cgc .cg-xl{font:650 9.5px var(--ui);fill:var(--muted);text-anchor:middle}
+.cgc .cg-xt{font:650 9.5px var(--ui);fill:var(--faint);text-anchor:middle}
+.cgc .cg-lv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cgc .cg-lg{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round;opacity:.9}
+.cgc .cg-dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.cgc .cg-hit{fill:transparent;cursor:pointer}.cgc .cg-hit.on{fill:rgba(150,172,212,.08)}
+.cg-key{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font:650 11.5px var(--ui);color:var(--muted);margin-top:2px}
+.cg-key span{display:inline-flex;align-items:center;gap:6px}
+.cg-key i{display:inline-block;width:16px;height:0;border-top:2px solid var(--accent)}
+.cg-key i.kb{border-top:2px dashed var(--muted)}
+.cg-key i.kp{width:12px;height:10px;border:0;border-radius:2px;background:rgba(150,172,212,.12)}
+.cg-ph{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.cg-pr{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 54px;align-items:center;padding:5px 0;font:750 15px var(--num);font-variant-numeric:tabular-nums;text-align:right}
+.cg-pr > span:first-child{text-align:left;font:700 13.5px var(--ui)}
+.cg-pr small{display:block;font:600 11px var(--ui);color:var(--faint)}
+.cg-pr .up{color:var(--green)}.cg-pr .dn{color:#ff7d90}
+.cg-phh{padding:2px 0;font:650 11px var(--ui);color:var(--muted)}
+.cg-note{font:600 11px var(--ui);color:var(--faint);margin-top:2px}
+.cg-line{font:600 13px/1.45 var(--ui);color:var(--muted);margin-top:8px}.cg-line b{color:var(--text);font-weight:750;margin-right:4px}
+.cg-src{margin:2px 4px 14px;line-height:1.45}.cg-src a{color:var(--muted);text-decoration:underline}
+.cbv-t{font:750 13px var(--ui);color:var(--muted);margin:12px 0 4px}
+.cbv-none{margin-bottom:4px}
+.cbv-r{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;margin-top:4px;border-radius:12px;background:var(--sunk);text-align:left;color:var(--text)}
+.cbv-r.bt{box-shadow:inset 3px 0 0 var(--green)}.cbv-r.bw{box-shadow:inset 3px 0 0 #ff7d90}
+.cbv-nm{min-width:0;font:600 13.5px var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbv-nm b{font-weight:750}
+.cbv-n{flex:none;text-align:right;font:600 12.5px var(--ui);color:var(--muted)}.cbv-n b{font:800 17px var(--num);color:var(--text);margin-right:2px}
+.cbv-n small{display:block;font:600 11px var(--ui);color:var(--faint)}
+.cbv-more{display:block;margin:8px auto 0;font-size:13px}
+.cfrom{text-align:center;margin-top:6px;line-height:1.4}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -6946,8 +6984,20 @@ function renderGame(keepSearch){
   h += '</div>';
   h += bestSpots(g);
   h += withoutHtml(g);
-  const showTips = tipsOn(g);
-  if (showTips) h += '<div class="segs gseg">' + [["tips", "Tips"], ["players", "Players"]].map(v => '<button data-gv="' + v[0] + '" class="' + (S.gview === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  const showTips = tipsOn(g), showCric = cricOn(g);
+  // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTips || showCric ? [["players", "Players"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
+  if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  if (showCric && gv === "preview"){
+    h += cricHtml(g);
+    w.innerHTML = h;
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindWithout(w, g);
+    bindCric(w, g);
+    return;
+  }
   if (showTips && S.gview === "tips"){
     h += tipsHtml(g);
     w.innerHTML = h;
@@ -7480,6 +7530,130 @@ function bindWithout(w, g){
     }
   });
 }
+/* ---------- 8.5.14: BBL research (Al, 19 Dec, after Mindful Edge), built from Cricsheet's open ball-by-ball data ----------
+   The game page's Preview: the ground (par, the middle half, runs each over against the BBL, the phases, chase and
+   toss) and each side's batters against the other's bowlers. The player card's BBL and ground tiles are in rangeTiles. */
+function cricOn(g){ return !!(g && g.league === "bbl" && !g.demo); }
+async function loadCric(g){
+  if (!cricOn(g)) return;
+  S.cric = S.cric || {};
+  const c = S.cric[g.id];
+  if (c && (c.loading || Date.now() - c.at < (c.r && c.r.ok ? 600000 : 60000))) return;
+  S.cric[g.id] = {loading: true, at: Date.now(), r: c && c.r};
+  let r = null;
+  try { r = await api("/api/cricket/game?id=" + encodeURIComponent(g.id)); } catch (e) { r = c && c.r; }
+  S.cric[g.id] = {at: Date.now(), r: r || {ok: false, why: "Couldn't read the research just now."}};
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true);
+}
+function oneDp(v){ return v == null ? "–" : (Math.round(+v * 10) / 10).toFixed(1); }
+function cricHtml(g){
+  setTimeout(() => loadCric(g), 0);
+  const c = (S.cric || {})[g.id], r = c && c.r;
+  if (!r) return '<div class="card"><div class="cload"><div class="spin"></div>Reading the ground and the matchups</div></div>';
+  if (!r.ok) return '<div class="card"><div class="small muted">' + esc(r.why || "Nothing to show for this game yet.") + '</div></div>';
+  return groundCard(g, r) + bvbCard(g, r) +
+    '<div class="small muted cg-src">Ball-by-ball data from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a>, to ' + esc(dayMonth(r.through)) + '. Shown, not counted in the tips yet: grounds with few games swing.</div>';
+}
+function groundCard(g, r){
+  const v = r.venue, L = r.league || {}, LF = L.fi || {};
+  const name = r.ground || r.venue_name || "this ground";
+  let h = '<div class="card cg"><div class="cg-h"><b>The ground</b><span>' + esc(r.ground ? shortGround(r.ground) : r.venue_name || "") + '</span></div>';
+  if (!v || !v.n){
+    return h + '<div class="small muted">No full BBL first innings at ' + esc(name) + ' since ' + esc(r.venue_from || "2022/23") + ' to go on. Across the BBL the par first-innings score is ' + fmt(Math.round(LF.med)) +
+      ', and half of them land between ' + fmt(Math.round(LF.p25)) + ' and ' + fmt(Math.round(LF.p75)) + '.</div></div>';
+  }
+  const F = v.fi || {}, dec = (v.chase.bat || 0) + (v.chase.chase || 0), diff = Math.round(F.med - LF.med);
+  h += '<div class="small muted">' + v.n + ' full first innings since ' + esc(r.venue_from) + (v.dropped ? ', ' + v.dropped + ' cut short by rain left out' : '') + '</div>';
+  h += '<div class="csum cg-sum"><div><b>' + fmt(Math.round(F.med)) + '</b><span>Par score</span></div>' +
+    '<div><b>' + fmt(Math.round(F.p25)) + '–' + fmt(Math.round(F.p75)) + '</b><span>Middle half</span></div>' +
+    '<div><b class="' + (diff >= 8 ? "pos" : diff <= -8 ? "neg" : "") + '">' + (diff > 0 ? "+" : "") + fmt(diff) + '</b><span>v BBL par ' + fmt(Math.round(LF.med)) + '</span></div>' +
+    (dec ? '<div><b>' + v.chase.chase + '/' + dec + '</b><span>Won chasing</span></div>' : '') + '</div>';
+  h += groundChart(v, L);
+  const ph = [["1-6", "Powerplay", "overs 1 to 6"], ["7-15", "Middle", "7 to 15"], ["16-20", "Death", "16 to 20"]];
+  h += '<div class="cg-ph"><div class="cg-pr cg-phh"><span></span><span>Here</span><span>BBL</span><span>Diff</span></div>' + ph.map(([k, n, o]) => {
+    const a = (v.ph || {})[k], b = (L.ph || {})[k], d = a != null && b != null ? a - b : null;
+    return '<div class="cg-pr"><span><b>' + n + '</b><small>' + o + '</small></span><span>' + oneDp(a) + '</span><span>' + oneDp(b) + '</span><span class="' + (d == null ? "" : d >= 0.4 ? "up" : d <= -0.4 ? "dn" : "") + '">' + (d == null ? "–" : (d > 0 ? "+" : "") + oneDp(d)) + '</span></div>';
+  }).join("") + '<div class="cg-note">Runs an over, first innings</div></div>';
+  const at = v.at || {}, la = L.at || {};
+  const atTxt = ["6", "10", "15"].filter(k => at[k] != null).map(k => fmt(Math.round(at[k])) + ' after ' + k).join(", ");
+  if (atTxt) h += '<div class="cg-line"><b>On average</b> ' + esc(atTxt) + ' overs here (the BBL: ' + ["6", "10", "15"].map(k => fmt(Math.round(la[k]))).join(", ") + ').</div>';
+  const T = v.toss || {};
+  if (T.n) h += '<div class="cg-line"><b>Toss</b> ' + (T.field === T.n ? 'Every' : T.field + ' of ' + T.n) + ' toss winner' + (T.field === T.n ? '' : 's') + ' bowled first, and ' + T.won + ' of ' + T.n + ' won the game.</div>';
+  return h + '</div>';
+}
+// Runs in each over of a first innings here (the ground's line) against the BBL's (the dashed one). Tap an over for both.
+function groundChart(v, L){
+  const W = 330, H = 150, l = 24, rt = 6, top = 10, ch = 104, n = 20, a = v.over || [], b = L.over || [];
+  const vals = a.concat(b).filter(q => q != null), mx = Math.max(12, Math.ceil(Math.max.apply(null, vals) / 2) * 2);
+  const pw = W - l - rt, step = pw / n, x = i => l + step * (i + 0.5), y = q => top + ch - q / mx * ch;
+  let s = '<svg class="cgc" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Runs each over of a first innings at this ground against the BBL average">';
+  // the phases, behind: the powerplay and the last five overs shaded a little
+  s += '<rect class="cg-band" x="' + l + '" y="' + top + '" width="' + (step * 6).toFixed(1) + '" height="' + ch + '"/><rect class="cg-band" x="' + (l + step * 15).toFixed(1) + '" y="' + top + '" width="' + (step * 5).toFixed(1) + '" height="' + ch + '"/>';
+  for (let t = 0; t <= mx; t += mx > 16 ? 4 : 2){
+    s += '<line class="cg-grid" x1="' + l + '" x2="' + (W - rt) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/><text class="cg-yl" x="' + (l - 5) + '" y="' + (y(t) + 3.5).toFixed(1) + '">' + t + '</text>';
+  }
+  const path = arr => arr.map((q, i) => q == null ? null : (x(i).toFixed(1) + "," + y(q).toFixed(1))).filter(Boolean).join(" ");
+  s += '<polyline class="cg-lg" points="' + path(b) + '"/><polyline class="cg-lv" points="' + path(a) + '"/>';
+  a.forEach((q, i) => { if (q != null) s += '<circle class="cg-dot" cx="' + x(i).toFixed(1) + '" cy="' + y(q).toFixed(1) + '" r="2.6"/>'; });
+  [1, 6, 10, 15, 20].forEach(o => { s += '<text class="cg-xl" x="' + x(o - 1).toFixed(1) + '" y="' + (top + ch + 14) + '">' + o + '</text>'; });
+  s += '<text class="cg-xt" x="' + (l + pw / 2).toFixed(1) + '" y="' + (top + ch + 30) + '">Over</text>';
+  // a tall target for each over, so a thumb can pick one
+  for (let i = 0; i < n; i++){
+    const tip = oneDp(a[i]) + "|Over " + (i + 1) + " here|BBL " + oneDp(b[i]) + ((v.over_n || [])[i] != null ? ", from " + v.over_n[i] + (v.over_n[i] === 1 ? " innings" : " innings") : "");
+    s += '<rect class="cg-hit" data-cgo="' + i + '" data-tip="' + esc(tip) + '" x="' + (l + step * i).toFixed(1) + '" y="' + top + '" width="' + step.toFixed(1) + '" height="' + (ch + 18) + '"/>';
+  }
+  s += '</svg>';
+  return '<div class="cg-chart">' + s + '<div class="cg-key"><span><i class="kv"></i>This ground</span><span><i class="kb"></i>BBL average</span><span class="cg-kp"><i class="kp"></i>Powerplay and death</span></div></div>';
+}
+// (listened for after the form chart's own tap, which clears any tip first: see below hideCtip)
+function cgTap(e){
+  const c = e.target && e.target.closest ? e.target.closest("[data-cgo]") : null;
+  if (!c) return;
+  const [v, who, more] = String(c.dataset.tip || "").split("|");
+  const br = c.getBoundingClientRect(), W = document.documentElement.clientWidth, svg = c.closest("svg");
+  const dot = svg ? svg.querySelectorAll(".cg-dot")[+c.dataset.cgo] : null, top = dot ? dot.getBoundingClientRect().top : br.top;
+  const t = document.createElement("div");
+  t.className = "ctip"; t.id = "ctip";
+  t.innerHTML = '<b>' + esc(v) + '</b>' + esc(who || "") + (more ? '<small>' + esc(more) + '</small>' : '');
+  t.style.left = Math.max(64, Math.min(W - 64, br.left + br.width / 2)) + "px";
+  t.style.top = top + "px";
+  document.body.appendChild(t);
+  if (svg){ svg.querySelectorAll(".cg-hit.on").forEach(q => q.classList.remove("on")); c.classList.add("on"); }
+  clearTimeout(window.__ctipT); window.__ctipT = setTimeout(hideCtip, 6000);
+}
+function bvbCard(g, r){
+  const M = r.matchups || {}, sides = [["home", g.home, g.away], ["away", g.away, g.home]];
+  S.bvbList = [];
+  let h = '<div class="card cbv"><div class="cg-h"><b>Batter v bowler</b><span>12 balls or more</span></div>';
+  let any = false;
+  sides.forEach(([k, bat, bowl]) => {
+    const rows = M[k] || [];
+    h += '<div class="cbv-t">' + esc(bat.short || bat.name || bat.abbr) + ' batting v ' + esc(bowl.short || bowl.name || bowl.abbr) + '</div>';
+    if (!rows.length){ h += '<div class="small muted cbv-none">No pairs with 12 balls or more between these two sides.</div>'; return; }
+    any = true;
+    const open = (S.bvbOpen || {})[g.id + k], show = open ? rows : rows.slice(0, 5);
+    h += show.map(m => {
+      const i = S.bvbList.push(m) - 1, sr = +m.sr, outs = +m.outs || 0;
+      const lean = outs >= 2 || (outs >= 1 && sr < 110) ? "bw" : sr >= 150 && outs === 0 ? "bt" : "";
+      return '<button class="cbv-r' + (lean ? " " + lean : "") + '" data-bvb="' + i + '"><span class="cbv-nm"><b>' + esc(lastName(m.bat_name) || m.bat_name) + '</b> v ' + esc(lastName(m.bowl_name) || m.bowl_name) + '</span>' +
+        '<span class="cbv-n"><b>' + fmt(m.runs) + '</b> off ' + fmt(m.balls) + '<small>' + (outs ? outs + ' out' : 'not out') + ' · SR ' + oneDp(sr).replace(/\.0$/, "") + (m.sixes ? ' · ' + m.sixes + ' six' + (m.sixes === 1 ? '' : 'es') : '') + '</small></span></button>';
+    }).join("");
+    if (rows.length > 5) h += '<button class="linkbtn cbv-more" data-bvbmore="' + esc(k) + '">' + (open ? "Show fewer" : "Show all " + rows.length) + '</button>';
+  });
+  return h + '<div class="small muted" style="margin-top:8px">' + (any ? 'Men\'s T20 leagues and internationals since July 2022, the Hundred included. Tap one for the batter\'s card.' : 'Pairs come from the men\'s T20 leagues and internationals since July 2022.') + ' From the XIs once they\'re named, else the squads.</div></div>';
+}
+function bindCric(w, g){
+  w.querySelectorAll("[data-bvbmore]").forEach(b => b.onclick = () => { S.bvbOpen = S.bvbOpen || {}; const k = g.id + b.dataset.bvbmore; S.bvbOpen[k] = !S.bvbOpen[k]; renderGame(true); });
+  w.querySelectorAll("[data-bvb]").forEach(b => b.onclick = () => {
+    const m = (S.bvbList || [])[+b.dataset.bvb];
+    if (!m || !S.game) return;
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(m.bat)); if (p) return openSheet(p, g, "R"); }
+  });
+}
+function dayMonth(ymd){
+  const d = new Date(String(ymd || "").slice(0, 10) + "T12:00:00");
+  return isNaN(d) ? String(ymd || "") : d.toLocaleDateString("en-AU", {day: "numeric", month: "short"});
+}
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
 function gameMatchups(g){
   const M = S.game && S.game.matchups;
@@ -7811,7 +7985,7 @@ function chartSvg(games, key, line, more, sport){
     const hgt = Math.max(v > 0 ? 5 : 3, ch * Math.min(v, max) / max), yy = top + ch - hgt, r = Math.min(rTop, hgt / 2);
     const d = new Date(gm.date), opp = (gm.at === "@" ? "@" : "") + (gm.opp || "");
     const when = isNaN(d) ? "" : d.getDate() + "/" + (d.getMonth() + 1);
-    const tipTxt = fmt(v) + "|" + (gm.at === "@" ? "at " : "v ") + (gm.opp || "") + (when ? ", " + when : "") + "|" + (gm.min != null ? Math.round(+gm.min) + (sport === "soccer" ? " minutes" : " min") : "");
+    const tipTxt = fmt(v) + "|" + (gm.at === "@" ? "at " : "v ") + (gm.opp || "") + (when ? ", " + when : "") + "|" + (gm.min != null ? Math.round(+gm.min) + (sport === "soccer" ? " minutes" : " min") : gm.comp ? gm.comp + (gm.ven ? " at " + gm.ven : "") : "");
     // a bar with only its top corners rounded, standing on the baseline
     const path = "M" + cx.toFixed(1) + "," + (top + ch).toFixed(1) + "V" + (yy + r).toFixed(1) + "Q" + cx.toFixed(1) + "," + yy.toFixed(1) + " " + (cx + r).toFixed(1) + "," + yy.toFixed(1) +
       "H" + (cx + bw - r).toFixed(1) + "Q" + (cx + bw).toFixed(1) + "," + yy.toFixed(1) + " " + (cx + bw).toFixed(1) + "," + (yy + r).toFixed(1) + "V" + (top + ch).toFixed(1) + "Z";
@@ -7854,13 +8028,16 @@ function hideCtip(){
   if (t) t.remove();
   S.chartPick = null;
   document.querySelectorAll(".chart.picked").forEach(c => { c.classList.remove("picked"); c.querySelectorAll(".b.sel").forEach(x => x.classList.remove("sel")); });
+  document.querySelectorAll(".cg-hit.on").forEach(x => x.classList.remove("on"));
 }
+// 8.5.14: an over on a BBL ground's chart, tapped (after the listener above has cleared the last tip)
+document.addEventListener("click", cgTap);
 
 // Hit rate over the last 5, 10, 20, the season and against tonight's side. Tap one to graph it.
 function rangeTiles(x, base, pr, line, more, hasLine){
   const key = pr.key, all = (base.games || []).filter(gm => gm.v[key] != null);
-  const vs = all.filter(gm => gm.opp === base.opp).concat((base.vs_prev || []).filter(gm => gm.v[key] != null));
-  const cur = x.ff === "opp" ? "opp" : String(x.n == null ? 10 : x.n);
+  const vs = all.filter(gm => sameOpp(gm, base)).concat((base.vs_prev || []).filter(gm => gm.v[key] != null));
+  const cur = ["opp", "comp", "ground"].includes(x.ff) ? x.ff : String(x.n == null ? 10 : x.n);
   const tile = (gs, label, id) => {
     let b = "–", sm = "", cls = "";
     if (gs.length){
@@ -7876,11 +8053,21 @@ function rangeTiles(x, base, pr, line, more, hasLine){
   const ts = [tile(all.slice(0, 5), "L5", "5"), tile(all.slice(0, 10), "L10", "10"), tile(all.slice(0, 20), "L20", "20")];
   if (base.season) ts.push(tile(all, "Season", "0"));
   if (base.opp) ts.push(tile(vs, "v " + base.opp, "opp"));
+  // 8.5.14: a BBL player's form takes in his T20s elsewhere (Cricsheet): his BBL games alone, and at tonight's ground
+  if (base.comp && all.some(gm => gm.comp && gm.comp !== base.comp)) ts.push(tile(all.filter(gm => !gm.comp || gm.comp === base.comp), base.comp, "comp"));
+  if (base.ground) ts.push(tile(all.filter(gm => gm.ven === base.ground), "At " + shortGround(base.ground), "ground"));
   // 7.5.3: facing a team he used to play for, and what that's been worth (nothing, so it's not counted)
   const old = base.old_team && base.old_note ? '<div class="oldt"><b>Old team</b><span>' + esc(base.old_note) + '</span></div>' : '';
   return '<div class="rtiles n' + ts.length + '">' + ts.join("") + '</div>' + old;
 }
 
+// 8.5.14: against tonight's side means in the same competition (a BBL side's initials can be another league's too)
+function sameOpp(gm, base){ return gm.opp === base.opp && (!base.comp || !gm.comp || gm.comp === base.comp); }
+// "Sydney Showground Stadium" -> "Sydney Showground", "Brisbane Cricket Ground" -> "The Gabba": short enough for a tile
+const GROUND_SHORT = {"Brisbane Cricket Ground": "The Gabba", "Melbourne Cricket Ground": "The MCG", "Sydney Cricket Ground": "The SCG", "Docklands Stadium": "Docklands",
+  "Sydney Showground Stadium": "Showground", "Perth Stadium": "Perth Stadium", "Junction Oval": "Junction Oval", "Bellerive Oval": "Bellerive", "Adelaide Oval": "Adelaide Oval",
+  "Carrara Oval": "Carrara", "Manuka Oval": "Manuka", "Kardinia Park": "Geelong", "Western Australia Cricket Association Ground": "The WACA"};
+function shortGround(g){ return GROUND_SHORT[g] || String(g || "").replace(/ (Stadium|Oval|Ground|Park)$/, ""); }
 function formInner(x, pr){
   const base = sheetForm(x);
   if (!base || base.loading) return '<div class="cload"><div class="spin"></div>Reading his recent games</div>';
@@ -7892,7 +8079,9 @@ function formInner(x, pr){
   let games = base.games, tag = "";
   if (ff === "home"){ games = games.filter(gm => gm.at === "v"); tag = " at home"; }
   else if (ff === "away"){ games = games.filter(gm => gm.at === "@"); tag = " away"; }
-  else if (ff === "opp"){ games = games.filter(gm => gm.opp === base.opp).concat(base.vs_prev || []); tag = " v " + base.opp; }
+  else if (ff === "opp"){ games = games.filter(gm => sameOpp(gm, base)).concat(base.vs_prev || []); tag = " v " + base.opp; }
+  else if (ff === "comp"){ games = games.filter(gm => !gm.comp || gm.comp === base.comp); tag = " in the " + base.comp; }
+  else if (ff === "ground"){ games = games.filter(gm => gm.ven === base.ground); tag = " at " + base.ground; }
   else if (ff === "without"){
     if (!x.wo) return tiles + top + '<div class="small muted">Pick the teammate to leave out.</div>';
     const fw = S.forms[formKey(x)];
@@ -7904,7 +8093,7 @@ function formInner(x, pr){
   }
   games = games.filter(gm => gm.v[key] != null);
   if (!games.length) return tiles + top + '<div class="small muted">' + (ff === "all" ? "No recent numbers for this stat." : "None of the last " + base.games.length + " games fit that.") + '</div>';
-  const n = ff === "opp" || ff === "without" ? games.length : (x.n == null ? 10 : x.n) || games.length;
+  const n = ["opp", "without", "comp", "ground"].includes(ff) ? games.length : (x.n == null ? 10 : x.n) || games.length;
   const shown = games.slice(0, n);
   const vals = shown.map(gm => +gm.v[key]);
   const avg = vals.reduce((t, v) => t + v, 0) / vals.length;
@@ -7917,7 +8106,14 @@ function formInner(x, pr){
     (mins.length ? '<div><b>' + fmt(Math.round(mins.reduce((t, v) => t + v, 0) / mins.length)) + '</b><span>Minutes</span></div>' : '') +
     '<div>' + (streak >= STREAK_MIN ? flameHtml(streak, "sum") : '<b>' + streak + '</b>') + '<span>In a row</span></div></div>';
   return tiles + top + sum + '<div class="cwrap' + (shown.length > 20 ? " scroll" : "") + '">' + chartSvg(shown.slice().reverse(), key, hasLine ? line : NaN, more, x.g.sport) + '</div>' +
-    '<div class="cwhat">' + esc(what.charAt(0).toUpperCase() + what.slice(1)) + ', oldest to newest</div>';
+    '<div class="cwhat">' + esc(what.charAt(0).toUpperCase() + what.slice(1)) + ', oldest to newest</div>' + cricFormNote(base, shown);
+}
+// 8.5.14: where a BBL player's games come from, when the chart takes in his T20s in other leagues
+function cricFormNote(base, shown){
+  if (!base.comp) return "";
+  const other = [...new Set(shown.filter(gm => gm.comp && gm.comp !== base.comp).map(gm => gm.comp))];
+  if (!other.length) return "";
+  return '<div class="small muted cfrom">Takes in his T20s in the ' + esc(other.join(", ").replace(/, ([^,]*)$/, " and $1")) + ', from Cricsheet' + (base.through ? ' (to ' + esc(dayMonth(base.through)) + ')' : '') + '. Tap a bar for where it was.</div>';
 }
 
 // The last five games for each main stat, green over the line and red under, like a form guide.
@@ -8198,8 +8394,8 @@ function renderSheet(){
     fbx.onclick = e => {
       const r = e.target.closest("[data-rng]");
       if (r){
-        if (r.dataset.rng === "opp") x.ff = "opp";
-        else { x.n = +r.dataset.rng; if (x.ff === "opp") x.ff = "all"; }
+        if (["opp", "comp", "ground"].includes(r.dataset.rng)) x.ff = r.dataset.rng;
+        else { x.n = +r.dataset.rng; if (["opp", "comp", "ground"].includes(x.ff)) x.ff = "all"; }
         updateFormBox(); return;
       }
       const b = e.target.closest("[data-ff]"); if (!b) return;
@@ -8258,6 +8454,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.14", "19 Dec 2026", "BBL research: the ground, batter v bowler and more games on the card", [
+    "A BBL game's page has a Preview: the ground's par first-innings score, where half the scores land, runs in each over against the BBL average (tap an over), the powerplay, middle and death overs, the score at 6, 10 and 15 overs, and how chasing and the toss have gone there",
+    "Batter v bowler on the Preview: each side's batters against the other side's bowlers, 12 balls or more, from the XIs once they're named. Tap one for the batter's card",
+    "A BBL player's card goes on his last 20 T20s, not just this season's few BBL games: the BBL, IPL, SA20, ILT20, BPL, the Blast and T20 internationals (not the Hundred). New tiles show his BBL games alone and his games at tonight's ground, and tapping a bar says where it was",
+    "The tips and picks for BBL players use those games too. They show in the app first, with nothing sent to Discord until they've been checked against Sportsbet's prices",
+    "Built from Cricsheet's open ball-by-ball data. The Preview says how recent it is"
+  ]],
   ["8.5.13", "19 Dec 2026", "Favourites, faster opening and line history", [
     "Favourites: star a player on their card, or a team or league on a game's page. They go to the top of Games, Elite and Tips, and you get an alert when one has an Elite pick, even with the other Elite alerts off. Manage them in Settings",
     "Opening is quicker: Tips, Elite and the Board show the list from last time straight away, marked with when it's from, while the fresh one comes in. The website's games list did this already; the app does now too",
@@ -9074,7 +9277,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.13";
+    s.src = "engine.js?v=8.5.14";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
