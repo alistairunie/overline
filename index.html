@@ -2070,6 +2070,30 @@ h2.favh svg{color:var(--gold)}
 .cbv-n small{display:block;font:600 11px var(--ui);color:var(--faint)}
 .cbv-more{display:block;margin:8px auto 0;font-size:13px}
 .cfrom{text-align:center;margin-top:6px;line-height:1.4}
+/* 8.5.15: chances, on/off, referees, who guards whom */
+.chcard{padding:12px 14px}
+.chread{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.spin.sm{width:14px;height:14px;border-width:2px;margin:0}
+.chg{display:grid;gap:0}
+.chr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),58px);align-items:center;padding:5px 0;border-top:1px solid var(--line);text-align:right;font:750 15px var(--num);font-variant-numeric:tabular-nums}
+.chr > span:first-child{text-align:left;font:700 13px var(--ui)}
+.chr small{display:block;font:600 11px var(--ui);color:var(--faint)}
+.chr b i{font-style:normal;font:650 11px var(--ui);color:var(--muted);margin-left:3px}
+.chh{border-top:0;font:650 11px var(--ui);color:var(--muted);padding:0 0 4px}
+.chh span small{font-size:10.5px}
+.chnote{margin-top:10px;line-height:1.45}
+.rf{margin-top:6px}
+.rfr{display:grid;grid-template-columns:minmax(0,1fr) 54px 74px 54px;align-items:center;padding:6px 0;border-top:1px solid var(--line);text-align:right;font:750 15px var(--num);font-variant-numeric:tabular-nums}
+.rfr > span:first-child{text-align:left;font:600 13px var(--ui);min-width:0}
+.rfr > span:first-child b{font-weight:750}
+.rfr small{display:block;font:600 11px var(--ui);color:var(--faint)}
+.rfr .up{color:var(--green)}.rfr .dn{color:#ff7d90}.rfr.few > span:not(:first-child){color:var(--faint)}
+.rfh{border-top:0;font:650 11px var(--ui);color:var(--muted);padding:2px 0}
+.rfpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.rfpick select{width:100%;min-width:0;font-size:13px}
+.gw-s{display:block;width:100%;text-align:left;margin:10px 0 2px;color:var(--text)}
+.gw-s b{font:750 14px var(--ui)}.gw-s small{display:block;font:600 11.5px var(--ui);color:var(--faint)}
+.gw-d{margin-top:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -6984,18 +7008,18 @@ function renderGame(keepSearch){
   h += '</div>';
   h += bestSpots(g);
   h += withoutHtml(g);
-  const showTips = tipsOn(g), showCric = cricOn(g);
+  const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g);
   // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
   const views = (showTips ? [["tips", "Tips"]] : []).concat(showTips || showCric ? [["players", "Players"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
   if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showCric && gv === "preview"){
-    h += cricHtml(g);
+    h += cricOn(g) ? cricHtml(g) : nbaPrevHtml(g);
     w.innerHTML = h;
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
-    bindCric(w, g);
+    if (cricOn(g)) bindCric(w, g); else bindNbaPrev(w, g);
     return;
   }
   if (showTips && S.gview === "tips"){
@@ -7533,6 +7557,145 @@ function bindWithout(w, g){
 /* ---------- 8.5.14: BBL research (Al, 19 Dec, after Mindful Edge), built from Cricsheet's open ball-by-ball data ----------
    The game page's Preview: the ground (par, the middle half, runs each over against the BBL, the phases, chase and
    toss) and each side's batters against the other's bowlers. The player card's BBL and ground tiles are in rangeTiles. */
+/* ---------- 8.5.15: rebound and assist chances, and on/off with a teammate (Al: "I also still want potentials worked in") ----------
+   From ESPN's play-by-play in the engine (Chances): rebound chances are the missed shots that came off live while he was
+   on the floor; assist chances are estimated (his assists over how his teammates shot while he was on). The real ones
+   need the NBA's tracking cameras. On/off: with a teammate picked in Without a teammate, his numbers with him on and off. */
+function chancesOn(x){ return !!(x && x.g && ["nba", "wnba"].includes(x.g.league) && !x.g.demo && x.p && !x.p.isMatch); }
+function chKey(x){ return x.g.id + "|" + x.p.id + "|" + (x.ff === "without" && x.wo ? x.wo : ""); }
+async function loadChances(x){
+  if (!chancesOn(x)) return;
+  S.chances = S.chances || {};
+  const k = chKey(x), c = S.chances[k];
+  if (c && (c.loading || (c.d && !c.d.reading && Date.now() - c.at < (x.g.state === "in" ? 30000 : 600000)))) return;
+  S.chances[k] = {loading: true, d: c && c.d, at: c ? c.at : 0};
+  let d = null;
+  try { d = await api("/api/chances?game=" + encodeURIComponent(x.g.id) + "&id=" + encodeURIComponent(x.p.id) + (x.ff === "without" && x.wo ? "&mate=" + encodeURIComponent(x.wo) : "")); }
+  catch (e) { d = c && c.d; }
+  S.chances[k] = {d, at: Date.now()};
+  if (S.sheet && chKey(S.sheet) === k) updateFormBox();
+  if (d && d.reading) setTimeout(() => { if (S.sheet && chKey(S.sheet) === k){ S.chances[k].at = 0; loadChances(S.sheet); } }, 2500);
+}
+function chancesInner(x){
+  const c = (S.chances || {})[chKey(x)];
+  if (!c || (!c.d && c.loading)){ setTimeout(() => loadChances(x), 0); return '<div class="cload"><div class="spin"></div>Reading his games\' play-by-play</div>'; }
+  if (!c.loading && Date.now() - c.at > (x.g.state === "in" ? 30000 : 600000)) setTimeout(() => loadChances(x), 0);
+  const d = c.d;
+  if (!d || !d.ok) return '<div class="small muted">No play-by-play to go on for him yet.</div>';
+  const A = d.avg || {}, live = d.now;
+  let h = '';
+  if (d.reading) h += '<div class="small muted chread"><span class="spin sm"></span> Reading his last ' + d.total + ' games\' play-by-play (' + d.done + ' of ' + d.total + ')</div>';
+  const cols = [];
+  if (live) cols.push([live.live ? "Now" : "This game", live]);
+  if (A.l5) cols.push(["L5", A.l5]);
+  if (A.l10 && A.n > 5) cols.push(["L10", A.l10]);
+  if (A.all && A.n > 10) cols.push(["L" + A.n, A.all]);
+  if (cols.length){
+    const row = (label, f, sub) => '<div class="chr"><span>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + cols.map(([n, v]) => '<b>' + f(v) + '</b>').join("") + '</div>';
+    h += '<div class="chg" style="--n:' + cols.length + '"><div class="chr chh"><span></span>' + cols.map(([n]) => '<span>' + esc(n) + '</span>').join("") + '</div>' +
+      row("Rebound chances", v => fmt(v.rch), "while he's on") +
+      row("Rebounds", v => fmt(v.reb) + (v.reb_pct != null ? '<i>' + Math.round(v.reb_pct) + '%</i>' : ''), "and his share") +
+      row("Assist chances", v => fmt(v.ast_ch), "estimated") +
+      row("Assists", v => fmt(v.ast)) +
+      row("Teammates' shots", v => fmt(v.tfga), "while he's on") + '</div>';
+  } else if (!d.reading) h += '<div class="small muted">No games of his to go on yet.</div>';
+  const m = d.mate, mate = m && S.sheet && (teammates(S.sheet).find(t => String(t.id) === String(m.id)) || {});
+  if (m && (m.with.min > 0 || m.without.min > 0)){
+    const nm = lastName(mate && mate.name) || "him";
+    const line = (lab, k, dp) => '<div class="chr"><span>' + lab + '</span><b>' + (m.with.min ? fmt(m.with[k]) : "–") + '</b><b>' + (m.without.min ? fmt(m.without[k]) : "–") + '</b></div>';
+    h += '<div class="choo"><div class="small muted" style="margin:10px 0 4px">Per 36 minutes, in these games</div><div class="chg" style="--n:2"><div class="chr chh"><span></span><span>' + esc(nm) + ' on<small>' + m.with.min + ' min</small></span><span>' + esc(nm) + ' off<small>' + m.without.min + ' min</small></span></div>' +
+      line("Points", "pts") + line("Rebounds", "reb") + line("Assists", "ast") + line("Threes", "fg3m") + line("Rebound chances", "rch") + line("Assist chances", "ast_ch") + '</div></div>';
+  }
+  h += '<div class="small muted chnote">From ESPN\'s play-by-play. Rebound chances are the missed shots that came off live while he was on the floor. Assist chances are an estimate: his assists over how his teammates shot while he was on. The NBA\'s own come from its tracking cameras and aren\'t free.' +
+    (x.ff === "without" && x.wo ? '' : ' Pick a teammate in Without a teammate for his numbers with them on and off the floor.') + '</div>';
+  return h;
+}
+
+/* ---------- 8.5.15: an NBA game's Preview: the referees and who guards whom ---------- */
+function nbaPrevOn(g){ return !!(g && g.league === "nba" && !g.demo); }
+async function loadNbaPrev(g, force){
+  S.nbaPrev = S.nbaPrev || {};
+  const c = S.nbaPrev[g.id];
+  if (!force && c && (c.loading || Date.now() - c.at < 120000)) return;
+  S.nbaPrev[g.id] = {loading: true, at: c ? c.at : 0, refs: c && c.refs, guards: c && c.guards};
+  let refs = null, guards = null;
+  try { [refs, guards] = await Promise.all([api("/api/refs?id=" + encodeURIComponent(g.id) + "&list=1"), api("/api/guards?id=" + encodeURIComponent(g.id))]); }
+  catch (e) { refs = c && c.refs; guards = c && c.guards; }
+  S.nbaPrev[g.id] = {at: Date.now(), refs, guards};
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true);
+}
+function nbaPrevHtml(g){
+  setTimeout(() => loadNbaPrev(g), 0);
+  const c = (S.nbaPrev || {})[g.id];
+  if (!c || (!c.refs && !c.guards)) return '<div class="card"><div class="cload"><div class="spin"></div>Reading the referees and the matchups</div></div>';
+  return refsCard(g, c.refs) + guardsCard(g, c.guards);
+}
+const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(Math.round(v * 10) / 10));
+function refsCard(g, r){
+  let h = '<div class="card cg" id="refcard"><div class="cg-h"><b>Referees</b><span>' + (r && r.ok ? (r.named ? "Tonight's crew" : r.by_hand ? "Picked by you" : "Not named yet") : "") + '</span></div>';
+  if (!r || !r.ok) return h + '<div class="small muted">' + esc((r && r.why) || "No referee numbers yet.") + '</div></div>';
+  const L = r.league || {}, crew = r.crew || [];
+  if (crew.length){
+    h += '<div class="rf"><div class="rfr rfh"><span></span><span>Fouls</span><span>Free throws</span><span>Points</span></div>' + crew.map(x => x.known
+      ? '<div class="rfr' + (x.few ? ' few' : '') + '"><span><b>' + esc(x.n) + '</b><small>' + x.g + (x.g === 1 ? ' game' : ' games') + (x.few ? ', too few to count' : '') + '</small></span>' + [["fouls_d", 1.5], ["fta_d", 2], ["pts_d", 3]].map(([k, big]) => '<span class="' + (!x.few && Math.abs(x[k]) >= big ? (x[k] > 0 ? "up" : "dn") : "") + '">' + sgn(x[k]) + '</span>').join("") + '</div>'
+      : '<div class="rfr"><span><b>' + esc(x.n) + '</b><small>Not in the numbers yet</small></span><span>–</span><span>–</span><span>–</span></div>').join("") + '</div>';
+    if (r.crew_d) h += '<div class="cg-line"><b>As a crew</b> ' + sgn(r.crew_d.fouls) + ' fouls, ' + sgn(r.crew_d.fta) + ' free throws and ' + sgn(r.crew_d.pts) + ' points a game against the league\'s ' + fmt(Math.round(L.fouls)) + ', ' + fmt(Math.round(L.fta)) + ' and ' + fmt(Math.round(L.pts)) + ' (both sides together).</div>';
+  }
+  if (!r.named){
+    // picks in progress live in S.rfPick, so the page's refreshes don't wipe them
+    const all = r.all || [], picked = ((S.rfPick || {})[g.id]) || crew.map(x => x.n);
+    h += '<div class="small muted" style="margin-top:' + (crew.length ? 10 : 2) + 'px">ESPN names the crew around tip-off. The NBA posts each night\'s crews on its website at about 1am our time; pick them here to see their numbers before then.</div>' +
+      '<div class="rfpick">' + [0, 1, 2].map(i => '<select data-rfp="' + i + '"><option value="">' + ["Crew chief", "Referee", "Umpire"][i] + '</option>' + all.map(o => '<option' + (picked[i] === o.n ? " selected" : "") + '>' + esc(o.n) + '</option>').join("") + '</select>').join("") + '</div>' +
+      '<div class="row" style="gap:8px;margin-top:8px"><button class="btn small primary" id="rfsave">Show their numbers</button>' + (r.by_hand ? '<button class="btn small" id="rfclear">Clear</button>' : '') + '</div>';
+  }
+  return h + '<div class="small muted" style="margin-top:10px">Against the league\'s average a game, from ESPN\'s box scores and officials, ' + esc((r.seasons || []).join(" and ")) + ' regular season to ' + esc(dayMonth(r.through)) + '. A crew moves a game a few points at most.</div></div>';
+}
+function guardsCard(g, d){
+  let h = '<div class="card cbv" id="gwcard"><div class="cg-h"><b>Who guards whom</b><span>' + (d && d.ok ? esc((d.seasons || []).join(" and ")) : "") + '</span></div>';
+  if (!d || !d.ok) return h + '<div class="small muted">' + esc((d && d.why) || "No matchup numbers yet.") + '</div></div>';
+  S.gwList = [];
+  let any = false;
+  [["home", g.home, g.away], ["away", g.away, g.home]].forEach(([k, t]) => {
+    const rows = d[k] || [];
+    h += '<div class="cbv-t">' + esc(t.short || t.name || t.abbr) + ' scorers</div>';
+    if (!rows.length){ h += '<div class="small muted cbv-none">None of their scorers has 20 or more possessions against tonight\'s side in the numbers.</div>'; return; }
+    any = true;
+    rows.forEach(s => {
+      const i = S.gwList.push(s) - 1;
+      const per100 = v => v == null ? "–" : String(Math.round(v * 100));
+      h += '<button class="gw-s" data-gw="' + i + '"><b>' + esc(s.n) + '</b><small>' + (s.ppp != null ? per100(s.ppp) + ' points a 100 possessions against everyone' : '') + '</small></button>' +
+        (s.defs || []).map(df => {
+          // a defender who held him a fifth under his usual, or let him score a fifth over it
+          const lean = s.ppp && df.ppp != null ? (df.ppp <= s.ppp * 0.8 ? " bw" : df.ppp >= s.ppp * 1.2 ? " bt" : "") : "";
+          return '<div class="cbv-r gw-d' + lean + '"><span class="cbv-nm">v <b>' + esc(df.n) + '</b></span><span class="cbv-n"><b>' + per100(df.ppp) + '</b> a 100<small>' + df.pts + ' pts in ' + df.poss + ' poss · ' + df.fgm + ' of ' + df.fga + ' shooting</small></span></div>';
+        }).join("");
+    });
+  });
+  return h + '<div class="small muted" style="margin-top:8px">' + (any ? 'Who guarded each scorer most, from the NBA\'s matchup tracking (a free copy, github.com/shufinskiy/nba_data). It has none of this season yet, so it\'s the last two. 20 or more possessions together; points a 100 possessions are his while that defender was on him. Green: he scored a fifth more than usual; red: a fifth less. Tap a scorer for his card.' : 'From the NBA\'s matchup tracking (a free copy); it has none of this season yet.') + '</div></div>';
+}
+function bindNbaPrev(w, g){
+  w.querySelectorAll("[data-rfp]").forEach(sel => sel.onchange = () => {
+    S.rfPick = S.rfPick || {};
+    const cur = S.rfPick[g.id] || [...w.querySelectorAll("[data-rfp]")].map(x => x.value);
+    cur[+sel.dataset.rfp] = sel.value;
+    S.rfPick[g.id] = cur;
+  });
+  const save = $("rfsave");
+  if (save) save.onclick = async () => {
+    const refs = ((S.rfPick || {})[g.id] || [...w.querySelectorAll("[data-rfp]")].map(x => x.value)).filter(Boolean);
+    save.disabled = true;
+    await api("/api/settings", {ref_crew: {id: g.id, refs}});
+    if (S.rfPick) delete S.rfPick[g.id];
+    loadNbaPrev(g, true);
+  };
+  const clr = $("rfclear");
+  if (clr) clr.onclick = async () => { clr.disabled = true; if (S.rfPick) delete S.rfPick[g.id]; await api("/api/settings", {ref_crew: {id: g.id, refs: []}}); loadNbaPrev(g, true); };
+  w.querySelectorAll("[data-gw]").forEach(b => b.onclick = () => {
+    const s = (S.gwList || [])[+b.dataset.gw];
+    if (!s || !S.game) return;
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(s.id)); if (p) return openSheet(p, g, "PTS"); }
+  });
+}
 function cricOn(g){ return !!(g && g.league === "bbl" && !g.demo); }
 async function loadCric(g){
   if (!cricOn(g)) return;
@@ -8176,6 +8339,8 @@ function updateFormBox(){
   set("formbox", formInner(x, pr));
   const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
   set("l5box", l5); set("mubox2", mu); set("qbox", qs);
+  // 8.5.15: chances and on/off (NBA, WNBA)
+  if (chancesOn(x)){ const ch = chancesInner(x); set("chbox", ch); const chw = $("chwrap"); if (chw) chw.hidden = !ch; }
   const l5w = $("l5wrap"), muw = $("muwrap"), qw = $("qwrap");
   if (l5w) l5w.hidden = !l5;
   if (muw) muw.hidden = !mu;
@@ -8369,6 +8534,8 @@ function renderSheet(){
     const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
     h += '<div id="qwrap"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
     h += '<div id="l5wrap"' + (l5 ? '' : ' hidden') + '><h4 class="sh">Last five</h4><div id="l5box">' + l5 + '</div></div>';
+    const ch = chancesOn(x) ? chancesInner(x) : "";
+    h += '<div id="chwrap"' + (ch ? '' : ' hidden') + '><h4 class="sh">Chances</h4><div id="chbox" class="card chcard">' + ch + '</div></div>';
     h += '<div id="muwrap"' + (mu ? '' : ' hidden') + '><h4 class="sh">Matchup</h4><div id="mubox2" class="card mcard">' + mu + '</div></div>';
   } else {
     h += chips + '<div class="label">' + (pr.yesno ? esc(pr.name) : 'Line') + '</div>' + ctl + (!pr.yesno ? '<div class="small muted" style="margin-top:6px">Clear the line to just get alerts with no target.</div>' : '');
@@ -8454,6 +8621,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.15", "19 Dec 2026", "NBA referees, who guards whom, chances and on/off", [
+    "An NBA game's page has a Preview: the referees, each against the league's average a game for fouls, free throws and points, and the crew together. ESPN names the crew around tip-off; before then you can pick tonight's crew from the list (the NBA posts them on its website at about 1am our time)",
+    "Who guards whom on the Preview: each side's main scorers and who on tonight's other side guarded them most, with points a possession against what they score against everyone. From the NBA's matchup tracking for the last two seasons (the free copy has none of this season yet)",
+    "Chances on an NBA player's card: rebound chances (every missed shot that came off live while he was on the floor) and his share of them, and assist chances, estimated from his assists and how his teammates shot while he was on, over his last 15 games and live",
+    "On/off: pick a teammate in Without a teammate and the card shows his points, rebounds, assists, threes and chances per 36 minutes with that teammate on the floor and off it",
+    "All from ESPN's play-by-play and box scores, worked out in the app. The NBA's own potential assists and rebound chances come from its tracking cameras and aren't free, so these stand in for them"
+  ]],
   ["8.5.14", "19 Dec 2026", "BBL research: the ground, batter v bowler and more games on the card", [
     "A BBL game's page has a Preview: the ground's par first-innings score, where half the scores land, runs in each over against the BBL average (tap an over), the powerplay, middle and death overs, the score at 6, 10 and 15 overs, and how chasing and the toss have gone there",
     "Batter v bowler on the Preview: each side's batters against the other side's bowlers, 12 balls or more, from the XIs once they're named. Tap one for the batter's card",
@@ -9277,7 +9451,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.14";
+    s.src = "engine.js?v=8.5.15";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
