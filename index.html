@@ -50,6 +50,7 @@ h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
 .grow{flex:1;min-width:0}
 .badge{display:inline-flex;align-items:center;gap:5px;font:650 12px/1 var(--ui);padding:5px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
 .badge.live{background:rgba(255,197,61,.13);color:var(--amber)}
+.badge.late{background:rgba(255,197,61,.13);color:var(--amber)}
 .badge.live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 1.6s ease-in-out infinite}
 .badge.demo{background:rgba(92,168,255,.14);color:var(--blue)}
 .badge.lg{background:transparent;color:var(--faint);padding:5px 2px}
@@ -1380,6 +1381,7 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .gs .t.live{color:var(--amber)}
 .gs .t.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:5px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
 .gs .t.fin{color:var(--muted)}
+.gs .t.late{color:var(--amber)}
 .gs .t.demo{color:var(--blue)}
 .gs .lg{font:650 11px/1.2 var(--ui);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gs .d{font:600 11px/1.2 var(--ui);color:var(--muted)}
@@ -2474,12 +2476,14 @@ function gameBadge(g){
   if (g.state === "in") return '<span class="badge live">Live ' + esc(g.detail) + '</span>';
   if (g.state === "post") return '<span class="badge">' + esc(g.detail) + '</span>';
   if (g.detail === "Postponed") return '<span class="badge">Postponed</span>';
+  // 8.5.9: ESPN hasn't started it 20 minutes on (late, or put off and not yet known)
+  if (g.stuck) return '<span class="badge late">Not started</span>';
   return '<span class="badge">' + esc(timeText(g.start)) + '</span>';
 }
 function gameCard(g, showDay){
   const picks = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
   const followed = S.state && S.state.follows.includes(g.id);
-  const pre = g.state === "pre", tennis = g.sport === "tennis", live = g.state === "in", cricket = g.sport === "cricket";
+  const pre = g.state === "pre" || !!g.off, tennis = g.sport === "tennis", live = g.state === "in", cricket = g.sport === "cricket";
   const hs = +g.home.score || 0, as = +g.away.score || 0, sets = tennis ? (g.sets || []) : [];
   const ahead = side => (tennis || cricket) && g.state === "post" && g.winner ? g.winner === (side === "home" ? 1 : 2) : cricket ? false : !pre && (side === "home" ? hs > as : as > hs);
   const team = (t, side) => {
@@ -2508,6 +2512,8 @@ function gameStatus(g, showDay){
   if (g.state === "in") return {cls:"live", text:g.detail || "Live"};
   if (g.state === "post") return {cls:"fin", text:g.detail || "Final"};
   if (g.detail === "Postponed") return {cls:"fin", text:"Postponed"};
+  // 8.5.9: ESPN hasn't started it 20 minutes after its start: late, or put off and not yet known
+  if (g.stuck) return {cls:"late", text:"Not started", day:timeText(g.start)};
   const l = dayLabel(g.start), day = showDay || l !== "Today" ? (l === "Tomorrow" ? "Tomorrow" : l.split(" ")[0].slice(0, 3)) : "";
   return {cls:"", text:timeText(g.start), day:day};
 }
@@ -2518,7 +2524,7 @@ function gamePicks(){
   if (S.gpAt === S.muDayAt && S.gp) return S.gp;
   const m = {};
   (D.rows || []).concat(D.next ? D.next.rows || [] : []).forEach(x => {
-    if (!x.game_id) return;
+    if (!x.game_id || x.status === "void") return;
     const o = m[x.game_id] || (m[x.game_id] = {e:0, g:0});
     if (x.athlete_id !== "match" && x.tier === "great") o.g++; else o.e++;
   });
@@ -2530,7 +2536,7 @@ function picksBanner(){
   if (!FEAT().matchups) return "";
   const D = S.muDay;
   if (!D) return "";
-  const rows = (D.rows || []).filter(x => x.status === "upcoming" || x.status === "live");
+  const rows = (D.rows || []).filter(x => (x.status === "upcoming" && !x.stuck) || x.status === "live");
   const nx = D.next && !rows.length ? (D.next.rows || []) : [];
   const use = rows.length ? rows : nx;
   if (!use.length) return "";
@@ -2760,7 +2766,7 @@ function pickWhat(p){
 }
 function gameHead(g){
   if (!g.home) return "Game";
-  const tennis = g.sport === "tennis", pre = g.state === "pre" || g.home_score == null;
+  const tennis = g.sport === "tennis", pre = g.state === "pre" || g.home_score == null || !!g.off;
   const lg = k => logoHtml(g[k + "_logo"], g[k + "_color"], tennis ? initials(g[k + "_name"]) : g[k], tennis);
   if (tennis) return lg("home") + '<span>' + esc(g.home_name || g.home) + ' v ' + esc(g.away_name || g.away) + '</span>' + lg("away") +
     (!pre && g.sets && g.sets.length ? '<span class="sc">' + g.sets.map(x => x[0] + "-" + x[1]).join(" ") + '</span>' : '');
@@ -6559,7 +6565,8 @@ function renderGame(keepSearch){
   const w = $("gamewrap");
   let h = '<button class="back" id="gback">&#8249; Back</button>';
   if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = closeGame; return; }
-  const g = S.game.game, pre = g.state === "pre";
+  // 8.5.9: a game put off before it began (postponed, cancelled) shows "vs" like one to come, not a 0-0
+  const g = S.game.game, pre = g.state === "pre" || !!g.off;
   const mine = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
   const tennis = g.sport === "tennis";
   const cricket = g.sport === "cricket";
@@ -7848,6 +7855,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.9", "18 Dec 2026", "Postponed and cancelled games", [
+    "A postponed or cancelled game now shows as Postponed or Cancelled in place of its start time, with no 0-0. Picks and posted bets on it are void, and its picks drop out of the day's picks to come",
+    "ESPN can be slow to mark a game postponed, and sometimes misses a game that was played. So when ESPN hasn't started a game 20 minutes after its start, Overline's server checks the bookies' results. If they have it postponed or cancelled, the app does too",
+    "Until then the game says Not started, and its picks aren't counted as to come. A game ESPN still hasn't started a day later is taken as postponed",
+    "If the game gets a new date it shows as a game to come again"]],
   ["8.5.8", "18 Dec 2026", "More bookies' player lines", [
     "Overline's server now reads The Odds API as well as Sportsbet. It brings in player lines from up to ten other bookies: DraftKings, FanDuel, BetMGM, Caesars, theScore Bet and BetRivers in the US leagues and soccer, and TAB, Ladbrokes, Neds, PointsBet and others in the AFL and NRL",
     "Sportsbet still comes first. These only fill a stat that neither Sportsbet nor DraftKings has a price for, like NBA turnovers or first basket, NHL blocked shots, and NFL lines DraftKings has no price for. Each line says whose it is",
@@ -8590,7 +8602,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.8";
+    s.src = "engine.js?v=8.5.9";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
