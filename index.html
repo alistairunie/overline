@@ -7896,6 +7896,10 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.11", "18 Dec 2026", "Discord posts don't name the bookie", [
+    "The bets Overline posts to Discord now show just the price, with no bookie after it, whoever's price it is",
+    "A price added after a post went up says so, without naming whose. The NFL post's heading and each play's reason don't name a bookie either",
+    "Posts already up drop the bookie the next time they're updated. The app itself still shows whose each price is"]],
   ["8.5.10", "18 Dec 2026", "Mark a game as postponed", [
     "A game ESPN hasn't started 20 minutes after its start now says so on its page, with a Mark as postponed button. Tap it twice and the game is postponed on your device: its picks and bets go void, it drops out of today's picks, and the list says Postponed",
     "A game still to come has a small Postponed? Mark it link on its page too, for one you know is off before ESPN does",
@@ -8648,7 +8652,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.10";
+    s.src = "engine.js?v=8.5.11";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
