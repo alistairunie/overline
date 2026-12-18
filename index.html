@@ -7848,6 +7848,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.7", "18 Dec 2026", "NFL lines from Sportsbet put right", [
+    "Sportsbet's longest reception lines were showing as receptions (Kittle 22.5, Evans 23.5). They're their own line now, and receptions are only real receptions",
+    "Rushing + receiving yards had been mixed into rushing yards, and passing + rushing yards into passing yards. Each is its own line now",
+    "2+ and 3+ touchdown prices said Anytime touchdown and took the touchdown model's anytime chance. They now say 2+ or 3+ touchdowns, at the bookie's own chance",
+    "NFL lines read before this have Sportsbet's receptions, rushing and passing yards left out, with DraftKings' showing instead, until the server reads each game again"]],
   ["8.5.6", "18 Dec 2026", "A short NBA post tops itself up, and its multi is back", [
     "If the NBA overs post goes up with fewer than its 3 bets, it looks again every 20 minutes until the day's first game and adds any bet that qualifies by then. Each one added says what time it went up",
     "The multi is back under the NBA overs: the two likeliest bets, as before 17 Dec. You can pick 3 legs or none under Settings, Discord, Daily posts",
@@ -8580,7 +8585,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.6";
+    s.src = "engine.js?v=8.5.7";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
