@@ -4723,7 +4723,7 @@ var HELP = {
     "A gold or green tag beside a name is that player's best matchup in this game. Tap it to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
-    "Today's best matchups, most confident first: Elite, then Great. Tap a pick for its price, projection, his last ten and the reason, then Pick a line to track it. From 6pm, tomorrow's picks show here too.",
+    "Today's best matchups, most confident first: Elite, then Great. Each card has the price, where he projects, the chances and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
     "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written (tested on its closing lines for 178 games: the grades held as well as on DraftKings'). Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
     "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie's chance moved by that lift.",
     "Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better."]}),
@@ -5688,44 +5688,54 @@ const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "vo
 // who, the bet in big type and the one number that matters; then the small numbers in a row and the why.
 // A live one stacks what he has over the line with the track under it; a finished one keeps to the result.
 function mudKey(x){ return x.game_id + "|" + x.athlete_id + "|" + (x.stat || ""); }
-// 8.6.0 (Al: "Compact rows, tap for more"): the player, the bet, the game and the chance or where he's at, and the price;
-// a tap opens the numbers behind it (price and bookie, projection, confidence, his last ten), the reason, Share and
-// Pick a line. Live, the bar and what he still needs stay on the row.
+// 8.6.1 (Al, 19 Dec, on 8.6.0's compact rows: "I dont like this as much. The cards were better"): the cards are back
 function muDayRow(x, i){
   const team = x.athlete_id === "match", tier = !team && x.tier === "great" ? "great" : "elite";
   const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
   const done = st === "won" || st === "lost" || st === "void", going = st === "live";
-  const id = "mu|" + mudKey(x), open = !!(S.fdOpen || {})[id];
-  const title = team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name;
-  const bet = team ? x.name + " to win" : x.yes ? String(x.stat_name || "") : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase();
-  const game = team ? "Head to head" + (x.league_short ? " · " + x.league_short : "") : (x.team ? x.team + " " : "") + (x.home ? "v " : "@ ") + x.opp + (x.league_short ? " · " + x.league_short : "");
-  const when = st === "upcoming" ? startText(x.start) : going ? (!team && x.detail ? "Live · " + x.detail : "Live") : S0[0];
-  let big, small = "";
-  if (done || going){ big = team ? (x.score || "") : fmt(+x.value || 0); small = done ? (st === "won" ? "landed" : st === "lost" ? "missed" : "void") : team ? "" : "so far"; }
-  else if (x.conf != null) big = pct(x.conf);
-  else if (x.p_mkt != null) big = pct(x.p_mkt);
-  else if (x.chance != null) big = pct(x.chance);
-  else { big = pjf(x.proj); small = "projects"; }
+  const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + (x.league_short ? " · " + x.league_short : "");
+  const bet = team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
+  // the number on the right: what he has over the line once it's on, the chance before
+  const stack = !team && !x.yes && x.mark != null && (done || going);
+  let num, shown = "";
+  if (stack){
+    num = '<div class="pk-num stk"><b>' + esc(fmt(+x.value || 0)) + '</b><em>' + esc(fmt(x.mark)) + '</em><small>' + (st === "won" ? "landed" : st === "lost" ? "missed" : st === "void" ? "void" : "so far") + '</small></div>';
+  } else {
+    let big, small;
+    if (done){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
+    else if (going){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = team ? (x.detail || "live") : "so far"; }
+    else if (x.conf != null){ big = pct(x.conf); small = "confidence"; shown = "conf"; }
+    else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; shown = "pm"; }
+    else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; shown = "chance"; }
+    else { big = esc(pjf(x.proj)); small = "projects"; shown = "proj"; }
+    num = '<div class="pk-num' + (String(big).length > 5 ? " long" : "") + '"><i class="ol"></i><b>' + big + '</b><small>' + esc(small) + '</small></div>';
+  }
+  // the small numbers: the price, where he projects, the chances not already up top, his last ten
   const cells = [];
-  if (x.price > 1) cells.push([money(x.price), x.book ? x.book : "price"]);
-  if (!team && !x.yes && x.proj != null && !done) cells.push([pjf(x.proj), "projects"]);
-  if (x.conf != null) cells.push([pct(x.conf), "confidence"]);
-  if (x.p_mkt != null) cells.push([pct(x.p_mkt), "bookie"]);
-  if (x.l10n && !done) cells.push([x.l10 + "/" + x.l10n, "last " + x.l10n]);
-  const strip = cells.length ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small></div>').join("") + '</div>' : '';
+  if (x.price > 1) cells.push([money(x.price), x.book ? esc(x.book) : "price"]);
+  if (!team && !x.yes && x.proj != null && shown !== "proj" && !done) cells.push([esc(pjf(x.proj)), "projects"]);
+  if (x.conf != null && shown !== "conf") cells.push([pct(x.conf), "confidence"]);
+  if (x.p_mkt != null && shown !== "pm") cells.push([pct(x.p_mkt), "bookie"]);
+  if (x.l10n && !done) cells.push([esc(x.l10 + "/" + x.l10n), "last " + x.l10n]);
+  const strip = cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '';
   let prog = "";
   if (going && !team && x.mark != null){
     const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
     prog = '<div class="pk-live"><div class="track pk-prog" role="img" aria-label="' + esc(fmt(v) + " of " + need) + '"><i style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><b style="left:' + Math.min(100, line / max * 100).toFixed(1) + '%"></b></div>' +
       '<span class="chip live">Needs ' + esc(fmt(Math.max(0, need - v))) + '</span></div>';
   }
+  const when = st === "upcoming" ? '<span class="dchip up">' + esc(startText(x.start)) + '</span>'
+    : going ? '<span class="dchip live">' + esc(!team && x.detail ? "Live · " + x.detail : "Live") + '</span>'
+    : '<span class="dchip ' + S0[1] + '">' + esc(S0[0]) + '</span>';
+  // the first draw after it lands gets the moment (loadMuDay notes when)
   const at = (S.dayLanded || {})[mudKey(x)], landed = st === "won" && at && Date.now() - at < 2600 ? " landed" : "";
-  return '<div class="tip pkc dayrow t-' + tier + ' ' + S0[1] + landed + (open ? " open" : "") + '" data-mud="' + i + '" data-tid="' + esc(id) + '" style="--i:' + (i % 14) + '">' +
-    avatarHtml(muPick(x)) + '<div class="grow"><div class="t1">' + esc(title) + '</div><div class="t2">' + esc(bet) + '</div>' +
-    '<div class="t3"><span class="tg ' + tier + '">' + tierGem(tier) + (tier === "great" ? "Great" : "Elite") + '</span>' + esc(" · " + game + " · " + when) + '</div>' + prog +
-    '<div class="tmore">' + strip + (x.why && !done ? '<div class="t3">' + esc(x.why) + '</div>' : '') +
-    '<div class="tmore-r"><button class="linkbtn" data-mushare="' + i + '">' + SHARE_ICON + 'Share</button><button class="linkbtn" data-mupick="' + i + '">' + (team ? "Open the game" : "Pick a line") + '</button></div></div></div>' +
-    '<div class="r"><div class="pc' + (done ? " " + st : "") + '">' + esc(big) + '</div><div class="pr">' + (small ? esc(small) : x.price > 1 ? '<b>' + money(x.price) + '</b>' : '') + '</div></div></div>';
+  return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + landed + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
+    (tier === "elite" && !done ? '<span class="pk-fx" aria-hidden="true"><i></i><i></i></span>' : '') +
+    '<div class="pk-hd">' + tierMark(tier) + when + '<button class="pk-share" data-mushare="' + i + '" aria-label="Share this pick">' + SHARE_ICON + '</button></div>' +
+    '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? "Head to head" + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
+    '<div class="pk-bet">' + bet + '</div></div>' + num + '</div>' +
+    prog + strip +
+    (x.why && !done ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + '</div>';
 }
 // the top of a day: how many of each, and how they've gone so far
 // 8.6.0: the day in one line: how many of each and how they've gone
@@ -5741,7 +5751,7 @@ function pkHero(word, D, rows, nextDay){
 }
 function pkSection(name, cls, list, from){
   if (!list.length) return "";
-  return '<div class="pksec ' + cls + '">' + tierGem(cls) + '<span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist list">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
+  return '<div class="pksec ' + cls + '">' + tierGem(cls) + '<span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
 }
 // elite on the matchup, no bookie's line yet (7.4.7)
 function muWaitRow(x, i){
@@ -5792,7 +5802,7 @@ function renderMuToday(el){
     // 8.5.13: your favourites' picks first, then the rest by grade
     const fv = rs.filter(favRow), rest = rs.filter(x => !favRow(x));
     const el = rest.filter(x => x.tier !== "great"), gr = rest.filter(x => x.tier === "great");
-    if (fv.length){ const fo = add(fv); b += '<div class="pksec fav">' + STAR(true) + '<span>Your favourites</span><b>' + fv.length + '</b></div><div class="pklist list">' + fv.map((x, k) => muDayRow(x, fo + k)).join("") + '</div>'; }
+    if (fv.length){ const fo = add(fv); b += '<div class="pksec fav">' + STAR(true) + '<span>Your favourites</span><b>' + fv.length + '</b></div><div class="pklist">' + fv.map((x, k) => muDayRow(x, fo + k)).join("") + '</div>'; }
     b += pkSection("Elite", "elite", el, add(el)) + pkSection("Great", "great", gr, add(gr));
     if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
     return b + muWaitHtml(W, add(W));
@@ -5833,8 +5843,7 @@ function renderMuToday(el){
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
   bindMu(el);
   bindBlTrack(el);
-  bindTapOpen(el, "mud");
-  el.querySelectorAll("[data-mupick]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = (S.muDayList || [])[+b.dataset.mupick]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
+  el.querySelectorAll("[data-mud]").forEach(r => r.onclick = e => { if (e.target.closest("[data-mushare]")) return; const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
   el.querySelectorAll("[data-mushare]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = (S.muDayList || [])[+b.dataset.mushare]; if (x) openShare(shareElite(x)); });
 }
 // a hit-rate ring for a recap or the record
@@ -7841,20 +7850,16 @@ function bestSpots(g){
   // they slide in the first time the game's opened, not on every refresh of a live game
   const sig = g.id + "|" + list.map(x => x.athlete_id + x.stat).join(","), enter = S.bsSig !== sig;
   S.bsSig = sig;
-  // 8.6.0: compact rows like Elite's, three to start
-  const shown = (S.bsAll || {})[g.id] ? list : list.slice(0, 3);
-  return '<div class="bshead"><span>Best spots</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
-    '<div class="list bsl' + (enter ? ' enter' : '') + '">' + shown.map((x, i) => {
+  return '<div class="bshead"><span>Best spots in this game</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
+    '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
       const bet = x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
-      const num = (x.tier === "elite" || x.tier === "great") && x.conf != null ? pct(x.conf) : x.p_mkt != null ? pct(x.p_mkt) : x.chance != null ? pct(x.chance) : pjf(x.proj);
-      return '<button class="tip bsr t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + avatarHtml(muPick(x)) +
-        '<span class="grow"><span class="t1">' + esc(x.short || x.name) + '</span><span class="t2">' + esc(bet) + '</span></span>' +
-        '<span class="r"><span class="pc">' + esc(num) + '</span><span class="pr"><span class="tg ' + esc(x.tier) + '">' + tierGem(x.tier) + esc(TIER_NAME[x.tier] || "") + '</span></span></span></button>';
-    }).join("") + '</div>' +
-    (list.length > shown.length ? '<button class="showall" id="bsmore">Show ' + (list.length - shown.length) + ' more</button>' : '');
+      const num = (x.tier === "elite" || x.tier === "great") && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
+      return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
+        '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
+        '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small></span></button>';
+    }).join("") + '</div>';
 }
 function bindBestSpots(w, g){
-  const bm = w.querySelector("#bsmore"); if (bm) bm.onclick = () => { S.bsAll = S.bsAll || {}; S.bsAll[g.id] = true; renderGame(true); };
   w.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => {
     const x = (S.bsList || [])[+b.dataset.bs];
     if (!x || !S.game) return;
@@ -9033,6 +9038,10 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.1", "19 Dec 2026", "The Elite cards are back", [
+    "Elite's picks are the big cards again, gold for elite and green for great, with the price, projection, chances, last ten and the reason on each",
+    "A game's best spots are cards again too",
+    "The rest of 8.6.0's cleanup stays: the day in one line at the top, the ? for how it works, and the Discord post's Track button"]],
   ["8.6.0", "19 Dec 2026", "A cleaner Overline", [
     "Settings is the gear at the top, so the bar at the bottom is Home, Games, Elite, Plays and My picks",
     "Each screen's how-it-works is behind the ? at the top instead of grey paragraphs on the page",
@@ -9865,7 +9874,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.0";
+    s.src = "engine.js?v=8.6.1";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
