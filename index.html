@@ -2318,7 +2318,8 @@ const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.p
 S.filter = LS.get("filter", "all");
 S.picksSeg = ["picks","slips","results","check"].includes(LS.get("picksSeg", "picks")) ? LS.get("picksSeg", "picks") : "picks";
 S.playsSeg = ({sportmulti:"multi"})[LS.get("playsSeg", "tips")] || LS.get("playsSeg", "tips");
-if (!["tips","tds","matchups","multi","sgm","ladder","screener","pickem","perfect"].includes(S.playsSeg)) S.playsSeg = "tips";
+// 8.6.3: Pick'em is gone (Al, 19 Dec), so a phone that last had it open goes to Tips
+if (!["tips","tds","matchups","multi","sgm","ladder","screener","perfect"].includes(S.playsSeg)) S.playsSeg = "tips";
 S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
@@ -2327,7 +2328,6 @@ S.scoreQ = Object.assign({days:30, sport:"all"}, LS.get("scoreQ", {}));
 S.pfK = [5, 10, 15].includes(LS.get("pfK", 10)) ? LS.get("pfK", 10) : 10;
 S.pfLeague = LS.get("pfLeague", ""); S.pfMin = LS.get("pfMin", 0);
 S.scrQ = Object.assign({league:"", prop:"", side:"", min_hit:80, avg:"1", main:"0", inj:"1", price_min:1.15, price_max:3, sort:"hit"}, LS.get("scrQ", {}));
-S.pkQ = Object.assign({n:3, league:"", same:"0"}, LS.get("pkQ", {}));
 
 // APP: inside the Android app. WEB: the browser build, where the same engine runs in the page and
 // answers through the same bridge. Neither: the desktop tracker, reached over HTTP.
@@ -3852,7 +3852,6 @@ function renderLadder(){
   if (S.playsSeg === "multi" && (FEAT().multi || FEAT().sportmulti)) return multiAll() || !FEAT().sportmulti ? renderMulti(el) : renderSportMulti(el);
   if (FEAT().sgm && S.playsSeg === "sgm") return renderSgm(el);
   if (FEAT().screener && S.playsSeg === "screener") return renderScreener(el);
-  if (FEAT().screener && S.playsSeg === "pickem") return renderPickem(el);
   if (FEAT().perfect && S.playsSeg === "perfect") return renderPerfect(el);
   if (FEAT().tds && S.playsSeg === "tds") return renderTds(el);
   S.ladSig = ladSig();
@@ -4657,14 +4656,14 @@ function playsList(){
   if (FEAT().multi || FEAT().sportmulti) list.push(["multi", "Multi"]);
   if (FEAT().tds) list.push(["tds", "TD chance"]);
   if (FEAT().perfect) list.push(["perfect", "100%"]);
-  list.push(["screener", "Screener"], ["ladder", "Ladder"], ["pickem", "Pick'em"]);
+  list.push(["screener", "Screener"], ["ladder", "Ladder"]);
   return list;
 }
 // 8.6.0 (Al, 19 Dec, picking the Plays tools he uses: "Tips, Multi and SGM"): those three are Plays' tabs, and the rest
 // sit under More, a sheet with a line on each. Every sport or just your leagues is in Filters and Settings now.
 const PLAYS_MAIN = ["tips", "multi", "sgm"];
 const PLAYS_MORE_SAY = {ladder:"Grow a stake one bet at a time", tds:"Each NFL player's touchdown chances", perfect:"Props that landed in every recent game",
-  screener:"Every prop against each player's last 10 games", pickem:"More or Less picks for apps like Dabble"};
+  screener:"Every prop against each player's last 10 games"};
 function playsMain(){ return playsList().filter(x => PLAYS_MAIN.includes(x[0])).sort((a, b) => PLAYS_MAIN.indexOf(a[0]) - PLAYS_MAIN.indexOf(b[0])); }
 function playsMore(){ return playsList().filter(x => !PLAYS_MAIN.includes(x[0])); }
 function playsTop(noScope){
@@ -4769,9 +4768,6 @@ var HELP = {
   "plays.screener": () => ({title:"Screener", body:[
     "Every prop on the board against each player's last 10 games: how often it landed and his average.",
     "Prices are " + PROVIDER(S.scr) + "'s via ESPN, so your bookie's will differ a little. Fair price takes the bookie margin out and blends in form and the matchup."]}),
-  "plays.pickem": () => ({title:"Pick'em", body:[
-    "Made for pick'em apps like Dabble: More or Less on each player's main line, ranked by chance.",
-    "Lines are " + PROVIDER(S.pk) + "'s via ESPN, so check your app shows the same line before you lock it in."]}),
   "plays.ladder": () => ({title:"Ladder", body:[
     "The ladder grows a stake one bet at a time: each step bets what you have on the best play that fits your rules, until you reach the target or start over.",
     "Prices are " + PROVIDER(S.ladder) + "'s via ESPN, so your bookie's will differ a little. Check the price is still in your range before you bet.",
@@ -5250,63 +5246,6 @@ function renderPerfect(el){
   const rf = $("pfref"); if (rf) rf.onclick = () => loadPerfect(true);
 }
 
-async function loadPickem(force){
-  if (S.pkLoading) { S.pkAgain = true; return; }
-  S.pkLoading = true; S.pkErr = "";
-  if (S.tab === "ladder" && S.playsSeg === "pickem") renderLadder();
-  const q = S.pkQ;
-  try{ S.pk = await api("/api/pickem?n=" + q.n + "&same=" + q.same + (q.league ? "&league=" + encodeURIComponent(q.league) : "") + (force ? "&refresh=1" : "")); }
-  catch(e){ S.pkErr = e.message; }
-  S.pkLoading = false;
-  if (S.pkAgain){ S.pkAgain = false; return loadPickem(false); }
-  if (S.tab === "ladder" && S.playsSeg === "pickem") renderLadder();
-}
-function pkRow(r){
-  const f = r.form || {};
-  return '<div class="leg"><div class="l1"><span>' + esc(r.name) + ' <span class="muted small">' + esc(r.team) + '</span>' + injBadge(r.injury) + '</span><span class="price" style="color:var(--green)">' + pct(r.p) + '</span></div>' +
-    '<div class="l2">' + (r.side === "more" ? '<span class="pos">More</span> ' : '<span class="neg">Less</span> ') + fmt(r.line) + ' ' + esc(r.stat_name) + '</div>' +
-    '<div class="l3">' + esc(r.matchup) + ' · ' + esc(startText(r.start)) + ' · ' + esc(r.league_short) + '</div>' +
-    '<div class="why">' + (f.l10n ? (r.side === "more" ? "Over" : "Under") + " in " + f.l10 + " of the last " + f.l10n + " · avg " + fmt(f.avg10) : "No recent games to go on") + '</div>' +
-    (r.matchup_text ? '<div class="why">' + esc(r.matchup_text) + '</div>' : '') + '</div>';
-}
-function renderPickem(el){
-  const top = playsTop(), q = S.pkQ, R = S.pk;
-  if (!R && !S.pkLoading && !S.pkErr) loadPickem(false);
-  const lgs = ((S.state && S.state.settings.leagues) || []).filter(k => k !== "nbl");
-  let h = top + '<div class="fchips">' + [2, 3, 4, 5, 6].map(n => '<button data-pkn="' + n + '" class="' + (+q.n === n ? "on" : "") + '">' + n + ' picks</button>').join("") +
-    '<button data-pks="1" class="' + (q.same === "1" ? "on" : "") + '">Same game is fine</button></div>';
-  h += '<div class="filters"><select id="pk_league"><option value="">All leagues</option>' + lgs.map(k => '<option value="' + esc(k) + '"' + (q.league === k ? " selected" : "") + '>' + esc(leagueName(k)) + '</option>').join("") + '</select></div>';
-  if (!R){
-    h += S.pkErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.pkErr) + '</div><button class="btn block" id="pkretry">Try again</button>'
-      : '<div class="spin"></div><div class="empty" style="padding-top:0">Checking main lines and recent form.<br>The first look can take up to a minute.</div>';
-  } else {
-    if (R.picks.length){
-      h += '<div class="card play"><div class="top"><div><span class="badge best">' + R.picks.length + '-pick entry</span><div class="kind">One pick per player' + (q.same === "1" ? "" : ", each from a different game") + '</div></div>' +
-        '<div class="chance">' + (R.chance != null ? pct(R.chance) : R.picks.length ? pct(R.picks.reduce((a, r) => a * (+r.p || 0), 1)) : "") + '<small>' + (R.picks.length === 1 ? "chance" : "all hit") + '</small></div></div>' + R.picks.map(pkRow).join("") +
-        '<div class="row" style="gap:7px;margin-top:8px"><button class="btn small primary" id="pktrack"' + (R.picks.every(legTracked) ? " disabled" : "") + '>' + (R.picks.every(legTracked) ? "Tracking" : "Track all") + '</button>' + (HOOK() ? '<button class="btn small" id="pkpost">Post</button>' : '') + '<button class="btn small" id="pkref"' + (S.pkLoading ? " disabled" : "") + '>' + (S.pkLoading ? "Checking..." : "Refresh") + '</button></div></div>';
-    }
-    if (R.note) h += '<div class="small muted" style="margin:0 2px 10px">' + esc(R.note) + '</div>';
-    if ((R.bench || []).length) h += '<h2>Next best</h2><div class="card play" style="padding-top:2px">' + R.bench.map(pkRow).join("").replace('class="leg"', 'class="leg" style="border-top:0"') + '</div>';
-  }
-  el.innerHTML = h;
-  bindSegs(el, "ps", setPlaysSeg);
-  const upd = (k, v) => { S.pkQ[k] = v; LS.set("pkQ", S.pkQ); loadPickem(false); };
-  el.querySelectorAll("[data-pkn]").forEach(b => b.onclick = () => upd("n", +b.dataset.pkn));
-  el.querySelectorAll("[data-pks]").forEach(b => b.onclick = () => upd("same", S.pkQ.same === "1" ? "0" : "1"));
-  const lg = $("pk_league"); if (lg) lg.onchange = () => upd("league", lg.value);
-  const rt = $("pkretry"); if (rt) rt.onclick = () => loadPickem(true);
-  const rf = $("pkref"); if (rf) rf.onclick = () => loadPickem(true);
-  const pp = $("pkpost"); if (pp) pp.onclick = () => postDiscord({picks:R.picks, title:R.picks.length + "-pick entry"}, pp);
-  const tk = $("pktrack");
-  if (tk) tk.onclick = async () => {
-    tk.disabled = true; tk.textContent = "Adding...";
-    try{
-      for (const r of R.picks) if (!legTracked(r)) await api("/api/picks", pickBody(r, "pickem"));
-      await loadState(); toast({kind:"event", title:"Tracking your " + R.picks.length + " picks", body:"You'll get alerts as they move"}); renderLadder();
-    }catch(e){ tk.disabled = false; tk.textContent = "Couldn't add: " + e.message; }
-  };
-}
-
 /* ---------- plays tab: the tips from every game, a multi built from them, and how they went ---------- */
 const SPORT_NAME = sp => (S.state && S.state.sports && S.state.sports[sp]) || sp;
 const KIND_NAME = {call:"The calls", best:"Best bets", value:"Value picks", sgm:"Same game multis"};
@@ -5674,10 +5613,11 @@ async function loadMuDay(){
   catch(e){ S.muDayErr = e.message; }
   S.muDayLoading = false;
   clearTimeout(S.muDayTimer);
-  const D = got || S.muDay, busy = D && ((D.reading || []).length || (D.tally && D.tally.live));
+  const D = got || S.muDay, reading = D && (D.reading || []).length, busy = D && (reading || (D.tally && D.tally.live));
   const here = () => muHere("today");
   // 7.5: the Games tab's pick tags and the Elite count come from it too, so it keeps ticking over there
-  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games" || S.tab === "home") loadMuDay(); }, here() ? (busy ? 8000 : 60000) : 90000);
+  // 8.6.3 (Al, 19 Dec: "Speed it up"): while it's still reading, ask again in 2.5 seconds, not 8
+  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games" || S.tab === "home") loadMuDay(); }, here() ? (reading ? 2500 : busy ? 8000 : 60000) : 90000);
   eliteCount();
   if (here() && !busyTyping() && !S.sheet) renderMu();
   else if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping()) renderGames();
@@ -9037,6 +8977,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.3", "19 Dec 2026", "Cleaner lines, one tool fewer, a quicker first visit", [
+    "Bad lines are dropped as they come in: a stat's ladder has to go up in step (a higher line can't be likelier), whole-number lines mixed in with the .5 lines (other markets) go, and so does a main line whose over and under prices can't belong together",
+    "Pick'em is gone from Plays",
+    "A first visit starts each league's matchups from the site's copy instead of reading four weeks of box scores: Elite showed in about 11 seconds instead of a minute in testing, with about a tenth of the data",
+    "The website doesn't read the same box score twice at once, and keeps players' game logs for six hours, so the next visit is lighter",
+    "Elite checks again every 2.5 seconds while it's still reading"]],
   ["8.6.2", "19 Dec 2026", "The Picks today card is back", [
     "Elite's Picks today is its card again: how many elite and great picks, how many have landed so far with the bar, and landed, missed and live under it"]],
   ["8.6.1", "19 Dec 2026", "The Elite cards are back", [
@@ -9875,7 +9821,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.2";
+    s.src = "engine.js?v=8.6.3";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
