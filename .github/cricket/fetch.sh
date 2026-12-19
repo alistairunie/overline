@@ -6,14 +6,17 @@ set -euo pipefail
 UA="Overline-Cricket/8.5.14 (+https://overlinestats.com/)"
 D=${CRIC_DIR:-cric}
 mkdir -p "$D/raw" "$D/zips"
-# a download that isn't a zip (a page in its place) stops the run and says what came back
+# a download that isn't a zip (a page in its place; the first run on GitHub got one) is tried once more a minute
+# later, then stops the run saying what came back (the next run, twelve hours on, tries again)
 get(){
-  local w
-  w=$(curl -fsSL --retry 3 --retry-delay 30 -A "$UA" -w '%{http_code} %{content_type} %{url_effective}' -o "$D/zips/$1.zip" "https://cricsheet.org/downloads/$1.zip")
-  if [ "$(head -c 2 "$D/zips/$1.zip")" != "PK" ]; then
-    echo "$1.zip isn't a zip: $w, $(wc -c < "$D/zips/$1.zip") bytes:"; head -c 400 "$D/zips/$1.zip" | tr -cd '[:print:]\n'; echo
-    exit 3
-  fi
+  local w n
+  for n in 1 2; do
+    w=$(curl -fsSL --retry 3 --retry-delay 30 -A "$UA" -w '%{http_code} %{content_type} %{url_effective}' -o "$D/zips/$1.zip" "https://cricsheet.org/downloads/$1.zip")
+    if [ "$(head -c 2 "$D/zips/$1.zip")" = "PK" ]; then return 0; fi
+    echo "$1.zip isn't a zip (try $n): $w, $(wc -c < "$D/zips/$1.zip") bytes:"; head -c 400 "$D/zips/$1.zip" | tr -cd '[:print:]\n'; echo
+    if [ $n -eq 1 ]; then sleep 60; fi
+  done
+  exit 3
 }
 unpack(){ rm -rf "$D/raw/$2"; mkdir -p "$D/raw/$2"; unzip -q -o "$D/zips/$1.zip" -d "$D/raw/$2"; }
 if [ "${1:-}" = full ]; then
