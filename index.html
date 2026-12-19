@@ -2115,6 +2115,16 @@ h2.favh svg{color:var(--gold)}
 .alertbtn.on{background:rgba(255,122,26,.14);color:var(--accent2);box-shadow:inset 0 0 0 1px rgba(255,122,26,.4)}
 .gfoot-note{margin-top:6px;text-align:right}
 .mpmore{display:block;margin:8px auto 0;font-size:12.5px;color:var(--muted)}
+/* 8.5.17: tracking a Discord post's bets */
+.blp .bltr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.blp .bltr .btn{flex:none}
+.blp .bltok{font:650 12.5px var(--ui);color:var(--green)}
+.bltrs{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}
+.bltrs .grow{min-width:0}
+.bltrs b{display:block;font-weight:750;font-size:14.5px}
+.bltrs span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bltrs .btn{flex:none}
+.badge.postsrc{background:rgba(92,168,255,.14);color:var(--blue)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -3026,6 +3036,8 @@ function sparksHtml(at){
   for (let k = 0; k < 8; k++){ const a = (k / 7 - 0.5) * 1.9, r = 26 + (k % 3) * 11; h += '<i style="--dx:' + (Math.cos(a) * r).toFixed(1) + 'px;--dy:' + (Math.sin(a) * r).toFixed(1) + 'px;animation-delay:' + (k % 2 ? 40 : 0) + 'ms"></i>'; }
   return h + '</span>';
 }
+// 8.5.17: a pick tracked from a Discord post says which
+const POST_SRC = {postnba:"NBA overs", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
 function pickCard(p){
   const g = p.game || {};
   const foot = [];
@@ -3053,7 +3065,7 @@ function pickCard(p){
   return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
-    '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : '') + '</div>' +
+    '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : POST_SRC[p.source] ? ' <span class="badge postsrc">' + POST_SRC[p.source] + '</span>' : '') + '</div>' +
     '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div></div>' +
     '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
     '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>' + paceHtml(p) +
@@ -5523,6 +5535,11 @@ function renderMuToday(el){
     N.games ? "Tomorrow's games are graded through the evening. Most player lines go up on game day, so more can show up overnight." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.") : "";
   // once today has nothing left to play, tomorrow's go first; an empty today is left out
   const todayOver = !((T.upcoming || 0) + (T.live || 0)) && !WT.length;
+  // 8.5.17: the open Elite picks post on Discord, to track in one go
+  if (!S.blLoading && Date.now() - (S.blAt || 0) > 60e3) loadBetsLog();
+  const ep = S.bl && (S.bl.posts || []).find(p => p.kind === "elite" && p.open && p.track && p.track.can);
+  if (ep) h += '<div class="card bltrs"><div class="grow"><b>Elite picks on Discord</b><span>' + esc(ep.title || ep.day) + ', ' + ep.track.can + (ep.track.can === 1 ? " not in your picks" : " not in your picks yet") + '</span></div>' +
+    '<button class="btn small primary" data-bltrack="' + esc(ep.key) + '" data-n="' + ep.track.can + '">' + blTrackLabel(ep.track.can) + '</button></div>';
   if (N && !rows.length && !WT.length) h += nextH();
   else if (N && todayOver){ h += nextH(); h += todayH(); }
   else { h += todayH(); h += nextH(); }
@@ -5547,6 +5564,7 @@ function renderMuToday(el){
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
   bindMu(el);
+  bindBlTrack(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = e => { if (e.target.closest("[data-mushare]")) return; const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
   el.querySelectorAll("[data-mushare]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = (S.muDayList || [])[+b.dataset.mushare]; if (x) openShare(shareElite(x)); });
 }
@@ -5616,10 +5634,11 @@ function renderMuRecord(el){
 async function loadBetsLog(){
   if (S.blLoading) return;
   S.blLoading = true;
-  try{ S.bl = await api("/api/morning/log"); S.blErr = ""; S.blAt = Date.now(); }
+  try{ S.bl = await api("/api/morning/log"); S.blErr = ""; }
   catch(e){ S.blErr = e.message; }
+  S.blAt = Date.now();
   S.blLoading = false;
-  if (muHere("bets")) renderMu();
+  if (muHere("bets") || muHere("today")) renderMu();
 }
 const blUnits = u => u == null ? "" : (u > 0 ? "+" : u < 0 ? "-" : "") + Math.abs(u).toFixed(2);
 const blCls = u => u == null ? "" : u > 0 ? " pos" : u < 0 ? " neg" : "";
@@ -5653,7 +5672,35 @@ function blPost(p){
   const left = (p.bets || []).filter(b => b.u == null).length;
   const tail = p.open ? (left ? left + " to play" : "") : "";
   return '<div class="card blp"><div class="blh"><b>' + esc(p.name) + '</b><span>' + esc(p.title || p.day) + (tail ? ", " + tail : "") + '</span>' +
-    '<span class="bu' + blCls(p.staked ? p.units : null) + '">' + (p.staked ? blUnits(p.units) : "") + '</span></div>' + (p.bets || []).map(blRow).join("") + '</div>';
+    '<span class="bu' + blCls(p.staked ? p.units : null) + '">' + (p.staked ? blUnits(p.units) : "") + '</span></div>' + (p.bets || []).map(blRow).join("") + blTrack(p) + '</div>';
+}
+// 8.5.17 (Al: "a button so you can add the best bets posted to discord to your tracking"): an open post's singles into your picks
+function blTrackLabel(n){ return n === 1 ? "Track this bet" : "Track these " + n; }
+function blTrack(p){
+  const t = p.open && p.track;
+  if (!t || (!t.can && !t.had)) return "";
+  if (!t.can) return '<div class="bltr"><span class="bltok">&#10003; In your picks</span></div>';
+  return '<div class="bltr"><button class="btn small primary" data-bltrack="' + esc(p.key) + '" data-n="' + t.can + '">' + blTrackLabel(t.can) + '</button>' +
+    '<span class="small muted">' + (t.had ? t.had + " already in your picks" : "Followed live, with alerts") + '</span></div>';
+}
+function bindBlTrack(el){
+  el.querySelectorAll("[data-bltrack]").forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = "Adding...";
+    try{
+      const r = await api("/api/morning/track", {key: b.dataset.bltrack});
+      const n = r.added || 0;
+      const why = [r.had ? r.had + " already in your picks" : "", r.done ? r.done + " already settled" : "", r.failed ? r.failed + " couldn't be added" : ""].filter(Boolean).join(", ");
+      toast({kind:"event", title:n ? "Tracking " + n + (n === 1 ? " bet" : " bets") + " from the " + r.name : "Nothing new to track",
+        body:(n ? "They're in Picks, followed live with alerts" : "") + (why ? (n ? ". " : "") + why.charAt(0).toUpperCase() + why.slice(1) : ""), tap:false});
+      S.blAt = 0;
+      await loadState();
+      loadBetsLog();
+    }catch(e){
+      b.disabled = false; b.textContent = blTrackLabel(+b.dataset.n || 2);
+      toast({kind:"bust", title:"Couldn't add them", body:e.message || "Try again", tap:false});
+    }
+  });
 }
 /* 8.5.13 (Al, 19 Dec: "A weekly report card: results and CLV by post, stat and price band, so we drop what isn't holding"):
    the posted singles over the last week (or month), by kind of post, stat and price band */
@@ -5690,7 +5737,7 @@ function reportCard(){
 }
 function renderBetsLog(el){
   const L = S.bl;
-  if (!S.blLoading && (!L || Date.now() - (S.blAt || 0) > 60e3)) loadBetsLog();
+  if (!S.blLoading && ((!L && !S.blErr) || Date.now() - (S.blAt || 0) > 60e3)) loadBetsLog();
   let h = muTop() + muViewSegs();
   if (!L){
     el.innerHTML = h + (S.blErr ? '<div class="empty"><b>Couldn\'t load the daily bets</b>' + esc(S.blErr) + '</div>' : '<div class="spin"></div>');
@@ -5711,6 +5758,7 @@ function renderBetsLog(el){
   if (ks.some(k => k.clv && k.clv.n)) h += '<div class="card small muted" style="margin-top:12px">Beat the close: each single\'s price when it went up against the bookie\'s last price before the game. When the price shortened after it went up, it beat the close. CLV is by how much on average. It\'s the quickest honest sign the picks have an edge, long before the hit rate settles. A bet whose price was added after it went up isn\'t counted.</div>';
   el.innerHTML = h;
   bindMu(el);
+  bindBlTrack(el);
   el.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => { S.blKind = b.dataset.blk; renderMu(); });
   el.querySelectorAll("[data-rcd]").forEach(b => b.onclick = () => { S.rcDays = +b.dataset.rcd; LS.set("rcDays", S.rcDays); loadReport(); renderMu(); });
   const bc = $("blcopy");
@@ -8712,6 +8760,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.5.17", "19 Dec 2026", "Track the Discord bets in one tap", [
+    "Each open post in Daily bets (the NBA overs, best bets, elite picks and NFL plays) has a Track button that puts its bets in your picks, at the line, side and price that went up, so they're followed live with alerts",
+    "Bets you're tracking already, settled ones and ones whose game is over are left out, so tapping it again adds nothing twice",
+    "The Elite tab's Today page shows the button too while the elite picks post is open",
+    "Picks added this way say which post they came from, like NBA overs or Elite"]],
   ["8.5.16", "19 Dec 2026", "Tidier game pages: each stat's line and projection", [
     "Every player on a game's page now shows his main stats as a row of boxes: the line, and under it our projection, green when it's over the line and red when it's under. Live, each box also says where he's at",
     "Projections come from the matchup grades where the league has them (the NBA, NBL, WNBA, NFL, NHL and the big soccer leagues), else his recent form. They fill in as the page reads each player's games",
@@ -9547,7 +9600,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.5.16";
+    s.src = "engine.js?v=8.5.17";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
