@@ -6311,9 +6311,10 @@ function morningSettings(s){
   };
   let h = '<div class="label" style="margin-top:16px">Daily posts</div>' +
     // 8.6.4 (Al, 19 Dec): the NBA's 3 best bets, overs or unders, on their chance and value; a multi under every post
-    kind("nba", "NBA bets", "The day's 3 best NBA bets on the bookie's line, overs or unders, picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game. Tracked in units in Discord.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    // 8.6.5 (Al, 19 Dec: "We want to target starters not subs", "bigger lines and bigger player minutes"): 24+ minutes, big lines first
+    kind("nba", "NBA bets", "The day's 3 best NBA bets on the bookie's line, overs or unders, picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
-    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ".", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.00.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (s.elite_on && acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : true) +
       (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
@@ -8981,6 +8982,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.5", "19 Dec 2026", "The NBA bets go for starters and bigger lines", [
+    "The NBA bets only take players on 24 minutes a game or more: starters and the main rotation. A sub only gets in once his last 5 games have averaged 24 minutes or more",
+    "Bets on bigger lines (8.5 or more: points, the combos, a big man's rebounds) go first, overs or unders, still picked on the matchup and the price",
+    "The Elite picks post's NBA players go from $1.50 to $2.00, like the NBA bets. Those over $2 landed about a third of the time",
+    "Replayed on this season's games, the NBA bets made +21% a bet at DraftKings' closing prices (was +15%) and +20% at Sportsbet's (was +13%), landing about 68% at about $1.78. The rules were picked on those same games, so expect a bit less"]],
   ["8.6.4", "19 Dec 2026", "A multi with every post, and the NBA post is overs or unders", [
     "The NBA post is the NBA bets now: the day's 3 best NBA bets on the bookie's line, overs or unders, picked on their chance and value, with a 2 leg multi of the best two",
     "The NFL plays are the best 3 from each game, or the best 5 when the day has one game, with a 3 leg multi of the three likeliest. A full Sunday slate goes up as a few messages, whole games in each",
@@ -9831,7 +9837,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.4";
+    s.src = "engine.js?v=8.6.5";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
