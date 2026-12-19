@@ -1,0 +1,56 @@
+# Overline's BBL research data (8.5.14): cricket-bbl.json rebuilt from Cricsheet's ball-by-ball files (cricsheet.org,
+# Open Data Commons Attribution Licence) and the squads on ESPN's coming BBL games, twice a day, and committed when it changes.
+name: Cricket data
+on:
+  schedule:
+    - cron: "41 19 * * *"   # 6:41am in Sydney (summer time)
+    - cron: "41 4 * * *"    # 3:41pm in Sydney
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: cricket-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which week
+        id: wk
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: This week's league downloads
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: cric
+          key: cricsheet-${{ steps.wk.outputs.week }}
+      - name: Every league (once a week)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash .github/cricket/fetch.sh full
+      - name: The last seven days' matches
+        run: bash .github/cricket/fetch.sh recent
+      - name: The squads on ESPN's coming BBL games
+        run: python3 -I .github/cricket/squads.py cric/squads.json || echo "[]" > cric/squads.json
+      - name: Build
+        run: python3 -I .github/cricket/build.py cric/raw cric/people.csv cric/squads.json cric/new.json --keep cricket-bbl.json
+      - name: Commit it if it changed
+        run: |
+          set +e
+          python3 -I .github/cricket/check.py cricket-bbl.json cric/new.json
+          rc=$?
+          set -e
+          if [ $rc -eq 1 ]; then exit 0; fi
+          if [ $rc -ne 0 ]; then exit 1; fi
+          cp cric/new.json cricket-bbl.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cricket-bbl.json
+          git commit -m "Cricket data to $(python3 -I -c 'import json;print(json.load(open("cricket-bbl.json"))["through"])')"
+          git pull --rebase
+          git push
+          # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null || echo "no Pages build asked for"
