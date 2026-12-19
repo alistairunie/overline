@@ -26,6 +26,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.6** (19 Dec 2026): Fresh numbers before every post, and a one-time reinstall
 - **8.6.5** (19 Dec 2026): The NBA bets go for starters and bigger lines
 - **8.6.4** (19 Dec 2026): A multi with every post, and the NBA post is overs or unders
 - **8.6.3** (19 Dec 2026): Cleaner lines, one tool fewer, a quicker first visit
@@ -37,7 +38,6 @@ The latest versions. The Update log in the app has every one.
 - **8.5.15** (19 Dec 2026): NBA referees, who guards whom, chances and on/off
 - **8.5.14** (19 Dec 2026): BBL research: the ground, batter v bowler and more games on the card
 - **8.5.13** (19 Dec 2026): Favourites, faster opening and line history
-- **8.5.12** (18 Dec 2026): Mark as postponed tidied up
 
 ## How to use it
 

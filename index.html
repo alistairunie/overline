@@ -8982,6 +8982,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.6", "19 Dec 2026", "Fresh numbers before every post, and a one-time reinstall", [
+    "Ten minutes before each Discord post the app reads every sport's numbers again: the NBA model and referee stats, the shared lines, the latest box scores, game logs and odds. Then it makes the post's list ahead, so it goes up on time",
+    "If the phone slept through that, the post reads everything first and then goes up",
+    "This version has a new signing key, so it can't install over the old app. Sign in first (picks, slips, history and the ladder are kept in your account), uninstall Overline, install this one and sign back in",
+    "Discord links and price keys are kept on the phone only, so enter them again after installing. The Daily bets log starts fresh, and a fresh install never posts a time that has already gone by, so nothing goes up twice"]],
   ["8.6.5", "19 Dec 2026", "The NBA bets go for starters and bigger lines", [
     "The NBA bets only take players on 24 minutes a game or more: starters and the main rotation. A sub only gets in once his last 5 games have averaged 24 minutes or more",
     "Bets on bigger lines (8.5 or more: points, the combos, a big man's rebounds) go first, overs or unders, still picked on the matchup and the price",
@@ -9837,7 +9842,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.5";
+    s.src = "engine.js?v=8.6.6";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
