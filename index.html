@@ -5738,16 +5738,15 @@ function muDayRow(x, i){
     (x.why && !done ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + '</div>';
 }
 // the top of a day: how many of each, and how they've gone so far
-// 8.6.0: the day in one line: how many of each and how they've gone
+// 8.6.2 (Al, 19 Dec, with 8.6.0's one line and the card before it: "I like how this used to be"): the day's card is back
 function pkHero(word, D, rows, nextDay){
   const T = D.tally || {}, el = rows.filter(x => x.tier !== "great").length, gr = rows.length - el, done = (T.won || 0) + (T.lost || 0);
-  const bits = [];
-  if (el) bits.push(el + " elite");
-  if (gr) bits.push(gr + " great");
-  if (done) bits.push(T.won + " of " + done + " landed");
-  else if (T.upcoming) bits.push(T.upcoming + " to come");
-  return '<div class="dayline' + (nextDay ? ' daynext' : '') + '"><b>Picks ' + esc(word) + '</b><span>' + esc(D.title + (bits.length ? " · " + bits.join(" · ") : "")) + '</span></div>' +
-    (done ? '<div class="pkh-bar slim"><i style="width:' + Math.round(T.won / done * 100) + '%"></i></div>' : '');
+  return '<div class="card dayhd pkhero' + (nextDay ? ' daynext' : '') + '"><div class="pkh-top"><div class="grow"><div class="pkh-t">Picks ' + word + '</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
+    '</div>' +
+    (rows.length ? '<div class="pkh-n"><div class="e"><b data-from="0" data-to="' + el + '">' + el + '</b><small>elite</small></div><div class="g"><b data-from="0" data-to="' + gr + '">' + gr + '</b><small>great</small></div>' +
+      (done ? '<div class="w"><b>' + T.won + '/' + done + '</b><small>landed so far</small></div>' : '<div class="w"><b>' + rows.length + '</b><small>' + (rows.length === 1 ? "pick" : "picks") + '</small></div>') + '</div>' : '') +
+    (done ? '<div class="pkh-bar"><i style="width:' + Math.round(T.won / done * 100) + '%"></i></div>' : '') +
+    (rows.length ? '<div class="small pkh-sub">' + esc(dayTally(T)) + '</div>' : '') + '</div>';
 }
 function pkSection(name, cls, list, from){
   if (!list.length) return "";
@@ -9038,6 +9037,8 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.2", "19 Dec 2026", "The Picks today card is back", [
+    "Elite's Picks today is its card again: how many elite and great picks, how many have landed so far with the bar, and landed, missed and live under it"]],
   ["8.6.1", "19 Dec 2026", "The Elite cards are back", [
     "Elite's picks are the big cards again, gold for elite and green for great, with the price, projection, chances, last ten and the reason on each",
     "A game's best spots are cards again too",
@@ -9874,7 +9875,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.1";
+    s.src = "engine.js?v=8.6.2";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
