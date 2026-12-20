@@ -2394,6 +2394,20 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .pg-c.hit em{color:var(--green)}
 .pg-c.hit i{color:var(--green)}
 .pg-c.go i{color:var(--amber)}
+/* 8.6.17: a game's elite and great picks, picked out on its page */
+.bs-num{width:100%}
+.bs-num .bs-st{font:800 10.5px/1 var(--ui);font-style:normal;padding:3px 7px;border-radius:999px;margin-left:auto;align-self:center}
+.bs-st.live{background:rgba(255,200,74,.16);color:var(--amber)}.bs-st.won{background:rgba(52,235,152,.16);color:var(--green)}.bs-st.lost{background:rgba(255,81,105,.16);color:#ff7d90}
+.bs.t-elite .bs-st.live{background:#4a3500;color:#ffd36b}.bs.t-elite .bs-st.won{background:#0f3b26;color:#7df5bf}.bs.t-elite .bs-st.lost{background:#4a1220;color:#ff9aa8}
+.muchip .tgem{display:inline-block;width:11px;height:11px;vertical-align:-1.5px;margin-right:3px}
+.muchip.elite .tgem{--g1:#7a5200;--g2:#4a3200;--g3:#2f2000;--g4:#160e00}
+.player.pkrow{border-radius:14px;margin:4px -8px;padding-left:10px;padding-right:10px;border-bottom-color:transparent}
+.player.pkrow.e{background:linear-gradient(100deg,rgba(242,201,76,.14),rgba(242,201,76,.03) 70%);box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.75)}
+.player.pkrow.g{background:linear-gradient(100deg,rgba(47,224,138,.11),rgba(47,224,138,.02) 70%);box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.6)}
+.pg-c.pk-e{box-shadow:inset 0 0 0 1.5px var(--mu-elite),0 0 16px rgba(242,201,76,.22)}
+.pg-c.pk-g{box-shadow:inset 0 0 0 1.5px var(--mu-great),0 0 16px rgba(47,224,138,.16)}
+h3.muh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h3.muh small{font-size:12.5px;color:var(--muted);font-weight:650}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -5024,9 +5038,9 @@ var HELP = {
   "picks.check": () => ({title:"Check a bet", body:["Upload a screenshot of a slip before you place it. You'll see each leg's chance, the fair price for the whole bet and whether your price is good value, and the leg that drags it down most."]}),
   "game": () => ({title:"This game", body:[
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
-    "Best spots are the game's elite and great matchups. Tap one to pick a line on it.",
+    "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
     "Each player's boxes are his main stats: the bookie's line on top and our projection under it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form.",
-    "A gold or green tag beside a name is that player's best matchup in this game. Tap it to pick a line for that stat, or tap the player for every stat.",
+    "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
     "Today's best matchups, most confident first: Elite, then Great. Each card has the price, where he projects, the chances and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
@@ -5884,7 +5898,7 @@ function muRow(x, i, attr, inGame, lg){
   else sub = '<span class="pl">' + (x.no_book ? "no bookie line" : "no line yet") + '</span>';
   return '<div class="tip mu-' + esc(x.tier) + (x.landed != null ? (x.landed ? " rwon" : " rlost") : "") + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
-    '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc(x.bucket + " · " + x.team) + '</span>' + injBadge(x.injury) + '</div>' +
+    '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc([x.bucket, x.team].filter(Boolean).join(" · ")) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
@@ -5947,6 +5961,8 @@ async function loadMuDay(){
   if (here() && !busyTyping() && !S.sheet) renderMu();
   else if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping()) renderGames();
   else if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
+  // 8.6.17: an open game's page shows its picks too
+  if (S.gameId && S.game && S.game.game && !busyTyping() && gameBestSig(S.game.game) !== S.gbSig) rerenderGame();
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
 // 8.1: one pick on the Elite tab, as a card worth pulling. The grade's gem and when it's on across the top; his portrait,
@@ -7611,6 +7627,9 @@ function renderGame(keepSearch){
   if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = closeGame; return; }
   // 8.5.9: a game put off before it began (postponed, cancelled) shows "vs" like one to come, not a 0-0
   const g = S.game.game, pre = g.state === "pre" || !!g.off;
+  // 8.6.17: the game's picks come from the day's (as its card counts them): read them if they aren't in yet
+  if (FEAT().matchups && !S.muDay && !S.muDayLoading && Date.now() - (S.gbTry || 0) > 30e3){ S.gbTry = Date.now(); loadMuDay(); }
+  S.gbSig = gameBestSig(g);
   const mine = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
   const tennis = g.sport === "tennis";
   const cricket = g.sport === "cricket";
@@ -7704,6 +7723,10 @@ function renderGame(keepSearch){
   if (q && !S.game.teams.some(t => t.players.some(p => norm(p.name).includes(q) || String(p.jersey) === q))) h += '<div class="empty"><b>No players match that</b>Check the spelling, or search by shirt number.</div>';
   const teams = tennis ? [{name:"Players", side:"all", players:[].concat(...S.game.teams.map(t => t.players))}] : S.game.teams;
   const muBest = (S.game.matchups && S.game.matchups.best) || {};
+  // 8.6.17: the game's elite and great picks, picked out: the player's row, a tag for each pick and the stat's box
+  const gbBy = {};
+  gameBest(g).forEach(x => { if (x.athlete_id !== "match") (gbBy[x.athlete_id] = gbBy[x.athlete_id] || []).push(x); });
+  S.gbBy = gbBy;
   // the player you came to see stays in view, even if a refresh moves him to a folded group
   const keep = S.focusPlayer || S.keepOpen;
   if (keep) teams.forEach(t => t.players.forEach(p => {
@@ -7727,14 +7750,16 @@ function renderGame(keepSearch){
         const multi = Object.keys(counts).length > 1;
         if (multi || big) h += '<button class="grouphead" data-grp="' + esc(openKey) + '"><span>' + esc(p.group) + '</span>' + (big ? '<span class="muted">' + (S.open[openKey] ? "Hide" : "Show " + counts[p.group]) + '</span>' : '') + '</button>';
       }
-      if (big && !S.open[openKey]) return;
+      if (big && !S.open[openKey] && !gbBy[p.id]) return;
       const n = mine.filter(m => m.athlete_id === p.id).length;
       const pgrid = propGrid(g, p), mins = (String(p.line || "").match(/\d+(?::\d+)? min\b|\d+'/) || [""])[0];
       const tc = p.team === g.home.abbr ? g.home.color : p.team === g.away.abbr ? g.away.color : "";
       const fi = faceInner(g.demo ? "demo" : g.league, g.sport, p.id, p.name, 96, tc, tennis ? initials(p.name) : p.jersey || initials(p.name));
       const flag = tennis ? [g.home, g.away].find(x => String(x.id) === String(p.id)) : null;
-      const mb = muBest[p.id], chip = mb && (mb.tier === "elite" || mb.tier === "great") ? '<span class="muchip ' + mb.tier + '" data-mustat="' + esc(mb.stat) + '" title="' + esc(TIER_NAME[mb.tier] + " matchup") + '">' + esc(mb.short) + '</span>' : '';
-      h += '<div class="player' + (p.dnp ? " dnp" : "") + '" data-p="' + esc(p.id) + '"><div class="num"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</div><div class="grow"><div class="nm">' + (p.on ? '<span class="ondot" title="' + (g.sport === "basketball" ? "On court" : "On the pitch") + '"></span>' : '') + esc(p.name) +
+      const mb = muBest[p.id], pks = gbBy[p.id] || [];
+      const chip = pks.length ? pks.slice(0, 2).map(x => '<span class="muchip ' + x.tier + '" data-mustat="' + esc(x.stat) + '" title="' + esc(TIER_NAME[x.tier] + (x.picked ? " pick" : " matchup")) + '">' + tierGem(x.tier) + esc(statShortOf(x)) + '</span>').join("")
+        : mb && (mb.tier === "elite" || mb.tier === "great") ? '<span class="muchip ' + mb.tier + '" data-mustat="' + esc(mb.stat) + '" title="' + esc(TIER_NAME[mb.tier] + " matchup") + '">' + esc(mb.short) + '</span>' : '';
+      h += '<div class="player' + (p.dnp ? " dnp" : "") + (pks.length ? " pkrow " + (pks.some(x => x.tier === "elite") ? "e" : "g") : "") + '" data-p="' + esc(p.id) + '"><div class="num"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</div><div class="grow"><div class="nm">' + (p.on ? '<span class="ondot" title="' + (g.sport === "basketball" ? "On court" : "On the pitch") + '"></span>' : '') + esc(p.name) +
         (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') +
         (pgrid && mins ? '<span class="pmin">' + esc(mins) + '</span>' : '') + '</div>' +
         // 8.6.0: with the boxes up, his numbers are in them, so the line of stats under his name goes (his minutes stay)
@@ -7764,9 +7789,10 @@ function renderGame(keepSearch){
   w.querySelectorAll("[data-p]").forEach(r => r.onclick = e => {
     const chip = e.target.closest("[data-mustat]");
     for (const t of S.game.teams){ const p = t.players.find(x => x.id === r.dataset.p); if (p) {
-      // the chip is his best spot: its sheet opens on the spot's own line (8.5.3)
-      const mb = chip && S.game.matchups && S.game.matchups.best ? S.game.matchups.best[p.id] : null;
-      openSheet(p, g, chip ? chip.dataset.mustat : undefined, mb && mb.stat === chip.dataset.mustat ? pickAt(mb) : null); break; } }
+      // the chip is his pick (8.6.17) or his best spot: its sheet opens on its own line (8.5.3)
+      const st = chip ? chip.dataset.mustat : undefined, pk = chip ? ((S.gbBy || {})[p.id] || []).find(x => x.stat === st) : null;
+      const mb = chip && !pk && S.game.matchups && S.game.matchups.best ? S.game.matchups.best[p.id] : null;
+      openSheet(p, g, st, pk ? pickAt(pk) : mb && mb.stat === st ? pickAt(mb) : null); break; } }
   });
 }
 // Groups on the team list that fold away once they're longer than this.
@@ -8039,19 +8065,21 @@ function tipsHtml(g){
     if (c.err) return '<div class="empty"><b>Couldn\'t work out the tips</b>' + esc(c.err) + '<div style="margin-top:12px"><button class="btn small" id="tipretry">Try again</button></div></div>';
     return '<div class="spin"></div><div class="small muted" style="text-align:center;margin-top:-14px">Reading the prices and recent games</div>';
   }
-  if (d.none) return '<div class="empty"><b>No tips for this one</b>' + esc(d.none) + '</div>';
+  // 8.6.17: a game with no tips still shows its matchups, picks first
+  if (d.none){ const mu = gameMatchups(g); return mu ? mu + '<div class="small muted" style="margin:4px 4px 12px">' + esc(d.none) + '</div>' : '<div class="empty"><b>No tips for this one</b>' + esc(d.none) + '</div>'; }
   let h = predictCard(d, g);
   const calls = d.calls || [];
   if (calls.length) h += '<h3>The calls</h3><div class="list">' + calls.map(t => tipRow(t, t.title, [t.other, t.note])).join("") + '</div>';
   if (g.sport === "tennis") h += checkerCard(d, g);
   const best = d.best || [];
   if (best.length) h += '<h3>' + (best[0].tag === "form" ? "Lines they keep clearing" : "Best bets") + '</h3><div class="list">' + best.map(t => tipRow(t, "", [t.why, t.matchup_text])).join("") + '</div>';
+  // 8.6.17 (Al: "matchups should be listed under best bets"): the matchups next, the game's elite and great picks first
+  h += gameMatchups(g);
   const val = d.value || [];
   if (val.length) h += '<h3>Worth a look at the price</h3><div class="list">' + val.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   const dd = d.doubles || [];
   if (dd.length) h += '<h3>Double and triple doubles</h3><div class="list">' + dd.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   h += fbCard(d, g) + tdCard(d, g);
-  h += gameMatchups(g);
   const sg = d.sgm || [];
   if (sg.length) h += '<h3>Same game multi</h3>' + sg.map(sgmCard).join("") + '<div class="basis">' + (sg[0].joint ? "The chance counts how the legs move together. " : "Legs in one game often move together, so the real chance can sit either side of these. ") +
     'Bookies price same game multis below the legs multiplied, so go by the price on your slip.</div>';
@@ -8144,10 +8172,35 @@ function modelChance(x, key){
   }
   return null;
 }
-// 7.5: the game's elite and great spots, up top where they can't be missed
+// 8.6.17 (Al, 21 Dec: "The games have great/elite listed. But its not shown those tips on the tips page or the players
+// page. They need to be highlighted. For all sports"): a game's elite and great picks are the day's picks in it, the ones
+// its card counts, at the grade they were picked at (a line or a price moving after the pick can take a spot's live grade
+// down to good, which is why the page had none while the card had three), so the page counts what the card counts. A game
+// with no picks shows its live elite and great spots, as before (one with no line yet, say). Elite first, the surest first.
+function gameBest(g){
+  if (!g) return [];
+  const D = S.muDay, M = S.game && S.game.game && S.game.game.id === g.id ? S.game.matchups : null, out = [], seen = {};
+  const rows = D ? (D.rows || []).concat(D.next ? D.next.rows || [] : []) : [];
+  rows.forEach(x => {
+    const k = x.athlete_id + "|" + x.stat;
+    if (x.game_id !== g.id || x.status === "void" || seen[k]) return;
+    seen[k] = 1;
+    out.push(Object.assign({}, x, {tier: x.athlete_id !== "match" && x.tier === "great" ? "great" : "elite", picked: true, line: x.mark}));
+  });
+  if (!out.length) ((M && M.ready && M.spots) || []).forEach(x => { if (x.tier === "elite" || x.tier === "great") out.push(x); });
+  const sure = x => x.conf != null ? +x.conf : x.p_mkt != null ? +x.p_mkt : x.chance != null ? +x.chance : 0;
+  return out.sort((a, b) => (a.tier === "elite" ? 0 : 1) - (b.tier === "elite" ? 0 : 1) || sure(b) - sure(a));
+}
+function gameBestSig(g){ return gameBest(g).map(x => x.athlete_id + ":" + x.stat + ":" + x.tier + ":" + (x.status || "")).join(","); }
+// a stat's short name, as the player's boxes have it
+function statShortOf(x){
+  if (x.stat_short) return x.stat_short;
+  const pr = ((S.game && S.game.props && S.game.props.player) || []).find(q => q.key === x.stat);
+  return pr ? pr.short : x.stat;
+}
+// 7.5: the game's elite and great spots, up top where they can't be missed (8.6.17: its picks, the ones its card counts)
 function bestSpots(g){
-  const M = S.game && S.game.matchups;
-  const list = M && M.ready ? (M.spots || []).filter(x => x.tier === "elite" || x.tier === "great").slice(0, 8) : [];
+  const list = gameBest(g).slice(0, 10);
   S.bsList = list;
   if (!list.length) return "";
   const n = list.filter(x => x.tier === "elite").length;
@@ -8156,17 +8209,21 @@ function bestSpots(g){
   S.bsSig = sig;
   return '<div class="bshead"><span>Best spots in this game</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
     '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
-      const bet = x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
-      const num = (x.tier === "elite" || x.tier === "great") && x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), "chance of 1+"] : [pjf(x.proj), "projects"];
+      const team = x.athlete_id === "match";
+      const bet = team ? "To win" : x.yes ? String(x.stat_name || "") : x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
+      const num = x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), x.yes || team ? "chance" : "chance of 1+"] : [pjf(x.proj), "projects"];
+      // a pick that's on, or done, says so
+      const st = x.status === "won" ? ["won", "Hit"] : x.status === "lost" ? ["lost", "Miss"] : x.status === "live" ? ["live", "Live"] : null;
       return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
         '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
-        '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small></span></button>';
+        '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small>' + (st ? '<i class="bs-st ' + st[0] + '">' + st[1] + '</i>' : '') + '</span></button>';
     }).join("") + '</div>';
 }
 function bindBestSpots(w, g){
   w.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => {
     const x = (S.bsList || [])[+b.dataset.bs];
     if (!x || !S.game) return;
+    if (x.athlete_id === "match") return openSheet(matchEntity(), g, x.stat);
     for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat, pickAt(x)); }
   });
 }
@@ -8494,14 +8551,33 @@ function dayMonth(ymd){
   return isNaN(d) ? String(ymd || "") : d.toLocaleDateString("en-AU", {day: "numeric", month: "short"});
 }
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
+// 8.6.17 (Al, 21 Dec: "matchups should be listed under best bets. And if there are elite and great they need to show"):
+// under Best bets, with the game's elite and great picks first (at the grade, line and price they were picked at, and
+// their result once it's in), then the next best spots.
 function gameMatchups(g){
-  const M = S.game && S.game.matchups;
-  if (!M) return "";
-  if (!M.ready) return M.building ? '<h3>Matchups</h3><div class="small muted" style="margin:0 4px 12px">Reading the last few weeks of ' + esc(g.league_short) + ' box scores' + (M.total ? ' (' + M.done + ' of ' + M.total + ')' : '') + '. The grades show here once that\'s done.</div>' : "";
-  const list = (M.spots || []).slice(0, 6);
+  const M = S.game && S.game.matchups, top = gameBest(g), ready = !!(M && M.ready);
+  if (!top.length && !ready) return M && M.building ? '<h3>Matchups</h3><div class="small muted" style="margin:0 4px 12px">Reading the last few weeks of ' + esc(g.league_short) + ' box scores' + (M.total ? ' (' + M.done + ' of ' + M.total + ')' : '') + '. The grades show here once that\'s done.</div>' : "";
+  const live = ready ? M.spots || [] : [], seen = {};
+  const rows = top.map(x => { seen[x.athlete_id + "|" + x.stat] = 1; return x.picked ? pickedSpot(x, live) : x; });
+  const rest = live.filter(x => !seen[x.athlete_id + "|" + x.stat]);
+  const list = rows.concat(rest.slice(0, Math.max(0, Math.max(6, rows.length + 2) - rows.length)));
   if (!list.length) return "";
   S.gmuList = list;
-  return '<h3>Matchups</h3><div class="list">' + list.map((x, i) => muRow(x, i, "gmu", true)).join("") + '</div>';
+  const n = rows.filter(x => x.tier === "elite").length, words = [n ? n + " elite" : "", rows.length - n ? (rows.length - n) + " great" : ""].filter(Boolean).join(", ");
+  return '<h3 class="muh">Matchups' + (words ? '<small>' + esc(words) + '</small>' : '') + '</h3><div class="list">' + list.map((x, i) => muRow(x, i, "gmu", true)).join("") + '</div>';
+}
+// A picked spot in the game's matchups: the live spot's reasons, with the grade, line and price it was picked at.
+function pickedSpot(x, live){
+  const s = live.find(y => String(y.athlete_id) === String(x.athlete_id) && y.stat === x.stat) || {}, team = x.athlete_id === "match";
+  return Object.assign({}, s, {athlete_id:x.athlete_id, game_id:x.game_id, name:team ? (x.short || x.name) + " to win" : s.name || x.name, team:s.team || (team ? "" : x.team),
+    stat:x.stat, stat_name:team ? "Head to head" : s.stat_name || x.stat_name, bucket:s.bucket || "",
+    def_text:s.def_text || x.why || "", me_text:s.def_text ? s.me_text || "" : "", team_text:s.def_text ? s.team_text : "", miss:null,
+    tier:x.tier, conf:x.conf != null ? x.conf : s.conf, chance:x.chance != null ? x.chance : s.chance, p_mkt:x.p_mkt != null ? x.p_mkt : s.p_mkt,
+    line:x.mark, mark:x.mark, mark_src:x.mark != null ? "line" : s.mark_src, proj:s.proj != null ? s.proj : x.proj,
+    price:x.price || s.price || null, book:x.price ? x.book : s.book,
+    landed:x.status === "won" ? true : x.status === "lost" ? false : null, actual:x.value,
+    league:x.league, sport:x.sport, home_abbr:x.home_abbr, away_abbr:x.away_abbr, home_logo:x.home_logo || s.home_logo, away_logo:x.away_logo || s.away_logo,
+    picked:true, status:x.status});
 }
 async function trackTip(t, btn){
   if (!t || legTracked(t)) return null;
@@ -8534,6 +8610,7 @@ function bindTips(w, g){
   w.querySelectorAll("[data-gmu]").forEach(r => r.onclick = () => {
     const x = (S.gmuList || [])[+r.dataset.gmu];
     if (!x || !S.game) return;
+    if (x.athlete_id === "match") return openSheet(matchEntity(), g, x.stat);
     for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat, pickAt(x)); }
   });
   w.querySelectorAll("[data-sggo]").forEach(b => b.onclick = () => openSgmFor(g));
@@ -8645,8 +8722,13 @@ function propGrid(g, p){
   const live = g.state !== "pre" && p.stats && Object.keys(p.stats).length;
   // where the bookies have lines up, only the players they've priced get the boxes (a deep bench of zeros is noise)
   if (L && L.players && Object.keys(L.players).length && !keys.some(k => lineOf(pm[k]))) return "";
+  // 8.6.17: a stat he's picked on (elite or great) is ringed, and its box always shows
+  const hi = {};
+  ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]) hi[x.stat] = x.tier; });
   // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out
-  const cells = keys.filter(k => lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05)).slice(0, 4).map(k => {
+  const want = keys.filter(k => hi[k] || lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05)), use = want.slice(0, 4);
+  want.forEach(k => { if (hi[k] && !use.includes(k)){ const j = use.map(u => !hi[u]).lastIndexOf(true); if (j >= 0) use[j] = k; } });
+  const cells = want.filter(k => use.includes(k)).map(k => {
     const ln = lineOf(pm[k]), v = mine[k], pr = props.find(q => q.key === k);
     const cls = v == null || !ln ? "" : v > ln.at ? "up" : v < ln.at ? "dn" : "";
     const now = live && p.stats[k] != null ? +p.stats[k] : null;
@@ -8661,7 +8743,7 @@ function propGrid(g, p){
     const state = now != null ? (at != null && now > at ? "hit" : "go") : cls;
     const big = now != null ? esc(fmt(now)) : esc(shown);
     const cap = now != null ? (at != null && now > at ? "Landed" : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "On the line";
-    return '<div class="pg-c ' + state + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b></div>' +
+    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b></div>' +
       '<i class="' + (now != null ? "" : cls) + '">' + big + '</i>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
       '<em>' + cap + '</em></div>';
@@ -9353,6 +9435,9 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.17", "21 Dec 2026", "Elite and great picks on the game page", [
+    "A game's elite and great picks now show on its page, the same ones its card counts: across the top, first in Matchups, and picked out on Players with a tag by the name and the stat's box ringed. Every sport",
+    "On Tips, Matchups now sit right under Best bets"]],
   ["8.6.16", "21 Dec 2026", "Discord bets only from the bookie's lines", [
     "The Discord posts (NBA bets, NHL bets, best bets, Elite picks and NFL plays) only use bets the bookie has a line for, so every one can be backed at the price shown. A player the bookie hasn't put up a market for doesn't go in, whatever the other bookies have"]],
   ["8.6.15", "21 Dec 2026", "Daily NHL bets, match bets graded by the team picked, photos from the first open", [
@@ -10374,7 +10459,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.16";
+    s.src = "engine.js?v=8.6.17";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
