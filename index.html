@@ -6313,7 +6313,7 @@ function morningSettings(s){
     // 8.6.4 (Al, 19 Dec): the NBA's 3 best bets, overs or unders, on their chance and value; a multi under every post
     // 8.6.5 (Al, 19 Dec: "We want to target starters not subs", "bigger lines and bigger player minutes"): 24+ minutes, big lines first
     // 8.6.7 (Al, 20 Dec: "back to the 70% landing"): only bets the model gives 58% or better, 6+ lines after the 8.5+ ones
-    kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders, each one the model gives a 58% chance or better, picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more, then 6 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders, each one the model gives a 58% chance or better (64% for assists), picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more, then 6 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.50.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
@@ -9009,6 +9009,10 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.9", "20 Dec 2026", "No more running out of memory, players listed out who still have lines, and a higher bar for assists", [
+    "Fixes the app filling its memory, slowing down and closing on busy nights: it kept every finished game's whole play-by-play for players' form, and now keeps only the box score it needs",
+    "A player listed out who still has the bookie's lines now shows as Unconfirmed and counts as playing until his lines come down, so his teammates aren't rated on the games he missed until then",
+    "NBA bets: assists need a 64% chance now, the rest stay at 58%. Assists have been the weakest stat on the report card"]],
   ["8.6.8", "20 Dec 2026", "The old app's Elite record comes across", [
     "Settings, Daily posts, Bring in the old record now takes the Elite record too: the old app's totals, weekly bars, great spots and its breakdown by league, stat and mark carry on in Elite, Record",
     "On 8.6.7 this updates in place. Still on the old app? It installs next to it, as 8.6.7 did"]],
@@ -9879,7 +9883,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.8";
+    s.src = "engine.js?v=8.6.9";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

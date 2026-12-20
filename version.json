@@ -1,1 +1,1 @@
-{"version": "8.6.8", "apk": "8.6.8", "notes": "On 8.6.7 this updates in place: bring the old app's Elite record across in Settings, Daily posts, Bring in the old record. Still on the old app? This one installs next to it. On the web, just refresh."}
+{"version": "8.6.9", "apk": "8.6.9", "notes": "Fixes the app running out of memory and closing. On 8.6.7 or 8.6.8 this updates in place. Still on the old app? This one installs next to it. On the web, just refresh."}
