@@ -6290,7 +6290,7 @@ function nflDaysRow(s){
   return '<div class="rule" style="align-items:flex-start"><span>Game days</span><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
     NFL_WEEK.map(d => '<button class="chip-btn' + (on.includes(d) ? ' on' : '') + '" data-nday="' + d + '">' + d[0].toUpperCase() + d.slice(1) + '</button>').join("") + '</span></div>' +
     '<div class="small muted" style="margin:2px 0 6px">Our time: Friday is Thursday night\'s US game, Monday the Sunday games, Tuesday Monday night\'s. ' +
-    (night ? 'It posts the night before each one at the time above.' : 'With a morning time it posts on the day itself; a time from midday posts the night before.') + '</div>';
+    (night ? 'It posts the night before each one at the time above' + (on.includes("mon") ? ', and Monday\'s at 11pm on Sunday night.' : '.') : 'With a morning time it posts on the day itself; a time from midday posts the night before.') + '</div>';
 }
 function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
@@ -6312,9 +6312,10 @@ function morningSettings(s){
   let h = '<div class="label" style="margin-top:16px">Daily posts</div>' +
     // 8.6.4 (Al, 19 Dec): the NBA's 3 best bets, overs or unders, on their chance and value; a multi under every post
     // 8.6.5 (Al, 19 Dec: "We want to target starters not subs", "bigger lines and bigger player minutes"): 24+ minutes, big lines first
-    kind("nba", "NBA bets", "The day's 3 best NBA bets on the bookie's line, overs or unders, picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    // 8.6.7 (Al, 20 Dec: "back to the 70% landing"): only bets the model gives 58% or better, 6+ lines after the 8.5+ ones
+    kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders, each one the model gives a 58% chance or better, picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more, then 6 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
-    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.00.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.50.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (s.elite_on && acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : true) +
       (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
@@ -6322,7 +6323,7 @@ function morningSettings(s){
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
     // 8.5.4 (Al, 17 Dec): singles from $1.50, 3 to 5 for a day of one or two games, one from each game of a full day, no multi
     // 8.6.4 (Al, 19 Dec): the best 5 on a one game day, else the best 3 from each game, and a 3 leg multi
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game, and Monday (the Sunday slate) the 2 likeliest from each, from $1.20 whatever price is set below (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
       '<div class="rule"><span>Each single from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.5) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + '</option>').join("") + '</select></div>') + '</div>';
@@ -6335,6 +6336,12 @@ function morningSettings(s){
   }
   h += '<div class="small muted" style="margin-top:6px">Each bet gets a tick or a cross in its post as it lands, with what it got and by how much. Once they\'re all in, the same post shows the day\'s units and the running total. No second post goes up. An hour after each game the app reads it again, and if a stat was corrected the bet, the units and Daily bets are put right. The elite picks leave out anything already up in another post. Posting again scraps that kind\'s open post if its games haven\'t started: its message says so, and its bets are left out of the record. An NBA bets post that goes up with fewer bets than it holds looks again every 20 minutes until the day\'s first game, and adds any that qualify by then, each marked with the time it went up. A bet that went up without a bookie\'s price (ESPN has none for the NFL) looks for one every hour until its game starts, then at the bookies\' closing prices with your Arbifold key (on the nearest line if they closed on another), and failing all else the fair price, so every bet has one. Once it has one, the post shows it, says whose price it is, and counts its units. Every posted bet is in Elite, Daily bets.</div>';
   h += ledgerCard();
+  // 8.6.7 (Al, 19 Dec: "I want all the best bets, nba overs, elite bets to continue being tracked"): the old app's record carried across
+  h += '<div class="label" style="margin-top:16px">Bring in the old record</div>' +
+    '<div class="small muted" style="margin:2px 0 6px">From the old app: Elite, Daily bets, pick a post, Copy for the sheet. Paste it here and pick the same post. Its days go into Daily bets and the running totals. Paste again once its open bets are in to add their results; nothing counts twice.</div>' +
+    '<div class="rule"><span>From the post</span><select id="oldkind"><option value="nba">NBA bets</option><option value="best">Best bets</option><option value="elite">Elite picks</option><option value="nfl">NFL plays</option></select></div>' +
+    '<textarea class="inp" id="oldrows" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste the copied rows here" style="margin-top:6px;width:100%;box-sizing:border-box"></textarea>' +
+    '<div class="row" style="gap:8px;margin:8px 0 4px"><button class="btn small" id="oldin">Bring them in</button></div>';
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
     esc(p.error ? p.error : p.replaced ? "Scrapped" : p.posted ? (p.won || p.lost ? p.won + " of " + (p.won + p.lost) + " landed" + (p.n > p.won + p.lost ? ", " + (p.n - p.won - p.lost) + " to go" : "") : p.n + " bets posted") : "Not posted") + '</span></div>').join("") + '</div>';
   h += '<div class="small muted" style="margin-top:10px">' + (WEB ? "The web version only posts while this page is open. The Android app posts in the background." : "Posts in the background at their times, even with the app closed. If your phone is asleep it goes up when it wakes, up to six hours late.") + '</div>';
@@ -6424,6 +6431,18 @@ function bindNewSettings(s){
       toast({kind:"event", title:v ? "Channel saved" : "Back on the main link", body:"An open post goes up there within a minute, then gets its ticks there"});
     }catch(e){ toast({kind:"bust", title:"Couldn't save that", body:e.message}); }
   });
+  // 8.6.7: the old app's rows into Daily bets and the running totals (through the scrap route, tagged "import")
+  const oi = $("oldin"); if (oi) oi.onclick = async () => {
+    const kind = $("oldkind").value, text = $("oldrows").value;
+    if (!text.trim()){ toast({kind:"bust", title:"Nothing to bring in", body:"Paste the old app's copy first"}); return; }
+    oi.disabled = true; oi.textContent = "Bringing them in...";
+    try{
+      const r = await api("/api/morning/scrap", {kind: "import\n" + kind + "\n" + text});
+      const l = r.ledger || {};
+      await loadState(); renderSettings();
+      toast({kind:"event", title:r.name + ": " + r.rows + " bets read", body:r.added + " new, " + r.updated + " results added" + (r.pending ? ", " + r.pending + " still open" : "") + ". " + r.name + " now stands at " + ((l.units || 0) >= 0 ? "+" : "") + (+(l.units || 0)).toFixed(2) + " units over " + (l.days || 0) + " days"});
+    }catch(e){ oi.disabled = false; oi.textContent = "Bring them in"; toast({kind:"bust", title:"Couldn't bring them in", body:e.message}); }
+  };
   // 7.5.8: each daily post has its own buttons
   document.querySelectorAll("[data-mscrap]").forEach(sc => sc.onclick = async () => {
     if (sc.dataset.sure !== "1"){ sc.dataset.sure = "1"; sc.textContent = "Tap again to scrap it"; return; }
@@ -8982,6 +9001,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.7", "20 Dec 2026", "Surer NBA bets, and an app that installs next to the old one", [
+    "NBA bets: only bets the model gives a 58% chance or better go up now. Most are smaller lines on starters, some nights there are only 1 or 2, and a night with none is skipped. Elite picks take elite NBA bets up to $2.50",
+    "NFL plays: Monday's games (the Sunday slate) go up at 11pm on Sunday night, the 2 likeliest from each game, from $1.20. Other NFL days are as they were",
+    "This version is an app of its own, so it installs next to the old Overline: no need to uninstall first. Sign in and your picks, slips, history, the ladder and price keys come back",
+    "Posting to Discord? Settings, Daily posts has Bring in the old record. In the old app go to Elite, Daily bets, pick a post and Copy for the sheet, then paste it here and pick the same post. Daily bets and the running totals in Discord carry on from there",
+    "Then put your Discord links in here, switch the posts on, and switch them off in the old app. The old app keeps ticking its open posts, so paste those across again once they're done, then uninstall it",
+    "Ten minutes before each post the app reads every sport's numbers again, as in 8.6.6"]],
   ["8.6.6", "19 Dec 2026", "Fresh numbers before every post, and a one-time reinstall", [
     "Ten minutes before each Discord post the app reads every sport's numbers again: the NBA model and referee stats, the shared lines, the latest box scores, game logs and odds. Then it makes the post's list ahead, so it goes up on time",
     "If the phone slept through that, the post reads everything first and then goes up",
@@ -9842,7 +9868,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.6";
+    s.src = "engine.js?v=8.6.7";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
