@@ -2904,8 +2904,30 @@ function logoHtml(logo, color, label, flag){
     (src ? (flag ? '<img src="' + esc(src) + '" alt="" ' + NOIMG + '>' : logoImg(logo, 64)) : '') + '</span>';
 }
 function teamLogo(t, sport){ return logoHtml(t.logo, t.color, sport === "tennis" ? initials(t.name) : t.abbr, sport === "tennis"); }
+// 8.6.14 (Al: "Team logos ... Need both everywhere"): any card whose game came without its crests (a pick, a tip, an
+// Elite spot, a slip's leg) gets them from the games list: by the game's id, else by its league and each side's
+// abbreviation. The index is made again whenever the games list is.
+let LOGO_IX = null, LOGO_IX_OF = null;
+function logoIndex(){
+  if (LOGO_IX && LOGO_IX_OF === S.games) return LOGO_IX;
+  const m = {};
+  (S.games || []).forEach(gm => [gm.home, gm.away].forEach(t => { if (t && t.abbr && t.logo) m[gm.league + ":" + t.abbr] = t; }));
+  LOGO_IX = m; LOGO_IX_OF = S.games;
+  return m;
+}
+function withLogos(g, gameId, league){
+  if (!g || (g.home_logo && g.away_logo) || !S.games) return g;
+  const id = gameId || g.id || "", G = id ? S.games.find(x => x.id === id) : null, ix = logoIndex(), lg = league || String(id).split(":")[0];
+  const team = abbr => !abbr ? null : G && G.home && G.home.abbr === abbr ? G.home : G && G.away && G.away.abbr === abbr ? G.away : ix[lg + ":" + abbr] || null;
+  const h = g.home_logo ? null : team(g.home), a = g.away_logo ? null : team(g.away);
+  if (!h && !a) return g;
+  const n = Object.assign({}, g);
+  if (h){ n.home_logo = h.logo; n.home_color = n.home_color || h.color; n.home_name = n.home_name || h.short || h.name; }
+  if (a){ n.away_logo = a.logo; n.away_color = n.away_color || a.color; n.away_name = n.away_name || a.short || a.name; }
+  return n;
+}
 function avatarHtml(p, big){
-  const g = p.game || {}, tennis = (p.sport || g.sport) === "tennis", bg = big ? " big" : "";
+  const g = withLogos(p.game || {}, p.game_id, p.league), tennis = (p.sport || g.sport) === "tennis", bg = big ? " big" : "";
   if (isComboPick(p)){
     const lg = p.league || String(p.game_id || "").split(":")[0];
     const faces = (p.group || []).slice(0, 2).map(m => {
@@ -3272,8 +3294,9 @@ function pickWhat(p){
   if (p.line == null) return "Tracking " + esc(p.stat_name);
   return (p.side === "more" ? "More " : "Less ") + fmt(p.line) + " " + esc(p.stat_name) + at;
 }
-function gameHead(g){
-  if (!g.home) return "Game";
+function gameHead(g0){
+  if (!g0.home) return "Game";
+  const g = withLogos(g0, g0.id || g0.game_id, g0.league);
   const tennis = g.sport === "tennis", pre = g.state === "pre" || g.home_score == null || !!g.off;
   const lg = k => logoHtml(g[k + "_logo"], g[k + "_color"], tennis ? initials(g[k + "_name"]) : g[k], tennis);
   if (tennis) return lg("home") + '<span>' + esc(g.home_name || g.home) + ' v ' + esc(g.away_name || g.away) + '</span>' + lg("away") +
@@ -5259,6 +5282,7 @@ function tdRow(gm, r){
 function tdGameHtml(gm){
   const ps = gm.players || [], all = !!S.tdsOpen[gm.game_id], show = all ? ps : ps.slice(0, 6), T = gm.teams || {};
   const side = k => esc(gm[k]) + ' ' + fmt(T[k].points) + ' pts, about ' + (Math.round(T[k].tds * 10) / 10).toFixed(1) + ' TDs';
+  gm = withLogos(gm, gm.game_id, gm.league);
   let h = '<div class="tdg"><button class="tdgh" data-tdgo="' + esc(gm.game_id) + '">' + logoHtml(gm.home_logo, gm.home_color, gm.home) +
     '<span class="grow"><b>' + esc(gm.home_name || gm.home) + ' v ' + esc(gm.away_name || gm.away) + '</b><span class="small muted">' + esc(startText(gm.start)) + '</span></span>' +
     logoHtml(gm.away_logo, gm.away_color, gm.away) + '</button>';
@@ -5496,9 +5520,12 @@ async function loadFeed(force){
 }
 function busyTyping(){ const a = document.activeElement; return !!(a && /INPUT|SELECT/.test(a.tagName)); }
 function feedPick(t){
+  // 8.6.14: a tip without its teams' logos gets them from the games list, as Elite's rows do
+  const T = muTeams(t);
   return {athlete_id:t.athlete_id, name:t.name, team:t.team, league:t.league, sport:t.sport,
-    game:{home:t.home_abbr, away:t.away_abbr, home_logo:t.home_logo, away_logo:t.away_logo, home_color:t.home_color, away_color:t.away_color,
-          home_name:t.home_name, away_name:t.away_name, sport:t.sport}};
+    game:{home:t.home_abbr, away:t.away_abbr, home_logo:t.home_logo || (T ? T.h.logo : ""), away_logo:t.away_logo || (T ? T.a.logo : ""),
+          home_color:t.home_color || (T ? T.h.color : ""), away_color:t.away_color || (T ? T.a.color : ""),
+          home_name:t.home_name || (T ? T.h.short || T.h.name : ""), away_name:t.away_name || (T ? T.a.short || T.a.name : ""), sport:t.sport}};
 }
 // Head to heads and lines (7.4.3): one filter for every bet on who wins. The feed carries every game's
 // side to win and line; the ones under 55% only show when one of these filters is on.
@@ -5767,10 +5794,22 @@ function muKey(){
   return '<div class="mukey">' + [["elite", "Elite: the best spots, on a bookie's line"], ["great", "Great"], ["good", "Good"], ["even", "Even"], ["tough", "Avoid"]]
     .map(([k, l]) => '<span><i style="background:var(--mu-' + k + ')"></i>' + esc(l) + '</span>').join("") + '</div>';
 }
+// 8.6.14 (Al, 20 Dec 11:36pm, Elite's cards with ARS and MAN in plain circles: "Team logos and player images missing"):
+// an Elite row the engine made while it didn't have the game to hand comes without logos and colours, so they're taken
+// from the games list (by the game's id, each side matched on its abbreviation)
+function muTeams(x){
+  if (x.home_logo && x.away_logo) return null;
+  const G = x.game_id && S.games ? S.games.find(g => g.id === x.game_id) : null;
+  if (!G || !G.home || !G.away) return null;
+  const swap = x.home_abbr && x.home_abbr === G.away.abbr && x.away_abbr === G.home.abbr;
+  return swap ? {h:G.away, a:G.home} : {h:G.home, a:G.away};
+}
 function muPick(x){
+  const T = muTeams(x);
   return {athlete_id:x.athlete_id, name:x.name, team:x.team, league:x.league, sport:x.sport,
-    game:{home:x.home_abbr, away:x.away_abbr, home_logo:x.home_logo, away_logo:x.away_logo, home_color:x.home_color, away_color:x.away_color,
-      home_name:x.home_name || x.home_abbr, away_name:x.away_name || x.away_abbr, sport:x.sport}};
+    game:{home:x.home_abbr, away:x.away_abbr, home_logo:x.home_logo || (T ? T.h.logo : ""), away_logo:x.away_logo || (T ? T.a.logo : ""),
+      home_color:x.home_color || (T ? T.h.color : ""), away_color:x.away_color || (T ? T.a.color : ""),
+      home_name:x.home_name || (T ? T.h.short || T.h.name : "") || x.home_abbr, away_name:x.away_name || (T ? T.a.short || T.a.name : "") || x.away_abbr, sport:x.sport}};
 }
 // One graded spot: who, why, and on the right the grade with what he projects to against the line (or his average).
 function muRow(x, i, attr, inGame, lg){
@@ -9246,6 +9285,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.14", "21 Dec 2026", "Team logos on every card", [
+    "Every pick, tip, Elite spot and slip leg shows its teams' logos, even when the game's details hadn't come through when it was made. They're filled in from the games list"]],
+  ["8.6.13", "20 Dec 2026", "NFL posts keep to the main props", [
+    "The NFL post takes only passing yards, passing TDs, rushing yards, receptions, receiving yards and anytime TDs. No more longest reception, tackles or rush attempts",
+    "Monday's post (Sunday night) now says what it is: the 2 likeliest from each game, each from $1.20"]],
   ["8.6.12", "20 Dec 2026", "A fresh look: the game of the night, team logos and colours, and lines that track like My picks", [
     "Home opens on the game of the night, both teams' logos lit in their colours with the start time or the live score. Under it are the leagues that are on, your numbers with their logos, and the next games",
     "Every page is lit in its own colour, and each game, tip and pick glows in its team's colour",
@@ -9753,7 +9797,7 @@ function renderHome(fromPoll){
   const liveG = G.filter(g => g.state === "in" && !g.demo);
   const liveCrests = crestStack([].concat(...liveG.map(g => [[g.home, g.sport], [g.away, g.sport]])), 4);
   const eliteRows = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")) : [];
-  const eliteCrests = crestStack(eliteRows.map(x => [{logo: (x.home ? x.home_logo : x.away_logo), color: (x.home ? x.home_color : x.away_color), abbr: x.team}, x.sport]), 4);
+  const eliteCrests = crestStack(eliteRows.map(x => { const g = muPick(x).game; return [{logo: (x.home ? g.home_logo : g.away_logo), color: (x.home ? g.home_color : g.away_color), abbr: x.team}, x.sport]; }), 4);
   const bar = open.length ? '<span class="bar">' + open.map(p => '<i class="' + (p.status === "hit" ? "w" : p.status === "live" ? "g" : "") + '"></i>').join("") + '</span>' : '';
   h += '<div class="today lit">' +
     homeTile("games", S.games ? live : "...", live ? "live" : "", "Live now", S.games ? (soon ? soon + " more in the next 24 hours" : "Nothing else in the next 24 hours") : "Reading the games", liveCrests, "t-live") +
@@ -10252,7 +10296,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.12";
+    s.src = "engine.js?v=8.6.14";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
