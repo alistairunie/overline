@@ -26,6 +26,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.10** (20 Dec 2026): A memory guard, so the app stops filling up and closing
 - **8.6.9** (20 Dec 2026): No more running out of memory, players listed out who still have lines, and a higher bar for assists
 - **8.6.8** (20 Dec 2026): The old app's Elite record comes across
 - **8.6.7** (20 Dec 2026): Surer NBA bets, and an app that installs next to the old one
@@ -37,7 +38,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.1** (19 Dec 2026): The Elite cards are back
 - **8.6.0** (19 Dec 2026): A cleaner Overline
 - **8.5.17** (19 Dec 2026): Track the Discord bets in one tap
-- **8.5.16** (19 Dec 2026): Tidier game pages: each stat's line and projection
 
 ## How to use it
 

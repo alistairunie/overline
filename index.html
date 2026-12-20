@@ -2342,13 +2342,25 @@ window.__bridgeDone = (id, raw) => {
   try { j = JSON.parse(raw || "{}"); } catch(e) { w.rej(new Error("Bad reply")); return; }
   if (j && j.error && j.status) w.rej(new Error(j.error)); else w.res(j);
 };
+// 8.6.10: a read that's already on its way isn't asked for again; the page waits for that answer. On a busy phone the
+// timers (state every 3 s, games every 20 s, the open game every 10 s) used to stack up the same work in the app.
+BR.out = {};
 async function api(path, body){
   if (BRIDGE){
-    return new Promise((res, rej) => {
+    if (body === undefined && BR.out[path]) return BR.out[path];
+    const p = new Promise((res, rej) => {
       const id = ++BR.seq;
       BR.wait[id] = {res, rej};
       window.AndroidBridge.callAsync(id, body === undefined ? "GET" : "POST", path, body === undefined ? "" : JSON.stringify(body));
     });
+    // a change makes any read still out of date, so the next one goes fresh
+    if (body !== undefined){ BR.out = {}; return p; }
+    BR.out[path] = p;
+    const done = () => { if (BR.out[path] === p) delete BR.out[path]; };
+    p.then(done, done);
+    // a reply that never comes doesn't hold the path for good
+    setTimeout(done, 60000);
+    return p;
   }
   const opt = body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)};
   const r = await fetch(path, opt);
@@ -3324,14 +3336,35 @@ document.addEventListener("click", async e => {
   const b = e.target.closest && e.target.closest("#crashcopy, #crashhide"); if (!b) return;
   const an = (S.state && S.state.android) || {};
   if (b.id === "crashcopy"){
-    if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(an.crash || "");
-    else { try{ await navigator.clipboard.writeText(an.crash || ""); }catch(err){} }
+    const txt = (an.crash || "") + memNotes();
+    if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(txt);
+    else { try{ await navigator.clipboard.writeText(txt); }catch(err){} }
     b.textContent = "Copied";
     return;
   }
   if (window.AndroidBridge && window.AndroidBridge.clearCrash) window.AndroidBridge.clearCrash();
   if (S.state && S.state.android) S.state.android.crash = "";
   if (S.tab === "picks") renderPicks(); else if (S.tab === "ladder") renderLadder();
+});
+// 8.6.10: the app's memory guard. Its last note (and the one from before the last restart) go with the crash details.
+function memInfo(){ const n = S.state && S.state.post_notes; return n && n._mem ? n._mem : null; }
+function memNotes(){
+  const m = memInfo(); if (!m) return "";
+  let t = "\n\nMemory now: " + m.used + " of " + m.max + " MB, most " + m.peak + " MB, caches emptied " + m.emptied + (m.emptied === 1 ? " time" : " times");
+  if (m.report) t += "\n\n" + m.report;
+  if (m.prev && m.prev !== m.report) t += "\n\nBefore the restart:\n" + m.prev;
+  return t;
+}
+function memLine(){
+  const m = memInfo(); if (!APP || !m) return "";
+  return '<div style="margin-top:8px">Memory: ' + m.used + ' of ' + m.max + ' MB in use, most ' + m.peak + ' MB' + (m.emptied ? ', caches emptied ' + m.emptied + (m.emptied === 1 ? ' time' : ' times') : '') + (m.lean ? ', easing off for a few minutes' : '') + '.' +
+    (m.report || m.prev ? ' <button class="btn small" id="memcopy">Copy memory note</button>' : '') + '</div>';
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#memcopy"); if (!b) return;
+  const txt = "Overline " + (S.state ? S.state.version : "") + memNotes();
+  if (window.AndroidBridge && window.AndroidBridge.copyText) window.AndroidBridge.copyText(txt);
+  b.textContent = "Copied";
 });
 function appBanners(){
   const n = $("allownotif"); if (n) n.onclick = () => { window.AndroidBridge.requestNotifications(); setTimeout(loadState, 1500); };
@@ -3434,7 +3467,7 @@ function renderSettings(){
     [10,15,20,30].map(v => '<option value="' + v + '"' + (s.interval == v ? " selected" : "") + '>' + v + ' sec</option>').join("") + '</select></div>';
   h += '<h2>Try it out</h2><div class="card"><div class="small muted" style="margin-bottom:10px">Runs a fake three minute basketball game in fast motion. Add a few picks from it and you\'ll get real alerts, so you can check everything works before a real game.</div><button class="btn block" id="demo">Start demo game</button></div>';
   h += '<h2>About</h2><div class="card small muted">Live stats come from ESPN\'s public feeds and can lag the broadcast by up to a minute. Bookies settle on official stats, which occasionally differ. Soccer picks settle on 90 minutes, so extra time doesn\'t count. NFL yardage picks can still drop on a loss, so they only settle at full time. Weather forecasts come from Open-Meteo. Overline ' + esc(S.state.version) + (WEB ? ', web version' : '') + '.' + (WEB ? ' Your picks, slips and settings are saved in this browser only.' : '') +
-    '<div style="margin-top:8px"><button class="btn small" id="aboutlog">See every update</button></div></div>';
+    memLine() + '<div style="margin-top:8px"><button class="btn small" id="aboutlog">See every update</button></div></div>';
   // 8.6.0: every section folds into a group, so the page opens as a short list
   h = groupSettings(h);
   el.innerHTML = h;
@@ -9009,6 +9042,10 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.10", "20 Dec 2026", "A memory guard, so the app stops filling up and closing", [
+    "The app now watches its own memory every second. When it runs high it empties its caches (they fill again as they're needed) and holds back the extras for a few minutes, so the posts, the records and your tracking keep going",
+    "The page no longer asks for the same thing again while the last ask is still being worked on, which was piling up work on a busy phone",
+    "If it does close, Copy details now includes a note of what was filling the memory, and Settings, About shows how much it's using"]],
   ["8.6.9", "20 Dec 2026", "No more running out of memory, players listed out who still have lines, and a higher bar for assists", [
     "Fixes the app filling its memory, slowing down and closing on busy nights: it kept every finished game's whole play-by-play for players' form, and now keeps only the box score it needs",
     "A player listed out who still has the bookie's lines now shows as Unconfirmed and counts as playing until his lines come down, so his teammates aren't rated on the games he missed until then",
@@ -9883,7 +9920,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.9";
+    s.src = "engine.js?v=8.6.10";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
