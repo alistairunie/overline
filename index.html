@@ -6338,8 +6338,8 @@ function morningSettings(s){
   h += ledgerCard();
   // 8.6.7 (Al, 19 Dec: "I want all the best bets, nba overs, elite bets to continue being tracked"): the old app's record carried across
   h += '<div class="label" style="margin-top:16px">Bring in the old record</div>' +
-    '<div class="small muted" style="margin:2px 0 6px">From the old app: Elite, Daily bets, pick a post, Copy for the sheet. Paste it here and pick the same post. Its days go into Daily bets and the running totals. Paste again once its open bets are in to add their results; nothing counts twice.</div>' +
-    '<div class="rule"><span>From the post</span><select id="oldkind"><option value="nba">NBA bets</option><option value="best">Best bets</option><option value="elite">Elite picks</option><option value="nfl">NFL plays</option></select></div>' +
+    '<div class="small muted" style="margin:2px 0 6px">From the old app: Elite, Daily bets, pick a post, Copy for the sheet. Paste it here and pick the same post. Its days go into Daily bets and the running totals. Paste again once its open bets are in to add their results; nothing counts twice. Elite record carries the old app\'s Record tab across as its totals, typed as lines: week 2026-12-14 45/61 (landed/spots, a line a week), last 7 days 46/62, great 644/1389, since 2026-11-24, at 2026-12-20 18:52 (when you read them). For its lists too, add a line for each league, stat and mark, like spots nba 3PM line 8/14 (team for head to head, avg for his average); they have to add up to the weeks. Without them the picks before the move show as Old app.</div>' +
+    '<div class="rule"><span>From the post</span><select id="oldkind"><option value="nba">NBA bets</option><option value="best">Best bets</option><option value="elite">Elite picks</option><option value="nfl">NFL plays</option><option value="record">Elite record</option></select></div>' +
     '<textarea class="inp" id="oldrows" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste the copied rows here" style="margin-top:6px;width:100%;box-sizing:border-box"></textarea>' +
     '<div class="row" style="gap:8px;margin:8px 0 4px"><button class="btn small" id="oldin">Bring them in</button></div>';
   if (posts.length) h += '<div style="margin-top:10px">' + posts.map(p => '<div class="mrow"><span>' + esc((p.name ? p.name + ", " : "") + (p.title || p.day)) + '</span><span class="small ' + (p.error ? "neg" : "muted") + '">' +
@@ -6432,12 +6432,20 @@ function bindNewSettings(s){
     }catch(e){ toast({kind:"bust", title:"Couldn't save that", body:e.message}); }
   });
   // 8.6.7: the old app's rows into Daily bets and the running totals (through the scrap route, tagged "import")
+  const ok8 = $("oldkind"); if (ok8) ok8.onchange = () => { const ta = $("oldrows"); if (ta) ta.placeholder = ok8.value === "record" ? "week 2026-12-14 45/61, one line a week, then last 7 days, great, since and at" : "Paste the copied rows here"; };
   const oi = $("oldin"); if (oi) oi.onclick = async () => {
     const kind = $("oldkind").value, text = $("oldrows").value;
     if (!text.trim()){ toast({kind:"bust", title:"Nothing to bring in", body:"Paste the old app's copy first"}); return; }
     oi.disabled = true; oi.textContent = "Bringing them in...";
     try{
       const r = await api("/api/morning/scrap", {kind: "import\n" + kind + "\n" + text});
+      // 8.6.8: the Elite record's totals
+      if (r.kind === "record"){
+        const e = r.elite || {}, g = r.great || {};
+        await loadState(); renderSettings();
+        toast({kind:"event", title:"Elite record brought in", body:(e.n ? e.won + " of " + e.n + " elite" : "No elite") + (g.n ? ", " + g.won + " of " + g.n + " great" : "") + (r.lines ? ", by league, stat and mark" : "") + ". It's in Elite, Record. Paste again to replace it."});
+        return;
+      }
       const l = r.ledger || {};
       await loadState(); renderSettings();
       toast({kind:"event", title:r.name + ": " + r.rows + " bets read", body:r.added + " new, " + r.updated + " results added" + (r.pending ? ", " + r.pending + " still open" : "") + ". " + r.name + " now stands at " + ((l.units || 0) >= 0 ? "+" : "") + (+(l.units || 0)).toFixed(2) + " units over " + (l.days || 0) + " days"});
@@ -9001,6 +9009,9 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.8", "20 Dec 2026", "The old app's Elite record comes across", [
+    "Settings, Daily posts, Bring in the old record now takes the Elite record too: the old app's totals, weekly bars, great spots and its breakdown by league, stat and mark carry on in Elite, Record",
+    "On 8.6.7 this updates in place. Still on the old app? It installs next to it, as 8.6.7 did"]],
   ["8.6.7", "20 Dec 2026", "Surer NBA bets, and an app that installs next to the old one", [
     "NBA bets: only bets the model gives a 58% chance or better go up now. Most are smaller lines on starters, some nights there are only 1 or 2, and a night with none is skipped. Elite picks take elite NBA bets up to $2.50",
     "NFL plays: Monday's games (the Sunday slate) go up at 11pm on Sunday night, the 2 likeliest from each game, from $1.20. Other NFL days are as they were",
@@ -9868,7 +9879,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.7";
+    s.src = "engine.js?v=8.6.8";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
