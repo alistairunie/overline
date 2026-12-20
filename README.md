@@ -26,6 +26,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.12** (20 Dec 2026): A fresh look: the game of the night, team logos and colours, and lines that track like My picks
 - **8.6.11** (20 Dec 2026): The real fix for the app filling its memory
 - **8.6.10** (20 Dec 2026): A memory guard, so the app stops filling up and closing
 - **8.6.9** (20 Dec 2026): No more running out of memory, players listed out who still have lines, and a higher bar for assists
@@ -37,7 +38,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.3** (19 Dec 2026): Cleaner lines, one tool fewer, a quicker first visit
 - **8.6.2** (19 Dec 2026): The Picks today card is back
 - **8.6.1** (19 Dec 2026): The Elite cards are back
-- **8.6.0** (19 Dec 2026): A cleaner Overline
 
 ## How to use it
 

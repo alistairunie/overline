@@ -2221,6 +2221,179 @@ h2.first{margin-top:6px}
 .sgin > h3{font:700 13px/1.3 var(--ui);color:var(--muted);margin:14px 4px 8px}
 .sgin > h3:first-child{margin-top:2px}
 .sgin .card{background:var(--sunk);box-shadow:0 0 0 1px var(--line)}
+
+/* ---------- 8.6.12: under the lights ----------
+   Al, 20 Dec: "The home page very bland. Need logos and banner. So wow factor ... Other pages also need a bit of
+   worm". Every page gets the floodlights: a cool light from above with the tab's own colour in it. Home opens on a
+   banner for the game of the night, crest against crest in their colours (the score when it's on), then the leagues
+   on, the three numbers with their crests, and the next games as a strip of crests. */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:420px;pointer-events:none;z-index:0;
+  background:radial-gradient(70% 62% at 50% -18%,var(--glow,rgba(102,182,255,.16)),transparent 72%),radial-gradient(46% 40% at 0% -8%,var(--glow2,rgba(255,122,26,.10)),transparent 70%)}
+body[data-tab="games"]{--glow:rgba(102,182,255,.18);--glow2:rgba(52,235,152,.07)}
+body[data-tab="elite"]{--glow:rgba(255,211,107,.17);--glow2:rgba(255,160,60,.08)}
+body[data-tab="ladder"]{--glow:rgba(255,122,26,.17);--glow2:rgba(255,211,107,.07)}
+body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)}
+.wrap{position:relative;z-index:1}
+.brandmark{filter:drop-shadow(0 0 10px rgba(255,122,26,.45))}
+
+/* the banner: floodlights, the halfway line and centre circle, each side lit in its team's colour */
+.hero{position:relative;overflow:hidden;border-radius:24px;margin:0 0 12px;padding:14px 14px 13px;cursor:pointer;isolation:isolate;
+  background:radial-gradient(64% 92% at 0% 58%,var(--ha,rgba(102,182,255,.28)),transparent 70%),radial-gradient(64% 92% at 100% 58%,var(--hb,rgba(255,122,26,.24)),transparent 70%),linear-gradient(180deg,#172440 0%,#0e1729 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(164,186,226,.14),0 22px 44px -26px rgba(0,0,0,.9)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 168deg at 16% -14%,transparent 0deg,rgba(225,238,255,.13) 9deg,transparent 22deg),conic-gradient(from 170deg at 84% -14%,transparent 0deg,rgba(225,238,255,.13) 9deg,transparent 22deg)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.10;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M200 0v54'/%3E%3Ccircle cx='200' cy='100' r='46'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero .hk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:rgba(245,248,253,.86)}
+.hero .hk .k{display:flex;align-items:center;gap:7px}
+.hero .hk .k:before{content:"";width:16px;height:3px;border-radius:2px;background:var(--accent)}
+.hero.live .hk .k:before{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,235,152,.6);animation:hpulse 1.8s infinite}
+@keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(52,235,152,.55)}70%{box-shadow:0 0 0 9px rgba(52,235,152,0)}100%{box-shadow:0 0 0 0 rgba(52,235,152,0)}}
+.hero .hk .lg{font-weight:600;color:rgba(245,248,253,.62);white-space:nowrap}
+.hero .hm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:12px 0 10px}
+.hero .ht{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hero .ht .tlogo{width:68px;height:68px;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+.hero .ht .tlogo.pic{background:rgba(255,255,255,.06)}
+.hero .ht .tlogo .mono{font-size:20px}
+.hero .ht .tlogo.flag{width:66px;height:44px;border-radius:9px}
+.hero .ht b{margin-top:8px;font:800 22px/1 var(--num);letter-spacing:.01em}
+.hero .ht small{font-size:11.5px;color:rgba(245,248,253,.66);margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .hc{display:flex;flex-direction:column;align-items:center;min-width:86px}
+.hero .hc .sc{font:800 46px/0.9 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.hero .hc .sc i{font-style:normal;color:rgba(245,248,253,.4);margin:0 6px}
+.hero .hc .tm{font:800 34px/0.95 var(--num);letter-spacing:.01em;white-space:nowrap}
+.hero .hc small{font-size:11.5px;font-weight:700;margin-top:5px;color:rgba(245,248,253,.7);white-space:nowrap}
+.hero.live .hc small{color:var(--green)}
+.hero .hf{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:rgba(245,248,253,.78);text-align:center}
+.hero .hf .tgem{width:15px;height:15px}
+.hero .hf b{color:var(--gold)}
+
+/* the leagues on in the next day, each with its sport's mark */
+.hlgs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.hlgs::-webkit-scrollbar{display:none}
+.hlgs button{display:flex;align-items:center;gap:7px;flex:none;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(27,40,67,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px var(--line);font-weight:700;font-size:13px}
+.hlgs .sp{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,122,26,.16);color:var(--accent2)}
+.hlgs .sp svg{width:14px;height:14px}
+.hlgs .c{font:800 15px/1 var(--num);color:var(--muted)}
+.hlgs .c.live{color:var(--green)}
+
+/* the three numbers, with crests */
+.today.lit button{position:relative;overflow:hidden;background:linear-gradient(180deg,#16223a,#111a2d)}
+.today.lit button:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--tl,transparent)}
+.today.lit .t-live{--tl:linear-gradient(90deg,var(--green),transparent)}
+.today.lit .t-picks{--tl:linear-gradient(90deg,var(--accent),transparent)}
+.today.lit .t-elite{--tl:linear-gradient(90deg,var(--gold),transparent)}
+.today .stack{display:flex;margin-top:9px;min-height:22px}
+.today .stack .tlogo{width:22px;height:22px;box-shadow:0 0 0 2px #131d31}
+.today .stack .tlogo+.tlogo{margin-left:-6px}
+.today .stack .tlogo .mono{font-size:7.5px}
+.today .stack .tlogo.flag{width:24px;height:16px;border-radius:4px;margin-top:3px}
+.today .stack .more{font:800 13px/22px var(--num);color:var(--muted);margin-left:5px}
+.today .bar{display:flex;gap:3px;width:100%;height:6px;margin-top:11px}
+.today .bar i{flex:1;border-radius:3px;background:var(--card2)}
+.today .bar i.w{background:var(--green)}
+.today .bar i.g{background:var(--amber)}
+
+/* the next games: a strip of crests */
+.hnext{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:2px 14px 4px}
+.hnext::-webkit-scrollbar{display:none}
+.hnext .ng{flex:none;width:124px;padding:11px 10px 10px;border-radius:18px;cursor:pointer;text-align:center;
+  background:radial-gradient(90% 70% at 25% 0%,var(--ca,transparent),transparent 72%),radial-gradient(90% 70% at 75% 0%,var(--cb,transparent),transparent 72%),var(--card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px var(--line)}
+.hnext .ng .cr{display:flex;align-items:center;justify-content:center;gap:6px}
+.hnext .ng .tlogo{width:36px;height:36px}
+.hnext .ng .tlogo .mono{font-size:11px}
+.hnext .ng .tlogo.flag{width:36px;height:24px;border-radius:5px}
+.hnext .ng .v{font-size:10.5px;font-weight:800;color:var(--faint)}
+.hnext .ng .ab{margin-top:7px;font:800 15px/1 var(--num);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnext .ng .wh{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--accent2);white-space:nowrap}
+.hnext .ng .wh.live{color:var(--green)}
+.hnext .ng .lgs{font-size:10.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 9px}
+.hsec b{font:750 16px/1.2 var(--ui)}
+.hsec b:before{content:"";display:block;width:18px;height:3px;border-radius:2px;background:var(--accent);margin:0 0 7px}
+.hsec button{font-size:12.5px;font-weight:700;color:var(--accent2)}
+
+/* the help list gets its marks */
+.hlist .ic{width:34px;height:34px;flex:none;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,122,26,.12);color:var(--accent2);margin-right:12px}
+.hlist .ic svg{width:18px;height:18px}
+.hlist>button>span:first-child,.hlist>a>span:first-child{display:flex;align-items:center;min-width:0}
+.hlist .tx{min-width:0}
+
+/* the games list: bigger crests, each game lit faintly in its home team's colour */
+.card.game{background:linear-gradient(98deg,var(--gca,transparent) -30%,transparent 36%),var(--card)}
+.game .team .tlogo{width:27px;height:27px}
+.game .team .tlogo .mono{font-size:9.5px}
+.game .team .tlogo.flag{width:27px;height:18px;border-radius:4px}
+.game .gt .team+.team{margin-top:4px}
+
+/* Elite's day: floodlit in gold, the gem big and faint behind the numbers */
+.pkhero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(90% 130% at 100% 0,rgba(255,211,107,.22),transparent 62%),conic-gradient(from 168deg at 22% -20%,transparent 0deg,rgba(255,236,200,.08) 10deg,transparent 24deg),linear-gradient(180deg,#1b2540,#121a2d)}
+.pkhero:after{content:"";position:absolute;right:-22px;top:-18px;width:132px;height:132px;z-index:-1;opacity:.13;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd36b' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M6.5 4h11l3.5 5-9 11L3 9z'/%3E%3Cpath d='M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Plays' tips and My picks: a floodlit banner on top, each row lit in the player's team colour */
+.tip.tc:not([class*="mu-"]),.card.pick{background-image:linear-gradient(98deg,var(--gca,transparent) -30%,transparent 40%)}
+.feedhero,.mphero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:14px 16px;margin:4px 0 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(164,186,226,.13)}
+.feedhero{display:flex;align-items:center;gap:14px;background:radial-gradient(90% 140% at 0% 0%,rgba(255,122,26,.26),transparent 60%),conic-gradient(from 168deg at 70% -30%,transparent 0deg,rgba(255,236,210,.08) 10deg,transparent 24deg),linear-gradient(180deg,#1b2540,#121a2d)}
+.feedhero:after,.mphero:after{content:"";position:absolute;right:-16px;top:-20px;width:120px;height:120px;z-index:-1;opacity:.12;pointer-events:none;background:var(--wm) center/contain no-repeat}
+.mphero:after{top:auto;bottom:-30px;right:-12px}
+.feedhero{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9d57' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M7 3v18M17 3v18M7 7.5h10M7 12h10M7 16.5h10'/%3E%3C/svg%3E")}
+.feedhero .fh-n{font:800 46px/0.9 var(--num);color:var(--accent2);font-variant-numeric:tabular-nums}
+.feedhero .fh-t{flex:1;min-width:0}
+.feedhero .fh-t b{display:block;font-size:15px;line-height:1.25}
+.feedhero .fh-t small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mphero{background:radial-gradient(90% 140% at 0% 0%,rgba(52,235,152,.20),transparent 60%),conic-gradient(from 168deg at 70% -30%,transparent 0deg,rgba(220,255,236,.07) 10deg,transparent 24deg),linear-gradient(180deg,#18263c,#111a2c);
+  --wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334eb98' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h10M4 17h7'/%3E%3Cpath d='M16 16l2 2 4-4'/%3E%3C/svg%3E")}
+.mphero .mp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mphero .mp-top b{font-size:15px}
+.mphero .mp-top small{font-size:12px;color:var(--muted)}
+.mphero .mp-n{display:flex;gap:18px;margin:10px 0 11px}
+.mphero .mp-n div{display:flex;flex-direction:column}
+.mphero .mp-n b{font:800 38px/0.9 var(--num);font-variant-numeric:tabular-nums}
+.mphero .mp-n small{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:4px}
+.mphero .mp-n .w b{color:var(--green)}
+.mphero .mp-n .g b{color:var(--amber)}
+.mphero .mp-n .l b{color:var(--red)}
+.mphero .bar{display:flex;gap:3px;height:7px}
+.mphero .bar i{flex:1;border-radius:4px;background:var(--card2)}
+.mphero .bar i.w{background:var(--green)}
+.mphero .bar i.g{background:var(--amber)}
+.mphero .bar i.l{background:var(--red)}
+.mphero .stack{display:flex}
+.mphero .stack .tlogo{width:26px;height:26px;box-shadow:0 0 0 2px #15202f}
+.mphero .stack .tlogo+.tlogo{margin-left:-7px}
+.mphero .stack .tlogo .mono{font-size:8.5px}
+.mphero .stack .more{font:800 14px/26px var(--num);color:var(--muted);margin-left:5px}
+
+/* the game page: its header lit like Home's banner (each side in its team's colour, the floodlights, the centre
+   circle), the prediction card lit the same way, and each player's lines drawn like My picks: a track with the line
+   as the white tick, filled to his projection before the game and to what he has once it's on */
+.card.gcard{isolation:isolate;overflow:hidden;background:radial-gradient(60% 85% at 0% 62%,var(--ha,rgba(102,182,255,.22)),transparent 70%),radial-gradient(60% 85% at 100% 62%,var(--hb,rgba(255,122,26,.2)),transparent 70%),linear-gradient(180deg,#172440,#0f182b);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(164,186,226,.14)}
+.card.gcard:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 168deg at 16% -14%,transparent 0deg,rgba(225,238,255,.12) 9deg,transparent 22deg),conic-gradient(from 170deg at 84% -14%,transparent 0deg,rgba(225,238,255,.12) 9deg,transparent 22deg)}
+.card.gcard:after{content:"";position:absolute;left:0;right:0;top:0;height:230px;z-index:-1;pointer-events:none;opacity:.09;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M200 0v62'/%3E%3Ccircle cx='200' cy='112' r='50'/%3E%3C/g%3E%3C/svg%3E") center top/100% 230px no-repeat}
+.card.gcard .scorebox .crest .tlogo{box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+.card.predcard{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(55% 60% at 0% 0%,var(--ha,transparent),transparent 72%),radial-gradient(55% 60% at 100% 0%,var(--hb,transparent),transparent 72%),var(--card)}
+.pg{gap:6px;max-width:min(360px,calc(var(--n) * 118px))}
+.pg-c{position:relative;text-align:left;padding:7px 8px 8px;border-radius:12px;background:linear-gradient(180deg,#121b2f,#0c1426)}
+.pg-c .pg-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.pg-c .pg-h span{font:650 10.5px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-c .pg-h b{font:800 13px/1 var(--num);color:var(--text);white-space:nowrap}
+.pg-c i{font:800 22px/1 var(--num);margin-top:5px}
+.pg-c .pg-t{position:relative;height:7px;margin:6px 0 4px;border-radius:4px;background:#0a1120;box-shadow:inset 0 0 0 1px var(--line)}
+.pg-c .pg-t u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#4b5a78,#7a89a6)}
+.pg-c.up .pg-t u,.pg-c.hit .pg-t u{background:linear-gradient(90deg,#1fd17f,var(--green))}
+.pg-c.dn .pg-t u{background:linear-gradient(90deg,#b53a50,#ff7d90)}
+.pg-c.go .pg-t u{background:linear-gradient(90deg,#ffb347,var(--amber))}
+.pg-c .pg-t s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #0e1729}
+.pg-c .pg-t q{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(245,248,253,.45)}
+.pg-c .pg-t q:before,.pg-c .pg-t q:after{content:none}
+.pg-c em{display:block;font:650 10px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0}
+.pg-c.hit{box-shadow:inset 0 0 0 1.5px rgba(52,235,152,.45)}
+.pg-c.hit em{color:var(--green)}
+.pg-c.hit i{color:var(--green)}
+.pg-c.go i{color:var(--amber)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -2245,7 +2418,7 @@ h2.first{margin-top:6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="t-elite" viewBox="0 0 24 24"><path style="fill:var(--g1,#fff4c8)" d="M8.6 3.5h6.8l1.2 5.8H7.4z"/><path style="fill:var(--g2,#f6d365)" d="M6.2 3.5h2.4L7.4 9.3H1.5z"/><path style="fill:var(--g3,#e3ae2f)" d="M15.4 3.5h2.4l4.7 5.8h-5.9z"/><path style="fill:var(--g3,#e3ae2f)" d="M1.5 9.3h5.9L12 21.5z"/><path style="fill:var(--g2,#f6d365)" d="M7.4 9.3h9.2L12 21.5z"/><path style="fill:var(--g4,#9c6c10)" d="M16.6 9.3h5.9L12 21.5z"/></symbol><symbol id="t-great" viewBox="0 0 24 24"><path style="fill:var(--g1,#e3fff1)" d="M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z"/><path style="fill:var(--g2,#7df5bf)" d="M12 2.5l8.5 4.75-4.2 2.25L12 7z"/><path style="fill:var(--g3,#2fe08a)" d="M20.5 7.25v9.5l-4.2-2.25v-5z"/><path style="fill:var(--g4,#0e8a56)" d="M20.5 16.75L12 21.5V17l4.3-2.5z"/><path style="fill:var(--g3,#2fe08a)" d="M12 21.5l-8.5-4.75 4.2-2.25L12 17z"/><path style="fill:var(--g2,#7df5bf)" d="M3.5 16.75v-9.5l4.2 2.25v5z"/><path style="fill:var(--g1,#e3fff1)" d="M3.5 7.25L12 2.5V7L7.7 9.5z"/></symbol><symbol id="t-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" style="fill:var(--g2,#66b6ff)"/><path style="fill:var(--g1,#e6f3ff)" d="M7.7 10.6a4.5 4.5 0 014.6-3.3 5.4 5.4 0 00-3.1 4.2z"/></symbol><symbol id="t-even" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6" fill="none" style="stroke:var(--g2,#6b7892)" stroke-width="2.4"/></symbol><symbol id="t-tough" viewBox="0 0 24 24"><path style="fill:var(--g2,#ff6b7d)" d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><rect x="7" y="10.4" width="10" height="3.2" rx="1" style="fill:var(--g1,#fff)"/></symbol><defs><linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff4f3a"/></linearGradient><linearGradient id="g-flame-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><symbol id="i-flame" viewBox="0 0 16 20"><path fill="url(#g-flame)" d="M8.2.6c.5 3.3 3.1 4.9 4.6 7.3 1.3 2 1.9 4 1.5 6.2-.6 3.3-3.3 5.5-6.4 5.5S2 17.3 1.7 13.9c-.2-2.2.7-4.3 2.2-5.9.1 1.4.7 2.5 1.7 3.1-.4-3.9.6-7.5 2.6-10.5z"/><path fill="url(#g-flame-in)" d="M8.1 9.8c.4 1.6 2.6 2.6 2.6 4.8 0 1.5-1.2 2.6-2.7 2.6s-2.6-1.1-2.6-2.5c0-1.2.6-2 1.4-2.6.1.7.4 1.1.8 1.3-.2-1.3.1-2.6.5-3.6z"/></symbol><symbol id="i-mark" viewBox="0 0 40 63"><path fill="currentColor" fill-rule="evenodd" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="currentColor" d="M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z"/><path fill="currentColor" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></symbol></svg>
 <div class="wrap" id="main">
   <header class="top">
-    <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Home</h1><button class="pill" id="feedpill" type="button" aria-label="Live feed status"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></button></div>
+    <div class="brand"><svg class="brandmark" viewBox="0 0 40 63" aria-hidden="true"><path fill-rule="evenodd" fill="#ff7a1a" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="#ff7a1a" d="M5,4H35A5,5 0 0 1 40,9V9A5,5 0 0 1 35,14H5A5,5 0 0 1 0,9V9A5,5 0 0 1 5,4Z"/><path fill="#eef3fa" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></svg><h1 id="ptitle">Overline</h1><button class="pill" id="feedpill" type="button" aria-label="Live feed status"><span class="dot" id="feeddot"></span><span id="feedtxt">Connecting</span></button></div>
     <div class="hdr-r"><button class="bell helpq" id="helpbtn" aria-label="How this screen works" hidden>?</button><button class="bell" id="bellbtn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="count" id="alertcount" hidden></span></button><button class="bell" id="gearbtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
   </header>
   <div id="updbar"></div>
@@ -2398,10 +2571,11 @@ function ago(t){
 /* ---------- tabs ---------- */
 function pageTitle(){
   if (S.tab === "ladder") return FEAT().screener ? "Plays" : "Ladder";
-  return {home:"Home", games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
+  return {home:"Overline", games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
 }
 function setTab(t){
   S.tab = t;
+  document.body.dataset.tab = t;
   $("ptitle").textContent = pageTitle();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   ["home","games","elite","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
@@ -2821,7 +2995,7 @@ function gameCard(g, showDay){
   if (pk && pk.g) gx.push('<span class="gtag great">' + tierGem("great") + pk.g + ' great</span>');
   if (picks.length) gx.push('<span class="mine">' + picks.length + ' pick' + (picks.length > 1 ? "s" : "") + '</span>');
   else if (followed) gx.push('<span>Score alerts</span>');
-  return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + (S.gameId === g.id ? " gsel" : "") + '" data-game="' + esc(g.id) + '" tabindex="0">' +
+  return '<div class="card game' + (pre ? " pre" : "") + (pk && pk.e ? " has-elite" : pk ? " has-great" : "") + (S.gameId === g.id ? " gsel" : "") + '" data-game="' + esc(g.id) + '" tabindex="0"' + (teamGlow(g.home.color, 0.26) ? ' style="--gca:' + teamGlow(g.home.color, 0.26) + '"' : '') + '>' +
     '<div class="gs"><span class="t ' + st.cls + (st.cls !== "live" && st.cls !== "late" && st.text.length >= 9 && !/\d/.test(st.text) ? " long" : "") + '">' + esc(st.text) + '</span>' + (st.day ? '<span class="d">' + esc(st.day) + '</span>' : '') + '<span class="lg">' + esc(lgName || "") + '</span></div>' +
     '<div class="gt">' + team(g.home, "home") + team(g.away, "away") + '</div>' +
     (gx.length ? '<div class="gx">' + gx.join("") + '</div>' : '') + '</div>';
@@ -3176,7 +3350,8 @@ function pickCard(p){
   const was = (S.prevStatus || {})[p.id], landed = was != null && was !== p.status && was !== "hit" && was !== "won" && (p.status === "hit" || p.status === "won") ? " landed" : "";
   // 8.1: what he has stacked over the line, the rule between them in the pick's colour
   const of = isComboPick(p) ? '<span class="of">of ' + Math.round(+p.line + 0.5) + '</span>' : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of" aria-label="the line">' + fmt(p.line) + '</span>' : '';
-  return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + '>' +
+  const pg = sideGlow(p.team, g, 0.24);
+  return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + (pg ? ' style="--gca:' + pg + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
     '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : POST_SRC[p.source] ? ' <span class="badge postsrc">' + POST_SRC[p.source] + '</span>' : '') + '</div>' +
@@ -3184,6 +3359,19 @@ function pickCard(p){
     '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
     '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>' + paceHtml(p) +
     '<div class="foot">' + foot.join("") + '</div></div>';
+}
+// 8.6.12: My picks' banner: how many have landed, are going, are still to start and have missed, a bar a pick, and
+// the teams' crests
+function myPicksHero(picks){
+  const st = p => p.status === "hit" || p.status === "won" ? "w" : p.status === "live" ? "g" : p.status === "bust" || p.status === "lost" ? "l" : "";
+  const n = k => picks.filter(p => st(p) === k).length, w = n("w"), g = n("g"), l = n("l"), wait = picks.length - w - g - l;
+  const games = new Set(picks.map(p => p.game_id)).size;
+  const crests = crestStack(picks.map(p => { const G = p.game || {}, side = p.team && p.team === G.home ? "home" : p.team && p.team === G.away ? "away" : "home";
+    return [{logo: G[side + "_logo"], color: G[side + "_color"], abbr: G[side]}, p.sport || G.sport]; }), 5);
+  const cell = (cls, v, label) => v ? '<div class="' + cls + '"><b>' + v + '</b><small>' + label + '</small></div>' : '';
+  return '<div class="mphero"><div class="mp-top"><div><b>' + picks.length + (picks.length === 1 ? " pick" : " picks") + '</b> <small>across ' + games + (games === 1 ? " game" : " games") + '</small></div>' + crests + '</div>' +
+    '<div class="mp-n">' + cell("w", w, "landed") + cell("g", g, "going") + cell("", wait, "to start") + cell("l", l, "missed") + '</div>' +
+    '<div class="bar">' + picks.map(p => '<i class="' + st(p) + '"></i>').join("") + '</div></div>';
 }
 // Live: on the floor or not. Before and during: the streak it was added on.
 function pickBadges(p){
@@ -3247,7 +3435,8 @@ function renderPicks(){
   if ((FEAT().scan || canSlip) && !S.selecting) h += '<div class="row" style="gap:8px;margin:2px 0 6px">' + (FEAT().scan ? '<button class="btn small" id="scanbtn">Add from screenshot</button>' : '') +
     (canSlip ? '<button class="btn small" id="mkslip">Make a slip</button>' : '') + '</div>';
   if (S.selecting) h += '<div class="row" style="margin:2px 0 6px"><button class="btn small" id="mkslip">Cancel</button></div>';
-  if (sum.length) h += '<div class="summary">' + sum.map(s => '<span>' + esc(s) + '</span>').join("") + '</div>';
+  if (sum.length && !S.selecting) h += myPicksHero(picks);
+  else if (sum.length) h += '<div class="summary">' + sum.map(s => '<span>' + esc(s) + '</span>').join("") + '</div>';
   if (S.selecting) h += '<div class="small muted" style="margin:8px 2px 0">Tap each leg that\'s on your slip, then tap Next.</div>';
   const groups = {};
   open.concat(fin).forEach(p => (groups[p.game_id] = groups[p.game_id] || []).push(p));
@@ -5437,7 +5626,8 @@ function feedRow(t){
   const more = (why ? '<div class="t3">' + esc(why) + '</div>' : '') + (wxLine(t) ? '<div class="t3">' + esc(wxLine(t)) + '</div>' : '') + muLine(t) +
     '<div class="tmore-r">' + (t.price && t.book ? '<span>' + esc(t.book) + '\'s price</span>' : t.fair ? '<span>No bookie price yet</span>' : '<span></span>') +
     '<button class="linkbtn" data-fopen="' + k + '">Open game</button></div>';
-  return '<div class="tip tc' + muClass(t) + (open ? " open" : "") + '" data-ftip="' + k + '" data-tid="' + esc(tipId(t)) + '">' + avatarHtml(feedPick(t)) + '<div class="grow">' +
+  const fg = sideGlow(t.team, feedPick(t).game, 0.24);
+  return '<div class="tip tc' + muClass(t) + (open ? " open" : "") + '" data-ftip="' + k + '" data-tid="' + esc(tipId(t)) + '"' + (fg ? ' style="--gca:' + fg + '"' : '') + '>' + avatarHtml(feedPick(t)) + '<div class="grow">' +
     '<div class="t1">' + (own ? esc(lab) : esc(t.name) + injBadge(t.injury)) + flameHtml(t.form && t.form.streak) + '</div>' + (own ? '' : '<div class="t2">' + esc(lab) + '</div>') +
     '<div class="t3">' + esc(feedGame(t) + (tag ? " · " + tag : "")) + '</div><div class="tmore">' + more + '</div></div>' +
     '<div class="r"><div class="pc' + (hi ? " hi" : "") + '">' + pct(t.p) + '</div><div class="pr">' + (t.price ? '<b>' + money(t.price) + '</b>' : t.fair ? 'fair <b>' + money(t.fair) + '</b>' : '') + '</div></div>' +
@@ -5504,7 +5694,8 @@ function renderFeed(el){
   h += recordCard();
   if (F.snap) h += snapNote(F.snap, F.reading2 && F.reading2.total ? "Reading the games again: " + F.reading2.done + " of " + F.reading2.total + "." : "Reading the games again.");
   else if (F.building) h += readingHtml(F, "Reading games: ");
-  else h += '<div class="feedhead"><span class="small muted">' + (F.total ? F.total + (F.total === 1 ? " game" : " games") + " in the next 36 hours" : "No games in the next 36 hours") + (F.at ? ", checked " + esc(clockText(F.at)) : "") + '</span>' +
+  else h += '<div class="feedhero"><span class="fh-n">' + (F.total || 0) + '</span><div class="fh-t"><b>' + (F.total ? (F.total === 1 ? "Game" : "Games") + " read for the next 36 hours" : "No games in the next 36 hours") + '</b>' +
+    (F.at ? '<small>Checked ' + esc(clockText(F.at)) + ', best chance first</small>' : '') + '</div>' +
     '<button class="btn small" id="fdref"' + (S.feedLoading ? " disabled" : "") + '>Refresh</button></div>';
   const all0 = feedList();
   // 8.5.13: your favourites' tips first, under their own heading
@@ -7320,7 +7511,8 @@ function renderGame(keepSearch){
     (cricket && !pre ? '<div class="cbig">' + cricketScore(t, g.state === "in") + '</div>' : '') + '</div>';
   const where = tennis ? [g.event, g.round].filter(Boolean).join(", ") : "";
   const favOn = !tennis && (favTeam(g.league, g.home.abbr) || favTeam(g.league, g.away.abbr) || favLeague(g.league));
-  h += '<div class="card gcard">' + (g.demo ? '' : (tennis ? '' : '<button class="gico l' + (favOn ? " on" : "") + '" id="gfavs" aria-label="Favourites" aria-expanded="' + !!S.gfavOpen + '">' + STAR(favOn) + '</button>') +
+  const gha = teamGlow(g.home.color, 0.34), ghb = teamGlow(g.away.color, 0.34);
+  h += '<div class="card gcard" style="' + (gha ? "--ha:" + gha + ";" : "") + (ghb ? "--hb:" + ghb : "") + '">' + (g.demo ? '' : (tennis ? '' : '<button class="gico l' + (favOn ? " on" : "") + '" id="gfavs" aria-label="Favourites" aria-expanded="' + !!S.gfavOpen + '">' + STAR(favOn) + '</button>') +
       '<button class="gico r' + (g.followed ? " on" : "") + '" id="follow" aria-pressed="' + !!g.followed + '" aria-label="' + (g.followed ? "Score alerts on" : "Score alerts") + '" title="' + esc(followText(g.sport)) + '">' + BELL + '</button>') +
     '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g) + (g.demo ? '' : '<span class="badge lg">' + esc(g.league_short) + '</span>') + '</div>' +
     (where ? '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(where) + '</div>' : '') +
@@ -7632,7 +7824,8 @@ function predictCard(d, g){
   const css = c => c ? "rgb(" + c.join(",") + ")" : null;
   const colH = css(ch) || "var(--text)", colA = css(ca) || "var(--faint)";
   const end = (t, p, fav, right) => '<div class="end' + (right ? " r" : "") + (fav ? " fav" : "") + '">' + teamLogo(t, g.sport) + '<div><b>' + pct(p) + '</b><small>' + esc(t.short || t.name) + '</small></div></div>';
-  let h = '<div class="card"><div class="wbar"><div class="ends">' + end(g.home, hp, hp >= ap) + (dp != null ? '<div class="dr"><b>' + pct(dp) + '</b>Draw</div>' : '') + end(g.away, ap, ap > hp, true) + '</div>' +
+  const pha = teamGlow(g.home.color, 0.22), phb = teamGlow(g.away.color, 0.22);
+  let h = '<div class="card predcard" style="' + (pha ? "--ha:" + pha + ";" : "") + (phb ? "--hb:" + phb : "") + '"><div class="wbar"><div class="ends">' + end(g.home, hp, hp >= ap) + (dp != null ? '<div class="dr"><b>' + pct(dp) + '</b>Draw</div>' : '') + end(g.away, ap, ap > hp, true) + '</div>' +
     '<div class="bar"><i style="width:' + (hp * 100).toFixed(1) + '%;background:' + colH + '"></i>' + (dp != null ? '<i style="width:' + (dp * 100).toFixed(1) + '%;background:var(--card2)"></i>' : '') + '<i style="width:' + (ap * 100).toFixed(1) + '%;background:' + colA + '"></i></div></div>';
   const sc = pr.score || {};
   if (sc.home != null){
@@ -8352,8 +8545,19 @@ function propGrid(g, p){
     const now = live && p.stats[k] != null ? +p.stats[k] : null;
     // a projection that rounds to the line shows two places, so its colour never sits on the same number
     const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : fmt(v);
-    return '<div class="pg-c"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b><i class="' + cls + '">' + esc(shown) + '</i>' +
-      (now != null ? '<em class="' + (ln && now > ln.at ? "up" : "") + '">' + esc(fmt(now)) + ' now</em>' : '') + '</div>';
+    // 8.6.12 (Al: "the lines tracking and predictions look better maybe like we track in my picks"): a track with
+    // the line as the white tick, filled to his projection before the game and to what he has once it's on (his
+    // projection a faint mark); the big number is the projection, then what he has
+    const at = ln ? +ln.at : null, val = now != null ? now : (v != null ? +v : null);
+    const scale = Math.max(at != null ? at * 2 : 0, (v != null ? +v : 0) * 1.2, (now || 0) * 1.1, 1);
+    const pos = x => Math.max(0, Math.min(100, x / scale * 100)).toFixed(1);
+    const state = now != null ? (at != null && now > at ? "hit" : "go") : cls;
+    const big = now != null ? esc(fmt(now)) : esc(shown);
+    const cap = now != null ? (at != null && now > at ? "Landed" : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "On the line";
+    return '<div class="pg-c ' + state + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b></div>' +
+      '<i class="' + (now != null ? "" : cls) + '">' + big + '</i>' +
+      '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
+      '<em>' + cap + '</em></div>';
   });
   return cells.length ? '<div class="pg" style="--n:' + cells.length + '">' + cells.join("") + '</div>' : "";
 }
@@ -9042,6 +9246,11 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.12", "20 Dec 2026", "A fresh look: the game of the night, team logos and colours, and lines that track like My picks", [
+    "Home opens on the game of the night, both teams' logos lit in their colours with the start time or the live score. Under it are the leagues that are on, your numbers with their logos, and the next games",
+    "Every page is lit in its own colour, and each game, tip and pick glows in its team's colour",
+    "Plays opens on how many games were read for the tips, and My picks on how your picks are going: landed, going and still to start",
+    "On a game, each player's lines track like My picks: the bookie's line is the white tick, filled to his projection before the game and to what he has once it's on, green once he's past it"]],
   ["8.6.11", "20 Dec 2026", "The real fix for the app filling its memory", [
     "With two apps on one account (like the old app and the new one), every sync added the other's settled picks again, so the saved data doubled over and over, to 21 MB, and copying it filled the phone's memory",
     "The repeats come out when the app starts and your data is saved again at its normal size, and syncing doesn't repeat anything now",
@@ -9399,9 +9608,115 @@ function updateLog(){
 }
 function openUpdateLog(){ if (S.tab !== "home") setTab("home"); S.homeView = "updates"; renderHome(); window.scrollTo(0, 0); }
 function homeSoon(g){ const t = Date.parse(g.start || ""); return g.state === "pre" && t > Date.now() && t - Date.now() < 24 * 3600e3; }
-function homeTile(tab, n, cls, label, sub){
-  return '<button data-htab="' + tab + '"><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span></button>';
+function homeTile(tab, n, cls, label, sub, extra, tcls){
+  return '<button data-htab="' + tab + '"' + (tcls ? ' class="' + tcls + '"' : '') + '><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span>' + (extra || '') + '</button>';
 }
+// 8.6.12: the home page's banner, leagues and next games
+const LG_WEIGHT = {nfl:60, nba:55, "uefa.champions":46, "eng.1":42, nhl:40, afl:40, nrl:40, "esp.1":36, "ita.1":34, "ger.1":34, "fra.1":30, nbl:30, bbl:30, "aus.1":26, wnba:24};
+// a team's colour as a light behind its crest: dark colours lifted so navy on navy still shows
+function teamGlow(hex, a){
+  if (!/^[0-9a-f]{6}$/i.test(hex || "")) return "";
+  let c = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16));
+  const lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  if (lum < 0.28){ const k = lum < 0.12 ? 0.45 : 0.3; c = c.map(v => Math.round(v + (255 - v) * k)); }
+  return "rgba(" + c.join(",") + "," + a + ")";
+}
+// the colour of a player's team in a pick's or tip's game ({home, away, home_color, away_color}), as a light
+function sideGlow(team, g, a){
+  if (!g) return "";
+  const side = team && team === g.home ? "home" : team && team === g.away ? "away" : "";
+  return side ? teamGlow(g[side + "_color"], a) : "";
+}
+// a crest from a team ({logo, color, abbr, name}), its picture asked for at w px
+function crestHtml(t, sport, w){
+  const tennis = sport === "tennis", src = small(t.logo, tennis ? 120 : w), st = tint(t.color);
+  const label = tennis ? initials(t.name) : (t.abbr || initials(t.name));
+  return '<span class="tlogo' + (src ? (tennis ? " flag" : " pic") : "") + '"' + (st ? ' style="--tc:' + st + '"' : '') + '><span class="mono">' + esc(String(label || "").slice(0, 3)) + '</span>' +
+    (src ? (tennis ? '<img src="' + esc(src) + '" alt="" ' + NOIMG + '>' : logoImg(t.logo, w)) : '') + '</span>';
+}
+function crestStack(list, max){
+  const seen = new Set(), out = [];
+  list.forEach(([t, sp]) => { const k = (t && (t.logo || t.abbr)) || ""; if (k && !seen.has(k)){ seen.add(k); out.push([t, sp]); } });
+  if (!out.length) return '';
+  return '<span class="stack">' + out.slice(0, max).map(([t, sp]) => crestHtml(t, sp, 66)).join("") + (out.length > max ? '<span class="more">+' + (out.length - max) + '</span>' : '') + '</span>';
+}
+// the game of the night: a live one first, then the biggest league soonest, the more elite spots the better
+function featuredGame(G){
+  const pk = gamePicks(), now = Date.now();
+  let best = null, bs = -1e9;
+  (G || []).forEach(g => {
+    if (g.demo || !g.home || !g.away) return;
+    const live = g.state === "in", t = Date.parse(g.start || "");
+    if (!live && !(g.state === "pre" && t > now - 30 * 60e3 && t - now < 36 * 3600e3)) return;
+    const w = LG_WEIGHT[g.league] || (g.sport === "soccer" ? 22 : 15);
+    const e = pk[g.id] ? pk[g.id].e * 6 + pk[g.id].g * 2 : 0;
+    const sc = w + e + (live ? 70 : -Math.max(0, (t - now) / 3600e3) * 2.5);
+    if (sc > bs){ bs = sc; best = g; }
+  });
+  return best;
+}
+function heroHtml(g){
+  const live = g.state === "in", st = gameStatus(g), pk = gamePicks()[g.id];
+  const ha = teamGlow(g.home.color, 0.42), hb = teamGlow(g.away.color, 0.42);
+  const side = t => '<div class="ht">' + crestHtml(t, g.sport, 200) + '<b>' + esc(g.sport === "tennis" ? initials(t.name) : (t.abbr || initials(t.name))) + '</b><small>' + esc(t.name) + '</small></div>';
+  let mid;
+  if (live && g.sport !== "cricket" && g.sport !== "tennis") mid = '<span class="sc">' + esc(String(g.home.score || 0)) + '<i>-</i>' + esc(String(g.away.score || 0)) + '</span><small>' + esc(st.text) + '</small>';
+  else if (live) mid = '<span class="tm">Live</span><small>' + esc(st.text) + '</small>';
+  else mid = '<span class="tm">' + esc(st.text) + '</span><small>' + esc(dayLabel(g.start)) + '</small>';
+  const foot = pk && (pk.e || pk.g) ? tierGem(pk.e ? "elite" : "great") + '<span><b>' + (pk.e || pk.g) + (pk.e ? " elite" : " great") + '</b> spot' + ((pk.e || pk.g) > 1 ? "s" : "") + ' in this game</span>'
+    : '<span>' + (live ? "Follow it live, with every player's numbers" : "Open it for the players' form and the bookie's lines") + '</span>';
+  return '<div class="hero' + (live ? " live" : "") + '" data-hgame="' + esc(g.id) + '" tabindex="0" style="' + (ha ? "--ha:" + ha + ";" : "") + (hb ? "--hb:" + hb : "") + '">' +
+    '<div class="hk"><span class="k">' + (live ? "Live now" : "Game of the night") + '</span><span class="lg">' + esc(g.league_short || leagueName(g.league) || "") + '</span></div>' +
+    '<div class="hm">' + side(g.home) + '<div class="hc">' + mid + '</div>' + side(g.away) + '</div>' +
+    '<div class="hf">' + foot + '</div></div>';
+}
+const SPORT_ICON = {
+  basketball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>',
+  football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.4C3 12 7 5.5 19.4 4.6 21 12 17 18.5 4.6 19.4z"/><path d="M9 15l6-6M10.5 10.5l1.6 1.6M12.4 8.6l1.6 1.6M8.6 12.4l1.6 1.6"/></svg>',
+  hockey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3l-5 13.5a2 2 0 0 1-1.9 1.3H4v-3h3.5"/><ellipse cx="17" cy="18.5" rx="3.5" ry="1.8"/></svg>',
+  soccer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/><path d="M12 3v4.5M15.6 10.1l4.8-1.5M14.2 14.3l2.9 4.1M9.8 14.3l-2.9 4.1M8.4 10.1L3.6 8.6"/></svg>',
+  cricket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l2 0 11.5-11.5-2-2L4 18z"/><path d="M15.5 6.5l2-2 2 2-2 2"/><circle cx="18" cy="17.5" r="2.5"/></svg>',
+  tennis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.2 5.8c3.4 3.4 3.4 9 0 12.4M18.8 5.8c-3.4 3.4-3.4 9 0 12.4"/></svg>'
+};
+function sportIcon(sp){ return SPORT_ICON[sp] || SPORT_ICON[sp === "afl" || sp === "rugby" || sp === "australian-football" || sp === "rugby-league" ? "football" : "basketball"] || ""; }
+// the leagues with a game live or in the next 24 hours; a tap opens Games on that league
+function leagueRail(G){
+  const by = {}, order = [];
+  (G || []).forEach(g => {
+    if (g.demo || !(g.state === "in" || homeSoon(g))) return;
+    const key = g.sport === "soccer" ? "soccer" : g.sport === "tennis" ? "tennis" : g.league;
+    if (!by[key]){ by[key] = {key, name: key === "soccer" ? "Soccer" : key === "tennis" ? "Tennis" : (g.league_short || String(g.league).toUpperCase()), sport: g.sport, n: 0, live: 0, w: key === "soccer" ? 33 : LG_WEIGHT[g.league] || 10}; order.push(key); }
+    by[key].n++; if (g.state === "in") by[key].live++;
+  });
+  if (!order.length) return '';
+  order.sort((a, b) => (by[b].live > 0) - (by[a].live > 0) || by[b].w - by[a].w);
+  return '<div class="hlgs">' + order.map(k => { const L = by[k]; return '<button data-hlg="' + esc(k) + '"><span class="sp">' + sportIcon(L.sport) + '</span>' + esc(L.name) +
+    '<span class="c' + (L.live ? " live" : "") + '">' + (L.live ? L.live + " live" : L.n) + '</span></button>'; }).join("") + '</div>';
+}
+function nextGames(G, skip){
+  const now = Date.now();
+  return (G || []).filter(g => !g.demo && g.id !== skip && g.home && g.away && (g.state === "in" || homeSoon(g)))
+    .sort((a, b) => (b.state === "in") - (a.state === "in") || Date.parse(a.start || "") - Date.parse(b.start || "")).slice(0, 10);
+}
+function nextRail(G, skip){
+  const L = nextGames(G, skip);
+  if (!L.length) return '';
+  return '<div class="hsec"><b>Up next</b><button data-htab="games">All games</button></div><div class="hnext">' + L.map(g => {
+    const live = g.state === "in", st = gameStatus(g), ca = teamGlow(g.home.color, 0.30), cb = teamGlow(g.away.color, 0.30);
+    const ab = t => g.sport === "tennis" ? initials(t.name) : (t.abbr || initials(t.name));
+    return '<div class="ng" data-hgame="' + esc(g.id) + '" tabindex="0" style="' + (ca ? "--ca:" + ca + ";" : "") + (cb ? "--cb:" + cb : "") + '"><div class="cr">' + crestHtml(g.home, g.sport, 108) + '<span class="v">' + (live ? "" : "v") + '</span>' + crestHtml(g.away, g.sport, 108) + '</div>' +
+      '<div class="ab">' + (live && g.sport !== "cricket" && g.sport !== "tennis" ? esc(String(g.home.score || 0) + " - " + String(g.away.score || 0)) : esc(ab(g.home) + " v " + ab(g.away))) + '</div>' +
+      '<div class="wh' + (live ? " live" : "") + '">' + esc(live ? st.text : (st.day ? st.day + " " : "") + st.text) + '</div><div class="lgs">' + esc(g.league_short || "") + '</div></div>';
+  }).join("") + '</div>';
+}
+const HICON = {
+  updates: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  howto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+  sports: SPORT_ICON.soccer,
+  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
+  app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
+};
 function homeLinks(){
   const L = [["games", "Games", "Scores, box scores and bookie lines for every game"]];
   if (FEAT().matchups) L.push(["elite", "Elite picks", "Today's best matchups, graded against the bookie's line"]);
@@ -9425,22 +9740,33 @@ function renderHome(fromPoll){
   const landed = open.filter(p => p.status === "hit").length;
   const D = S.muDay, elite = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")).length : null;
   // the poll redraws only when a number on the page has moved
-  const sig = [!!S.games, live, soon, open.length, going, landed, elite, st ? st.version : "", WEB, JSON.stringify(FEAT())].join("|");
+  const fg = featuredGame(G);
+  const sig = [!!S.games, live, soon, open.length, going, landed, elite, st ? st.version : "", WEB, JSON.stringify(FEAT()),
+    fg ? fg.id + ":" + fg.state + ":" + fg.home.score + ":" + fg.away.score + ":" + (fg.detail || "") : "", nextGames(G, "").map(g => g.id + g.state).join(",")].join("|");
   if (fromPoll && sig === S.homeSig) return;
   S.homeSig = sig;
-  // 8.6.0 (Al: "so.much visual clutter now"): the three numbers that matter, then help, in place of a welcome, six
-  // buttons for the tabs below and the update list
-  let h = '<div class="today">' +
-    homeTile("games", S.games ? live : "...", live ? "live" : "", "Live now", S.games ? (soon ? soon + " more in the next 24 hours" : "Nothing else in the next 24 hours") : "Reading the games") +
-    homeTile("picks", open.length, going ? "live" : open.length ? "good" : "", "Your picks", open.length ? (landed ? landed + " landed, " : "") + (open.length - landed) + " to go" : "Add one from a game") +
-    (FEAT().matchups ? homeTile("elite", elite == null ? "..." : elite, "gold", "Elite to come", elite == null ? "Reading today's matchups" : "Today's best matchups") : '') + '</div>';
+  // 8.6.12 (Al: "very bland. Need logos and banner"): the game of the night on a banner, the leagues on, the three
+  // numbers with their crests, the next games as crests, then help. 8.6.0's rule still holds: nothing that's a list.
+  const hero = featuredGame(G);
+  let h = hero ? heroHtml(hero) : '';
+  h += leagueRail(G);
+  const liveG = G.filter(g => g.state === "in" && !g.demo);
+  const liveCrests = crestStack([].concat(...liveG.map(g => [[g.home, g.sport], [g.away, g.sport]])), 4);
+  const eliteRows = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")) : [];
+  const eliteCrests = crestStack(eliteRows.map(x => [{logo: (x.home ? x.home_logo : x.away_logo), color: (x.home ? x.home_color : x.away_color), abbr: x.team}, x.sport]), 4);
+  const bar = open.length ? '<span class="bar">' + open.map(p => '<i class="' + (p.status === "hit" ? "w" : p.status === "live" ? "g" : "") + '"></i>').join("") + '</span>' : '';
+  h += '<div class="today lit">' +
+    homeTile("games", S.games ? live : "...", live ? "live" : "", "Live now", S.games ? (soon ? soon + " more in the next 24 hours" : "Nothing else in the next 24 hours") : "Reading the games", liveCrests, "t-live") +
+    homeTile("picks", open.length, going ? "live" : open.length ? "good" : "", "Your picks", open.length ? (landed ? landed + " landed, " : "") + (open.length - landed) + " to go" : "Add one from a game", bar, "t-picks") +
+    (FEAT().matchups ? homeTile("elite", elite == null ? "..." : elite, "gold", "Elite to come", elite == null ? "Reading today's matchups" : "Today's best matchups", eliteCrests, "t-elite") : '') + '</div>';
+  h += nextRail(G, hero ? hero.id : "");
   h += '<div class="hlist">' +
-    '<button data-hgo="updates"><span><b>New in ' + esc(st ? st.version : "this version") + '</b><small>' + esc(UPDATES[0] ? UPDATES[0][2] : "Every update, newest first") + '</small></span><span class="chev">&#8250;</span></button>' +
-    '<button data-hgo="howto"><span><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span><span class="chev">&#8250;</span></button>' +
-    '<button data-hgo="sports"><span><b>Sports and bets</b><small>Every league covered and what you can follow</small></span><span class="chev">&#8250;</span></button>' +
-    '<button data-hgo="faq"><span><b>FAQ</b><small>Prices, keys, the app and the website</small></span><span class="chev">&#8250;</span></button>' +
-    (WEB ? '<a href="Overline.apk" download><span><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span><span class="chev">&#8250;</span></a>'
-      : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><b>Open the website</b><small>The same Overline on any computer</small></span><span class="chev">&#8250;</span></a>') +
+    '<button data-hgo="updates"><span><span class="ic">' + HICON.updates + '</span><span class="tx"><b>New in ' + esc(st ? st.version : "this version") + '</b><small>' + esc(UPDATES[0] ? UPDATES[0][2] : "Every update, newest first") + '</small></span></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="howto"><span><span class="ic">' + HICON.howto + '</span><span class="tx"><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="sports"><span><span class="ic">' + HICON.sports + '</span><span class="tx"><b>Sports and bets</b><small>Every league covered and what you can follow</small></span></span><span class="chev">&#8250;</span></button>' +
+    '<button data-hgo="faq"><span><span class="ic">' + HICON.faq + '</span><span class="tx"><b>FAQ</b><small>Prices, keys, the app and the website</small></span></span><span class="chev">&#8250;</span></button>' +
+    (WEB ? '<a href="Overline.apk" download><span><span class="ic">' + HICON.app + '</span><span class="tx"><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span></span><span class="chev">&#8250;</span></a>'
+      : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><span class="ic">' + HICON.web + '</span><span class="tx"><b>Open the website</b><small>The same Overline on any computer</small></span></span><span class="chev">&#8250;</span></a>') +
     '</div>';
   h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div>';
   el.innerHTML = h;
@@ -9453,6 +9779,8 @@ function goHomeLink(k){
   setTab(k);
 }
 function bindHome(el){
+  el.querySelectorAll("[data-hgame]").forEach(b => b.onclick = () => openGame(b.dataset.hgame));
+  el.querySelectorAll("[data-hlg]").forEach(b => b.onclick = () => { S.filter = b.dataset.hlg; S.search = ""; setTab("games"); window.scrollTo(0, 0); });
   el.querySelectorAll("[data-htab]").forEach(b => b.onclick = () => goHomeLink(b.dataset.htab));
   el.querySelectorAll("[data-hlink]").forEach(b => b.onclick = () => goHomeLink(b.dataset.hlink));
   el.querySelectorAll("[data-hgo]").forEach(b => b.onclick = () => { S.homeView = b.dataset.hgo; renderHome(); window.scrollTo(0, 0); });
@@ -9924,7 +10252,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.11";
+    s.src = "engine.js?v=8.6.12";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
