@@ -2768,7 +2768,7 @@ function initials(name){
 const FACES = {nba:"nba", wnba:"wnba", nfl:"nfl", nhl:"nhl", atp:"tennis", wta:"tennis"};
 function faceUrl(league, id, w){
   if (!/^\d+$/.test(String(id || ""))) return "";
-  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : league === "bbl" ? "cricket" : "");
+  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : league === "bbl" ? "cricket" : league === "nbl" ? "nba" : "");
   return f ? CDN + "/combiner/i?img=/i/headshots/" + f + "/players/full/" + id + ".png&w=" + (w || 128) + "&h=" + Math.round((w || 128) * 0.727) : "";
 }
 // If an image fails: try the fallback in data-alt once, then show the monogram underneath.
@@ -2800,9 +2800,66 @@ function photoFor(league, id, w){
   if (espn && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
   if (photoDead[k]) return {u:"", fk:k};
   if (v && v.u) return {u:v.u, kind:"pic", page:photoPage(v), fk:k};
-  // soccer and the Big Bash: ESPN's until it's missed
-  if (!espn && (String(league).includes(".") || league === "bbl") && !v && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
-  return v ? {u:"", fk:k} : {u:"", fk:k, want:true};
+  // soccer, the Big Bash and the NBL (ESPN keeps its NBA headshot for an NBL player it knows from there): ESPN's until it's missed
+  if (!espn && (String(league).includes(".") || league === "bbl" || league === "nbl") && !v && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
+  // miss: looked up before and not found (the photo list may still have him)
+  return v ? {u:"", fk:k, miss:true} : {u:"", fk:k, want:true};
+}
+// 8.6.15 (Al: "Team logos and player images missing. We need them all ... Need both everywhere"): a photo list that
+// comes with the app (faces/seed.json, made from Wikidata by tools/faces/make_seed.py). A new install used to start
+// with no photos and find them one at a time; the list has thousands from the start: by ESPN's own player id where
+// Wikidata has it (soccer, the NBA, NFL, NHL, tennis, cricket), else by name within his sport and country. A player
+// who isn't on it is still looked up the old way. The pictures are Wikimedia Commons files, credited as before.
+let SEED = null, seedWait = null;
+const seedDead = {};
+function loadSeed(){
+  if (!seedWait) seedWait = fetch("faces/seed.json").then(r => r.ok ? r.json() : {}).then(j => { SEED = j && j.ids ? j : {}; }, () => { SEED = {}; });
+  return seedWait;
+}
+// a name as the list keeps it: no accents, capitals, dots, hyphens or apostrophes
+function seedName(name){
+  return norm(name).replace(/[øö]/g, "o").replace(/ł/g, "l").replace(/đ/g, "d").replace(/ß/g, "ss").replace(/æ/g, "ae").replace(/ı/g, "i")
+    .replace(/['\u2019]/g, "").replace(/[.\-]/g, " ").replace(/\s+/g, " ").trim();
+}
+function seedFile(league, id, name){
+  if (!SEED || !SEED.ids || seedDead[league + ":" + id]) return "";
+  const sp = sportOf(league), nm = SEED.names || {};
+  const ik = sp === "soccer" ? "soccer" : sp === "cricket" ? "cricket" : sp === "tennis" ? "tennis" : sp === "football" ? "nfl" : sp === "hockey" ? "nhl" :
+    league === "nba" || league === "nbl" ? "nba" : "";
+  const byId = ik && SEED.ids[ik] ? SEED.ids[ik][id] : "";
+  if (byId) return byId;
+  const key = seedName(name);
+  if (!key.includes(" ")) return "";
+  if (sp === "aussie" || sp === "league") return (nm[sp] || {})[key] || "";
+  if (league === "nbl") return (nm.nbl || {})[key] || "";
+  if (sp !== "soccer") return "";
+  const maps = nm.soccer || {}, grp = (SEED.groups || {})[String(league).split(".")[0]];
+  // his own country's leagues: that country's list only (two players in different countries can share a name)
+  if (grp) return (maps[grp] || {})[key] || "";
+  // a European or international competition: any country's list, when they all agree on who he is
+  let one = "";
+  for (const g in maps){ const f = maps[g][key]; if (f){ if (one && one !== f) return ""; one = f; } }
+  return one;
+}
+// A player with no photo yet: the list first, then the lookup. few: ESPN's own leagues are only short a handful of
+// headshots, so a dozen lookups a visit is plenty (and if it's ESPN's pictures that are down, Wikipedia isn't asked for everyone).
+function wantPhoto(league, sport, id, name, first, few){
+  const k = league + ":" + id;
+  if (!name || !sport || !/^\d+$/.test(String(id || "")) || (PHOTOS[k] && PHOTOS[k].u)) return;
+  const go = () => {
+    const v = PHOTOS[k];
+    if (v && v.u) return;
+    const f = seedFile(league, String(id), name);
+    if (f){
+      PHOTOS[k] = {u:"https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=330", p:"", t:Date.now(), s:1};
+      savePhotos(); showPhoto(k);
+      return;
+    }
+    // looked up before and not found: that stands until it's due again
+    if (v !== undefined || (few && espnLooks++ >= 12)) return;
+    needPhoto(league, sport, id, name, first);
+  };
+  if (SEED) go(); else loadSeed().then(go);
 }
 // where a photo's credit points: the Commons file for a picture from there, else his Wikipedia page
 function photoPage(v){
@@ -2847,7 +2904,7 @@ function showPhoto(k){
     const img = new Image();
     img.className = "pic"; img.alt = "";
     img.onload = () => box.classList.add("haspic");
-    img.onerror = () => { img.remove(); photoDead[k] = true; };
+    img.onerror = () => { img.remove(); photoDead[k] = true; if (v.s){ seedDead[k] = true; delete PHOTOS[k]; savePhotos(); } };
     img.src = v.u;
     box.appendChild(img);
   });
@@ -2860,13 +2917,17 @@ function faceErr(img){
   if (box) box.classList.remove("haspic");
   if (!k) return;
   const v = PHOTOS[k];
-  if (v && v.u && src === v.u){ photoDead[k] = true; return; }
-  if (/espncdn\.com/.test(src || "")) espnMiss[k] = true;
   const i = k.indexOf(":"), lg = k.slice(0, i);
-  // a photo found for him before: show it now. Not looked up yet: look. ESPN's own leagues are only short a handful of
-  // headshots, so a dozen lookups a visit is plenty (and if it's ESPN's pictures that are down, Wikipedia isn't asked for everyone)
+  if (v && v.u && src === v.u){
+    photoDead[k] = true;
+    // a picture from the list that has gone from Commons: forget it, and look him up the old way next time he's shown
+    if (v.s){ seedDead[k] = true; delete PHOTOS[k]; savePhotos(); }
+    return;
+  }
+  if (/espncdn\.com/.test(src || "")) espnMiss[k] = true;
+  // a photo found for him before: show it now. Not looked up yet: the list, then the lookup
   if (v && v.u && !photoDead[k]) showPhoto(k);
-  else if (v === undefined && (!FACES[lg] || espnLooks++ < 12)) needPhoto(lg, img.getAttribute("data-sp"), k.slice(i + 1), img.getAttribute("data-nm") || "");
+  else if (!v || !v.u) wantPhoto(lg, img.getAttribute("data-sp"), k.slice(i + 1), img.getAttribute("data-nm") || "", false, !!FACES[lg]);
 }
 // The jersey: his team's colour, a singlet for basketball and footy, a shirt for the rest, his number on it.
 const KIT = {
@@ -2889,7 +2950,7 @@ function jerseySvg(hex, label, sport, cls){
 // What goes inside a round face: the jersey (initials for tennis) with the photo over it once it loads.
 function faceInner(league, sport, id, name, w, hex, label){
   const ph = photoFor(league, id, w);
-  if (ph.want) needPhoto(league, sport, id, name);
+  if (ph.want || ph.miss) wantPhoto(league, sport, id, name);
   const under = sport === "tennis" || !sport ? '<span class="mono">' + esc(initials(name)) + '</span>' : jerseySvg(hex, label || initials(name), sport);
   const img = ph.u ? '<img class="' + (ph.kind === "pic" ? "pic" : "cut") + '" src="' + esc(ph.u) + '" alt="" onload="this.parentNode.classList.add(\'haspic\')" onerror="faceErr(this)" data-nm="' + esc(name) + '" data-sp="' + esc(sport) + '">' : '';
   return {html:under + img, fk:ph.fk || ""};
@@ -3348,7 +3409,7 @@ function sparksHtml(at){
 }
 // 8.5.17: a pick tracked from a Discord post says which
 // 8.6.4: the NBA post is overs or unders now, so it's the NBA bets
-const POST_SRC = {postnba:"NBA bets", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
+const POST_SRC = {postnba:"NBA bets", postnhl:"NHL bets", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
 function pickCard(p){
   const g = p.game || {};
   const foot = [];
@@ -6559,14 +6620,16 @@ function morningSettings(s){
   if (!FEAT().morning || !s.discord_webhook) return "";
   const posts = (S.state.posts || []), notes = S.state.post_notes || {};
   // 7.5.8: the daily posts, each with its own time and buttons (7.6.0: the elite picks as well)
-  const IDS = {nba:"mon", best:"bon", elite:"eon", nfl:"non"}, NOW = {nba:"Post NBA bets now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"};
+  const IDS = {nba:"mon", nhl:"hon", best:"bon", elite:"eon", nfl:"non"}, NOW = {nba:"Post NBA bets now", nhl:"Post NHL bets now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"};
+  // 8.6.15: the NHL bets are on with the NBA bets until switched themselves
+  const nhlOn = s.nhl_on != null ? !!s.nhl_on : !!s.morning_on;
   const kind = (k, title, sub, on, tid, at, extra) => {
     const open = posts.some(p => p.kind === k && p.can_scrap);
     let h = tog(IDS[k], title, sub, on);
     if (on) h += '<div class="rule" style="margin-top:8px"><span>Post at</span><input id="' + tid + '" type="time" value="' + esc(at) + '"></div>' + (extra || "") +
       // 7.6.1: each post in a channel of its own
       '<input class="inp" id="hk_' + k + '" type="url" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Webhook link for its own channel" value="' + esc(s[k + "_webhook"] || "") + '">' +
-      '<div class="small muted" style="margin-top:4px">' + (s[k + "_webhook"] ? "Posts to its own channel." : "Empty, it posts to the main Discord link above.") + ' Change it and the open post goes up in the new channel and carries on there.</div>';
+      '<div class="small muted" style="margin-top:4px">' + (s[k + "_webhook"] ? "Posts to its own channel." : k === "nhl" && s.nba_webhook ? "Empty, it posts in the NBA bets' channel." : "Empty, it posts to the main Discord link above.") + ' Change it and the open post goes up in the new channel and carries on there.</div>';
     h += '<div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap">' + (on ? '<button class="btn small" data-hksave="' + k + '">Save channel</button>' : '') + '<button class="btn small" data-mnow="' + k + '" data-again="' + (open ? 1 : 0) + '">' + (open ? "Post again" : NOW[k]) + '</button>' +
       (open ? '<button class="btn small" data-mscrap="' + k + '">Scrap the open post</button>' : '') + '</div>';
     if (notes[k]) h += '<div class="small neg" style="margin:2px 0 6px">' + esc(notes[k]) + '. The post still goes up at its time.</div>';
@@ -6577,6 +6640,8 @@ function morningSettings(s){
     // 8.6.5 (Al, 19 Dec: "We want to target starters not subs", "bigger lines and bigger player minutes"): 24+ minutes, big lines first
     // 8.6.7 (Al, 20 Dec: "back to the 70% landing"): only bets the model gives 58% or better, 6+ lines after the 8.5+ ones
     kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders, each one the model gives a 58% chance or better (64% for assists), picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more, then 6 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    // 8.6.15 (Al, 21 Dec: "Do number 3"): the day's NHL Great picks, their own post
+    '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 of the day's NHL Great matchup overs on the bookie's line, the likeliest first, each from $1.50 to $2.00, from different games where the day allows" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ".", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.50.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
@@ -6590,7 +6655,7 @@ function morningSettings(s){
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
       '<div class="rule"><span>Each single from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.5) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + '</option>').join("") + '</select></div>') + '</div>';
-  if (s.morning_on || s.best_on || s.elite_on || s.nfl_on){
+  if (s.morning_on || nhlOn || s.best_on || s.elite_on || s.nfl_on){
     // 8.6.4: the NBA bets are 3; the count is the best bets'
     h += (s.best_on ? '<div class="rule" style="margin-top:12px"><span>Bets in the best bets</span><select id="mcount">' + [3, 4, 5, 6, 7, 8, 10].map(n => '<option value="' + n + '"' + (+(s.morning_count || 3) === n ? " selected" : "") + '>' + n + (n === 3 ? " (lands most)" : "") + '</option>').join("") + '</select></div>' : '<div style="margin-top:12px"></div>') +
       '<div class="rule"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>' +
@@ -6656,6 +6721,8 @@ function limitSettings(s){
 function bindNewSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
   t("aup", "au_props"); t("mon", "morning_on"); t("bon", "best_on"); t("eon", "elite_on"); t("non", "nfl_on"); t("mmulti", "morning_multi");
+  // 8.6.15: the NHL bets' switch, which follows the NBA bets' until it's been set
+  const hon = $("hon"); if (hon) hon.onclick = async () => { await api("/api/settings", {nhl_on: !(s.nhl_on != null ? !!s.nhl_on : !!s.morning_on)}); await loadState(); renderSettings(); };
   const esh = $("esh"); if (esh) esh.onclick = async () => { await api("/api/settings", {elite_share: !(s.elite_share != null ? !!s.elite_share : true)}); await loadState(); renderSettings(); };
   const mm = $("mmu"); if (mm) mm.onclick = async () => { await api("/api/settings", {morning_mu: s.morning_mu === false}); await loadState(); renderSettings(); };
   const mr = $("mrecap"); if (mr) mr.onclick = async () => { await api("/api/settings", {morning_recap: s.morning_recap === false}); await loadState(); renderSettings(); };
@@ -6673,6 +6740,7 @@ function bindNewSettings(s){
   const bt = $("btime"); if (bt) bt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(bt.value)) return; await api("/api/settings", {best_time:bt.value}); await loadState(); };
   const et = $("etime"); if (et) et.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(et.value)) return; await api("/api/settings", {elite_time:et.value}); await loadState(); };
   const nt = $("ntime"); if (nt) nt.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(nt.value)) return; await api("/api/settings", {nfl_time:nt.value}); await loadState(); };
+  const ht = $("htime"); if (ht) ht.onchange = async () => { if (!/^\d{1,2}:\d{2}$/.test(ht.value)) return; await api("/api/settings", {nhl_time:ht.value}); await loadState(); };
   document.querySelectorAll("[data-nday]").forEach(b => b.onclick = async () => {
     // 7.9.7: the game days, one or more
     const on = new Set(nflDayList(S.state.settings || {}));
@@ -6722,12 +6790,12 @@ function bindNewSettings(s){
     catch(e){ sc.disabled = false; toast({kind:"bust", title:"Couldn't scrap it", body:e.message}); }
   });
   document.querySelectorAll("[data-mnow]").forEach(mn => mn.onclick = async () => {
-    const k = mn.dataset.mnow, label = {nba:"Post NBA bets now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"}[k];
+    const k = mn.dataset.mnow, label = {nba:"Post NBA bets now", nhl:"Post NHL bets now", best:"Post best bets now", elite:"Post elite picks now", nfl:"Post NFL plays now"}[k];
     if (mn.dataset.again === "1" && mn.dataset.sure !== "1"){ mn.dataset.sure = "1"; mn.textContent = "Tap again: scraps the open post"; return; }
     mn.disabled = true; mn.textContent = k === "best" ? "Reading the games..." : k === "nfl" ? "Reading the NFL plays..." : "Reading the matchups...";
     try{
       await api("/api/morning/now", {kind: k});
-      toast({kind:"event", title:{nba:"Posting the NBA bets", best:"Posting the best bets", elite:"Posting the elite picks", nfl:"Posting the NFL plays"}[k], body:"It reads the games first, so give it a minute or two"});
+      toast({kind:"event", title:{nba:"Posting the NBA bets", nhl:"Posting the NHL bets", best:"Posting the best bets", elite:"Posting the elite picks", nfl:"Posting the NFL plays"}[k], body:"It reads the games first, so give it a minute or two"});
       setTimeout(async () => { await loadState(); if (S.tab === "settings") renderSettings(); }, 90000);
     }catch(e){ mn.disabled = false; mn.textContent = label; toast({kind:"bust", title:"Couldn't post", body:e.message}); }
   });
@@ -8723,7 +8791,7 @@ function cardInner(x, pr){
   const hits = hasLine ? last10.filter(v => more ? v > line : v < line).length : null;
   const streak = streakOf(games, key, line, more);
   const ph = photoFor(g.league, p.id, 320);
-  if (ph.want) needPhoto(g.league, g.sport, p.id, p.name, true);
+  if (ph.want || ph.miss) wantPhoto(g.league, g.sport, p.id, p.name, true);
   const tc = p.team === g.home.abbr ? g.home.color : p.team === g.away.abbr ? g.away.color : "";
   // first name small, surname big, with Jr. and the like kept on the surname
   const parts = String(p.name || "").trim().split(/\s+/);
@@ -9285,6 +9353,16 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.16", "21 Dec 2026", "Discord bets only from the bookie's lines", [
+    "The Discord posts (NBA bets, NHL bets, best bets, Elite picks and NFL plays) only use bets the bookie has a line for, so every one can be backed at the price shown. A player the bookie hasn't put up a market for doesn't go in, whatever the other bookies have"]],
+  ["8.6.15", "21 Dec 2026", "Daily NHL bets, match bets graded by the team picked, photos from the first open", [
+    "New daily post: NHL bets. Up to 3 of the day's NHL Great matchup overs, each from $1.50, from different games where it can, with a 2 leg multi. It goes up at 5am in the NBA bets' channel, or its own channel if you give it one in Settings, Daily posts",
+    "Fixed: a head to head could be marked a miss when the team won. ESPN changed which side was home after the pick was made (Ottawa won 5-2 in Germany, and ESPN switched it to a Chicago home game), so the pick was graded on the wrong team. Match bets are now always graded on the team picked, and the app puts right any it got wrong in the last ten days, Discord posts and Daily bets included",
+    "Thousands of player photos now come with the app, so faces show from the first open instead of filling in one at a time. Soccer and the NBA are in first, and more leagues are added as the list grows",
+    "NBL players who have played in the NBA or US college show their headshot straight away",
+    "Soccer props cleaned up. Some shots and shots on target prices were getting mixed up with other markets (headed shots, shots from outside the box, shots created), so a long price could look like huge value. Those markets are now kept apart, and two bookies far apart on the same bet are no longer averaged into a value pick",
+    "Soccer shots, fouls, cards, offsides, goals and assists rungs are now rated by how often starters really land them, so far fewer show as picks",
+    "NBA steals and blocks: unders are rated higher and overs lower, to match how they have landed this season"]],
   ["8.6.14", "21 Dec 2026", "Team logos on every card", [
     "Every pick, tip, Elite spot and slip leg shows its teams' logos, even when the game's details hadn't come through when it was made. They're filled in from the games list"]],
   ["8.6.13", "20 Dec 2026", "NFL posts keep to the main props", [
@@ -10296,7 +10374,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.14";
+    s.src = "engine.js?v=8.6.16";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
