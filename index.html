@@ -1883,6 +1883,24 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .pm-r .chip{align-self:flex-end;margin:0}
 .pm-r .track{margin:0 0 3px}
 .pm-r:empty{display:none}
+/* 8.6.22: both teams to score, a bar a side, the goals big at the end of each */
+.numrow.pmeter.bt{grid-template-columns:minmax(0,1fr);margin:16px 0 12px}
+.pick .head .bt-chip{margin:0 -30px 0 auto;align-self:flex-end;flex:none}
+.pick .head .bt-chip .chip{margin:0}
+.btts{display:flex;flex-direction:column;gap:13px}
+.bt-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;column-gap:12px}
+.bt-row .tlogo{width:30px;height:30px;margin-bottom:-5px}
+.bt-mid{min-width:0}
+.bt-nm{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font:700 14.5px/1.15 var(--ui);color:var(--muted)}
+.bt-nm span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bt-nm small{margin-left:auto;flex:none;font:600 12px var(--ui);color:var(--muted)}
+.bt-row.on .bt-nm{color:var(--text)}
+.pm-r .bt-row .track{margin:0}
+.bt-n{font:800 34px/.8 var(--num);font-variant-numeric:tabular-nums;color:var(--faint);min-width:18px;text-align:right}
+.bt-row.on .bt-n{color:var(--text)}
+.pick.live .bt-row.on .bt-n{color:var(--accent2)}
+.pick.hit .bt-row.on .bt-n,.pick.won .bt-row.on .bt-n{color:var(--green)}
+.pick.bust .bt-row.on .bt-n,.pick.lost .bt-row.on .bt-n{color:var(--red)}
 /* over the line: the line stays a line, and the bar runs through it and on out the other side, like the mark.
    Green when being over wins, red when it's an under that has gone. */
 .pick .track.over i{border-radius:999px 0 0 999px}
@@ -3577,6 +3595,24 @@ function sparksHtml(at){
   for (let k = 0; k < 8; k++){ const a = (k / 7 - 0.5) * 1.9, r = 26 + (k % 3) * 11; h += '<i style="--dx:' + (Math.cos(a) * r).toFixed(1) + 'px;--dy:' + (Math.sin(a) * r).toFixed(1) + 'px;animation-delay:' + (k % 2 ? 40 : 0) + 'ms"></i>'; }
   return h + '</span>';
 }
+// 8.6.22: both teams to score as a bar for each side, filled once that side has scored (Al, 22 Dec 2026: "For BTTS
+// market make it like sportsbet where there are 2 bars. But make them Overline style"). Each side's goals sit big at the
+// end of its bar, the tick at the end is the one goal it needs, and a side yet to score shows its chance to get one in
+// the time left (the engine's pace, Pace.bttsPace). The bars take the pick's colours: orange while it's on, green once
+// it's landed, red if it's gone.
+const isBtts = p => p.stat === "BTTS" && (p.sport || (p.game || {}).sport) === "soccer";
+function bttsHtml(p, landed){
+  const g = p.game || {}, pre = g.state === "pre" || g.home_score == null, sides = (p.pace && p.pace.sides) || [];
+  const row = (k, i) => {
+    const n = pre ? 0 : Math.max(0, +g[k + "_score"] || 0), on = n >= 1, ch = sides[i];
+    const note = !on && g.state === "in" && !p.final && ch != null ? '<small>' + Math.max(1, Math.min(99, Math.round(ch * 100))) + '% to score</small>' : '';
+    return '<div class="bt-row' + (on ? " on" : "") + '">' + logoHtml(g[k + "_logo"], g[k + "_color"], g[k]) +
+      '<div class="bt-mid"><div class="bt-nm"><span>' + esc(g[k + "_name"] || g[k] || (k === "home" ? "Home" : "Away")) + '</span>' + note + '</div>' +
+      '<div class="track" role="img" aria-label="' + esc((g[k + "_name"] || g[k] || "") + (on ? " have scored" : " yet to score")) + '"><i style="width:' + (on ? 100 : 0) + '%"></i><b style="left:100%"></b>' + (landed && on ? sparksHtml(100) : '') + '</div></div>' +
+      '<span class="bt-n">' + n + '</span></div>';
+  };
+  return '<div class="btts">' + row("home", 0) + row("away", 1) + '</div>';
+}
 // 8.5.17: a pick tracked from a Discord post says which
 // 8.6.4: the NBA post is overs or unders now, so it's the NBA bets
 const POST_SRC = {postnba:"NBA bets", postnhl:"NHL bets", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
@@ -3609,9 +3645,11 @@ function pickCard(p){
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
     '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : POST_SRC[p.source] ? ' <span class="badge postsrc">' + POST_SRC[p.source] + '</span>' : '') + '</div>' +
-    '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div></div>' +
+    '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div>' +
+    (isBtts(p) ? '<span class="bt-chip">' + pickChip(p) + '</span>' : '') + '</div>' +
+    (isBtts(p) ? '<div class="numrow pmeter bt"><div class="pm-r">' + bttsHtml(p, !!landed) + '</div></div>' :
     '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
-    '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>' + paceHtml(p) +
+    '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>') + paceHtml(p) +
     '<div class="foot">' + foot.join("") + '</div></div>';
 }
 // 8.6.12: My picks' banner: how many have landed, are going, are still to start and have missed, a bar a pick, and
@@ -10052,6 +10090,9 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.22", "22 Dec 2026", "Both teams to score, a bar for each team", [
+    "Both teams to score bets in My picks show a bar for each team, filled once that team has scored, with its goals at the end and, for a team yet to score, its chance to get one in the time left",
+    "The live chance on both teams to score now goes by the team still to score. It used to count the lower score as one total, so once one team had scored it read far too low (30% at 0-1 after 19 minutes, about 70% now)"]],
   ["8.6.21", "22 Dec 2026", "Soccer goals, team ratings and graded match bets", [
     "Soccer games in the EPL, A-League, La Liga, Serie A, Bundesliga and Ligue 1 have a Goals view. Scorers: every starter's chance to score, the fair price, the bookie's price and value once it's up, who takes the penalties and who's running hot or due. First goal: which side is likelier to open the scoring, and the likeliest scorers. Goal map: goals by the scorer's position and by kind, scored and let in, over 12 months or the last 8, with the hot spots picked out. Match: the two sides side by side",
     "Team ratings for 15 soccer leagues: each side's attack and defence from its goals and shots on target over the last 18 months, weighed for who it played. With them come the goals each side should get (the bookie's numbers moved a fifth of the way to the ratings), how open the game should be (shots, shots on target and corners, against every pairing in the league) and which sides are running hot or due",
@@ -11156,7 +11197,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.21";
+    s.src = "engine.js?v=8.6.22";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
