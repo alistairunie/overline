@@ -416,6 +416,13 @@ ol.steps li{margin:5px 0}
 .recrow .rb{flex:1;height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .recrow .rb i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .recrow .rb i.hot{background:var(--green)}.recrow .rb i.cold{background:var(--red)}
+/* 8.6.19: units at the price shown, a row a kind of pick */
+.recu{display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:13.5px}
+.recu + .recu{border-top:1px solid var(--line)}
+.recu .nm{flex:1;min-width:0}
+.recu b{font:800 17px/1 var(--num);font-variant-numeric:tabular-nums}
+.recu b.pos{color:var(--green)}.recu b.neg{color:var(--red)}
+.recu small{flex:0 0 78px;text-align:right;font-size:12.5px;color:var(--muted)}
 .recrow b{flex:none;width:38px;text-align:right;font:800 14px var(--num)}
 .recrow small{flex:none;width:44px;text-align:right;color:var(--muted);font-size:11.5px}
 /* hit rates on the pick sheet */
@@ -813,11 +820,15 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .rt.hot small{color:var(--green)}.rt.warm small{color:#9be8c4}.rt.cold small{color:var(--red)}
 .rt.on{background:rgba(52,235,152,.08);box-shadow:inset 0 0 0 1.5px var(--green)}
 .rt.none{opacity:.4}
+/* 8.6.19: under ten games a tile's colour is the softer one; two tiles when the rest would repeat */
+.rt.soft.hot small{color:#9be8c4}.rt.soft.cold small{color:#f2a3ae}
+.rtiles.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .csum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 2px;text-align:center}
 .csum > div{min-width:0}
 .csum b{display:block;font:800 23px/1 var(--num);font-variant-numeric:tabular-nums}
 .csum span{display:block;font:650 11px/1.2 var(--ui);color:var(--muted);margin-top:4px}
 .csum .flame{justify-content:center}
+.csum em{display:block;font:650 12px/1.2 var(--ui);font-style:normal;color:#7786a0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cwrap{margin:6px -2px 0}
 .cwrap.scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .chart{display:block;width:100%;height:auto}
@@ -1214,6 +1225,24 @@ section.tabin{animation:tabin .3s var(--ease) both}
 .pksec{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-weight:750;font-size:15px}
 .pksec b{font:800 12px/1 var(--ui);padding:4px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
 .pksec.elite span{color:var(--mu-elite)}.pksec.great span{color:var(--mu-great)}
+/* 8.6.19: how a section's own picks have gone, at the right; and the line under Team wins */
+.pksec em{margin-left:auto;font:650 12.5px/1 var(--ui);font-style:normal;color:var(--muted);white-space:nowrap}
+.pksec-note{margin:-4px 4px 10px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+/* 8.6.19: Elite's own tabs (Player, H2H): a gold foil frame, the one that's open a bar of gold */
+.etabs{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:14px 0 2px;padding:5px;border-radius:20px;background:linear-gradient(180deg,#141d33,#0d1526)}
+.etabs::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#fff4c8,#e3ae2f 20%,rgba(156,108,16,.5) 46%,#f6d365 74%,#9c6c10);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.etab{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:4px;min-height:58px;padding:9px 13px 9px 12px;border-radius:15px;text-align:left;color:#f6d365;-webkit-tap-highlight-color:transparent}
+.etab .et-l{display:flex;align-items:center;gap:7px;min-width:0;font:800 16px/1 var(--ui)}
+.etab .et-l svg{width:18px;height:18px;flex:none}
+.etab .et-l b{font-weight:800}
+.etab .et-n{grid-column:2;grid-row:1 / span 2;font:800 32px/.86 var(--num);font-variant-numeric:tabular-nums}
+.etab small{grid-column:1;font:650 11.5px/1.2 var(--ui);color:rgba(255,244,200,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etab.on{color:#241a00;background:linear-gradient(135deg,#ffe9a0,#f2c94c 55%,#d9a92f);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px -10px rgba(242,201,76,.8)}
+.etab.on small{color:rgba(36,26,0,.74)}
+.etab.on::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-18deg);animation:sheen 7s ease-in-out infinite}
+.etab:not(.on):not([disabled]):active{background:rgba(246,211,101,.1)}
+.etab[disabled]{opacity:.42}
+.etab:focus-visible{outline:2px solid #fff4c8;outline-offset:2px}
 .pksec:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .pksec.elite:before{background:var(--mu-elite);box-shadow:0 0 0 4px rgba(242,201,76,.16)}
 .pksec.great:before{background:var(--mu-great);box-shadow:0 0 0 4px rgba(61,220,151,.14)}
@@ -1979,6 +2008,15 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
   body.gopen .slipbar{left:244px;width:540px}
   body.gopen .toast{left:256px;width:516px}
   body.gopen .card.game.gsel{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  /* 8.6.19 (the review, number 8): Home and Elite's Today and Board use a laptop's width. The menu and the left edge
+     stay where they are; the column grows to the right and the picks go two across. */
+  body.wide2:not(.gopen) #main{max-width:min(960px, calc(50vw + 192px))}
+  body.wide2:not(.gopen) .pklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  body.wide2:not(.gopen) .etabs{max-width:520px}
+  body.wide2:not(.gopen) #tab-elite .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.wide2:not(.gopen) #tab-elite .list > .tip:nth-child(2){border-top:0}
+  body.wide2:not(.gopen) #tab-elite .list > .tip:nth-child(odd){border-right:1px solid var(--line)}
+  body.wide2:not(.gopen) #tab-home .hcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 18px;align-items:start}
 }
 /* 8.5.13: the report card in Daily bets */
 .rcard .rc-seg{margin:12px 0 4px}
@@ -2530,6 +2568,7 @@ S.playsSeg = ({sportmulti:"multi"})[LS.get("playsSeg", "tips")] || LS.get("plays
 if (!["tips","tds","matchups","multi","sgm","ladder","screener","perfect"].includes(S.playsSeg)) S.playsSeg = "tips";
 S.muQ = Object.assign({league:"", prop:"", pos:"", view:"spots"}, LS.get("muQ", {}), {day: ""}); // a picked day lasts the visit
 S.muView = LS.get("muView", "today");
+S.elKind = LS.get("elKind", "player");
 S.feedQ = Object.assign({sport:"", sort:"picks", kind:"", min:1.3, prop:""}, LS.get("feedQ", {}));
 S.mQ = Object.assign({legs:3, target:3, sport:"", kind:""}, LS.get("mQ", {}));
 S.scoreQ = Object.assign({days:30, sport:"all"}, LS.get("scoreQ", {}));
@@ -2608,9 +2647,14 @@ function pageTitle(){
   if (S.tab === "ladder") return FEAT().screener ? "Plays" : "Ladder";
   return {home:"Overline", games:"Games", elite:"Elite", picks:"My picks", alerts:"Alerts", settings:"Settings"}[S.tab] || "Games";
 }
+// 8.6.19 (the review, number 8): on a laptop Home and Elite's Today and Board use the width (two columns); every other
+// screen, and anything beside an open game, keeps its one column. The class only does anything from 1240 px.
+function wideNow(){ return (S.tab === "home" && !S.homeView) || (S.tab === "elite" && ["today", "board"].includes(S.muView || "today")); }
+function setWide(){ document.body.classList.toggle("wide2", wideNow()); }
 function setTab(t){
   S.tab = t;
   document.body.dataset.tab = t;
+  setWide();
   $("ptitle").textContent = pageTitle();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   ["home","games","elite","picks","ladder","alerts","settings"].forEach(x => $("tab-"+x).hidden = x !== t);
@@ -4104,7 +4148,7 @@ async function loadLadder(force){
   if (S.ladderLoading) return;
   S.ladderLoading = true; S.ladderErr = "";
   if (S.tab === "ladder") renderLadder();
-  try { S.ladder = await api("/api/ladder" + (force ? "?refresh=1" : "")); S.ladderAt = Date.now(); }
+  try { S.ladder = await api("/api/ladder" + (force ? "?refresh=1" : "")); S.ladderAt = Date.now(); if (S.ladder && (S.ladder.best || S.ladder.best_double)) snapPut("ladder", S.ladder, KEPT_MAX); }
   catch(e){ S.ladderErr = e.message; }
   S.ladderLoading = false;
   if (S.tab === "ladder") renderLadder();
@@ -4212,6 +4256,8 @@ function renderLadder(){
   let h = top + card + '<div class="gamehead" style="margin-top:6px"><span class="t" style="font-size:18px">' + (FEAT().slips ? "Best plays" : "$2 ladder") + '</span><button class="btn small" id="lref"' + (S.ladderLoading ? " disabled" : "") + '>' + (S.ladderLoading ? "Checking..." : "Refresh") + '</button></div>';
   const nn = (r.sports || "nba_nfl") !== "all";
   h += '<div class="small muted" style="margin:-4px 2px 12px">' + (nn ? "NBA and NFL games" : "Games") + ' starting in the next ' + r.hours + ' hours · checked ' + esc(clockText(L.updated)) + '</div>';
+  // 8.6.19: the last result from this device, while the prices are read again
+  if (L.snap) h += snapNote(L.snap, S.ladderLoading ? "Checking the prices again." : "Tap Refresh for the latest.");
   // 8.5.13: its sports, bets and sides in the Filters sheet
   h += filterBar("lfilt", ladderGroups());
   if (S.ladderErr) h += '<div class="card err">' + esc(S.ladderErr) + '</div>';
@@ -4237,6 +4283,7 @@ function renderLadder(){
   const bi = $("lbal"); if (bi) bi.onchange = () => { const v = parseFloat(bi.value); if (v >= 1) LS.set("ladderBal", +v.toFixed(2)); renderLadder(); };
   el.querySelectorAll("[data-lx]").forEach(b => b.onclick = () => { S.lopen[b.dataset.lx] = !S.lopen[b.dataset.lx]; renderLadder(); });
   bindSegs(el, "ps", setPlaysSeg); bindLadderCard(); bindPlayButtons(el);
+  if (L.snap && !S.ladderAt && !S.ladderLoading && !S.ladderErr) loadLadder(false);
 }
 // 8.5.13: the ladder's rules as Filters (they're settings, so they follow you to the app and the site)
 // 8.6.0: its own name: as ladderRules it took the place of the Settings card of that name, which showed [object Promise]
@@ -5244,7 +5291,7 @@ async function loadScreener(force){
   if (S.scrLoading) { S.scrAgain = true; return; }
   S.scrLoading = true; S.scrErr = "";
   if (S.tab === "ladder" && S.playsSeg === "screener") renderLadder();
-  try{ S.scr = await api("/api/screener?" + scrQuery() + (force ? "&refresh=1" : "")); S.scrAt = Date.now(); }
+  try{ const q0 = scrQuery(); S.scr = await api("/api/screener?" + q0 + (force ? "&refresh=1" : "")); S.scrAt = Date.now(); if (S.scr && (S.scr.rows || []).length && q0 === scrQuery()) snapPut("scr", {q: q0, all: playsAll(), r: S.scr}, KEPT_MAX); }
   catch(e){ S.scrErr = e.message; }
   S.scrLoading = false;
   if (S.scrAgain){ S.scrAgain = false; return loadScreener(false); }
@@ -5288,13 +5335,17 @@ function scrGroups(){
       ["inj", "Hide injured", q.inj === "1", true, "Injured shown"]], set:k => scrSet({[k]:S.scrQ[k] === "1" ? "0" : "1"})}];
 }
 function renderScreener(el){
-  const top = playsTop(true), q = S.scrQ, R = S.scr;
-  if (!R && !S.scrLoading && !S.scrErr) loadScreener(false);
+  const top = playsTop(true), q = S.scrQ;
+  // 8.6.19: the last result for these filters from this device first
+  if (!S.scr && !S.scrKept && S.state){ S.scrKept = true; const k = keptScreener(); if (k) S.scr = k; }
+  const R = S.scr;
+  if ((!R || (R.snap && !S.scrAt)) && !S.scrLoading && !S.scrErr) loadScreener(false);
   let h = top + filterBar("fqfilt", scrGroups());
   if (!R){
     h += S.scrErr ? '<div class="empty"><b>Couldn\'t load props</b>' + esc(S.scrErr) + '</div><button class="btn block" id="scretry">Try again</button>'
       : '<div class="spin"></div><div class="empty" style="padding-top:0">Checking every prop and each player\'s last 10 games.<br>The first look can take up to a minute.</div>';
   } else {
+    if (R.snap) h += snapNote(R.snap, S.scrLoading ? "Checking every prop again." : "Tap Refresh for the latest.");
     h += '<div class="gamehead" style="margin-top:2px"><span class="small muted">' + R.total + (R.total === 1 ? " prop fits" : " props fit") + (R.total > R.rows.length ? ", top " + R.rows.length + " shown" : "") + ' · checked ' + esc(clockText(R.updated)) + '</span><button class="btn small" id="scref"' + (S.scrLoading ? " disabled" : "") + '>' + (S.scrLoading ? "Checking..." : "Refresh") + '</button></div>';
     if (!R.rows.length) h += '<div class="empty"><b>Nothing fits those filters</b>Try a lower hit rate or a wider price range.</div>';
     if (R.rows.length) h += '<div class="list">' + R.rows.map(scrRow).join("") + '</div>';
@@ -5326,7 +5377,7 @@ async function loadPerfect(force){
   if (S.perfectLoading){ S.perfectAgain = true; return; }
   S.perfectLoading = true; S.perfectErr = "";
   if (S.tab === "ladder" && S.playsSeg === "perfect") renderLadder();
-  try{ S.perfect = await api("/api/perfect?k=" + S.pfK + (force ? "&refresh=1" : "")); S.perfectAt = Date.now(); }
+  try{ S.perfect = await api("/api/perfect?k=" + S.pfK + (force ? "&refresh=1" : "")); S.perfectAt = Date.now(); if (S.perfect && (S.perfect.teams || []).length) snapPut("perfect", {all: playsAll(), r: S.perfect}, KEPT_MAX); }
   catch(e){ S.perfectErr = e.message; }
   S.perfectLoading = false;
   if (S.perfectAgain){ S.perfectAgain = false; return loadPerfect(false); }
@@ -5547,8 +5598,11 @@ async function trackCombo(){
 }
 
 function renderPerfect(el){
-  const top = playsTop(), R = S.perfect;
-  if ((!R || R.k !== S.pfK) && !S.perfectLoading && !S.perfectErr) loadPerfect(false);
+  const top = playsTop();
+  // 8.6.19: the last result for this run of games from this device first
+  if ((!S.perfect || S.perfect.k !== S.pfK) && S.pfKept !== S.pfK && S.state){ S.pfKept = S.pfK; const k = keptPerfect(); if (k) S.perfect = k; }
+  const R = S.perfect;
+  if ((!R || R.k !== S.pfK || (R.snap && !S.perfectAt)) && !S.perfectLoading && !S.perfectErr) loadPerfect(false);
   const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + '>' + esc(l) + '</option>';
   const lgs = (R && R.leagues) || [];
   if (S.pfLeague && R && !lgs.some(l => l.key === S.pfLeague)) S.pfLeague = "";
@@ -5564,6 +5618,7 @@ function renderPerfect(el){
     const teams = R.teams.filter(t => !S.pfLeague || t.league === S.pfLeague)
       .map(t => Object.assign({}, t, {rows:t.rows.filter(r => r.price >= S.pfMin - 1e-9)})).filter(t => t.rows.length);
     const n = teams.reduce((a, t) => a + t.rows.length, 0);
+    if (R.snap) h += snapNote(R.snap, S.perfectLoading ? "Going through every prop again." : "Tap Refresh for the latest.");
     h += '<div class="gamehead" style="margin-top:2px"><span class="small muted">' + n + (n === 1 ? " prop" : " props") + ' on ' + teams.length + (teams.length === 1 ? " team" : " teams") + ', checked ' + esc(clockText(R.updated)) + '</span><button class="btn small" id="pfref"' + (S.perfectLoading ? " disabled" : "") + '>' + (S.perfectLoading ? "Checking..." : "Refresh") + '</button></div>';
     if (!teams.length) h += '<div class="empty"><b>Nothing has landed every time</b>' + (S.pfMin ? "Try a lower price, or " : "Try ") + (S.pfK > 5 ? "a shorter run of games." : "again closer to game time, when more props are up.") + '</div>';
     teams.forEach(t => {
@@ -6051,9 +6106,42 @@ function pkHero(word, D, rows, nextDay){
     (done ? '<div class="pkh-bar"><i style="width:' + Math.round(T.won / done * 100) + '%"></i></div>' : '') +
     (rows.length ? '<div class="small pkh-sub">' + esc(dayTally(T)) + '</div>' : '') + '</div>';
 }
-function pkSection(name, cls, list, from){
+// 8.6.19 (the review, number 2): a section says how its own picks have gone so far ("12 of 12 landed"), and can carry a
+// line under its name (Team wins: what they're for)
+function pkSection(name, cls, list, from, note){
   if (!list.length) return "";
-  return '<div class="pksec ' + cls + '">' + tierGem(cls) + '<span>' + esc(name) + '</span><b>' + list.length + '</b></div><div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
+  const w = list.filter(x => x.status === "won").length, l = list.filter(x => x.status === "lost").length;
+  return '<div class="pksec ' + cls + '">' + tierGem(cls.split(" ")[0]) + '<span>' + esc(name) + '</span><b>' + list.length + '</b>' + (w + l ? '<em>' + w + ' of ' + (w + l) + ' landed</em>' : '') + '</div>' +
+    (note ? '<div class="pksec-note">' + esc(note) + '</div>' : '') +
+    '<div class="pklist">' + list.map((x, k) => muDayRow(x, from + k)).join("") + '</div>';
+}
+// 8.6.19 (Al, 21 Dec: "Can we make them a tab in elite. H2H and Player." and "Make it unique to elite and make the tabs
+// look elite"): Elite's own two tabs, in the gold its badge and cards are made of. Each says how many picks it holds and
+// how they've gone. A tab with nothing under it can't be opened, and the page opens on the other one.
+const EK_ICON = {
+  player: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.2c.9-3.7 3.7-5.6 7-5.6s6.1 1.9 7 5.6"/></svg>',
+  h2h: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 2.5v5.5c0 4.4-2.9 7.8-7 9.6-4.1-1.8-7-5.2-7-9.6V5.7z"/></svg>'
+};
+function eliteKind(nPlayer, nH2h){
+  const k = S.elKind === "h2h" ? "h2h" : "player";
+  if (k === "h2h" && !nH2h && nPlayer) return "player";
+  if (k === "player" && !nPlayer && nH2h) return "h2h";
+  return k;
+}
+function eliteTab(k, name, on, list, waiting){
+  const w = list.filter(x => x.status === "won").length, l = list.filter(x => x.status === "lost").length;
+  const open = list.filter(x => x.status !== "won" && x.status !== "lost" && x.status !== "void").length;
+  const sub = w + l ? w + " of " + (w + l) + " landed" : open ? open + " to come" : list.length ? "Void" : waiting ? waiting + " waiting on a line" : "None yet";
+  return '<button type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" class="etab' + (on ? " on" : "") + '" data-ek="' + k + '"' + (!list.length && !waiting ? " disabled" : "") + '>' +
+    '<span class="et-l">' + EK_ICON[k] + '<b>' + name + '</b></span><span class="et-n">' + list.length + '</span><small>' + esc(sub) + '</small></button>';
+}
+function eliteTabs(kind, pl, hh, waiting){
+  return '<div class="etabs" role="tablist" aria-label="Player picks or head to heads">' + eliteTab("player", "Player", kind === "player", pl, waiting) + eliteTab("h2h", "H2H", kind === "h2h", hh, 0) + '</div>';
+}
+function setEliteKind(k){
+  if (S.elKind === k) return;
+  S.elKind = k; LS.set("elKind", k); S.elJust = true;
+  renderMu();
 }
 // elite on the matchup, no bookie's line yet (7.4.7)
 function muWaitRow(x, i){
@@ -6101,13 +6189,21 @@ function renderMuToday(el){
   // 7.5: elite first, then great
   const block = (word, DD, rs, W, nextDay, emptyB, emptyT) => {
     let b = pkHero(word, DD, rs, nextDay);
+    // 8.6.19 (the review, number 2; Al: "Do all numbers", then "Can we make them a tab in elite. H2H and Player. Rather
+    // then lists after eachother"): the player picks and the head to heads each under a tab of Elite's own. One gold list
+    // had an 89% favourite at $1.07 beside a 45% over at $2.29, and the short favourites filled its top. What's picked,
+    // the cards and the order under each tab (most confident first) are as they were.
+    const pl = rs.filter(x => x.athlete_id !== "match"), hh = rs.filter(x => x.athlete_id === "match");
+    const kind = eliteKind(pl.length + W.length, hh.length), mine = !rs.length ? rs : kind === "h2h" ? hh : pl;
+    if (rs.length) b += eliteTabs(kind, pl, hh, W.length);
     // 8.5.13: your favourites' picks first, then the rest by grade
-    const fv = rs.filter(favRow), rest = rs.filter(x => !favRow(x));
+    const fv = mine.filter(favRow), rest = mine.filter(x => !favRow(x));
     const el = rest.filter(x => x.tier !== "great"), gr = rest.filter(x => x.tier === "great");
     if (fv.length){ const fo = add(fv); b += '<div class="pksec fav">' + STAR(true) + '<span>Your favourites</span><b>' + fv.length + '</b></div><div class="pklist">' + fv.map((x, k) => muDayRow(x, fo + k)).join("") + '</div>'; }
-    b += pkSection("Elite", "elite", el, add(el)) + pkSection("Great", "great", gr, add(gr));
+    b += pkSection("Elite", "elite", el, add(el), kind === "h2h" && rs.length ? "Short favourites that land often. They pay best as the legs of a multi." : "") + pkSection("Great", "great", gr, add(gr));
     if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
-    return b + muWaitHtml(W, add(W));
+    // the ones still waiting on a line are player spots
+    return b + (kind === "player" || !rs.length ? muWaitHtml(W, add(W)) : "");
   };
   const todayH = () => block("today", D, rows, WT, false, D.games ? "No elite or great spots today yet" : "No graded games today",
     D.games ? "Spots are graded before each game starts, with the latest team news. Check back closer to the start, or see the Board for the good ones." : "Matchups are graded for the NBA, WNBA, NBL, NFL, NHL and the big soccer leagues.");
@@ -6143,6 +6239,9 @@ function renderMuToday(el){
   const first = !S.pkShown || S.pkShown !== (D.day || "") + S.tab;
   el.innerHTML = h;
   if (first){ S.pkShown = (D.day || "") + S.tab; el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter")); countUp(el); }
+  else if (S.elJust) el.querySelectorAll(".pklist").forEach(x => x.classList.add("enter"));
+  S.elJust = false;
+  el.querySelectorAll("[data-ek]").forEach(b => b.onclick = () => setEliteKind(b.dataset.ek));
   bindMu(el);
   bindBlTrack(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = e => { if (e.target.closest("[data-mushare]")) return; const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
@@ -6172,9 +6271,31 @@ function recRows(list, nameKey){
     return '<div class="recrow"><span class="nm">' + esc(x[nameKey]) + '</span><span class="rb"><i style="width:' + Math.round(r * 100) + '%" class="' + (r >= 0.6 ? "hot" : r < 0.45 ? "cold" : "") + '"></i></span><b>' + pct(r) + '</b><small>' + x.won + "/" + x.n + '</small></div>';
   }).join("");
 }
+// 8.6.19 (the review, number 1; Al: "Do all numbers"): a record everyone can see. Each device only marks the spots it
+// saved itself, so a new install and the website had none to show. The phone that posts the picks now sends its
+// record up in the day list it already publishes (Dvp.shared), with the units at the price each pick was shown at;
+// every copy reads it with the other shared lists. It is the one shown wherever it has at least as many spots as
+// the device's own (on the posting phone the two are the same record).
+function sharedRec(){ const s = S.srvRec; return s && s.r && s.r.elite && Date.now() - (s.at || 0) < 7 * 86400e3 ? s : null; }
+function recPick(){
+  const own = S.muHist, sr = sharedRec(), n = x => (x && x.elite && x.elite.all && x.elite.all.n) || 0;
+  return sr && n(sr.r) > 0 && n(sr.r) >= n(own) ? {H: sr.r, at: sr.at, shared: true} : {H: own, shared: false};
+}
+function recUnits(U){
+  if (!U || !U.elite) return "";
+  const E = U.elite, G = (U.great || {}).all || {}, all = E.all || {};
+  if (!((all.n || 0) + (G.n || 0))) return "";
+  const row = (name, x) => x && x.n ? '<div class="recu"><span class="nm">' + esc(name) + '</span><b class="' + blCls(x.u).trim() + '">' + blUnits(x.u) + '</b><small>' + x.won + ' of ' + x.n + '</small></div>' : '';
+  const said = (name, x) => x && x.n >= 10 && x.p != null ? name + ' said ' + pct(x.p) + ' and ' + pct(x.won / x.n) + ' landed' : '';
+  const sd = [said("Elite picks", (U.said || {}).elite), said("great picks", (U.said || {}).great)].filter(Boolean).join(", ");
+  return '<h2>Units</h2><div class="card"><div class="small muted" style="margin-bottom:4px">A unit on every pick at the price on its card' + (U.since ? ", since " + esc(U.since) : "") + '. Picks from before that have a result but no price kept.</div>' +
+    row("Elite player picks", E.player) + row("Elite team wins", E.team) + row("Great picks", G) +
+    (sd ? '<div class="small muted" style="margin-top:8px">' + esc(sd.charAt(0).toUpperCase() + sd.slice(1)) + '.</div>' : '') + '</div>';
+}
 function renderMuRecord(el){
-  const H = S.muHist;
-  if (!S.muHistLoading && (!H || Date.now() - (S.muHistAt || 0) > 5 * 60e3)) loadMuHist();
+  const P = recPick(), H = P.H;
+  if (!S.muHistLoading && (!S.muHist || Date.now() - (S.muHistAt || 0) > 5 * 60e3)) loadMuHist();
+  if (Date.now() - (S.snapsAt || 0) > 10 * 60e3) loadServerSnaps();
   let h = muTop() + muViewSegs();
   if (!H){
     el.innerHTML = h + (S.muHistErr ? '<div class="empty"><b>Couldn\'t load the record</b>' + esc(S.muHistErr) + '</div>' : '<div class="spin"></div>');
@@ -6188,7 +6309,9 @@ function renderMuRecord(el){
   }
   h += '<div class="card"><div style="font-weight:700;font-size:17px">How elite spots have gone</div><div class="small muted">' + esc(H.since ? "Since " + H.since : "") + '</div>' +
     '<div class="rects">' + recTile("All time", all) + recTile("Last 30 days", E.d30) + recTile("Last 7 days", E.d7) + '</div>' +
-    (H.great && H.great.all && H.great.all.n ? '<div class="small muted" style="margin-top:10px">Great spots: ' + pct(H.great.all.won / H.great.all.n) + ' (' + H.great.all.won + ' of ' + H.great.all.n + ')</div>' : '') + '</div>';
+    (H.great && H.great.all && H.great.all.n ? '<div class="small muted" style="margin-top:10px">Great spots: ' + pct(H.great.all.won / H.great.all.n) + ' (' + H.great.all.won + ' of ' + H.great.all.n + ')</div>' : '') +
+    (P.shared ? '<div class="small muted" style="margin-top:8px">Overline\'s own record: every pick it has made, marked on the phone that posts them. Updated ' + esc((new Date(P.at).toDateString() === new Date().toDateString() ? "" : new Date(P.at).toLocaleDateString("en-AU", {weekday:"long"}) + " ") + clockText(P.at / 1000)) + '.</div>' : '') + '</div>';
+  h += recUnits(H.units);
   // week by week, oldest first
   const W = H.weeks || [];
   h += '<h2>Week by week</h2><div class="card"><div class="wkbars">' + W.map(w => {
@@ -6358,6 +6481,7 @@ function renderBetsLog(el){
 
 function renderMatchups(el){
   const view = S.muView || "today";
+  setWide();
   if (view === "today") return renderMuToday(el);
   if (view === "record") return renderMuRecord(el);
   if (view === "bets") return renderBetsLog(el);
@@ -6480,7 +6604,7 @@ function renderMulti(el){
   if (!F || F.building){
     h += F ? readingHtml(F, "Reading the games first: ") : S.feedErr ? '<div class="empty"><b>Couldn\'t read the games</b>' + esc(S.feedErr) + '</div><button class="btn block" id="mretry">Try again</button>' : '<div class="spin"></div>';
   } else if (!M || S.multiFor !== JSON.stringify(q)){
-    h += S.multiErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.multiErr) + '</div><button class="btn block" id="mretry">Try again</button>' : '<div class="spin"></div>';
+    h += S.multiErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.multiErr) + '</div><button class="btn block" id="mretry">Try again</button>' : '<div class="spin"></div><div class="empty" style="padding-top:0">Building the multi from every game\'s tips.</div>';
   } else if (M.none){
     h += '<div class="empty"><b>No multi to show</b>' + esc(M.none) + '</div>';
   } else {
@@ -7219,6 +7343,8 @@ function marketNote(m, pr){
     bits.push("Fair price " + money((po + pu) / po) + " over, " + money((po + pu) / pu) + " under, with the margin out");
   }
   // 8.5.13: a line with its history says where it opened in the move list below instead
+  const gp = gapFor(S.sheet);
+  if (gp) bits.push("Value on the price: " + money(gp.price) + " is " + (gp.ev * 100).toFixed(1) + "% over DraftKings' fair " + money(gp.fair));
   const H = (m.hist || []).length >= 2;
   if (!H && m.open_line != null) bits.push("Line opened at " + fmt(m.open_line));
   else if (!H && m.open_over) bits.push((pr.yesno ? "Opened at " : "Over opened at ") + money(m.open_over));
@@ -7948,6 +8074,32 @@ const tipText = t => t.athlete_id === "match" ? t.label : (t.name + " " + t.labe
 function tipPrice(t){ return t.price ? '<b>' + money(t.price) + '</b>' + (t.book ? '<small>' + esc(t.book) + '</small>' : '') : t.fair ? 'fair <b>' + money(t.fair) + '</b>' : ''; }
 // NFL passing and catching legs the forecast cut: wind, rain, snow or cold
 function wxLine(l){ return l && l.wx && l.wx < 0.97 ? "Weather takes about " + Math.round((1 - l.wx) * 100) + "% off his usual" : ""; }
+// 8.6.19 (the review, number 3; Al: "Do all numbers"): value on the price. The same NBA line priced both ways at
+// DraftKings and at Sportsbet, where DraftKings' fair chance makes Sportsbet's price worth 2% or more (the engine notes
+// them as "gaps"). It is the one thing in the Sunday review that beat the price by itself: 669 bets, +4.9% a unit. They
+// land about half the time, so it is a list here and a line on the card, never a pick or a post. The NBA only.
+function gapList(d){ return ((d && d.gaps) || []).slice().sort((a, b) => b.ev - a.ev).slice(0, 6); }
+function gapWhat(x){
+  const pr = ((S.game && S.game.props && S.game.props.player) || []).find(q => q.key === x.stat) || {};
+  return (x.more ? "Over " : "Under ") + fmt(x.line) + " " + String(pr.name || x.stat).toLowerCase();
+}
+function gapsHtml(d){
+  const list = gapList(d);
+  S.gapList = list;
+  if (!list.length) return "";
+  return '<h3 class="muh">Value on the price<small>Sportsbet v DraftKings\' fair price</small></h3><div class="list">' + list.map((x, i) =>
+    '<div class="tip" data-gap="' + i + '">' + avatarHtml(tipPick(x)) + '<div class="grow"><div class="t1">' + esc(x.name) + '</div><div class="t2">' + esc(gapWhat(x)) + '</div>' +
+    '<div class="t3">' + esc("DraftKings has it at " + money(x.dk) + ", a fair price of " + money(x.fair)) + '</div></div>' +
+    '<div class="r"><div class="pc hi">+' + (x.ev * 100).toFixed(1) + '%</div><div class="pr">' + money(x.price) + ' <small>Sportsbet</small></div></div></div>').join("") + '</div>' +
+    '<div class="small muted" style="margin:6px 4px 12px">The same line at both bookies, where Sportsbet pays more than DraftKings\' two sides say is fair. Bets like these returned 4.9% a unit on 669 this NBA season and landed about half the time: a price to take, not a likely one.</div>';
+}
+// the gap on the bet a card has up, if there is one
+function gapFor(x){
+  if (!x || !x.g || x.p.isMatch) return null;
+  const d = ((S.tips || {})[x.g.id] || {}).data, line = parseFloat(x.line);
+  if (!d || !(d.gaps || []).length || isNaN(line)) return null;
+  return d.gaps.find(q => String(q.athlete_id) === String(x.p.id) && q.stat === x.stat && !!q.more === (x.side !== "less") && Math.abs(q.line - line) < 1e-6) || null;
+}
 function tipRow(t, title, extra){
   const k = "tp" + Object.keys(S.tipMap).length;
   S.tipMap[k] = t;
@@ -8099,6 +8251,8 @@ function tipsHtml(g){
   h += gameMatchups(g);
   const val = d.value || [];
   if (val.length) h += '<h3>Worth a look at the price</h3><div class="list">' + val.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  // 8.6.19 (the review, number 3): NBA lines where Sportsbet's price is over DraftKings' fair price on the same line
+  h += gapsHtml(d);
   const dd = d.doubles || [];
   if (dd.length) h += '<h3>Double and triple doubles</h3><div class="list">' + dd.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
   h += fbCard(d, g) + tdCard(d, g);
@@ -8629,6 +8783,11 @@ function bindTips(w, g){
     if (t.athlete_id === "match") return openSheet(matchEntity(), g, t.stat);
     for (const tm of S.game.teams){ const p = tm.players.find(x => String(x.id) === String(t.athlete_id)); if (p) return openSheet(p, g, t.stat); }
   });
+  w.querySelectorAll("[data-gap]").forEach(r => r.onclick = () => {
+    const x = (S.gapList || [])[+r.dataset.gap];
+    if (!x || !S.game) return;
+    for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(x.athlete_id)); if (p) return openSheet(p, g, x.stat, {line: x.line, price: x.price, side: x.more ? "more" : "less"}); }
+  });
   w.querySelectorAll("[data-gmu]").forEach(r => r.onclick = () => {
     const x = (S.gmuList || [])[+r.dataset.gmu];
     if (!x || !S.game) return;
@@ -8747,13 +8906,23 @@ function propGrid(g, p){
   // 8.6.17: a stat he's picked on (elite or great) is ringed, and its box always shows
   const hi = {};
   ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]) hi[x.stat] = x.tier; });
-  // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out
-  const want = keys.filter(k => hi[k] || lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05)), use = want.slice(0, 4);
+  // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out; once the
+  // game's on, a player who has boxes also gets the one-or-more stat he already has one of (a touchdown, a goal),
+  // whatever was projected (8.6.19). A player with no boxes still has none.
+  const boxed = keys.some(k => hi[k] || lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05));
+  const got = k => { if (!live || !boxed) return false; const q = props.find(z => z.key === k); return !!q && q.line === 0.5 && ((q.comps || []).length ? q.comps : [k]).reduce((a, c) => a + (+p.stats[c] || 0), 0) > 0; };
+  const want = keys.filter(k => hi[k] || lineOf(pm[k]) || (mine[k] != null && +mine[k] >= 0.05) || got(k)), use = want.slice(0, 4);
   want.forEach(k => { if (hi[k] && !use.includes(k)){ const j = use.map(u => !hi[u]).lastIndexOf(true); if (j >= 0) use[j] = k; } });
   const cells = want.filter(k => use.includes(k)).map(k => {
-    const ln = lineOf(pm[k]), v = mine[k], pr = props.find(q => q.key === k);
+    const v = mine[k], pr = props.find(q => q.key === k);
+    // 8.6.19 (Al, 21 Dec, Gibbs' Any TD box reading "1.4 Projected" with two touchdowns): a stat made of others (Any TD
+    // is the five kinds of touchdown, hockey's points are goals and assists) has no entry of its own in the box score,
+    // so what he has is their sum, as on his card. And once the game's on, a one-or-more stat the bookie has no line
+    // for (the lines kept through a game have no anytime touchdown) still lands at one.
+    const comps = pr && (pr.comps || []).length ? pr.comps : [k];
+    const now = live && (comps.length > 1 || comps[0] !== k || p.stats[k] != null) ? comps.reduce((a, c) => a + (+p.stats[c] || 0), 0) : null;
+    const ln = lineOf(pm[k]) || (now != null && pr && pr.line === 0.5 ? {lab: "1+", at: 0.5} : null);
     const cls = v == null || !ln ? "" : v > ln.at ? "up" : v < ln.at ? "dn" : "";
-    const now = live && p.stats[k] != null ? +p.stats[k] : null;
     // a projection that rounds to the line shows two places, so its colour never sits on the same number
     const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : fmt(v);
     // 8.6.12 (Al: "the lines tracking and predictions look better maybe like we track in my picks"): a track with
@@ -9045,12 +9214,19 @@ function rangeTiles(x, base, pr, line, more, hasLine){
       else {
         const h = v.filter(q => more ? q > line : q < line).length, r = h / v.length;
         b = h + "/" + v.length; sm = pct(r); cls = r >= 0.7 ? " hot" : r >= 0.55 ? " warm" : r < 0.4 ? " cold" : "";
+        // 8.6.19 (the review, number 5): a handful of games isn't a rate, so under ten the colour is the softer one
+        if (cls && v.length < 10) cls += " soft";
       }
     }
-    return '<button class="rt' + cls + (cur === id ? " on" : "") + (gs.length ? "" : " none") + '" data-rng="' + id + '"' + (gs.length ? "" : " disabled") + '><span>' + esc(label) + '</span><b>' + esc(b) + '</b><small>' + esc(sm) + '</small></button>';
+    return '<button class="rt' + cls + (cur2 === id ? " on" : "") + (gs.length ? "" : " none") + '" data-rng="' + id + '"' + (gs.length ? "" : " disabled") + '><span>' + esc(label) + '</span><b>' + esc(b) + '</b><small>' + esc(sm) + '</small></button>';
   };
-  const ts = [tile(all.slice(0, 5), "L5", "5"), tile(all.slice(0, 10), "L10", "10"), tile(all.slice(0, 20), "L20", "20")];
-  if (base.season) ts.push(tile(all, "Season", "0"));
+  // 8.6.19: the same games twice is one tile. L20 goes when it's L10's games or the season's, Season when it's L10's
+  // (a player ten games in read 5/10 under L10 and again under L20); whichever was picked moves to the one left
+  const dropSeason = !!base.season && all.length <= 10, dropL20 = all.length <= 10 || (!!base.season && all.length <= 20);
+  const cur2 = dropL20 && cur === "20" ? (base.season && !dropSeason ? "0" : "10") : dropSeason && cur === "0" ? "10" : cur;
+  const ts = [tile(all.slice(0, 5), "L5", "5"), tile(all.slice(0, 10), "L10", "10")];
+  if (!dropL20) ts.push(tile(all.slice(0, 20), "L20", "20"));
+  if (base.season && !dropSeason) ts.push(tile(all, "Season", "0"));
   if (base.opp) ts.push(tile(vs, "v " + base.opp, "opp"));
   // 8.5.14: a BBL player's form takes in his T20s elsewhere (Cricsheet): his BBL games alone, and at tonight's ground
   if (base.comp && all.some(gm => gm.comp && gm.comp !== base.comp)) ts.push(tile(all.filter(gm => !gm.comp || gm.comp === base.comp), base.comp, "comp"));
@@ -9100,8 +9276,12 @@ function formInner(x, pr){
   const hits = hasLine ? vals.filter(v => more ? v > line : v < line).length : null;
   const streak = streakOf(games, key, line, more);
   const what = (ff === "all" ? (n >= games.length && base.season ? "this season" : "last " + shown.length) : shown.length + (shown.length === 1 ? " game" : " games") + tag);
-  const sum = '<div class="csum"><div><b>' + fmt(+avg.toFixed(1)) + '</b><span>Average</span></div>' +
-    (hits != null ? '<div><b class="' + (hits / vals.length >= 0.6 ? "pos" : hits / vals.length < 0.4 ? "neg" : "") + '">' + pct(hits / vals.length) + '</b><span>Hit ' + hits + ' of ' + vals.length + '</span></div>' : '') +
+  // 8.6.19 (the review, number 5): the median beside the average (one big night moves an average, not a median), and
+  // what the price on the card needs beside the hit rate (at $1.60, needs 63%)
+  const srt = vals.slice().sort((a, b) => a - b), med = srt.length % 2 ? srt[(srt.length - 1) / 2] : (srt[srt.length / 2 - 1] + srt[srt.length / 2]) / 2;
+  const needs = hits != null && +x.odds > 1 ? Math.round(100 / +x.odds) : 0;
+  const sum = '<div class="csum"><div><b>' + fmt(+avg.toFixed(1)) + '</b><span>Average</span>' + (vals.length >= 3 ? '<em>median ' + esc(fmt(+med.toFixed(1))) + '</em>' : '') + '</div>' +
+    (hits != null ? '<div><b class="' + (hits / vals.length >= 0.6 ? "pos" : hits / vals.length < 0.4 ? "neg" : "") + '">' + pct(hits / vals.length) + '</b><span>Hit ' + hits + ' of ' + vals.length + '</span>' + (needs ? '<em>needs ' + needs + '%</em>' : '') + '</div>' : '') +
     (mins.length ? '<div><b>' + fmt(Math.round(mins.reduce((t, v) => t + v, 0) / mins.length)) + '</b><span>Minutes</span></div>' : '') +
     '<div>' + (streak >= STREAK_MIN ? flameHtml(streak, "sum") : '<b>' + streak + '</b>') + '<span>In a row</span></div></div>';
   return tiles + top + sum + '<div class="cwrap' + (shown.length > 20 ? " scroll" : "") + '">' + chartSvg(shown.slice().reverse(), key, hasLine ? line : NaN, more, x.g.sport) + '</div>' +
@@ -9295,8 +9475,8 @@ function openSheet(p, g, stat, at){
   const pr0 = list.find(q => q.key === S.sheet.stat) || {};
   if (at && at.line != null && !isNaN(at.line) && !pr0.yesno && S.sheet.stat === stat){
     const x = S.sheet;
-    x.line = String(at.line); x.side = "more";
-    x.odds = (x.market ? priceAt(x.market, at.line, "more") : null) || at.price || null;
+    x.line = String(at.line); x.side = at.side === "less" ? "less" : "more";
+    x.odds = (x.market ? priceAt(x.market, at.line, x.side) : null) || at.price || null;
   }
   renderSheet();
   loadPeriods(S.sheet);
@@ -9493,6 +9673,14 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.19", "21 Dec 2026", "Elite's Player and H2H tabs, a record for everyone, faster Plays", [
+    "Elite has two gold tabs of its own: Player for the player picks and H2H for the head to heads. Each shows how many picks it holds and how they've gone. The cards under them are the same as before",
+    "Overline's record is now there for everyone, not only on the phone that makes the picks: every Elite and Great pick, all time and over the last 7 and 30 days. From this update it counts units too, one unit a pick at the price it was posted at, for player picks, head to heads and Great picks. Home has a row that opens it",
+    "Fixed: a player's box for a touchdown, a goal or a point could still say Projected after they had scored. It now shows what they have and that it has landed. Every sport",
+    "On a player's card, a hit rate with fewer than 10 games behind it is shown softer, a box that only repeats the one before it is left out, the average comes with the median, and the hit rate shows what the price needs to break even",
+    "NBA: Value on the price. Where one bookie pays more on a line than another bookie's two prices say is fair, it's listed on the game's Tips and noted on the player's card. These land about half the time, so it's a price to take, not a likely one",
+    "The Ladder, the Screener and 100% open straight away with their last result while they check again, instead of a wait each time",
+    "On a laptop, Home and Elite use the width: Home in two columns, Elite's picks two across"]],
   ["8.6.18", "21 Dec 2026", "A player's stats show their grade", [
     "On a player, the stats along the top now show their matchup grade: gold for elite, green for great, blue for good, red for avoid. A stat that's one of the game's elite or great picks is filled in, at the grade it was picked at, so you can see where to tap"]],
   ["8.6.17", "21 Dec 2026", "Elite and great picks on the game page", [
@@ -9977,6 +10165,7 @@ function nextRail(G, skip){
   }).join("") + '</div>';
 }
 const HICON = {
+  record: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>',
   updates: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
   howto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
   sports: SPORT_ICON.soccer,
@@ -9996,6 +10185,7 @@ function homeLinks(){
 }
 function renderHome(fromPoll){
   const el = $("tab-home");
+  setWide();
   if (S.homeView){ if (!fromPoll) renderGuide(el, S.homeView); return; }
   // today's elite picks, read the way the Games tab does: a few seconds in, so the games come first
   if (FEAT().matchups && !S.muDayLoading && (!S.muDay || Date.now() - (S.muDayAt || 0) > 5 * 60e3) && !S.muDayKick && Date.now() - (S.muDayTry || 0) > 60e3){
@@ -10009,13 +10199,14 @@ function renderHome(fromPoll){
   // the poll redraws only when a number on the page has moved
   const fg = featuredGame(G);
   const sig = [!!S.games, live, soon, open.length, going, landed, elite, st ? st.version : "", WEB, JSON.stringify(FEAT()),
-    fg ? fg.id + ":" + fg.state + ":" + fg.home.score + ":" + fg.away.score + ":" + (fg.detail || "") : "", nextGames(G, "").map(g => g.id + g.state).join(",")].join("|");
+    fg ? fg.id + ":" + fg.state + ":" + fg.home.score + ":" + fg.away.score + ":" + (fg.detail || "") : "", nextGames(G, "").map(g => g.id + g.state).join(","),
+    (() => { const R = recPick().H, e = R && R.elite; return e && e.all ? e.all.won + "/" + e.all.n + "/" + ((e.d7 || {}).won || 0) + "/" + ((e.d7 || {}).n || 0) : ""; })()].join("|");
   if (fromPoll && sig === S.homeSig) return;
   S.homeSig = sig;
   // 8.6.12 (Al: "very bland. Need logos and banner"): the game of the night on a banner, the leagues on, the three
   // numbers with their crests, the next games as crests, then help. 8.6.0's rule still holds: nothing that's a list.
   const hero = featuredGame(G);
-  let h = hero ? heroHtml(hero) : '';
+  let h = '<div class="hcols"><div class="hcol">' + (hero ? heroHtml(hero) : '');
   h += leagueRail(G);
   const liveG = G.filter(g => g.state === "in" && !g.demo);
   const liveCrests = crestStack([].concat(...liveG.map(g => [[g.home, g.sport], [g.away, g.sport]])), 4);
@@ -10027,7 +10218,11 @@ function renderHome(fromPoll){
     homeTile("picks", open.length, going ? "live" : open.length ? "good" : "", "Your picks", open.length ? (landed ? landed + " landed, " : "") + (open.length - landed) + " to go" : "Add one from a game", bar, "t-picks") +
     (FEAT().matchups ? homeTile("elite", elite == null ? "..." : elite, "gold", "Elite to come", elite == null ? "Reading today's matchups" : "Today's best matchups", eliteCrests, "t-elite") : '') + '</div>';
   h += nextRail(G, hero ? hero.id : "");
-  h += '<div class="hlist">' +
+  // 8.6.19: Overline's record, a row at the head of the list (Elite's all time and last 7 days), to the Record tab
+  const RP = recPick().H, RA = RP && RP.elite ? RP.elite.all : null, R7 = RP && RP.elite ? RP.elite.d7 : null;
+  const recRow = RA && RA.n ? '<button data-hlink="record"><span><span class="ic">' + HICON.record + '</span><span class="tx"><b>Overline\'s record</b><small>' +
+    esc("Elite " + pct(RA.won / RA.n) + " all time" + (R7 && R7.n ? ", " + pct(R7.won / R7.n) + " the last 7 days" : " (" + RA.won + " of " + RA.n + ")")) + '</small></span></span><span class="chev">&#8250;</span></button>' : '';
+  h += '</div><div class="hcol"><div class="hlist">' + recRow +
     '<button data-hgo="updates"><span><span class="ic">' + HICON.updates + '</span><span class="tx"><b>New in ' + esc(st ? st.version : "this version") + '</b><small>' + esc(UPDATES[0] ? UPDATES[0][2] : "Every update, newest first") + '</small></span></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="howto"><span><span class="ic">' + HICON.howto + '</span><span class="tx"><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="sports"><span><span class="ic">' + HICON.sports + '</span><span class="tx"><b>Sports and bets</b><small>Every league covered and what you can follow</small></span></span><span class="chev">&#8250;</span></button>' +
@@ -10035,11 +10230,12 @@ function renderHome(fromPoll){
     (WEB ? '<a href="Overline.apk" download><span><span class="ic">' + HICON.app + '</span><span class="tx"><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span></span><span class="chev">&#8250;</span></a>'
       : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><span class="ic">' + HICON.web + '</span><span class="tx"><b>Open the website</b><small>The same Overline on any computer</small></span></span><span class="chev">&#8250;</span></a>') +
     '</div>';
-  h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div>';
+  h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div></div></div>';
   el.innerHTML = h;
   bindHome(el);
 }
 function goHomeLink(k){
+  if (k === "record"){ S.muView = "record"; LS.set("muView", "record"); return setTab("elite"); }
   if (k === "multi" || k === "sportmulti"){ S.playsSeg = "multi"; LS.set("playsSeg", "multi"); return setTab("ladder"); }
   if (k === "sgm"){ S.playsSeg = "sgm"; LS.set("playsSeg", "sgm"); return setTab("ladder"); }
   if (k === "bets"){ S.muView = "bets"; LS.set("muView", "bets"); return setTab("elite"); }
@@ -10209,7 +10405,7 @@ function renderSportMulti(el){
   h += '<div class="fchips smfloor"><span class="small muted" style="align-self:center;margin-right:2px">Each leg from</span>' + fl.map(f => '<button data-smmin="' + f + '" class="' + (Math.abs((+q.min || 1.2) - f) < 1e-6 ? "on" : "") + '">' + money(f) + '</button>').join("") + '</div>';
   const mine = M && S.smFor === JSON.stringify(q);
   if (!mine){
-    h += S.smErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.smErr) + '</div><button class="btn block" id="smretry">Try again</button>' : '<div class="spin"></div>';
+    h += S.smErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.smErr) + '</div><button class="btn block" id="smretry">Try again</button>' : '<div class="spin"></div><div class="empty" style="padding-top:0">Building the multi.</div>';
   } else if (M.none && !(M.picks || []).length && !M.reading){
     h += '<div class="empty"><b>No multi to show</b>' + esc(M.none) + '</div>';
   } else {
@@ -10362,7 +10558,7 @@ function renderSgm(el){
   const mine = M && S.sgFor === JSON.stringify(q);
   const keptN = (q.lock || []).length, dropN = (q.drop || []).length;
   if (!mine){
-    h += S.sgErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.sgErr) + '</div><button class="btn block" id="sgretry">Try again</button>' : '<div class="spin"></div>';
+    h += S.sgErr ? '<div class="empty"><b>Couldn\'t build it</b>' + esc(S.sgErr) + '</div><button class="btn block" id="sgretry">Try again</button>' : '<div class="spin"></div><div class="empty" style="padding-top:0">Building the best multi for this game.</div>';
   } else if (!M.at && M.game){
     h += '<div class="spin"></div><div class="empty" style="padding-top:0">Reading the game\'s lines and every player\'s recent games.<br>The first look takes a few seconds.</div>';
   } else if (M.none && !(M.sgms || []).length){
@@ -10449,10 +10645,45 @@ function openSgmFor(g){
    Elite and the Board is kept on the device and shown at once the next time, said to be from earlier, until a fresh
    read has as much to show. The games list was already kept on the website; the app keeps it too now. */
 S.snapAt = {};
-function snapPut(key, v){
+function snapPut(key, v, max){
   if (Date.now() - (S.snapAt[key] || 0) < 60e3) return;
   S.snapAt[key] = Date.now();
-  try{ const o = Object.assign({}, v); delete o.snap; delete o.reading2; const t = JSON.stringify({at:Date.now(), v:o}); if (t.length < 1500000) localStorage.setItem("snap_" + key, t); }catch(e){}
+  try{ const o = Object.assign({}, v); delete o.snap; delete o.reading2; const t = JSON.stringify({at:Date.now(), v:o}); if (t.length < (max || 1500000)) localStorage.setItem("snap_" + key, t); }catch(e){}
+}
+/* 8.6.19 (the review, number 9; Al: "Do all numbers"): the Ladder, the Screener and 100% keep their last result on the
+   device too. Each said "The first look can take up to a minute" every time the app was opened; now the last result is
+   up at once, said to be from earlier, while a fresh one is read. Anything whose game has started is left out, and a
+   copy is only used for the same filters. Small ones only (half a megabyte), so the device's storage stays free. */
+const KEPT_MS = 3 * 3600e3, KEPT_MAX = 500000;
+const notStarted = iso => { const t = Date.parse(iso || ""); return isNaN(t) || t > Date.now(); };
+function keptLadder(){
+  const L = snapGet("ladder", KEPT_MS);
+  if (!L) return null;
+  const on = p => !!p && notStarted(p.start) && (p.legs || []).every(l => notStarted(l.start));
+  if (!on(L.best)) L.best = null;
+  if (!on(L.best_double)) L.best_double = null;
+  L.singles = (L.singles || []).filter(on); L.doubles = (L.doubles || []).filter(on);
+  // the steps roll one into the next, so a day that has begun isn't shown as a plan
+  if (!(L.steps || []).every(on)) L.steps = [];
+  return L.best || L.best_double ? L : null;
+}
+function keptScreener(){
+  const c = snapGet("scr", KEPT_MS);
+  if (!c || !c.r || c.q !== scrQuery() || c.all !== playsAll()) return null;
+  const R = c.r, n = (R.rows || []).length;
+  R.rows = (R.rows || []).filter(r => notStarted(r.start));
+  if (!R.rows.length) return null;
+  R.total = Math.max(R.rows.length, (+R.total || 0) - (n - R.rows.length)); R.snap = c.snap;
+  return R;
+}
+function keptPerfect(){
+  const c = snapGet("perfect", KEPT_MS);
+  if (!c || !c.r || c.r.k !== S.pfK || c.all !== playsAll()) return null;
+  const R = c.r;
+  R.teams = (R.teams || []).filter(t => notStarted(t.start));
+  if (!R.teams.length) return null;
+  R.snap = c.snap;
+  return R;
 }
 function snapGet(key, maxMs){
   try{
@@ -10478,6 +10709,8 @@ function cachedGames(){
 
 /* ---------- loops ---------- */
 { const c = cachedGames(); if (c && !S.games){ S.games = c; S.gamesStale = true; } }
+// 8.6.19: the shared record as last read
+try{ const c = JSON.parse(localStorage.getItem("snap_record") || "null"); if (c && c.r && c.r.elite && Date.now() - (c.at || 0) < 7 * 86400e3) S.srvRec = c; }catch(e){}
 // 8.5.13: Tips (games still to start), today's Elite picks (the same day) and the Board's every-sport list from last time
 {
   const f = snapGet("feed", 3 * 3600e3);
@@ -10486,13 +10719,24 @@ function cachedGames(){
   if (d && !S.muDay && new Date(d.snap).toDateString() === new Date().toDateString()) S.muDay = d;
   const b = snapGet("board", 3 * 3600e3);
   if (b && !S.mu && !muQuery() && (b.spots || []).length) S.mu = b;
+  // 8.6.19: and the Ladder's (the Screener's and 100%'s wait for the settings, as they go by your filters)
+  const L = keptLadder();
+  if (L && !S.ladder){ S.ladder = L; S.ladderAt = 0; }
 }
 // 8.5.13 (Al: "Less waiting: the server works out picks once"): the posting phone's lists from the server, where this
 // device has none of its own from the last few hours (or older ones): shown at once, like the device's own
 async function loadServerSnaps(){
   let r = null;
+  S.snapsAt = Date.now();
   try{ r = await api("/api/snaps"); }catch(e){ return; }
   const sn = (r && r.snaps) || {}, now = Date.now(), fresh = x => x && x.body && x.at && now - x.at < 3 * 3600e3;
+  // 8.6.19: the posting phone's record comes in its day list, however old the list (kept on the device for a week)
+  const rec = sn.muday && sn.muday.body && sn.muday.body.record;
+  if (rec && rec.elite && (!S.srvRec || (S.srvRec.at || 0) < sn.muday.at)){
+    S.srvRec = {at: sn.muday.at, r: rec};
+    try{ localStorage.setItem("snap_record", JSON.stringify(S.srvRec)); }catch(e){}
+    if (muHere("record") && !busyTyping()) renderMu(); else if (S.tab === "home" && !S.homeView && !busyTyping()){ S.homeSig = ""; renderHome(true); }
+  }
   const newer = (cur, x) => !cur || (cur.snap && cur.snap < x.at);
   let changed = false;
   const t = sn.tips;
@@ -10519,7 +10763,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.18";
+    s.src = "engine.js?v=8.6.19";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
