@@ -26,6 +26,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.20** (21 Dec 2026): NRL tries, AFL and NRL matchups, positions put right
 - **8.6.19** (21 Dec 2026): Elite's Player and H2H tabs, a record for everyone, faster Plays
 - **8.6.18** (21 Dec 2026): A player's stats show their grade
 - **8.6.17** (21 Dec 2026): Elite and great picks on the game page
@@ -37,7 +38,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.9** (20 Dec 2026): No more running out of memory, players listed out who still have lines, and a higher bar for assists
 - **8.6.8** (20 Dec 2026): The old app's Elite record comes across
 - **8.6.7** (20 Dec 2026): Surer NBA bets, and an app that installs next to the old one
-- **8.6.6** (19 Dec 2026): Fresh numbers before every post, and a one-time reinstall
 
 ## How to use it
 

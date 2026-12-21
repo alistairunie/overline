@@ -1084,6 +1084,60 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .smsports .n{margin-left:3px;opacity:.6;font-weight:600}
 nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 @media (max-width:360px){nav.tabs button{font-size:10px}.home-hero h2{font-size:34px}}
+/* 8.6.20 (Al: "This stuff is great. Build but with an overline swing on it"): the NRL's tries, a view of the game */
+.trseg{margin-bottom:12px}
+.trnote{font-size:12px;color:var(--muted);line-height:1.45;margin:0 4px 10px}
+.trrow{display:flex;align-items:center;gap:11px;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.trrow:last-child{border-bottom:0}
+.trrow .grow{min-width:0}
+.trrow .grow b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trrow .grow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.trlet{display:block;font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.35}
+.trlet.hot{color:var(--accent2)}
+.trch{text-align:right;flex:none;min-width:70px}
+.trch b{display:block;font-size:20px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.trch small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.trpx{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:8px;font-size:11.5px;font-weight:750;background:var(--card2);color:var(--muted);white-space:nowrap}
+.trpx.up{background:rgba(47,224,138,.14);color:var(--green)}
+.trpx.dn{background:rgba(255,77,99,.11);color:var(--red)}
+.trpos{display:inline-block;min-width:26px;padding:1px 5px;margin-right:6px;border-radius:6px;background:rgba(255,122,26,.15);color:var(--accent2);font-size:11px;font-weight:800;text-align:center;letter-spacing:.02em}
+.trlanes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 4px}
+.trlane{position:relative;border-radius:12px;padding:10px 8px 9px;text-align:center;background:var(--sunk);overflow:hidden}
+.trlane i{position:absolute;inset:0;background:linear-gradient(180deg,var(--accent),rgba(255,122,26,.25));pointer-events:none}
+.trlane span,.trlane b,.trlane small{position:relative;display:block}
+.trlane span{font-size:11.5px;color:var(--muted);font-weight:650}
+.trlane b{font-size:21px;font-weight:800;margin:2px 0 0}
+.trlane small{font-size:11.5px;color:var(--muted)}
+.trlane.top span,.trlane.top small{color:#1d0c00}.trlane.top b{color:#1d0c00}
+.trfield{position:relative;margin:0 0 6px;padding:0 0 4px}
+.trfield .tl{font-size:11px;color:var(--faint);text-align:center;letter-spacing:.04em;margin:0 0 6px}
+.trmrow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.trmrow:last-child{border-bottom:0}
+.trmrow .nm{font-size:13px;font-weight:650;line-height:1.2}
+.trmrow .nm small{display:block;font-size:11px;color:var(--faint);font-weight:600;margin-top:2px}
+.trmrow.hot{background:linear-gradient(90deg,rgba(255,122,26,.13),rgba(255,122,26,0) 70%)}
+.trmrow.hot .nm small{color:var(--accent2)}
+.trb{display:grid;grid-template-columns:1fr 64px;gap:6px;align-items:center;margin:2px 0}
+.trbar{position:relative;height:8px;border-radius:5px;background:var(--sunk)}
+.trbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.trbar .trav{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:1px;background:var(--text);opacity:.35}
+.trb small{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.trb small em{font-style:normal;color:var(--accent2);font-weight:750}
+.trkey{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin:2px 4px 10px;flex-wrap:wrap}
+.trkey i{display:inline-block;width:10px;height:8px;border-radius:3px;margin-right:5px;vertical-align:0}
+.trwho{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:4px 0 10px}
+.trwho div{display:flex;align-items:center;padding:0 12px;font-weight:800;font-size:14px;color:#fff;min-width:0;white-space:nowrap}
+.trwho div:last-child{justify-content:flex-end}
+.trcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trcols .c{background:var(--sunk);border-radius:12px;padding:10px 11px}
+.trcols .c b{display:block;font-size:13px;margin-bottom:5px}
+.trcols .c div{font-size:12.5px;color:var(--muted);line-height:1.55}
+.trcols .c div em{font-style:normal;color:var(--text);font-weight:700}
+.trroute{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;align-items:center;margin:6px 0}
+.trroute .t{font-weight:800;font-size:12.5px}
+.trroute .l{border-radius:9px;padding:6px 4px;text-align:center;font-size:12px;font-weight:750;background:var(--sunk);color:var(--muted)}
+.trroute .l.top{background:var(--accent);color:#1d0c00}
+.trroute .h{font-size:11px;color:var(--faint);text-align:center}
 </style>
 <style id="v752">
 .ldg{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px}
@@ -7829,7 +7883,9 @@ function renderGame(keepSearch){
   const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g), showOut = withoutOn(g);
   // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
   // 8.5.16: Teammates out has a view of its own (it sat above the views and pushed them down)
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTips || showCric || showOut ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const showTries = triesOn(g);
+  // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showTips || showCric || showOut || showTries ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
   if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showOut && gv === "out"){
@@ -7848,6 +7904,15 @@ function renderGame(keepSearch){
     bindBestSpots(w, g);
     bindWithout(w, g);
     if (cricOn(g)) bindCric(w, g); else bindNbaPrev(w, g);
+    return;
+  }
+  if (showTries && gv === "tries"){
+    h += triesHtml(g);
+    w.innerHTML = h;
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindWithout(w, g);
+    bindTries(w, g);
     return;
   }
   if (showTips && S.gview === "tips"){
@@ -8725,6 +8790,114 @@ function bindCric(w, g){
 function dayMonth(ymd){
   const d = new Date(String(ymd || "").slice(0, 10) + "T12:00:00");
   return isNaN(d) ? String(ymd || "") : d.toLocaleDateString("en-AU", {day: "numeric", month: "short"});
+}
+// ---------- 8.6.20: the NRL's tries (Al, 21 Dec 2026: "Build in a try map data also", "This stuff is great. Build but
+// with an overline swing on it", "We want NRL to be the best thing on our site") ----------
+// The engine's matchups for an NRL game carry tries: the try board (each of the starting 13's chance to score, the
+// fair price, the bookie's price where there is one), the try map (tries each position scores and what each defence
+// lets in there, over the year and the last 8) and the first try (who's likelier to score it, when, down which side).
+const TRY_POS = {FB:"Fullback", LW:"Left wing", LC:"Left centre", RC:"Right centre", RW:"Right wing", HV:"Halves", HK:"Hooker", MF:"Middles", SR:"Second row", IN:"Bench"};
+const TRY_POSES = {FB:"fullbacks", LW:"left wingers", LC:"left centres", RC:"right centres", RW:"right wingers", HV:"halves", HK:"hookers", MF:"middle forwards", SR:"second rowers", IN:"bench players"};
+const TRY_LANE = {LW:0, LC:0, RW:2, RC:2};
+function triesOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "league" && g.state !== "post"); }
+function triesSpan(T){
+  const m = d => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-AU", {month:"short", year:"numeric"}); };
+  const a = m(T.from), b = m(T.to);
+  return T.games + " games" + (a && b ? ", " + (a === b ? a : a.split(" ")[0] + (a.split(" ")[1] === b.split(" ")[1] ? "" : " " + a.split(" ")[1]) + " to " + b) : "");
+}
+function triesHtml(g){
+  const M = S.game && S.game.matchups;
+  if (!M || !M.ready) return '<div class="card"><div class="cload"><div class="spin"></div>' + (M && M.total ? 'Reading a year of NRL box scores (' + M.done + ' of ' + M.total + ')' : 'Reading a year of NRL box scores') + '</div></div>';
+  const T = M.tries;
+  if (!T || !T.board) return '<div class="card"><div class="small muted">No try numbers for this game yet.</div></div>';
+  const v = ["board", "map", "first"].includes(S.tview) ? S.tview : "board";
+  let h = '<div class="segs trseg">' + [["board", "Try board"], ["map", "Try map"], ["first", "First try"]].map(x => '<button data-tv="' + x[0] + '" class="' + (v === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
+  if (v === "map") h += triesMap(g, T);
+  else if (v === "first") h += triesFirst(g, T);
+  else h += triesBoard(g, T);
+  return h;
+}
+function triesBoard(g, T){
+  const list = T.board || [];
+  if (!list.length) return '<div class="card"><div class="small muted">No line-ups for this game yet. They show once a side is named or has played.</div></div>';
+  const side = S.tside === "home" || S.tside === "away" ? S.tside : "";
+  let h = '<div class="segs trseg">' + [["", "Both"], ["home", g.home.abbr], ["away", g.away.abbr]].map(x => '<button data-tsd="' + x[0] + '" class="' + (side === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
+  h += '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and what the other side lets in there. ' + esc(triesSpan(T)) + '. Fair price is ours; the bookie\'s shows once it\'s up.</div>';
+  S.trList = list;
+  h += '<div class="card" style="padding:0">' + list.map((x, i) => {
+    if (side && x.side !== side) return "";
+    const opp = x.side === "home" ? g.away.abbr : g.home.abbr, hot = x.let_rank && x.let_rank <= 3;
+    const px = x.price ? '<span class="trpx ' + (x.value >= 0.05 ? "up" : x.value <= -0.1 ? "dn" : "") + '">' + money(x.price) + (x.value != null ? " " + (x.value >= 0 ? "+" : "") + Math.round(x.value * 100) + "%" : "") + '</span>' : '';
+    return '<div class="trrow" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(TRY_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
+      '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(TRY_POSES[x.pos] || x.pos) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '') + '</span></div>' +
+      '<div class="trch"><b>' + pct(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + px + '</div></div>';
+  }).join("") + '</div>';
+  return h;
+}
+function triesMap(g, T){
+  const att = S.tatt === "away" ? "away" : "home", def = att === "home" ? "away" : "home", last = !!S.tlast;
+  const A = T.map[att], D = T.map[def], aT = g[att], dT = g[def], order = (T.map.pos || []).filter(k => k !== "IN").concat(["IN"]);
+  const iv = last ? 1 : 0, ir = last ? 3 : 2;
+  let h = '<div class="segs trseg">' + [["home", g.home.abbr + " attack"], ["away", g.away.abbr + " attack"]].map(x => '<button data-tat="' + x[0] + '" class="' + (att === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
+  h += '<div class="segs trseg">' + [["0", "12 months"], ["1", "Last 8"]].map(x => '<button data-tlast="' + x[0] + '" class="' + ((last ? "1" : "0") === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
+  if (!A || !A.att || !D || !D.def) return h + '<div class="card"><div class="small muted">Not enough games for one of the sides yet.</div></div>';
+  // where the tries come from: each edge and the middle, what this side scores there and what the other lets in, met
+  // halfway, against the NRL's average there (the middle always has the most, so the lane that stands out is the one
+  // furthest over its average)
+  const lanes = [0, 0, 0], norm = [0, 0, 0];
+  order.forEach(k => { const a = (A.att[k] || [])[iv] || 0, d = (D.def[k] || [])[iv] || 0, l = TRY_LANE[k] != null ? TRY_LANE[k] : 1; lanes[l] += (a + d) / 2; norm[l] += T.map.avg[k] || 0; });
+  const lift = lanes.map((v, i) => norm[i] > 0 ? v / norm[i] - 1 : 0), top = lift.indexOf(Math.max.apply(null, lift));
+  h += '<div class="card"><div class="trfield"><div class="tl">' + esc(aT.short || aT.name) + ' attacking this way &uarr;</div><div class="trlanes">' +
+    [["Left edge", 0], ["Middle", 1], ["Right edge", 2]].map(x => { const lf = lift[x[1]]; return '<div class="trlane' + (x[1] === top && lf > 0.05 ? " top" : "") + '"><i style="opacity:' + Math.max(0.1, Math.min(1, 0.35 + lf * 2.2)).toFixed(2) + '"></i><span>' + x[0] + '</span><b>' + lanes[x[1]].toFixed(1) + '</b><small>' + (Math.abs(lf) < 0.03 ? 'NRL average' : (lf > 0 ? '+' : '') + Math.round(lf * 100) + '% on the NRL') + '</small></div>'; }).join("") +
+    '</div></div><div class="small muted">Tries a game ' + esc(aT.short || aT.name) + ' should get down each side: what they score there, met halfway with what ' + esc(dT.short || dT.name) + ' let in there, against the NRL average.</div></div>';
+  let mx = 0.001;
+  order.forEach(k => { mx = Math.max(mx, (A.att[k] || [])[iv] || 0, (D.def[k] || [])[iv] || 0, T.map.avg[k] || 0); });
+  h += '<div class="trkey"><span><i style="background:var(--accent)"></i>' + esc(aT.abbr) + ' score</span><span><i style="background:var(--blue)"></i>' + esc(dT.abbr) + ' let in</span><span><i style="background:var(--text);opacity:.35;width:3px"></i>NRL average</span></div>';
+  h += '<div class="card" style="padding:0">' + order.map(k => {
+    const a = A.att[k] || [0, 0, 0, 0], d = D.def[k] || [0, 0, 0, 0], av = T.map.avg[k] || 0;
+    const hot = a[iv] > av * 1.15 && d[iv] > av * 1.15, w = x => Math.min(100, x / mx * 100).toFixed(1) + "%";
+    const rk = r => r ? (r <= 3 ? '<em>' + ordn(r) + '</em>' : ordn(r)) : "";
+    return '<div class="trmrow' + (hot ? " hot" : "") + '"><div class="nm">' + esc(TRY_POS[k] || k) + '<small>' + (hot ? "Hot spot" : "a game") + '</small></div><div>' +
+      '<div class="trb"><div class="trbar"><i style="width:' + w(a[iv]) + ';background:var(--accent)"></i><span class="trav" style="left:' + w(av) + '"></span></div><small>' + a[iv].toFixed(2) + ' ' + rk(a[ir]) + '</small></div>' +
+      '<div class="trb"><div class="trbar"><i style="width:' + w(d[iv]) + ';background:var(--blue)"></i><span class="trav" style="left:' + w(av) + '"></span></div><small>' + d[iv].toFixed(2) + ' ' + rk(d[ir]) + '</small></div></div></div>';
+  }).join("") + '</div>';
+  h += '<div class="trnote">Tries a game by the player in each spot that day (his number), ' + (last ? 'over each side\'s last 8 games' : esc(triesSpan(T))) + '. Ranks are of ' + T.map.of + ' sides, 1st the most. A hot spot is where both sides run over the NRL average.</div>';
+  return h;
+}
+function triesFirst(g, T){
+  const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0.5;
+  const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
+  const fx = (n, of) => of ? n + ' of ' + of : '-';
+  let h = '<div class="card"><h4 style="margin:0 0 2px">Who scores first</h4><div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div><div style="flex:' + (1 - ph) + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(1 - ph) + ' ' + esc(g.away.abbr) + '</div></div>' +
+    '<div class="trcols">' + [[g.home, H], [g.away, A]].map(x => '<div class="c"><b>' + esc(x[0].short || x[0].name) + '</b><div>Scored first <em>' + fx(x[1].first, x[1].games) + '</em><br>Let in first <em>' + fx(x[1].let, x[1].games) + '</em><br>First try at <em>' + (x[1].median != null ? x[1].median + ' min' : '-') + '</em> (median)</div></div>').join("") + '</div></div>';
+  // the opening route: down which side each side's first try tends to come, met halfway with how the other lets one in
+  const share = (a, i) => { const n = (a || []).reduce((s, v) => s + v, 0); return ((a || [])[i] + 1) / (n + 3); };
+  const route = (me, them) => { const r = [0, 1, 2].map(i => (share(me.att, i) + share(them.leak, i)) / 2), t = r[0] + r[1] + r[2]; return r.map(v => v / t); };
+  const rr = [[g.home, route(H, A)], [g.away, route(A, H)]];
+  // most first tries come through the middle, so the lane lit is the one furthest over the NRL's own split
+  const ln = F.lanes || [], lt = ln.reduce((s, v) => s + v, 0), norm = [0, 1, 2].map(i => ((ln[i] || 0) + 1) / (lt + 3));
+  h += '<div class="card"><h4 style="margin:0 0 6px">The opening route</h4><div class="trroute"><span></span><span class="h">Left edge</span><span class="h">Middle</span><span class="h">Right edge</span></div>' +
+    rr.map(x => { const lift = x[1].map((v, i) => v / norm[i] - 1), best = Math.max.apply(null, lift), top = lift.indexOf(best); return '<div class="trroute"><span class="t">' + esc(x[0].abbr) + '</span>' + x[1].map((v, i) => '<span class="l' + (i === top && best > 0.05 ? " top" : "") + '">' + pct(v) + '</span>').join("") + '</div>'; }).join("") +
+    '<div class="small muted" style="margin-top:6px">Each side\'s first tries by where they came from, met halfway with where the other side let its first in. Lit where it runs furthest over the NRL' + (lt ? ' (' + norm.map(v => pct(v)).join(", ") + ' left to right)' : '') + '.</div></div>';
+  const cs = F.contenders || [];
+  if (cs.length){
+    S.trFirst = cs;
+    h += '<h3>First try scorer</h3><div class="card" style="padding:0">' + cs.map((x, i) => '<div class="trrow" data-trf="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(TRY_POS[x.pos] || x.pos) + ' &middot; ' + esc(x.team) + '</small></div>' +
+      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small></div></div>').join("") + '</div>' +
+      '<div class="trnote">His side\'s chance to score first, times his share of its likely tries. No first try prices in the feeds yet, so the fair price is ours.</div>';
+  }
+  return h;
+}
+function bindTries(w, g){
+  w.querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { S.tview = b.dataset.tv; renderGame(); });
+  w.querySelectorAll("[data-tsd]").forEach(b => b.onclick = () => { S.tside = b.dataset.tsd; renderGame(); });
+  w.querySelectorAll("[data-tat]").forEach(b => b.onclick = () => { S.tatt = b.dataset.tat; renderGame(); });
+  w.querySelectorAll("[data-tlast]").forEach(b => b.onclick = () => { S.tlast = b.dataset.tlast === "1"; renderGame(); });
+  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "TRY"); } };
+  w.querySelectorAll("[data-tr]").forEach(r => r.onclick = () => { const x = (S.trList || [])[+r.dataset.tr]; if (x) open(x.id); });
+  w.querySelectorAll("[data-trf]").forEach(r => r.onclick = () => { const x = (S.trFirst || [])[+r.dataset.trf]; if (x) open(x.id); });
 }
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
 // 8.6.17 (Al, 21 Dec: "matchups should be listed under best bets. And if there are elite and great they need to show"):
@@ -9673,6 +9846,13 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.20", "21 Dec 2026", "NRL tries, AFL and NRL matchups, positions put right", [
+    "NRL games have a Tries view. The try board: every starter's chance of a try, the fair price, and the bookie's price and value once it's up. The try map: the tries each spot scores and what the other side lets in there, over 12 months or the last 8, with the hot spots picked out. The first try: who's likelier to score it, when, down which side, and the likeliest scorers",
+    "AFL and NRL matchup grades. AFL by role (midfielders, wingers, rucks, key forwards, forwards, defenders) from what each player does, NRL by spot from the number on his back, so the left and right edges are apart. They show in the app and stay off Discord until they're tested at the bookie's prices",
+    "Positions put right. ESPN had 15 NBL regulars in the wrong spot (Taran Armstrong as a forward) and 20 with none. They're now placed by what they do, on the Players list and in the matchups. AFL players show their team sheet spot, and NRL wingers and centres their side",
+    "Round 1 lists: before a side has played this season, its list is the side that played its last game",
+    "Photos for NRL and AFL players now come with the app",
+    "The bookie's closing lines are now kept for more leagues (the BBL, NBL, soccer, AFL, NRL and WNBA), so their picks can be tested at the prices they closed at"]],
   ["8.6.19", "21 Dec 2026", "Elite's Player and H2H tabs, a record for everyone, faster Plays", [
     "Elite has two gold tabs of its own: Player for the player picks and H2H for the head to heads. Each shows how many picks it holds and how they've gone. The cards under them are the same as before",
     "Overline's record is now there for everyone, not only on the phone that makes the picks: every Elite and Great pick, all time and over the last 7 and 30 days. From this update it counts units too, one unit a pick at the price it was posted at, for player picks, head to heads and Great picks. Home has a row that opens it",
@@ -10763,7 +10943,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.19";
+    s.src = "engine.js?v=8.6.20";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
