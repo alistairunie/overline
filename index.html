@@ -1138,6 +1138,43 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .trroute .l{border-radius:9px;padding:6px 4px;text-align:center;font-size:12px;font-weight:750;background:var(--sunk);color:var(--muted)}
 .trroute .l.top{background:var(--accent);color:#1d0c00}
 .trroute .h{font-size:11px;color:var(--faint);text-align:center}
+/* 8.6.21: soccer's Goals view and the match's ratings (numbers 10 to 13), in the Tries view's own styles */
+.gstag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;vertical-align:1px}
+.gstag.hot{background:rgba(255,122,26,.16);color:var(--accent2)}
+.gstag.due{background:rgba(92,168,255,.15);color:var(--blue)}
+.gstag.pen{background:var(--card2);color:var(--muted)}
+.gtrow{display:grid;grid-template-columns:44px repeat(6,1fr);gap:5px;align-items:end;margin:4px 0}
+.gtrow .t{font-weight:800;font-size:12.5px;align-self:center}
+.gtrow .b{position:relative;height:54px;border-radius:8px;background:var(--sunk);overflow:hidden;text-align:center}
+.gtrow .b i{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 0 0;opacity:.85}
+.gtrow .b b{position:relative;display:block;font-size:11.5px;font-weight:750;padding-top:5px}
+.gtrow .b.top b{color:#1d0c00}
+.gtrow.lab .b{height:auto;background:none}
+.gtrow.lab small{font-size:10.5px;color:var(--faint)}
+.gsrate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gsrate .c{background:var(--sunk);border-radius:12px;padding:10px 11px}
+.gsrate .c > b{display:block;font-size:13px;margin-bottom:6px}
+.gsrate .c div{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--muted);margin:3px 0}
+.gsrate .c div span{flex:1}
+.gsrate .c div em{font-style:normal;color:var(--text);font-weight:800;font-size:15px}
+.gsrate .c div small{font-size:11px;color:var(--faint);min-width:44px;text-align:right}
+.gsrate .c div small.top{color:var(--accent2);font-weight:750}
+.gsxg{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:2px 0 6px}
+.gsxg b{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.gsxg span{color:var(--faint);font-size:13px}
+.gsopen{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+.gsopen .n{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:800;background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--sunk) 0);position:relative}
+.gsopen .n::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.gsopen .n b{position:relative}
+.gsopen .w{font-size:12.5px;color:var(--muted);line-height:1.45}
+.gsopen .w strong{color:var(--text)}
+.gsnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gsnums div{background:var(--sunk);border-radius:12px;padding:8px 9px;text-align:center}
+.gsnums b{display:block;font-size:18px;font-weight:800}
+.gsnums small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.gsnums em{display:block;font-style:normal;font-size:11px;color:var(--faint);margin-top:2px}
+.gshotline{font-size:12.5px;color:var(--muted);line-height:1.45;margin:4px 0}
+.gshotline b{color:var(--text)}
 </style>
 <style id="v752">
 .ldg{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px}
@@ -3249,11 +3286,11 @@ function picksBanner(){
   const nx = D.next && !rows.length ? (D.next.rows || []) : [];
   const use = rows.length ? rows : nx;
   if (!use.length) return "";
-  const e = use.filter(x => x.athlete_id === "match" || x.tier !== "great").length, gr = use.length - e;
+  const e = use.filter(x => (x.athlete_id === "match" && !x.mb) || x.tier !== "great").length, gr = use.length - e;
   const top = use.slice(0, 3).map(x => avatarHtml(muPick(x))).join("");
   const words = [e ? e + " elite" : "", gr ? gr + " great" : ""].filter(Boolean).join(" and ");
   return '<button class="pbanner' + (e ? " gold" : "") + '" id="pbanner"><span class="pb-faces">' + top + '</span><span class="grow"><b>' + esc(words + (use.length === 1 ? " pick " : " picks ") + (rows.length ? "to come today" : "for tomorrow")) + '</b>' +
-    '<small>' + esc(use[0].name + (use[0].athlete_id === "match" ? " to win" : (use[0].yes ? ", " + use[0].stat_name : ", over " + fmt(use[0].mark) + " " + String(use[0].stat_name || "").toLowerCase())) + (use.length > 1 ? " and more" : "")) + '</small></span><span class="pb-go" aria-hidden="true">&#8250;</span></button>';
+    '<small>' + esc((use[0].mb ? use[0].home_abbr + " v " + use[0].away_abbr + ", " + use[0].bet : use[0].name + (use[0].athlete_id === "match" ? " to win" : (use[0].yes ? ", " + use[0].stat_name : ", over " + fmt(use[0].mark) + " " + String(use[0].stat_name || "").toLowerCase()))) + (use.length > 1 ? " and more" : "")) + '</small></span><span class="pb-go" aria-hidden="true">&#8250;</span></button>';
 }
 function filterGames(){
   let gs = S.games || [];
@@ -5053,7 +5090,7 @@ async function openShare(card){
 // the cards' words, from what each screen has
 function shareElite(x){
   const team = x.athlete_id === "match";
-  const bet = team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
+  const bet = x.mb ? x.bet : team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
   const cells = [];
   if (x.price > 1) cells.push(["$" + (+x.price).toFixed(2), "price"]);
   if (x.conf != null) cells.push([pct(x.conf), "confidence"]);
@@ -5841,6 +5878,8 @@ function muLine(t){
   if (!m || !TIER_NAME[m.tier] || m.tier === "even") return "";
   const pj = muProj(m, t.line);
   if (m.team) return '<div class="t3 mut elite">' + tierGem("elite") + '<b>Elite pick.</b> ' + esc(m.text) + '</div>';
+  // 8.6.21: a graded soccer match bet (over or under the goals, both to score, the corners)
+  if (m.mb) return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + TIER_NAME[m.tier] + ' bet.</b> ' + esc(m.text) + '</div>';
   // 8.2: own = the grade is the stat's own record (NBA steals and blocks), not this matchup's
   return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + (m.own ? (m.tier === "tough" ? "Avoid" : TIER_NAME[m.tier]) + '.' : TIER_NAME[m.tier] + ' matchup.') + '</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
 }
@@ -6030,7 +6069,9 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc([x.bucket, x.team].filter(Boolean).join(" · ")) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
+    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') +
+    // 8.6.21 (number 13): goals spots in the NHL and soccer say when his finishing runs hot or due
+    (x.hot_text ? '<div class="t3"><span class="gstag ' + (x.hot === "hot" ? "hot" : "due") + '" style="margin:0 6px 0 0">' + (x.hot === "hot" ? "Running hot" : "Due") + '</span>' + esc(x.hot_text.replace(/^(Running hot|Due): /, "")) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed == null && x.line != null ? priceTag(x) : '') +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
@@ -6102,11 +6143,13 @@ const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "vo
 function mudKey(x){ return x.game_id + "|" + x.athlete_id + "|" + (x.stat || ""); }
 // 8.6.1 (Al, 19 Dec, on 8.6.0's compact rows: "I dont like this as much. The cards were better"): the cards are back
 function muDayRow(x, i){
-  const team = x.athlete_id === "match", tier = !team && x.tier === "great" ? "great" : "elite";
+  // 8.6.21: a graded soccer match bet (mb) is a match row with its own grade (Elite or Great) and words
+  const mb = !!x.mb, team = x.athlete_id === "match", tier = (!team || mb) && x.tier === "great" ? "great" : "elite";
   const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
   const done = st === "won" || st === "lost" || st === "void", going = st === "live";
   const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + (x.league_short ? " · " + x.league_short : "");
-  const bet = team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
+  const bet = mb ? '<b>' + esc(x.bet) + '</b>' : team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
+  const crn = mb && x.stat === "CORNERS";
   // the number on the right: what he has over the line once it's on, the chance before
   const stack = !team && !x.yes && x.mark != null && (done || going);
   let num, shown = "";
@@ -6114,8 +6157,8 @@ function muDayRow(x, i){
     num = '<div class="pk-num stk"><b>' + esc(fmt(+x.value || 0)) + '</b><em>' + esc(fmt(x.mark)) + '</em><small>' + (st === "won" ? "landed" : st === "lost" ? "missed" : st === "void" ? "void" : "so far") + '</small></div>';
   } else {
     let big, small;
-    if (done){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
-    else if (going){ big = team ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = team ? (x.detail || "live") : "so far"; }
+    if (done){ big = team && !crn ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
+    else if (going){ big = team && !crn ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = crn ? "corners so far" : team ? (x.detail || "live") : "so far"; }
     else if (x.conf != null){ big = pct(x.conf); small = "confidence"; shown = "conf"; }
     else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; shown = "pm"; }
     else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; shown = "chance"; }
@@ -6144,7 +6187,7 @@ function muDayRow(x, i){
   return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + landed + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
     (tier === "elite" && !done ? '<span class="pk-fx" aria-hidden="true"><i></i><i></i></span>' : '') +
     '<div class="pk-hd">' + tierMark(tier) + when + '<button class="pk-share" data-mushare="' + i + '" aria-label="Share this pick">' + SHARE_ICON + '</button></div>' +
-    '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? "Head to head" + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
+    '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? (mb ? (crn ? "Corners" : "Goals") : "Head to head") + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
     '<div class="pk-bet">' + bet + '</div></div>' + num + '</div>' +
     prog + strip +
     (x.why && !done ? '<div class="pk-why">' + esc(x.why) + '</div>' : '') + '</div>';
@@ -6867,7 +6910,7 @@ function morningSettings(s){
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
     // 8.5.4 (Al, 17 Dec): singles from $1.50, 3 to 5 for a day of one or two games, one from each game of a full day, no multi
     // 8.6.4 (Al, 19 Dec): the best 5 on a one game day, else the best 3 from each game, and a 3 leg multi
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game, and Monday (the Sunday slate) the 2 likeliest from each, from $1.20 whatever price is set below (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game, and Monday (the Sunday slate) the one likeliest from each, from $1.50 whatever price is set below (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
       '<div class="rule"><span>Each single from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.5) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + '</option>').join("") + '</select></div>') + '</div>';
@@ -7883,9 +7926,10 @@ function renderGame(keepSearch){
   const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g), showOut = withoutOn(g);
   // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
   // 8.5.16: Teammates out has a view of its own (it sat above the views and pushed them down)
-  const showTries = triesOn(g);
+  const showTries = triesOn(g), showGoals = goalsOn(g);
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showTips || showCric || showOut || showTries ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat(showTips || showCric || showOut || showTries || showGoals ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
   if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showOut && gv === "out"){
@@ -7913,6 +7957,15 @@ function renderGame(keepSearch){
     bindBestSpots(w, g);
     bindWithout(w, g);
     bindTries(w, g);
+    return;
+  }
+  if (showGoals && gv === "goals"){
+    h += goalsHtml(g);
+    w.innerHTML = h;
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindWithout(w, g);
+    bindGoals(w, g);
     return;
   }
   if (showTips && S.gview === "tips"){
@@ -8326,6 +8379,8 @@ function tipsHtml(g){
     'Bookies price same game multis below the legs multiplied, so go by the price on your slip.</div>';
   // 7.9.8: the SGM builder for this game
   if (FEAT().sgm && (g.league === "nba" || g.league === "nfl") && g.state === "pre") h += '<button class="btn block" data-sggo="1" style="margin:2px 0 14px">Build a $10+ same game multi from the data</button>';
+  // 8.6.21: a soccer game outside the matchups' leagues (no Goals view) shows its ratings and graded bets here
+  if (g.sport === "soccer" && d.soc && !goalsOn(g)) h += '<h3>The match</h3>' + socMatchHtml(g, d.soc);
   if (!best.length && !sg.length && !(d.notes || []).length) h += '<div class="small muted" style="margin:4px 4px 12px">No player bets stand out for this game yet.</div>';
   const notes = (d.notes || []).concat(d.basis ? [d.basis] : []);
   if (notes.length) h += '<div class="basis">' + notes.map(esc).join(" ") + ' Chances are estimates, not promises.</div>';
@@ -8424,7 +8479,8 @@ function gameBest(g){
   const rows = D ? (D.rows || []).concat(D.next ? D.next.rows || [] : []) : [];
   rows.forEach(x => {
     const k = x.athlete_id + "|" + x.stat;
-    if (x.game_id !== g.id || x.status === "void" || seen[k]) return;
+    // 8.6.21: a graded match bet shows on the game's calls (and its Goals view), not in the players' best spots
+    if (x.game_id !== g.id || x.status === "void" || seen[k] || x.mb) return;
     seen[k] = 1;
     out.push(Object.assign({}, x, {tier: x.athlete_id !== "match" && x.tier === "great" ? "great" : "elite", picked: true, line: x.mark}));
   });
@@ -8898,6 +8954,156 @@ function bindTries(w, g){
   const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "TRY"); } };
   w.querySelectorAll("[data-tr]").forEach(r => r.onclick = () => { const x = (S.trList || [])[+r.dataset.tr]; if (x) open(x.id); });
   w.querySelectorAll("[data-trf]").forEach(r => r.onclick = () => { const x = (S.trFirst || [])[+r.dataset.trf]; if (x) open(x.id); });
+}
+// ---------- 8.6.21: soccer's Goals view (Al, 21 Dec 2026: "do 10-13", "Also add corners into this", "Also allow these
+// to be great or elite etc. Like btts or o1.5 or o2.5 goals etc") ----------
+// The engine's matchups for a soccer game carry goals: the scorer board (each starter's chance to score, the fair price,
+// the bookie's anytime price where there is one, running hot or due), the first goal (who opens the scoring, when, the
+// first scorer contenders), when the goals come (by quarter hour), the goal map (goals by the scorer's position and by
+// kind, for and against) and the match (the sides' ratings, expected goals, how open, the graded match bets).
+const SOC_POS = {F:"Forward", M:"Midfielder", D:"Defender"};
+const SOC_POSES = {F:"forwards", M:"midfielders", D:"defenders"};
+const SOC_KIND = ["Forwards", "Midfielders", "Defenders", "Headers", "Penalties", "Own goals"];
+const SOC_BLOCKS = ["1-15", "16-30", "31-45", "46-60", "61-75", "76-90"];
+const f2 = v => (+v || 0).toFixed(2);
+function goalsOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "soccer" && g.state !== "post" && S.game && S.game.matchups); }
+function goalsHtml(g){
+  const M = S.game && S.game.matchups;
+  if (!M || !M.ready) return '<div class="card"><div class="cload"><div class="spin"></div>' + (M && M.total ? 'Reading the last few weeks of ' + esc(g.league_short) + ' box scores (' + M.done + ' of ' + M.total + ')' : 'Reading the last few weeks of ' + esc(g.league_short) + ' box scores') + '</div></div>';
+  const T = M.goals;
+  if (!T) return '<div class="card"><div class="small muted">No goal numbers for this game yet.</div></div>';
+  const v = ["board", "first", "map", "match"].includes(S.gsv) ? S.gsv : "board";
+  let h = '<div class="segs trseg">' + [["board", "Scorers"], ["first", "First goal"], ["map", "Goal map"], ["match", "Match"]].map(x => '<button data-gsv="' + x[0] + '" class="' + (v === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
+  if (v === "first") h += goalsFirst(g, T);
+  else if (v === "map") h += goalsMap(g, T);
+  else if (v === "match"){ const tc = S.tips[g.id], td = tc && tc.data; h += socMatchHtml(g, (td && td.soc) || T.match); }
+  else h += goalsBoard(g, T);
+  return h;
+}
+function goalsSpan(T){
+  const m = d => { const x = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); return isNaN(x) ? "" : x.toLocaleDateString("en-AU", {month:"short", year:"numeric"}); };
+  return T.games + " league games, " + m(String(T.from || "")) + " to " + m(String(T.to || ""));
+}
+function goalsBoard(g, T){
+  const list = T.board || [];
+  if (!list.length) return '<div class="card"><div class="small muted">No line-ups for this game yet. They show once a side is named or has played in the last few weeks.</div></div>';
+  const side = S.gside === "home" || S.gside === "away" ? S.gside : "";
+  let h = '<div class="segs trseg">' + [["", "Both"], ["home", g.home.abbr], ["away", g.away.abbr]].map(x => '<button data-gsd="' + x[0] + '" class="' + (side === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
+  const ex = T.exp || [];
+  h += '<div class="trnote">Each starter\'s chance to score, from his goals and shots on target, his position\'s and what the other side lets in there, shared out of the goals each side should get (' + f2(ex[0]) + ' v ' + f2(ex[1]) + '). ' +
+    (T.lineup === "named" ? 'Line-ups as named. ' : 'Last line-ups: this game\'s aren\'t out yet. ') + 'Fair price is ours; the bookie\'s shows once it\'s up.</div>';
+  S.gsList = list;
+  h += '<div class="card" style="padding:0">' + list.map((x, i) => {
+    if (side && x.side !== side) return "";
+    const px = x.price ? '<span class="trpx ' + (x.value >= 0.05 ? "up" : x.value <= -0.1 ? "dn" : "") + '">' + money(x.price) + (x.value != null ? " " + (x.value >= 0 ? "+" : "") + Math.round(x.value * 100) + "%" : "") + '</span>' : '';
+    const tag = (x.hot === "hot" ? '<span class="gstag hot">Running hot</span>' : x.hot === "due" ? '<span class="gstag due">Due</span>' : '') + (x.pens ? '<span class="gstag pen">Pens</span>' : '');
+    const form = x.starts ? x.goals + (x.goals === 1 ? ' goal' : ' goals') + ' and ' + x.sot + ' on target in ' + x.starts + (x.starts === 1 ? ' start' : ' starts') + (x.hot ? ' (' + f2(x.exp) + ' goals expected on those shots)' : '') : 'No starts in the last few weeks';
+    return '<div class="trrow" data-gs="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + tag + '</small>' +
+      '<span class="trlet' + (x.hot === "hot" ? " hot" : "") + '">' + esc(form) + '</span></div>' +
+      '<div class="trch"><b>' + pct(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + px + '</div></div>';
+  }).join("") + '</div>';
+  return h;
+}
+function goalsFirst(g, T){
+  const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0, pa = +F.p_away || 0, pn = +F.p_none || 0;
+  const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
+  const fx = (n, of) => of ? n + ' of ' + of : '-';
+  let h = '<div class="card"><h4 style="margin:0 0 2px">Who scores first</h4><div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div>' +
+    '<div style="flex:' + Math.max(pn, 0.06) + ';background:var(--sunk);color:var(--muted);justify-content:center">' + pct(pn) + '</div>' +
+    '<div style="flex:' + pa + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(pa) + ' ' + esc(g.away.abbr) + '</div></div>' +
+    '<div class="trcols">' + [[g.home, H], [g.away, A]].map(x => '<div class="c"><b>' + esc(x[0].short || x[0].name) + '</b><div>Scored first <em>' + fx(x[1].first, x[1].games) + '</em><br>Let in first <em>' + fx(x[1].let, x[1].games) + '</em><br>No goal <em>' + fx(x[1].none, x[1].games) + '</em><br>First goal at <em>' + (x[1].median != null ? x[1].median + ' min' : '-') + '</em> (median)</div></div>').join("") + '</div>' +
+    '<div class="small muted" style="margin-top:8px">The middle is the chance of no goal. Each side\'s chance to open the scoring is its share of the goals both should get. Records over the last 12 months.</div></div>';
+  h += goalsTimes(g, T);
+  const cs = F.contenders || [];
+  if (cs.length){
+    S.gsFirst = cs;
+    h += '<h3>First goalscorer</h3><div class="card" style="padding:0">' + cs.map((x, i) => '<div class="trrow" data-gsf="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + ' &middot; ' + esc(x.team) + '</small></div>' +
+      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small></div></div>').join("") + '</div>' +
+      '<div class="trnote">His share of the goals both sides should get, times the chance there is one. The fair price is ours.</div>';
+  }
+  return h;
+}
+// each side's goals a game in each quarter hour: what it scores then, met halfway with what the other lets in then
+function goalsTimes(g, T){
+  const Mp = T.map || {}, H = Mp.home, A = Mp.away, av = Mp.avg_t || [];
+  if (!H || !A) return "";
+  const hs = SOC_BLOCKS.map((_, i) => ((H.t_for[i] || 0) + (A.t_against[i] || 0)) / 2);
+  const as = SOC_BLOCKS.map((_, i) => ((A.t_for[i] || 0) + (H.t_against[i] || 0)) / 2);
+  const mx = Math.max(0.05, ...hs, ...as, ...av);
+  const both = hs.map((v, i) => v + as[i]), lift = both.map((v, i) => av[i] > 0 ? v / (2 * av[i]) - 1 : 0), top = lift.indexOf(Math.max(...lift));
+  const row = (t, arr, colr) => '<div class="gtrow"><span class="t">' + esc(t.abbr) + '</span>' + arr.map((v, i) => '<span class="b' + (i === top && lift[i] > 0.08 ? " top" : "") + '"><i style="height:' + Math.max(6, v / mx * 100).toFixed(0) + '%;background:' + (i === top && lift[i] > 0.08 ? "var(--accent)" : colr) + '"></i><b>' + v.toFixed(2) + '</b></span>').join("") + '</div>';
+  return '<div class="card"><h4 style="margin:0 0 8px">When the goals come</h4>' + row(g.home, hs, "rgba(255,122,26,.45)") + row(g.away, as, "rgba(92,168,255,.45)") +
+    '<div class="gtrow lab"><span class="t"></span>' + SOC_BLOCKS.map(b => '<span class="b"><small>' + b + '</small></span>').join("") + '</div>' +
+    '<div class="small muted" style="margin-top:6px">Goals a game each side should get in each quarter hour (stoppage time counts in the last). Lit where both run furthest over the league\'s average.</div></div>';
+}
+function goalsMap(g, T){
+  const att = S.gatt === "away" ? "away" : "home", def = att === "home" ? "away" : "home", last = !!S.glast;
+  const Mp = T.map || {}, A = Mp[att], D = Mp[def], aT = g[att], dT = g[def];
+  let h = '<div class="segs trseg">' + [["home", g.home.abbr + " attack"], ["away", g.away.abbr + " attack"]].map(x => '<button data-gat="' + x[0] + '" class="' + (att === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
+  h += '<div class="segs trseg">' + [["0", "12 months"], ["1", "Last 8"]].map(x => '<button data-glast="' + x[0] + '" class="' + ((last ? "1" : "0") === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
+  if (!A || !D) return h + '<div class="card"><div class="small muted">Not enough games for one of the sides yet.</div></div>';
+  const fa = (last ? A.for8 : A.for) || [], da = (last ? D.against8 : D.against) || [], av = Mp.avg || [];
+  let mx = 0.001;
+  SOC_KIND.forEach((_, i) => { mx = Math.max(mx, fa[i] || 0, da[i] || 0, av[i] || 0); });
+  h += '<div class="trkey"><span><i style="background:var(--accent)"></i>' + esc(aT.abbr) + ' score</span><span><i style="background:var(--blue)"></i>' + esc(dT.abbr) + ' let in</span><span><i style="background:var(--text);opacity:.35;width:3px"></i>League average</span></div>';
+  const w = x => Math.min(100, x / mx * 100).toFixed(1) + "%";
+  const rk = r => r && !last ? (r <= 3 ? '<em>' + ordn(r) + '</em>' : ordn(r)) : "";
+  // a kind the league's games barely mark is left out, not shown as zeros: ESPN marks headers in the big European
+  // leagues and the MLS (about 0.2 a side a game) but hardly in the A-League (0.03) and not at all in some others
+  const noHead = !(av[3] >= 0.1);
+  h += '<div class="card" style="padding:0">' + SOC_KIND.map((nm, i) => {
+    if ((i === 3 && noHead) || (i > 3 && !(av[i] > 0))) return '';
+    const a = fa[i] || 0, d = da[i] || 0, v = av[i] || 0, hot = v > 0 && a > v * 1.15 && d > v * 1.15;
+    return '<div class="trmrow' + (hot ? " hot" : "") + '"><div class="nm">' + esc(nm) + '<small>' + (hot ? "Hot spot" : "a game") + '</small></div><div>' +
+      '<div class="trb"><div class="trbar"><i style="width:' + w(a) + ';background:var(--accent)"></i><span class="trav" style="left:' + w(v) + '"></span></div><small>' + a.toFixed(2) + ' ' + rk((A.rank_for || [])[i]) + '</small></div>' +
+      '<div class="trb"><div class="trbar"><i style="width:' + w(d) + ';background:var(--blue)"></i><span class="trav" style="left:' + w(v) + '"></span></div><small>' + d.toFixed(2) + ' ' + rk((D.rank_against || [])[i]) + '</small></div></div></div>';
+  }).join("") + '</div>';
+  h += '<div class="trnote">Goals a game by the scorer\'s position, then by kind, ' + (last ? 'over each side\'s last 8' : esc(goalsSpan(T))) + '. Ranks are of ' + Mp.of + ' sides, 1st the most. A hot spot is where both sides run over the league\'s average.' + (noHead ? ' ESPN doesn\'t mark headers in this league\'s games, so they\'re left out.' : '') + '</div>';
+  return h;
+}
+// the match: the two sides' ratings, the goals each should get, how open it should be, running hot or due, and the
+// match bets graded (also on the Tips view for leagues without a Goals view)
+function socMatchHtml(g, M){
+  if (!M) return '<div class="card"><div class="small muted">No ratings for this game yet.</div></div>';
+  const SD = M.sides || {}, H = SD.home || {}, A = SD.away || {}, of = SD.of;
+  const rk = r => '<small class="' + (r <= 3 ? "top" : "") + '">' + ordn(r) + (of ? ' of ' + of : '') + '</small>';
+  let h = '<div class="card"><h4 style="margin:0 0 8px">Ratings</h4><div class="gsrate">' + [[g.home, H], [g.away, A]].map(x => '<div class="c"><b>' + esc(x[0].short || x[0].name) + '</b>' +
+    '<div><span>Attack</span><em>' + f2(x[1].att) + '</em>' + rk(x[1].att_rank) + '</div><div><span>Defence</span><em>' + f2(x[1].def) + '</em>' + rk(x[1].def_rank) + '</div></div>').join("") + '</div>' +
+    '<div class="small muted" style="margin-top:8px">Goals a game each side would score and let in against an average side on neutral ground, from its goals and shots on target over the last 18 months (recent games count most), weighed for who it played. Ranks are of the league\'s current sides, 1st the best.</div></div>';
+  const e = M.exp || [], er = M.exp_r || [], em = M.exp_m;
+  h += '<div class="card"><h4 style="margin:0 0 4px">Expected goals</h4><div class="gsxg"><b>' + f2(e[0]) + '</b><span>' + esc(g.home.abbr) + ' v ' + esc(g.away.abbr) + '</span><b>' + f2(e[1]) + '</b></div>' +
+    '<div class="small muted">' + (em ? 'The bookie\'s ' + f2(em[0]) + ' v ' + f2(em[1]) + ', moved a fifth of the way to the ratings\' ' + f2(er[0]) + ' v ' + f2(er[1]) + '.' : 'From the ratings: no bookie\'s price for the game yet.') + '</div></div>';
+  const O = M.open || {};
+  if (O.sot != null){
+    const cell = (v, avg, lab) => '<div><b>' + (v != null ? (+v).toFixed(1) : '-') + '</b><small>' + lab + '</small>' + (avg != null ? '<em>League ' + (+avg).toFixed(1) + '</em>' : '') + '</div>';
+    h += '<div class="card"><h4 style="margin:0 0 8px">How open</h4>' + (O.pct != null ? '<div class="gsopen"><div class="n" style="--p:' + O.pct + '"><b>' + O.pct + '</b></div><div class="w"><strong>More open than ' + O.pct + '% of ' + esc(g.league_short) + ' matchups.</strong> What both sides should get between them, against every pairing of the league\'s current sides.</div></div>' : '') +
+      '<div class="gsnums">' + cell(O.shots, O.avg_shots, "shots") + cell(O.sot, O.avg_sot, "on target") + cell(O.corners, O.avg_corners, "corners") + '</div></div>';
+  }
+  const hot = [H.hot, A.hot].filter(x => x && x.text);
+  if (hot.length) h += '<div class="card"><h4 style="margin:0 0 6px">Running hot or due</h4>' + hot.map(x => '<div class="gshotline"><b>' + esc(x.name) + '.</b> ' + esc(x.text) + '</div>').join("") +
+    '<div class="small muted" style="margin-top:6px">Goals against what their shots on target usually bring in the league. Finishing runs hot and cold, and it tends to even out.</div></div>';
+  const bets = (M.bets || []).filter(b => b.tier);
+  if (bets.length){
+    const rows = bets.map(b => ({game_id: g.id, athlete_id: "match", name: g.home.abbr + " v " + g.away.abbr, team: "", stat: b.stat, side: b.side, line: b.line, p: b.chance,
+      price: b.price || null, book: b.book || null, label: b.label, mu: {tier: b.tier, mb: true, text: b.why}}));
+    h += '<h3>Match bets, graded</h3><div class="list">' + rows.map(t => tipRow(t, "", [])).join("") + '</div>' +
+      '<div class="basis">Graded on how likely they are (the bookie\'s price moved a fifth of the way to the ratings), as Elite\'s head to heads are, not on value: tested on 5,259 games they landed about as often as the price said. Elite and Great need a price. In the app and the record, not on Discord.</div>';
+  }
+  return h;
+}
+function bindGoals(w, g){
+  // the tips carry the match's block with the bookie's prices in it: read them once in the background
+  if (!S.tips[g.id] && typeof loadTips === "function" && g.state === "pre") loadTips(g.id);
+  w.querySelectorAll("[data-gsv]").forEach(b => b.onclick = () => { S.gsv = b.dataset.gsv; renderGame(); });
+  w.querySelectorAll("[data-gsd]").forEach(b => b.onclick = () => { S.gside = b.dataset.gsd; renderGame(); });
+  w.querySelectorAll("[data-gat]").forEach(b => b.onclick = () => { S.gatt = b.dataset.gat; renderGame(); });
+  w.querySelectorAll("[data-glast]").forEach(b => b.onclick = () => { S.glast = b.dataset.glast === "1"; renderGame(); });
+  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "G"); } };
+  w.querySelectorAll("[data-gs]").forEach(r => r.onclick = () => { const x = (S.gsList || [])[+r.dataset.gs]; if (x) open(x.id); });
+  w.querySelectorAll("[data-gsf]").forEach(r => r.onclick = () => { const x = (S.gsFirst || [])[+r.dataset.gsf]; if (x) open(x.id); });
+  bindTips(w, g);
 }
 // The game's best matchups: what each side gives up at each position, against the players who fill it.
 // 8.6.17 (Al, 21 Dec: "matchups should be listed under best bets. And if there are elite and great they need to show"):
@@ -9846,13 +10052,20 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.21", "22 Dec 2026", "Soccer goals, team ratings and graded match bets", [
+    "Soccer games in the EPL, A-League, La Liga, Serie A, Bundesliga and Ligue 1 have a Goals view. Scorers: every starter's chance to score, the fair price, the bookie's price and value once it's up, who takes the penalties and who's running hot or due. First goal: which side is likelier to open the scoring, and the likeliest scorers. Goal map: goals by the scorer's position and by kind, scored and let in, over 12 months or the last 8, with the hot spots picked out. Match: the two sides side by side",
+    "Team ratings for 15 soccer leagues: each side's attack and defence from its goals and shots on target over the last 18 months, weighed for who it played. With them come the goals each side should get (the bookie's numbers moved a fifth of the way to the ratings), how open the game should be (shots, shots on target and corners, against every pairing in the league) and which sides are running hot or due",
+    "Soccer match bets graded Good, Great or Elite: over 1.5 goals, over and under 2.5, under 3.5, both teams to score (yes or no) and corners. They're graded on how likely they are, like the head to heads, and Great and Elite need a bookie's price. They show in the app and the record, and stay off Discord until they're tested at the bookie's prices",
+    "Running hot or due on NHL and soccer goals matchups: a player's goals against what his shots usually bring",
+    "The NFL's Monday post is back to the one best bet from each game, each from $1.50",
+    "Fixed: the last update said the BBL's closing lines are kept. They aren't, as the price feed doesn't carry the BBL"]],
   ["8.6.20", "21 Dec 2026", "NRL tries, AFL and NRL matchups, positions put right", [
     "NRL games have a Tries view. The try board: every starter's chance of a try, the fair price, and the bookie's price and value once it's up. The try map: the tries each spot scores and what the other side lets in there, over 12 months or the last 8, with the hot spots picked out. The first try: who's likelier to score it, when, down which side, and the likeliest scorers",
     "AFL and NRL matchup grades. AFL by role (midfielders, wingers, rucks, key forwards, forwards, defenders) from what each player does, NRL by spot from the number on his back, so the left and right edges are apart. They show in the app and stay off Discord until they're tested at the bookie's prices",
     "Positions put right. ESPN had 15 NBL regulars in the wrong spot (Taran Armstrong as a forward) and 20 with none. They're now placed by what they do, on the Players list and in the matchups. AFL players show their team sheet spot, and NRL wingers and centres their side",
     "Round 1 lists: before a side has played this season, its list is the side that played its last game",
     "Photos for NRL and AFL players now come with the app",
-    "The bookie's closing lines are now kept for more leagues (the BBL, NBL, soccer, AFL, NRL and WNBA), so their picks can be tested at the prices they closed at"]],
+    "The bookie's closing lines are now kept for more leagues (the NBL, soccer, AFL, NRL and WNBA), so their picks can be tested at the prices they closed at"]],
   ["8.6.19", "21 Dec 2026", "Elite's Player and H2H tabs, a record for everyone, faster Plays", [
     "Elite has two gold tabs of its own: Player for the player picks and H2H for the head to heads. Each shows how many picks it holds and how they've gone. The cards under them are the same as before",
     "Overline's record is now there for everyone, not only on the phone that makes the picks: every Elite and Great pick, all time and over the last 7 and 30 days. From this update it counts units too, one unit a pick at the price it was posted at, for player picks, head to heads and Great picks. Home has a row that opens it",
@@ -10943,7 +11156,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.20";
+    s.src = "engine.js?v=8.6.21";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
