@@ -2408,6 +2408,27 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .pg-c.pk-g{box-shadow:inset 0 0 0 1.5px var(--mu-great),0 0 16px rgba(47,224,138,.16)}
 h3.muh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 h3.muh small{font-size:12.5px;color:var(--muted);font-weight:650}
+/* 8.6.18: each stat's tab on a player in its grade's colour, with its gem */
+.stabs button .tgem{display:inline-block;width:12px;height:12px;vertical-align:-1.5px;margin-right:4px}
+.stabs button.t-elite{background:linear-gradient(135deg,rgba(242,201,76,.26),rgba(242,201,76,.09));box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.9);color:#ffe9a8}
+.stabs button.t-elite small{color:#e6c46a}
+.stabs button.t-great{background:rgba(47,224,138,.14);box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.8);color:var(--grt-2)}
+.stabs button.t-great small{color:#5fd9a3}
+.stabs button.t-good{background:rgba(102,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(102,182,255,.65);color:#b3d9ff}
+.stabs button.t-good small{color:#82b9ec}
+.stabs button.t-tough{background:rgba(255,107,125,.11);box-shadow:inset 0 0 0 1.5px rgba(255,107,125,.6);color:#ffb8c1}
+.stabs button.t-tough small{color:#e8939e}
+.stabs button.on.t-elite,.stabs button.on.t-great,.stabs button.on.t-good,.stabs button.on.t-tough{background:var(--text);color:var(--bg)}
+.stabs button.on.t-elite small,.stabs button.on.t-great small,.stabs button.on.t-good small,.stabs button.on.t-tough small{color:#4a5670}
+.stabs button.pk.t-elite:not(.on){background:linear-gradient(135deg,#f7dd85,#d9a92f);color:#2a1f05;box-shadow:0 0 16px rgba(242,201,76,.4)}
+.stabs button.pk.t-elite:not(.on) small{color:#5a4208}
+.stabs button.pk.t-elite:not(.on) .tgem{--g1:#7a5200;--g2:#4a3200;--g3:#2f2000;--g4:#160e00}
+.stabs button.pk.t-great:not(.on){background:rgba(47,224,138,.3);box-shadow:inset 0 0 0 2px var(--mu-great),0 0 16px rgba(47,224,138,.35);color:#eafff4}
+.stabs button.pk.t-great:not(.on) small{color:#bff5da}
+.stabs button.on.t-elite{box-shadow:inset 0 0 0 2.5px var(--mu-elite),0 0 14px rgba(242,201,76,.35)}
+.stabs button.on.t-great{box-shadow:inset 0 0 0 2.5px var(--mu-great),0 0 14px rgba(47,224,138,.3)}
+.stabs button.on.t-good{box-shadow:inset 0 0 0 2.5px var(--mu-good)}
+.stabs button.on.t-tough{box-shadow:inset 0 0 0 2.5px var(--mu-tough)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -5961,8 +5982,9 @@ async function loadMuDay(){
   if (here() && !busyTyping() && !S.sheet) renderMu();
   else if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping()) renderGames();
   else if (S.tab === "home" && !S.homeView && !busyTyping()) renderHome(true);
-  // 8.6.17: an open game's page shows its picks too
+  // 8.6.17: an open game's page shows its picks too (8.6.18: and an open player's tabs)
   if (S.gameId && S.game && S.game.game && !busyTyping() && gameBestSig(S.game.game) !== S.gbSig) rerenderGame();
+  if (S.sheet) paintStabs();
 }
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
 // 8.1: one pick on the Elite tab, as a card worth pulling. The grade's gem and when it's on across the top; his portrait,
@@ -8840,7 +8862,7 @@ function cardInner(x, pr){
   const D = base && base.dvp && base.dvp.ready ? base.dvp : null;
   const m = D && D.props ? D.props[key] : null;
   const more = x.side !== "less", line = parseFloat(x.line), hasLine = !isNaN(line);
-  const tier = m ? (more ? m.tier : m.tier_less) || "even" : "";
+  const pkt = more ? pickTierOf(x, key) : "", tier = pkt && m ? pkt : m ? (more ? m.tier : m.tier_less) || "even" : "";
   const games = ((base && base.games) || []).filter(gm => gm.v[key] != null);
   const avg = a => a.reduce((t, v) => t + v, 0) / (a.length || 1);
   const last10 = games.slice(0, 10).map(gm => +gm.v[key]);
@@ -9159,6 +9181,7 @@ function updateFormBox(){
   if (l5w) l5w.hidden = !l5;
   if (muw) muw.hidden = !mu;
   if (qw) qw.hidden = !qs;
+  paintStabs();
 }
 
 /* ---------- this game, quarter by quarter (or half by half) ---------- */
@@ -9298,6 +9321,41 @@ function setStat(k){
   }
   x.odds = m ? priceAt(m, pr.yesno ? 0.5 : parseFloat(x.line), x.side) : null;
 }
+// 8.6.18 (Al, 21 Dec: "Highlight the little tab so it represents the good/great/elite/tough etc. In this example the REB
+// tab should be green... So people know to click there"): each stat's tab wears its grade. A stat that's one of the
+// game's elite or great picks has the grade it was picked at (as the game's page and its card have it); any other stat
+// has its matchup's grade for the side being looked at. Even stays plain.
+function pickTierOf(x, key){
+  const id = x.p.isMatch ? "match" : String(x.p.id);
+  const pk = gameBest(x.g).find(y => y.picked && String(y.athlete_id) === id && y.stat === key);
+  return pk ? pk.tier : "";
+}
+function stabTier(x, key){
+  const pk = x.side !== "less" ? pickTierOf(x, key) : "";
+  if (pk) return pk;
+  if (x.p.isMatch) return "";
+  const base = sheetForm(x), D = base && base.dvp && base.dvp.ready ? base.dvp : null, m = D && D.props ? D.props[key] : null;
+  const t = m ? (x.side !== "less" ? m.tier : m.tier_less) : "";
+  return t && t !== "even" && TIER_NAME[t] ? t : "";
+}
+function stabHtml(x, q, live){
+  // a pick's tab is filled in its colour, a grade's is outlined
+  const t = stabTier(x, q.key), pk = !!t && x.side !== "less" && pickTierOf(x, q.key) === t;
+  return '<button role="tab" aria-selected="' + (x.stat === q.key) + '" data-stat="' + esc(q.key) + '" class="' + [x.stat === q.key ? "on" : "", t ? "t-" + t : "", pk ? "pk" : ""].filter(Boolean).join(" ") + '"' + (t ? ' title="' + esc(TIER_NAME[t] + (pk ? " pick" : " matchup")) + '"' : '') + '>' +
+    (t ? tierGem(t) : "") + esc(q.short) + '<small>' + (live ? "now " + fmt(curVal(x.p, q)) : statHint(x.p, q)) + '</small></button>';
+}
+// the grades come with the player's form, after the sheet's up: the tabs take them as they come
+function paintStabs(){
+  const x = S.sheet; if (!x) return;
+  document.querySelectorAll("#sheet .stabs [data-stat]").forEach(b => {
+    const t = stabTier(x, b.dataset.stat), had = b.querySelector(".tgem"), pk = !!t && x.side !== "less" && pickTierOf(x, b.dataset.stat) === t;
+    ["elite", "great", "good", "tough"].forEach(k => b.classList.toggle("t-" + k, t === k));
+    b.classList.toggle("pk", pk);
+    if (had && (!t || (had.querySelector("use") || {getAttribute(){ return ""; }}).getAttribute("href") !== "#t-" + t)) had.remove();
+    if (t && !b.querySelector(".tgem")) b.insertAdjacentHTML("afterbegin", tierGem(t));
+    if (t) b.title = TIER_NAME[t] + (pk ? " pick" : " matchup"); else b.removeAttribute("title");
+  });
+}
 function statHint(p, q){
   const m = marketFor(p.id, q.key);
   if (!m) return esc(q.name);
@@ -9326,7 +9384,7 @@ function renderSheet(){
   }
   // 8.5.13: a player into your favourites, and out
   if (!p.isMatch && !g.demo && p.id){ const fo = favPlayer(p.id); h += '<div class="favline"><button class="favbtn' + (fo ? " on" : "") + '" id="sfav" aria-pressed="' + fo + '">' + STAR(fo) + '<span>' + (fo ? "In your favourites" : "Add to favourites") + '</span></button></div>'; }
-  h += '<div class="stabs" role="tablist" aria-label="Stat">' + x.list.map(q => '<button role="tab" aria-selected="' + (x.stat === q.key) + '" data-stat="' + esc(q.key) + '" class="' + (x.stat === q.key ? "on" : "") + '">' + esc(q.short) + '<small>' + (live ? "now " + fmt(curVal(p, q)) : statHint(p, q)) + '</small></button>').join("") + '</div>';
+  h += '<div class="stabs" role="tablist" aria-label="Stat">' + x.list.map(q => stabHtml(x, q, live)).join("") + '</div>';
   x.chips = lineChips(x.market, pr);
   // the line and the side: under the graph on a player, so moving the line moves the bars
   let ctl = "";
@@ -9435,6 +9493,8 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.18", "21 Dec 2026", "A player's stats show their grade", [
+    "On a player, the stats along the top now show their matchup grade: gold for elite, green for great, blue for good, red for avoid. A stat that's one of the game's elite or great picks is filled in, at the grade it was picked at, so you can see where to tap"]],
   ["8.6.17", "21 Dec 2026", "Elite and great picks on the game page", [
     "A game's elite and great picks now show on its page, the same ones its card counts: across the top, first in Matchups, and picked out on Players with a tag by the name and the stat's box ringed. Every sport",
     "On Tips, Matchups now sit right under Best bets"]],
@@ -10459,7 +10519,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden){ loa
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.17";
+    s.src = "engine.js?v=8.6.18";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
