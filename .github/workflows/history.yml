@@ -1,0 +1,35 @@
+# Overline's team history, twice a day from ESPN's scoreboards and box scores and committed when there's a new result: two
+# seasons of the NBL's games with every player's numbers (hist/nbl.json), who's at each NBL club (hist/nbl-squads.json) and
+# two seasons of the NRL's results (hist/nrl.json). They're what the Teams tab and the NBL's team lists read.
+name: Team history
+on:
+  schedule:
+    - cron: "17 14 * * *"   # 1:17am in Sydney (summer time), after the night's games
+    - cron: "43 5 * * *"    # 4:43pm in Sydney
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: team-history
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: New results
+        run: python3 -I .github/history/history.py hist --update
+      - name: Commit them if they changed
+        run: |
+          git add hist
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Team history: NBL to $(python3 -I -c 'import json;print(json.load(open("hist/nbl.json"))["to"])')"
+          git pull --rebase
+          git push
+          # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null || echo "no Pages build asked for"
