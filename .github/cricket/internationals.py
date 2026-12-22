@@ -13,8 +13,14 @@ reads the one it needs:
            innings, and how the side batting first went
 
 The players' part is in cricket-bbl.json's layout, so CricketData.games reads both.
-Usage: this script, then <raw dir with tests_male_json, odis_male_json, t20s_male_json, recent> <people.csv> <out dir>"""
-import csv, glob, json, os, re, sys
+
+And for the Teams tab (8.6.27), hist-test.json, hist-odi.json and hist-t20i.json, which the site has as hist/<format>.json:
+each side's results for four years, its players over the last two (batting and bowling added up) and each of their last 20
+matches. Full names are ESPN's, from its team sheets (a few dozen reads the first time, then only matches with someone
+new); HIST is the folder with the files the site has now, for the names they already have.
+
+Usage: this script, then <raw dir with tests_male_json, odis_male_json, t20s_male_json, recent> <people.csv> <out dir> [HIST]"""
+import csv, glob, json, os, re, sys, time, urllib.request
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -183,8 +189,106 @@ def build(key):
     p = os.path.join(OUT, "cricket-%s.json" % key)
     json.dump(out, open(p, "w"), separators=(",", ":"))
     print(key, len(ms), "matches through", ms[-1][0], "|", len(P), "players |", len(V_OUT), "grounds | first innings average", out["avg"], "|", os.path.getsize(p) // 1000, "KB")
-    return out
+    return ms
+
+
+# ---- the Teams tab's history (8.6.27) ----
+HIST = sys.argv[4] if len(sys.argv) > 4 else ""
+# ESPN's ids for the sides (they're Cricinfo's)
+SIDE = {"England": "1", "Australia": "2", "South Africa": "3", "West Indies": "4", "New Zealand": "5", "India": "6", "Pakistan": "7", "Sri Lanka": "8", "Zimbabwe": "9", "Bangladesh": "25", "Ireland": "29", "Afghanistan": "40"}
+FULL_NAMES, LOOKED = {}, set()
+
+
+def espn_names(mid):
+    """{player: full name} from ESPN's sheet for a match (any series' address answers for any match)"""
+    try:
+        r = urllib.request.Request("https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=" + mid, headers={"User-Agent": "LivePropTracker/4.2.1 (personal use)"})
+        with urllib.request.urlopen(r, timeout=30) as x: d = json.load(x)
+    except Exception:
+        return {}
+    return {str(p["athlete"]["id"]): p["athlete"].get("displayName") or "" for t in d.get("rosters") or [] for p in t.get("roster", []) if (p.get("athlete") or {}).get("id")}
+
+
+def host_of(ms):
+    """{ground: the country it's in}, from every tour's name ("India tour of New Zealand")"""
+    n = defaultdict(lambda: defaultdict(int))
+    for dt, mid, d in ms:
+        m = re.search(r" tour of (.+)$", (d["info"].get("event") or {}).get("name", ""))
+        if m: n[ground(d["info"].get("venue"))][m.group(1).strip()] += 1
+    return {g: max(c, key=c.get) for g, c in n.items()}
+
+
+def history(key, ms, hosts):
+    today = date.today()
+    four, two = [(today - timedelta(days=n)).isoformat() for n in (1461, 731)]
+    G, log, table, side, seen_in = [], defaultdict(list), defaultdict(lambda: {"bat": [0] * 9, "bowl": [0] * 6}), {}, defaultdict(list)
+    for dt, mid, d in ms:
+        if dt < four: continue
+        mid = mid.split(".")[0]
+        i = d["info"]; reg = i.get("registry", {}).get("people", {}); teams = i["teams"]; o = i.get("outcome", {})
+        host = hosts.get(ground(i.get("venue")), "")
+        a, b = (teams[1], teams[0]) if host == teams[1] else (teams[0], teams[1])
+        # (an innings he had no part in is a "-", so "- & 5" is the second one)
+        said, bat, bowl = {a: [], b: []}, {}, {}
+        for inn in d.get("innings", []):
+            if inn.get("super_over"): continue
+            team = inn["team"]; bb, order, bw, total, down = innings(inn); at = len(said[team])
+            said[team].append("%d%s%s" % (total, "" if down >= 10 else "/%d" % down, "d" if inn.get("declared") else ""))
+            for nm in order:
+                r, bf, f4, s6, out = bb[nm]; x = bat.setdefault(nm, [0, 0, 0, 0, 0, []]); x[5] += ["-"] * (at - len(x[5])); x[0] += r; x[1] += bf; x[2] += f4; x[3] += s6; x[4] += out; x[5].append("%d%s" % (r, "" if out else "*"))
+            for nm, (balls, rc, wk, dots) in bw.items():
+                x = bowl.setdefault(nm, [0, 0, 0, 0, []]); x[4] += ["-"] * (at - len(x[4])); x[0] += balls; x[1] += rc; x[2] += wk; x[3] += dots; x[4].append("%d/%d" % (wk, rc))
+        w, by = o.get("winner"), o.get("by") or {}
+        how = "an innings and %d runs" % by["runs"] if "innings" in by and "runs" in by else "%d run%s" % (by["runs"], "" if by["runs"] == 1 else "s") if "runs" in by else "%d wicket%s" % (by["wickets"], "" if by["wickets"] == 1 else "s") if "wickets" in by else ""
+        if o.get("eliminator"): w, how = o["eliminator"], "super over"
+        if o.get("method") and how: how += " (%s)" % ("DLS" if o["method"] == "D/L" else o["method"])
+        res = SIDE[w] if w else {"draw": "D", "tie": "T"}.get(o.get("result"), "N")
+        at = len(G)
+        G.append([mid, dt, SIDE[a], SIDE[b], 1 if host == a else 0, (i.get("city") or ground(i.get("venue"))), " & ".join(said[a]), " & ".join(said[b]), res, how])
+        for t in teams:
+            for nm in i.get("players", {}).get(t, []):
+                c = ci.get(reg.get(nm))
+                if not c: continue
+                side[c] = (dt, SIDE[t], nm); seen_in[c].append(mid)
+                x, y = bat.get(nm), bowl.get(nm)
+                row = [at] + (x[:5] if x else [-1, 0, 0, 0, 0]) + ([y[2], y[1], y[0]] if y and (y[0] or y[1]) else [-1, 0, 0])
+                if key == "test": row += [" & ".join(x[5]) if x else "", " & ".join(y[4]) if y else ""]
+                log[c].append(row)
+                if dt < two: continue
+                T = table[(SIDE[t], c)]
+                if x:
+                    q = T["bat"]; had = [int(z.rstrip("*")) for z in x[5] if z != "-"]
+                    q[0] += len(had); q[1] += x[0]; q[2] += x[1]; q[3] += x[4]; q[4] += x[2]; q[5] += x[3]
+                    q[6] = max(q[6], max(had)); q[7] += sum(50 <= z < 100 for z in had); q[8] += sum(z >= 100 for z in had)
+                if y and (y[0] or y[1]):
+                    q = T["bowl"]; had = [int(z.split("/")[0]) for z in y[4] if z != "-"]; q[0] += len(had); q[1] += y[0]; q[2] += y[1]; q[3] += y[2]; q[4] += y[3]; q[5] = max(q[5], max(had))
+    now = {c for c, (dt, t, nm) in side.items() if dt >= two}
+    # full names: the ones the site has, then ESPN's sheets, newest match first, only where somebody's still on initials
+    try:
+        had = json.load(open(os.path.join(HIST, key + ".json"), encoding="utf-8"))["players"]
+        FULL_NAMES.update({c: v[0] for c, v in had.items() if v[3:] == [1]}); LOOKED.update(c for c, v in had.items() if v[3:] == [2])
+    except Exception: pass
+    reads = 0
+    for c in sorted(now, key=lambda c: side[c][0], reverse=True):
+        if c in FULL_NAMES or c in LOOKED or reads >= 70: continue
+        got = espn_names(seen_in[c][-1]); reads += 1; time.sleep(0.35)
+        FULL_NAMES.update({k: v for k, v in got.items() if v})
+        if got and c not in FULL_NAMES: LOOKED.add(c)
+    # [name, short name, side, 1 for a full name or 2 for one ESPN hasn't got under his id]
+    def named(c):
+        full = FULL_NAMES.get(c); n = full or side[c][2]
+        return [n, n if " " not in n else n.split(" ")[0][0] + ". " + n.split(" ", 1)[1] if full else n, side[c][1]] + ([1] if full else [2] if c in LOOKED else [])
+    out = {"v": 1, "lg": key, "to": ms[-1][0], "since": two, "source": "Cricsheet (cricsheet.org), under the Open Data Commons Attribution Licence",
+           "teams": {i: [FULL[n], n] for n, i in SIDE.items()}, "games": G, "players": {c: named(c) for c in now},
+           "bat": {t: [[c] + table[(t, c)]["bat"] for (s2, c) in table if s2 == t and table[(t, c)]["bat"][0]] for t in SIDE.values()},
+           "bowl": {t: [[c] + table[(t, c)]["bowl"] for (s2, c) in table if s2 == t and table[(t, c)]["bowl"][0]] for t in SIDE.values()},
+           "log": {c: log[c][-20:] for c in now}}
+    p = os.path.join(OUT, "hist-%s.json" % key)
+    json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("hist-%s: %d matches, %d players (%d on initials), %d sheets read, %d KB" % (key, len(G), len(now), sum(c not in FULL_NAMES for c in now), reads, os.path.getsize(p) // 1000))
 
 
 os.makedirs(OUT, exist_ok=True)
-for k in FORMATS: build(k)
+MS = {k: build(k) for k in FORMATS}
+HOSTS = host_of([m for ms in MS.values() for m in ms])
+for k in FORMATS: history(k, MS[k], HOSTS)

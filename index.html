@@ -1653,6 +1653,7 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .tm-ctl .fchips button{padding:6px 11px}
 .tm-sum{padding:4px 14px 10px}
 .tm-sum .csum{border-top:0;margin:4px 0 6px}
+.tm-sum .csum:last-child{border-bottom:0;margin-bottom:-2px}
 .tm-mg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .tm-mg line{stroke:rgba(164,186,226,.28)}
 .tm-mg .hit{fill:transparent}
@@ -1664,8 +1665,9 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .tm-g{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:7px 13px 7px 12px;border-top:1px solid var(--line);text-align:left;color:var(--text)}
 .tm-g:first-child{border-top:0}
 .tm-g:active{background:var(--card2)}
-.wl{flex:none;width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 12px/1 var(--ui);font-style:normal;background:rgba(47,232,143,.15);color:var(--green)}
-.wl.l{background:rgba(255,77,97,.15);color:#ff7d90}.wl.d,.wl.n{background:rgba(140,158,188,.16);color:#a9b7cd}
+/* (8.6.27: the letter alone. The strip of results on a game's Tips is a .wl too, and these squashed it in 8.6.26) */
+i.wl{flex:none;width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 12px/1 var(--ui);font-style:normal;background:rgba(47,232,143,.15);color:var(--green)}
+i.wl.l{background:rgba(255,77,97,.15);color:#ff7d90}i.wl.d,i.wl.n{background:rgba(140,158,188,.16);color:#a9b7cd}
 .tm-g .tlogo{width:30px;height:30px}
 .tm-g .o{flex:1;min-width:0}
 .tm-g .o b{display:block;font:650 14.5px/1.25 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1674,6 +1676,24 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .tm-g .o u{text-decoration:none;margin-left:7px;padding:2px 6px;border-radius:6px;background:var(--card2);font-size:11px;font-weight:650}
 .tm-g .sc{font:800 21px/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tm-g .sc i{font-style:normal;color:var(--faint);margin:0 4px;font-size:16px}
+.tm-g .sc.two{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:16px}
+.tm-g .sc.two b{font:inherit}
+.tm-g .sc.two small{font:700 14px/1 var(--num);color:var(--muted)}
+.tm-g .o .hw{color:#b9c6da}
+.tm-g.ci{min-height:68px}
+.tm-g .sc.st{display:flex;gap:7px;font-size:16px}
+.tm-g .sc.st i{margin:0;font-size:inherit;color:var(--text)}
+.tm-g .sc.st i.b{color:var(--faint)}
+.tm-g .sc.st sup{font-size:10px;margin-left:1px;vertical-align:5px;line-height:0}
+.tm-g .tlogo.flag{width:28px;height:28px}
+.tm-yr .sf{float:right;font-style:normal;font-weight:650}
+.tm-yr .sf::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:3px;background:#4f9dff;vertical-align:0}
+.tm-yr .sf.clay::before{background:#e0733a}.tm-yr .sf.grass::before{background:#4fbf6a}
+.tn-nx{padding:0;margin-bottom:12px}.tn-nx .tm-next{margin:0;background:none;box-shadow:none}
+.tn-yr{margin:10px 0 0}
+.pc-flag{position:absolute;right:16px;top:50%;width:150px;transform:translateY(-54%);border-radius:14px;opacity:.85}
+.tn-cc{display:inline-flex;align-items:center;gap:6px}.tn-cc img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.tm-sq th.tx,.tm-sq td.tx{text-align:left;white-space:nowrap;padding-right:12px}
 .tm-yr{padding:9px 13px 8px;border-top:1px solid var(--line);background:var(--card2);font:700 12px/1.2 var(--ui);color:var(--muted)}
 .tm-sq td.by{color:var(--text);background:rgba(255,122,26,.07);font-weight:750}
 .tm-sq td.by.z{color:var(--faint)}
@@ -1683,7 +1703,7 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .tm-sq .fv{color:var(--gold);margin-right:5px}.tm-sq .fv svg{width:11px;height:11px;vertical-align:-1px}
 .tm-sq .n small u{text-decoration:none;margin-left:5px;padding:1px 4px;border-radius:5px;background:var(--card2);font-size:10px;font-weight:700;color:var(--muted)}
 .tm-sq td.rs{text-align:left;font-variant-numeric:tabular-nums;color:#b9c6da}
-.tm-sq td.rs .wl{width:18px;height:18px;border-radius:5px;font-size:10px;margin-right:6px}
+.tm-sq td.rs i.wl{width:18px;height:18px;border-radius:5px;font-size:10px;margin-right:6px}
 .tm-sq .hd.sub > *{background:var(--card2);color:var(--muted)}
 .tm-none{padding:10px 13px 12px;border-top:1px solid var(--line);font:500 12.5px/1.45 var(--ui);color:var(--muted)}
 .tm-p{margin-top:0}
@@ -3233,6 +3253,25 @@ function initials(name){
 // 8.6.23: the men's internationals, a league for each kind of game (the engine's Leagues.tours)
 const TOURS = {test:"Tests", odi:"One-dayers", t20i:"T20s"};
 function isCric(lg){ return lg === "bbl" || !!TOURS[lg]; }
+// 8.6.27: the rugby leagues (Al, 22 Dec 2026: "we also want to add internal rugby league, and super league and international
+// rugby union. to everything. like all other sports have added to everything. also WNRL and WAFL"; "Obviously all should mirror
+// what their other leagues have already. Try maps etc"). To the engine both codes are the sport "league" (tries, metres,
+// tackles), so a union game has all the NRL has; what's written on it goes by the league.
+const RUGBY = {rugby:"Rugby union", rlint:"League internationals", nrlw:"NRLW", superleague:"Super League"}, NEWLG = Object.assign({aflw:"AFLW"}, RUGBY);
+// fixtures and results alone: nobody has an open feed of their players or a live score
+const ALONE = {superleague:"the Super League", aflw:"the AFLW"};
+// a game with a score and nobody in it: theirs, and the league internationals Champion Data hasn't got (their ids aren't numbers)
+const scoreOnly = g => !!(ALONE[g.league] || g.league === "rlint" && !/^rlint:\d+$/.test(g.id));
+// the internationals have no season: their tables and squads go by the last two years
+const TESTS = {rugby:1, rlint:1};
+const spOf = (lg, sp) => lg === "rugby" ? "union" : sp || sportOf(lg);
+const spName = sp => sp === "union" ? "Rugby union" : (S.state && S.state.sports && S.state.sports[sp]) || sp;
+// what a game's badge says: the competition for a tour or an international, else its league
+const compOf = g => (TOURS[g.league] || NEWLG[g.league]) && g.event ? g.event : g.league_short;
+// the women's leagues: the engine and the page say he and his, so what's shown for them is put right on the way out
+const WOMEN = {wnba:1, wta:1, nrlw:1, aflw:1};
+const her = t => t.replace(/\b(he|him|his|himself|man|men)\b(?!\.)/gi, w => { const x = {he:"she", him:"her", his:"her", himself:"herself", man:"player", men:"players"}[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? x[0].toUpperCase() + x.slice(1) : x; });
+const herHtml = (lg, h) => WOMEN[lg] ? h.replace(/>([^<]+)</g, (m, t) => ">" + her(t) + "<") : h;
 const FACES = {nba:"nba", wnba:"wnba", nfl:"nfl", nhl:"nhl", atp:"tennis", wta:"tennis"};
 function faceUrl(league, id, w){
   if (!/^\d+$/.test(String(id || ""))) return "";
@@ -3258,7 +3297,7 @@ const photoDead = {}, espnMiss = {};
 let espnLooks = 0;
 const photoQ = [];
 let photoBusy = false, photoPause = 0;
-const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : isCric(lg) ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
+const sportOf = lg => lg === "afl" || lg === "aflw" ? "aussie" : lg === "nrl" || RUGBY[lg] ? "league" : isCric(lg) ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
   lg === "nhl" ? "hockey" : lg === "atp" || lg === "wta" ? "tennis" : String(lg || "").includes(".") ? "soccer" : "";
 // {u: the picture, kind: "cut" for an ESPN cut-out or "pic" for a photo, fk: the key to fill in later, want: look it up}
 function photoFor(league, id, w){
@@ -3293,12 +3332,15 @@ function seedFile(league, id, name){
   if (!SEED || !SEED.ids || seedDead[league + ":" + id]) return "";
   const sp = sportOf(league), nm = SEED.names || {};
   const ik = sp === "soccer" ? "soccer" : sp === "cricket" ? "cricket" : sp === "tennis" ? "tennis" : sp === "football" ? "nfl" : sp === "hockey" ? "nhl" :
+    // (8.6.27: a union player goes by ESPN's rugby id; the NRLW and the league internationals have Champion Data's, not ESPN's)
+    league === "rugby" || league === "nrlw" ? league : league === "rlint" || league === "aflw" ? "" :
     sp === "league" || sp === "aussie" ? sp : league === "nba" || league === "nbl" ? "nba" : "";
   const byId = ik && SEED.ids[ik] ? SEED.ids[ik][id] : "";
   if (byId) return byId;
   const key = seedName(name);
   if (!key.includes(" ")) return "";
-  if (sp === "aussie" || sp === "league") return (nm[sp] || {})[key] || "";
+  // (the NRL's list is men: the NRLW has its own, and so has union)
+  if (sp === "aussie" || sp === "league") return (nm[league === "rugby" || WOMEN[league] ? league : sp] || {})[key] || "";
   if (league === "nbl") return (nm.nbl || {})[key] || "";
   if (sp !== "soccer") return "";
   const maps = nm.soccer || {}, grp = (SEED.groups || {})[String(league).split(".")[0]];
@@ -3337,6 +3379,10 @@ function photoPage(v){
 function photoCredit(u){ return /^https:\/\/commons\.wikimedia\.org\//.test(u || "") ? "Photo: Wikimedia Commons" : "Photo: Wikipedia"; }
 function needPhoto(league, sport, id, name, first){
   const k = league + ":" + id;
+  // 8.6.27: the lookup goes by surname and initial, so an NRLW player's could be a man's photo: hers come from the list alone.
+  // A union player's page says rugby union
+  if (league === "nrlw") return;
+  if (league === "rugby") sport = "union";
   if (!name || !sport || !/^\d+$/.test(String(id || "")) || PHOTOS[k] !== undefined || Date.now() < photoPause) return;
   const at = photoQ.findIndex(q => q.k === k);
   if (at >= 0){ if (first && at > 0) photoQ.unshift(photoQ.splice(at, 1)[0]); return; }
@@ -3551,7 +3597,7 @@ function gameCard(g, showDay){
   };
   // 7.8: the status in its own column (time, live clock or result) with the league under it
   const st = gameStatus(g, showDay);
-  const lgName = g.demo ? "Demo" : (tennis && g.round ? g.league_short + " " + roundShort(g.round) : TOURS[g.league] && g.event ? g.event : g.league_short);
+  const lgName = g.demo ? "Demo" : (tennis && g.round ? g.league_short + " " + roundShort(g.round) : compOf(g));
   const pk = gamePicks()[g.id], gx = [];
   if (pk && pk.e) gx.push('<span class="gtag elite">' + tierGem("elite") + pk.e + ' elite</span>');
   if (pk && pk.g) gx.push('<span class="gtag great">' + tierGem("great") + pk.g + ' great</span>');
@@ -3730,8 +3776,10 @@ function renderGames(){
   const on = (S.state && S.state.settings.leagues) || [];
   const chipsList = [["all", "All"]];
   ["nbl","nba","wnba","nfl","nhl","afl","nrl","bbl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
+  // 8.6.27: the NRLW, the AFLW, the Super League and the rugby internationals, when there's a game about
+  ["nrlw", "aflw", "superleague", "rlint", "rugby"].forEach(k => { if (S.games.some(g => g.league === k)) chipsList.push([k, NEWLG[k]]); });
   // 8.6.23: the internationals under one chip, when there are any about
-  if (S.games.some(g => TOURS[g.league])) chipsList.push(["intl", "Internationals"]);
+  if (S.games.some(g => TOURS[g.league])) chipsList.push(["intl", ["rlint", "rugby"].some(k => S.games.some(g => g.league === k)) ? "Cricket internationals" : "Internationals"]);
   if (S.games.some(g => g.sport === "soccer") || on.some(k => k.includes("."))) chipsList.push(["soccer", "Soccer"]);
   if (S.games.some(g => g.sport === "tennis") || on.some(k => k === "atp" || k === "wta")) chipsList.push(["tennis", "Tennis"]);
   // 8.5.13: your favourites' games on their own
@@ -3943,7 +3991,8 @@ function dblHtml(p, d, landed){
 // 8.5.17: a pick tracked from a Discord post says which
 // 8.6.4: the NBA post is overs or unders now, so it's the NBA bets
 const POST_SRC = {postnba:"NBA bets", postnhl:"NHL bets", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
-function pickCard(p){
+const pickCard = p => herHtml(p.league, pickCard0(p));
+function pickCard0(p){
   const g = p.game || {};
   const foot = [];
   if (g.state === "in") foot.push('<span class="live">' + esc(g.detail) + '</span>');
@@ -4258,10 +4307,10 @@ function renderSettings(){
     '<div class="toggle" style="margin-top:14px"><div><b>Push alerts</b><div class="small muted">Turn off to pause phone alerts</div></div><button class="switch' + (s.ntfy_on ? " on" : "") + '" id="pushon"></button></div>' +
     '<div class="small muted" style="margin-top:10px">Keep the topic to yourself. Anyone who knows it can see your alerts.</div></div>');
   h += '<h2>Leagues</h2><div class="card"><div class="small muted" style="margin-bottom:10px">Pick the leagues that show up under Games. Your picks keep tracking either way.</div>';
-  ["basketball","football","hockey","soccer","tennis","aussie","league","cricket"].forEach(sp => {
-    const ls = S.state.leagues.filter(l => l.sport === sp);
+  ["basketball","football","hockey","soccer","tennis","aussie","league","union","cricket"].forEach(sp => {
+    const ls = S.state.leagues.filter(l => spOf(l.key, l.sport) === sp);
     if (!ls.length) return;
-    h += '<div class="label">' + esc(S.state.sports[sp]) + '</div><div class="lgrid">' + ls.map(l => '<button class="' + (s.leagues.includes(l.key) ? "on" : "") + '" data-lg="' + esc(l.key) + '"><span class="tick">' + (s.leagues.includes(l.key) ? "&#10003;" : "") + '</span>' + esc(l.name) + '</button>').join("") + '</div>';
+    h += '<div class="label">' + esc(spName(sp)) + '</div><div class="lgrid">' + ls.map(l => '<button class="' + (s.leagues.includes(l.key) ? "on" : "") + '" data-lg="' + esc(l.key) + '"><span class="tick">' + (s.leagues.includes(l.key) ? "&#10003;" : "") + '</span>' + esc(l.name) + '</button>').join("") + '</div>';
   });
   h += '</div>';
   h += favSettings(s);
@@ -4277,7 +4326,7 @@ function renderSettings(){
   h += '<h2>Update speed</h2><div class="card toggle"><div><b>Check live stats every</b><div class="small muted">Faster means quicker alerts</div></div><select id="interval">' +
     [10,15,20,30].map(v => '<option value="' + v + '"' + (s.interval == v ? " selected" : "") + '>' + v + ' sec</option>').join("") + '</select></div>';
   h += '<h2>Try it out</h2><div class="card"><div class="small muted" style="margin-bottom:10px">Runs a fake three minute basketball game in fast motion. Add a few picks from it and you\'ll get real alerts, so you can check everything works before a real game.</div><button class="btn block" id="demo">Start demo game</button></div>';
-  h += '<h2>About</h2><div class="card small muted">Live stats come from ESPN\'s public feeds and can lag the broadcast by up to a minute. Bookies settle on official stats, which occasionally differ. Soccer picks settle on 90 minutes, so extra time doesn\'t count. NFL yardage picks can still drop on a loss, so they only settle at full time. Weather forecasts come from Open-Meteo. Overline ' + esc(S.state.version) + (WEB ? ', web version' : '') + '.' + (WEB ? ' Your picks, slips and settings are saved in this browser only.' : '') +
+  h += '<h2>About</h2><div class="card small muted">Live stats come from ESPN\'s public feeds (the NRLW\'s and the league internationals\' from Champion Data) and can lag the broadcast by up to a minute. Bookies settle on official stats, which occasionally differ. Soccer picks settle on 90 minutes, so extra time doesn\'t count. NFL yardage picks can still drop on a loss, so they only settle at full time. Weather forecasts come from Open-Meteo. Overline ' + esc(S.state.version) + (WEB ? ', web version' : '') + '.' + (WEB ? ' Your picks, slips and settings are saved in this browser only.' : '') +
     memLine() + '<div style="margin-top:8px"><button class="btn small" id="aboutlog">See every update</button></div></div>';
   // 8.6.0: every section folds into a group, so the page opens as a short list
   h = groupSettings(h);
@@ -5572,9 +5621,10 @@ var HELP = {
   "picks.check": () => ({title:"Check a bet", body:["Upload a screenshot of a slip before you place it. You'll see each leg's chance, the fair price for the whole bet and whether your price is good value, and the leg that drags it down most."]}),
   "teams": () => ({title:"Teams", body:[
     "Every team in the leagues the app follows, playing today or not. Pick the sport, then the league, and tap a team. The search finds any team or player.",
+    "Tennis has the world rankings, and each player's last 20 matches with the sets, on every surface or one of them. Tests, one-dayers and T20s have the twelve main sides by the share they've won over the last two years, with their results and their players. International rugby, union and league, goes by the last two years' Tests. The Super League and the AFLW have their ladders and results, with no player numbers.",
     "A team has its last 20 results with the scores, home and away, and its players' numbers this season. Tap a heading to sort the players by it, or a player to open his page.",
     "A player has his season average, his last 5, 10 and 20 games, and each of those games. Tap a stat to chart it, or put a line in to see how often he's been over it. When he hasn't played 20 this season it goes back into last season.",
-    "It's what has happened and nothing else: no projections, lines or grades. Tennis and the cricket internationals aren't in it."]}),
+    "It's what has happened and nothing else: no projections, lines or grades."]}),
   "game": () => ({title:"This game", body:[
     "Tap a team's crest for its last 20 results and its players' season.",
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
@@ -6528,7 +6578,8 @@ const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "vo
 // A live one stacks what he has over the line with the track under it; a finished one keeps to the result.
 function mudKey(x){ return x.game_id + "|" + x.athlete_id + "|" + (x.stat || ""); }
 // 8.6.1 (Al, 19 Dec, on 8.6.0's compact rows: "I dont like this as much. The cards were better"): the cards are back
-function muDayRow(x, i){
+const muDayRow = (x, i, a, b, c) => herHtml(x.league, muDayRow0(x, i, a, b, c));
+function muDayRow0(x, i){
   // 8.6.21: a graded soccer match bet (mb) is a match row with its own grade (Elite or Great) and words
   const mb = !!x.mb, team = x.athlete_id === "match", tier = (!team || mb) && x.tier === "great" ? "great" : "elite";
   const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
@@ -7770,7 +7821,7 @@ function chkSummary(R, price, v){
 function periodText(g, p){
   if (!p) return "";
   if (g.sport === "soccer") return p === 1 ? "1H" : p === 2 ? "2H" : "ET";
-  if (g.sport === "league") return p === 1 ? "1H" : p === 2 ? "2H" : "GP";
+  if (g.sport === "league") return p === 1 ? "1H" : p === 2 ? "2H" : g.league === "rugby" ? "ET" : "GP";
   if (g.sport === "hockey") return p <= 3 ? "P" + p : "OT";
   return p <= 4 ? "Q" + p : "OT";
 }
@@ -8391,7 +8442,7 @@ function renderGame(keepSearch){
   const gha = teamGlow(g.home.color, 0.34), ghb = teamGlow(g.away.color, 0.34);
   h += '<div class="card gcard" style="' + (gha ? "--ha:" + gha + ";" : "") + (ghb ? "--hb:" + ghb : "") + '">' + (g.demo ? '' : (tennis ? '' : '<button class="gico l' + (favOn ? " on" : "") + '" id="gfavs" aria-label="Favourites" aria-expanded="' + !!S.gfavOpen + '">' + STAR(favOn) + '</button>') +
       '<button class="gico r' + (g.followed ? " on" : "") + '" id="follow" aria-pressed="' + !!g.followed + '" aria-label="' + (g.followed ? "Score alerts on" : "Score alerts") + '" title="' + esc(followText(g.sport)) + '">' + BELL + '</button>') +
-    '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g, true) + (g.demo ? '' : '<span class="badge lg">' + esc(TOURS[g.league] && g.event ? g.event : g.league_short) + '</span>') + '</div>' +
+    '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g, true) + (g.demo ? '' : '<span class="badge lg">' + esc(compOf(g)) + '</span>') + '</div>' +
     (where ? '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(where) + '</div>' : '') +
     '<div class="scorebox">' + side(g.home) + '<div class="sc' + (cricket && !pre ? " cv" : pre ? " vs" : "") + '">' + (pre ? "vs" : cricket ? "v" : esc(g.home.score) + "-" + esc(g.away.score)) + '</div>' + side(g.away) + '</div>';
   if (cricket && g.note && !pre) h += '<div class="cnote">' + esc(g.note) + '</div>';
@@ -8436,12 +8487,12 @@ function renderGame(keepSearch){
   const showTries = triesOn(g), showGoals = goalsOn(g), showBox = boxOn(g);
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
   // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat(showTips || showCric || showOut || showTries || showGoals || showBox ? [["players", "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox) && !(scoreOnly(g) && !showTips) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
   if (views.length > 1) h += '<div class="segs gseg' + (views.length > 4 ? " g" + Math.min(6, views.length) : "") + '">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showBox && gv === "box"){
     h += boxHtml(g);
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
@@ -8451,7 +8502,7 @@ function renderGame(keepSearch){
   if (showOut && gv === "out"){
     const wo = withoutHtml(g), c = (S.wo || {})[g.id];
     h += wo || (c && c.r && !c.loading ? '<div class="card"><div class="small muted">Nobody who usually plays is out for either side.</div></div>' : '<div class="card"><div class="cload"><div class="spin"></div>Reading each side\'s game logs for who\'s missing</div></div>');
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
@@ -8459,7 +8510,7 @@ function renderGame(keepSearch){
   }
   if (showCric && gv === "preview"){
     h += cricOn(g) ? cricHtml(g) : nbaPrevHtml(g);
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
@@ -8468,7 +8519,7 @@ function renderGame(keepSearch){
   }
   if (showTries && gv === "tries"){
     h += triesHtml(g);
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
@@ -8477,7 +8528,7 @@ function renderGame(keepSearch){
   }
   if (showGoals && gv === "goals"){
     h += goalsHtml(g);
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
@@ -8486,11 +8537,18 @@ function renderGame(keepSearch){
   }
   if (showTips && S.gview === "tips"){
     h += tipsHtml(g);
-    w.innerHTML = h;
+    w.innerHTML = herHtml(g.league, h);
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWithout(w, g);
     bindTips(w, g);
+    return;
+  }
+  if (scoreOnly(g)){
+    h += scoreOnlyHtml(g);
+    w.innerHTML = herHtml(g.league, h);
+    bindGameTop(g);
+    bindBestSpots(w, g);
     return;
   }
   h += '<input class="search" id="psearch" type="search" placeholder="Search players" value="' + esc(S.psearch) + '">';
@@ -8573,7 +8631,7 @@ function renderGame(keepSearch){
     }
   });
   if (FEAT().screener) h += wpChart(g) + pbpHtml(g);
-  w.innerHTML = h;
+  w.innerHTML = herHtml(g.league, h);
   bindGameTop(g);
   bindBestSpots(w, g);
   bindWithout(w, g);
@@ -8673,6 +8731,10 @@ function tuckHead(key, word, xs, open){
   return '<button class="tkhead' + (open ? " on" : "") + '" data-grp="' + esc(key) + '" aria-expanded="' + open + '"><span class="tkt"><b>' + esc(word) + '</b>' + (open ? '' : '<small>' + esc(xs.map(p => afterFirst(p.name)).join(", ")) + '</small>') + '</span><i>' + xs.length + '</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>';
 }
 // What the team lists show before the line-ups are out.
+// 8.6.27: what a game with no players says where they'd be
+function scoreOnlyHtml(g){
+  return '<div class="card"><div class="small muted">' + (g.state === "post" ? "There are no player numbers for this one." : "There\'s no open feed of " + ALONE[g.league] + "\'s live scores or players, so there are none here. The match bets can be tracked: they settle once the result is in, usually within a few hours of full time.") + ' ' + tmFrom(g.league) + '</div></div>';
+}
 function rosterNote(g){
   const start = g.sport === "basketball" ? "tip-off" : g.sport === "hockey" ? "puck drop" : g.sport === "aussie" ? "the first bounce" : g.sport === "cricket" ? "the first ball" : "kick-off";
   if (g.sport === "cricket") return (g.likely ? "The XIs come out at the toss, about half an hour before the first ball. Till then these are the squads, grouped by who played each side's last game." :
@@ -9509,7 +9571,14 @@ function dayMonth(ymd){
 const TRY_POS = {FB:"Fullback", LW:"Left wing", LC:"Left centre", RC:"Right centre", RW:"Right wing", HV:"Halves", HK:"Hooker", MF:"Middles", SR:"Second row", IN:"Bench"};
 const TRY_POSES = {FB:"fullbacks", LW:"left wingers", LC:"left centres", RC:"right centres", RW:"right wingers", HV:"halves", HK:"hookers", MF:"middle forwards", SR:"second rowers", IN:"bench players"};
 const TRY_LANE = {LW:0, LC:0, RW:2, RC:2};
-function triesOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "league" && g.state !== "post"); }
+// 8.6.27: rugby union's spots (by the number on his back), and what each league calls its average and how far back it goes
+const TRY_RU = {FB:"Fullback", LW:"Left wing", RW:"Right wing", CE:"Centres", SH:"Scrum-half", FH:"Fly-half", BR:"Back row", HK:"Hooker", LK:"Locks", FR:"Props", IN:"Bench"};
+const TRY_RUS = {FB:"fullbacks", LW:"left wingers", RW:"right wingers", CE:"centres", SH:"scrum-halves", FH:"fly-halves", BR:"back rowers", HK:"hookers", LK:"locks", FR:"props", IN:"bench players"};
+const tryPos = (g, k) => (g.league === "rugby" ? TRY_RU : TRY_POS)[k] || k, tryPoses = (g, k) => (g.league === "rugby" ? TRY_RUS : TRY_POSES)[k] || k;
+const TRY_SAY = {nrl:{avg:"NRL average", on:"the NRL", span:"12 months", read:"a year of NRL"}, nrlw:{avg:"NRLW average", on:"the NRLW", span:"2 years", read:"two years of NRLW"},
+  rlint:{avg:"Test average", on:"the usual", span:"3 years", read:"three years of Test"}, rugby:{avg:"Test average", on:"the usual", span:"2 years", read:"two years of Test"}};
+const trySay = g => TRY_SAY[g.league] || TRY_SAY.nrl;
+function triesOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "league" && !ALONE[g.league] && g.state !== "post"); }
 function triesSpan(T){
   const m = d => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("en-AU", {month:"short", year:"numeric"}); };
   const a = m(T.from), b = m(T.to);
@@ -9517,7 +9586,7 @@ function triesSpan(T){
 }
 function triesHtml(g){
   const M = S.game && S.game.matchups;
-  if (!M || !M.ready) return '<div class="card"><div class="cload"><div class="spin"></div>' + (M && M.total ? 'Reading a year of NRL box scores (' + M.done + ' of ' + M.total + ')' : 'Reading a year of NRL box scores') + '</div></div>';
+  if (!M || !M.ready) return '<div class="card"><div class="cload"><div class="spin"></div>' + (M && M.total ? 'Reading ' + trySay(g).read + ' box scores (' + M.done + ' of ' + M.total + ')' : 'Reading ' + trySay(g).read + ' box scores') + '</div></div>';
   const T = M.tries;
   if (!T || !T.board) return '<div class="card"><div class="small muted">No try numbers for this game yet.</div></div>';
   const v = ["board", "map", "first"].includes(S.tview) ? S.tview : "board";
@@ -9534,15 +9603,15 @@ function triesBoard(g, T){
   let h = '<div class="segs trseg">' + [["", "Both"], ["home", g.home.abbr], ["away", g.away.abbr]].map(x => '<button data-tsd="' + x[0] + '" class="' + (side === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
   const L = T.live;
   h += L ? '<div class="trnote">' + liveNote(L) + ' Who\'s crossed and when, then each starter\'s chance of a try from here.</div>'
-    : '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and what the other side lets in there. ' + esc(triesSpan(T)) + '. Fair price is ours; the bookie\'s shows once it\'s up.</div>';
+    : '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and ' + (g.league === "nrl" ? "what the other side lets in there" : "how many each side scores and lets in") + '. ' + esc(triesSpan(T)) + '. Fair price is ours; the bookie\'s shows once it\'s up.</div>';
   S.trList = list;
   h += '<div class="card" style="padding:0">' + list.map((x, i) => {
     if (side && x.side !== side) return "";
     const opp = x.side === "home" ? g.away.abbr : g.home.abbr, hot = x.let_rank && x.let_rank <= 3;
     const px = x.price ? '<span class="trpx ' + (x.value >= 0.05 ? "up" : x.value <= -0.1 ? "dn" : "") + '">' + money(x.price) + (x.value != null ? " " + (x.value >= 0 ? "+" : "") + Math.round(x.value * 100) + "%" : "") + '</span>' : '';
     return '<div class="trrow' + (x.scored ? " got" : "") + '" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
-      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(TRY_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
-      '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(TRY_POSES[x.pos] || x.pos) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '') + '</span></div>' +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(tryPos(g, x.pos)) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
+      '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(tryPoses(g, x.pos)) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '') + '</span></div>' +
       (L && liveCell(x, "again") || '<div class="trch"><b>' + pct(x.chance) + '</b><small>' + (x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
@@ -9552,7 +9621,7 @@ function triesMap(g, T){
   const A = T.map[att], D = T.map[def], aT = g[att], dT = g[def], order = (T.map.pos || []).filter(k => k !== "IN").concat(["IN"]);
   const iv = last ? 1 : 0, ir = last ? 3 : 2;
   let h = '<div class="segs trseg">' + [["home", g.home.abbr + " attack"], ["away", g.away.abbr + " attack"]].map(x => '<button data-tat="' + x[0] + '" class="' + (att === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
-  h += '<div class="segs trseg">' + [["0", "12 months"], ["1", "Last 8"]].map(x => '<button data-tlast="' + x[0] + '" class="' + ((last ? "1" : "0") === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
+  h += '<div class="segs trseg">' + [["0", trySay(g).span], ["1", "Last 8"]].map(x => '<button data-tlast="' + x[0] + '" class="' + ((last ? "1" : "0") === x[0] ? "on" : "") + '">' + x[1] + '</button>').join("") + '</div>';
   if (!A || !A.att || !D || !D.def) return h + '<div class="card"><div class="small muted">Not enough games for one of the sides yet.</div></div>';
   // where the tries come from: each edge and the middle, what this side scores there and what the other lets in, met
   // halfway, against the NRL's average there (the middle always has the most, so the lane that stands out is the one
@@ -9561,20 +9630,20 @@ function triesMap(g, T){
   order.forEach(k => { const a = (A.att[k] || [])[iv] || 0, d = (D.def[k] || [])[iv] || 0, l = TRY_LANE[k] != null ? TRY_LANE[k] : 1; lanes[l] += (a + d) / 2; norm[l] += T.map.avg[k] || 0; });
   const lift = lanes.map((v, i) => norm[i] > 0 ? v / norm[i] - 1 : 0), top = lift.indexOf(Math.max.apply(null, lift));
   h += '<div class="card"><div class="trfield"><div class="tl">' + esc(aT.short || aT.name) + ' attacking this way &uarr;</div><div class="trlanes">' +
-    [["Left edge", 0], ["Middle", 1], ["Right edge", 2]].map(x => { const lf = lift[x[1]], lit = x[1] === top && lf > 0.05, heat = Math.max(0.1, Math.min(1, 0.35 + lf * 2.2)); return '<div class="trlane' + (lit ? " top" : "") + '"><i style="opacity:' + (lit ? Math.max(0.85, heat) : Math.min(0.5, heat)).toFixed(2) + '"></i><span>' + x[0] + '</span><b>' + lanes[x[1]].toFixed(1) + '</b><small>' + (Math.abs(lf) < 0.03 ? 'NRL average' : (lf > 0 ? '+' : '') + Math.round(lf * 100) + '% on the NRL') + '</small></div>'; }).join("") +
-    '</div></div><div class="small muted">Tries a game ' + esc(aT.short || aT.name) + ' should get down each side: what they score there, met halfway with what ' + esc(dT.short || dT.name) + ' let in there, against the NRL average.</div></div>';
+    (g.league === "rugby" ? [["Left wing", 0], ["Middle", 1], ["Right wing", 2]] : [["Left edge", 0], ["Middle", 1], ["Right edge", 2]]).map(x => { const lf = lift[x[1]], lit = x[1] === top && lf > 0.05, heat = Math.max(0.1, Math.min(1, 0.35 + lf * 2.2)); return '<div class="trlane' + (lit ? " top" : "") + '"><i style="opacity:' + (lit ? Math.max(0.85, heat) : Math.min(0.5, heat)).toFixed(2) + '"></i><span>' + x[0] + '</span><b>' + lanes[x[1]].toFixed(1) + '</b><small>' + (Math.abs(lf) < 0.03 ? trySay(g).avg : (lf > 0 ? '+' : '') + Math.round(lf * 100) + '% on ' + trySay(g).on) + '</small></div>'; }).join("") +
+    '</div></div><div class="small muted">Tries a game ' + esc(aT.short || aT.name) + ' should get down each side: what they score there, met halfway with what ' + esc(dT.short || dT.name) + ' let in there, against the ' + trySay(g).avg + '.</div></div>';
   let mx = 0.001;
   order.forEach(k => { mx = Math.max(mx, (A.att[k] || [])[iv] || 0, (D.def[k] || [])[iv] || 0, T.map.avg[k] || 0); });
-  h += '<div class="trkey"><span><i style="background:var(--accent)"></i>' + esc(aT.abbr) + ' score</span><span><i style="background:var(--blue)"></i>' + esc(dT.abbr) + ' let in</span><span><i style="background:var(--text);opacity:.35;width:3px"></i>NRL average</span></div>';
+  h += '<div class="trkey"><span><i style="background:var(--accent)"></i>' + esc(aT.abbr) + ' score</span><span><i style="background:var(--blue)"></i>' + esc(dT.abbr) + ' let in</span><span><i style="background:var(--text);opacity:.35;width:3px"></i>' + trySay(g).avg + '</span></div>';
   h += '<div class="card" style="padding:0">' + order.map(k => {
     const a = A.att[k] || [0, 0, 0, 0], d = D.def[k] || [0, 0, 0, 0], av = T.map.avg[k] || 0;
     const hot = a[iv] > av * 1.15 && d[iv] > av * 1.15, w = x => Math.min(100, x / mx * 100).toFixed(1) + "%";
     const rk = r => r ? (r <= 3 ? '<em>' + ordn(r) + '</em>' : ordn(r)) : "";
-    return '<div class="trmrow' + (hot ? " hot" : "") + '"><div class="nm">' + esc(TRY_POS[k] || k) + '<small>' + (hot ? "Hot spot" : "a game") + '</small></div><div>' +
+    return '<div class="trmrow' + (hot ? " hot" : "") + '"><div class="nm">' + esc(tryPos(g, k)) + '<small>' + (hot ? "Hot spot" : "a game") + '</small></div><div>' +
       '<div class="trb"><div class="trbar"><i style="width:' + w(a[iv]) + ';background:var(--accent)"></i><span class="trav" style="left:' + w(av) + '"></span></div><small>' + a[iv].toFixed(2) + ' ' + rk(a[ir]) + '</small></div>' +
       '<div class="trb"><div class="trbar"><i style="width:' + w(d[iv]) + ';background:var(--blue)"></i><span class="trav" style="left:' + w(av) + '"></span></div><small>' + d[iv].toFixed(2) + ' ' + rk(d[ir]) + '</small></div></div></div>';
   }).join("") + '</div>';
-  h += '<div class="trnote">Tries a game by the player in each spot that day (his number), ' + (last ? 'over each side\'s last 8 games' : esc(triesSpan(T))) + '. Ranks are of ' + T.map.of + ' sides, 1st the most. A hot spot is where both sides run over the NRL average.</div>';
+  h += '<div class="trnote">Tries a game by the player in each spot that day (his number), ' + (last ? 'over each side\'s last 8 games' : esc(triesSpan(T))) + '. Ranks are of ' + T.map.of + ' sides, 1st the most. A hot spot is where both sides run over the ' + trySay(g).avg + '.</div>';
   return h;
 }
 function triesFirst(g, T){
@@ -9588,16 +9657,16 @@ function triesFirst(g, T){
   const share = (a, i) => { const n = (a || []).reduce((s, v) => s + v, 0); return ((a || [])[i] + 1) / (n + 3); };
   const route = (me, them) => { const r = [0, 1, 2].map(i => (share(me.att, i) + share(them.leak, i)) / 2), t = r[0] + r[1] + r[2]; return r.map(v => v / t); };
   const rr = [[g.home, route(H, A)], [g.away, route(A, H)]];
-  // most first tries come through the middle, so the lane lit is the one furthest over the NRL's own split
+  // most first tries come through the middle, so the lane lit is the one furthest over the league's own split
   const ln = F.lanes || [], lt = ln.reduce((s, v) => s + v, 0), norm = [0, 1, 2].map(i => ((ln[i] || 0) + 1) / (lt + 3));
-  h += '<div class="card"><h4 style="margin:0 0 6px">The opening route</h4><div class="trroute"><span></span><span class="h">Left edge</span><span class="h">Middle</span><span class="h">Right edge</span></div>' +
+  h += '<div class="card"><h4 style="margin:0 0 6px">The opening route</h4><div class="trroute"><span></span><span class="h">Left ' + (g.league === "rugby" ? "wing" : "edge") + '</span><span class="h">Middle</span><span class="h">Right ' + (g.league === "rugby" ? "wing" : "edge") + '</span></div>' +
     rr.map(x => { const lift = x[1].map((v, i) => v / norm[i] - 1), best = Math.max.apply(null, lift), top = lift.indexOf(best); return '<div class="trroute"><span class="t">' + esc(x[0].abbr) + '</span>' + x[1].map((v, i) => '<span class="l' + (i === top && best > 0.05 ? " top" : "") + '">' + pct(v) + '</span>').join("") + '</div>'; }).join("") +
-    '<div class="small muted" style="margin-top:6px">Each side\'s first tries by where they came from, met halfway with where the other side let its first in. Lit where it runs furthest over the NRL' + (lt ? ' (' + norm.map(v => pct(v)).join(", ") + ' left to right)' : '') + '.</div></div>';
+    '<div class="small muted" style="margin-top:6px">Each side\'s first tries by where they came from, met halfway with where the other side let its first in. Lit where it runs furthest over ' + trySay(g).on + (lt ? ' (' + norm.map(v => pct(v)).join(", ") + ' left to right)' : '') + '.</div></div>';
   const cs = F.contenders || [];
   if (cs.length){
     S.trFirst = cs;
     h += '<h3>First try scorer</h3><div class="card" style="padding:0">' + cs.map((x, i) => '<div class="trrow" data-trf="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
-      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(TRY_POS[x.pos] || x.pos) + ' &middot; ' + esc(x.team) + '</small></div>' +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(tryPos(g, x.pos)) + ' &middot; ' + esc(x.team) + '</small></div>' +
       '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small></div></div>').join("") + '</div>' +
       '<div class="trnote">His side\'s chance to score first, times his share of its likely tries. No first try prices in the feeds yet, so the fair price is ours.</div>';
   }
@@ -10094,7 +10163,7 @@ const BX_FIVE = ["PTS", "REB", "AST", "STL", "BLK"], BX_OF = {DD:BX_FIVE, TD:BX_
 // the NFL's tables by who's in them before the ball's snapped, and after it for whoever hasn't got a number yet
 const BX_POS = {passing:["QB"], rushing:["RB", "QB"], receiving:["WR", "TE", "RB"], kicking:["K"]};
 const boxWord = g => g.sport === "cricket" ? "Scorecard" : "Box score";
-function boxOn(g){ return !!(g && !g.demo && !g.off); }
+function boxOn(g){ return !!(g && !g.demo && !g.off && !scoreOnly(g)); }
 // "Jordan Love" is J. Love here; a name that's one word stays
 function bxName(n){ const t = String(n || "").trim(), i = t.indexOf(" "); return i > 1 && t.charAt(i - 1) !== "." ? t.charAt(0) + ". " + t.slice(i + 1) : t; }
 const bxNum = x => { const m = /^([+-]?\d*\.?\d+)(?::(\d+))?/.exec(String(x == null ? "" : x)); return m ? +m[1] + (m[2] ? +m[2] / 60 : 0) : null; };
@@ -10201,8 +10270,11 @@ function bxTables(g, box, side, mine){
     names[1] = "Subs"; word = "Not used";
     first = rows.filter(r => r.s); bench = rows.filter(r => !r.s && r.u).concat(rows.filter(r => !r.s && !r.u && stays(r))); out = rows.filter(r => !r.s && !r.u && !stays(r));
   } else if (g.sport === "league"){
-    const n = r => +r.j || 99; rows.sort((a, b) => n(a) - n(b));
-    first = rows.filter(r => n(r) <= 13 && (some(r) || stays(r))); bench = rows.filter(r => n(r) > 13 && (some(r) || stays(r))); out = rows.filter(r => !some(r) && !stays(r));
+    // (8.6.27: fifteen start in union, and an NRLW starter can wear any number)
+    const n = r => +r.j || 99, one = r => g.league === "nrl" ? n(r) <= 13 : !!r.s; rows.sort((a, b) => n(a) - n(b));
+    // (a Test ESPN has no player numbers for has everyone who played, with who scored)
+    const bare = g.league === "rugby" && !G.c.includes("tackles"), was = r => some(r) || stays(r) || bare && (r.s || r.u);
+    first = rows.filter(r => one(r) && was(r)); bench = rows.filter(r => !one(r) && was(r)); out = rows.filter(r => !was(r));
   } else {
     names[0] = "Player"; first = rows.filter(r => some(r) || stays(r)).sort((a, b) => (+b.get("D") || 0) - (+a.get("D") || 0)); out = rows.filter(r => !some(r) && !stays(r));
   }
@@ -10334,13 +10406,13 @@ function bindBox(w, g){
    sport then by league and look at the teams. This shouldn't be projections but. Just historical data". Three pages, one over
    the other: a league's ladder, a side (its last twenty results and its players' season), and a player (his last twenty games).
    The engine reads them (Form.teamsAsk). Nothing here has a projection, a grade or a price in it. */
-const TM_SP = [["basketball", "Basketball"], ["football", "NFL"], ["soccer", "Soccer"], ["hockey", "Ice hockey"], ["aussie", "AFL"], ["league", "NRL"], ["cricket", "Cricket"]];
+const TM_SP = [["basketball", "Basketball"], ["football", "NFL"], ["soccer", "Soccer"], ["hockey", "Ice hockey"], ["aussie", "Aussie rules"], ["league", "Rugby league"], ["union", "Rugby union"], ["cricket", "Cricket"], ["tennis", "Tennis"]];
 // the leagues that come first in a sport; its others follow as the app lists them
-const TM_FIRST = {basketball:["nba", "nbl", "wnba"], soccer:["eng.1", "aus.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa", "eng.2", "usa.1"], cricket:["bbl"]};
+const TM_FIRST = {basketball:["nba", "nbl", "wnba"], soccer:["eng.1", "aus.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa", "eng.2", "usa.1"], cricket:["bbl", "test", "odi", "t20i"], tennis:["atp", "wta"], league:["nrl", "nrlw", "superleague", "rlint"], aussie:["afl", "aflw"]};
 S.tm = Object.assign({sp:"basketball", lg:{}}, LS.get("tm", {}), {id:"", pid:"", seg:"results", n:20, at:"all", per:"avg", stat:"", line:"", side:"more", q:"", all:false, y:{}});
 S.tmd = {};
 function tmLeagues(sp){
-  const all = ((S.state && S.state.leagues) || []).filter(l => l.sport === sp && !TOURS[l.key] && l.key !== "club.friendly"), first = TM_FIRST[sp] || [];
+  const all = ((S.state && S.state.leagues) || []).filter(l => spOf(l.key, l.sport) === sp && l.key !== "club.friendly"), first = TM_FIRST[sp] || [];
   return first.map(k => all.find(l => l.key === k)).filter(Boolean).concat(all.filter(l => !first.includes(l.key)));
 }
 function tmLg(){ const L = tmLeagues(S.tm.sp), k = S.tm.lg[S.tm.sp]; return L.some(l => l.key === k) ? k : (L[0] || {}).key || ""; }
@@ -10380,8 +10452,8 @@ function tmBack(){
   else return false;
   return true;
 }
-// is a game's side one the tab has? (not the tennis, the cricket internationals or the demo game), and which side a player's on
-function tmHas(g, id){ return !!(g && !g.demo && id && tmLeagues(g.sport).some(l => l.key === g.league)); }
+// is a game's side one the tab has? (not the demo game's), and which side a player's on
+function tmHas(g, id){ return !!(g && !g.demo && id && tmLeagues(spOf(g.league, g.sport)).some(l => l.key === g.league)); }
 function tmSide(g, p){
   const t = [g && g.home, g && g.away].find(x => x && x.abbr && x.abbr === p.team);
   return t && p.id && tmHas(g, t.id) ? String(t.id) : "";
@@ -10389,10 +10461,12 @@ function tmSide(g, p){
 // a side's page from anywhere: a game's crest, a search, a favourite
 function openTeam(lg, id, pid, more){
   const l = ((S.state && S.state.leagues) || []).find(x => x.key === lg); if (!l || !id) return;
-  const m = S.tm, from = S.gameId ? {gid:S.gameId, view:S.gview, tab:S.tab, pid:pid ? String(pid) : "", lg:[l.sport, m.lg[l.sport]], was:{sp:m.sp, id:m.id, pid:m.pid, seg:m.seg, at:m.at, stat:m.stat, line:m.line, q:m.q, who:m.who, from:m.from}} : null;
+  const m = S.tm, sp = spOf(lg, l.sport), from = S.gameId ? {gid:S.gameId, view:S.gview, tab:S.tab, pid:pid ? String(pid) : "", lg:[sp, m.lg[sp]], was:{sp:m.sp, id:m.id, pid:m.pid, seg:m.seg, at:m.at, stat:m.stat, line:m.line, q:m.q, who:m.who, from:m.from}} : null;
   if (S.sheet) closeSheet();
   if (S.gameId) closeGame();
-  m.sp = l.sport; m.lg[l.sport] = lg; tmKeep();
+  if (l.sport === "tennis") pid = "";   // (a tennis player's page is his own)
+  if (from) from.pid = pid ? String(pid) : "";
+  m.sp = sp; m.lg[sp] = lg; tmKeep();
   Object.assign(m, {id:String(id), pid:pid ? String(pid) : "", seg:pid ? "players" : "results", at:"all", stat:"", line:"", q:"", who:more || null, from});
   setTab("teams");
 }
@@ -10406,7 +10480,7 @@ function renderTeams(){
   const el = $("tab-teams"); if (!el || S.tab !== "teams") return;
   const m = S.tm, typing = document.activeElement && document.activeElement.id === "tmsearch" ? document.activeElement.selectionStart : -1;
   const slid = {}; el.querySelectorAll("[data-keepx]").forEach(e => { slid[e.dataset.keepx] = e.scrollLeft; });
-  el.innerHTML = m.pid ? tmPlayerHtml() : m.id ? tmTeamHtml() : tmLeagueHtml();
+  el.innerHTML = herHtml(tmLg(), m.pid ? tmPlayerHtml() : m.id ? tmTeamHtml() : tmLeagueHtml());
   // a row that slides stays where it was; one that's new on the screen starts with what's chosen in sight
   el.querySelectorAll("[data-keepx]").forEach(e => {
     const at = slid[e.dataset.keepx]; if (at != null){ e.scrollLeft = at; return; }
@@ -10424,9 +10498,14 @@ const TM_LAD = {
   soccer:[["P", "gp", "Played"], ["W", "w", "Won"], ["D", "d", "Drawn"], ["L", "x", "Lost"], ["GD", "df", "Goal difference"], ["Pts", "pts", "Points"]],
   aussie:[["W", "w", "Won"], ["L", "x", "Lost"], ["D", "d", "Drawn"], ["%", "pct", "Points for as a share of points against"], ["Pts", "pts", "Points"], ["Last 5", "fm", "The last five, newest on the right"]],
   league:[["W", "w", "Won"], ["L", "x", "Lost"], ["D", "d", "Drawn"], ["+/-", "df", "Points for less points against"], ["Pts", "pts", "Points"], ["Last 5", "fm", "The last five, newest on the right"]],
-  cricket:[["P", "gp", "Played"], ["W", "w", "Won"], ["L", "x", "Lost"], ["NRR", "nrr", "Net run rate"], ["Pts", "pts", "Points"]]
+  cricket:[["P", "gp", "Played"], ["W", "w", "Won"], ["L", "x", "Lost"], ["NRR", "nrr", "Net run rate"], ["Pts", "pts", "Points"]],
+  // the cricket internationals, and the tennis rankings
+  tour:[["P", "gp", "Played"], ["W", "w", "Won"], ["L", "x", "Lost"], ["D", "d", "Drawn or tied"], ["NR", "nr", "No result"], ["Won", "wp", "Share of its matches won"], ["Last 5", "fm", "The last five, newest on the right"]],
+  tennis:[["W", "w", "Won this season"], ["L", "x", "Lost this season"], ["Points", "pts", "Ranking points"], ["Last 5", "fm", "The last five, newest on the right"]],
+  // the rugby internationals
+  tests:[["P", "gp", "Played"], ["W", "w", "Won"], ["L", "x", "Lost"], ["D", "d", "Drawn"], ["+/-", "df", "Points for less points against"], ["Won", "wp", "Share of its matches won"], ["Last 5", "fm", "The last five, newest on the right"]]
 };
-const TM_DROP = {basketball:["pct", "ten"], football:["d", "pct"], hockey:["gp", "st"], soccer:["gp", "d"], aussie:["fm", "d"], league:["fm", "d"], cricket:["gp"]};
+const TM_DROP = {tests:["fm", "df", "gp"], tour:["fm", "nr", "gp"], tennis:["fm"], basketball:["pct", "ten"], football:["d", "pct"], hockey:["gp", "st"], soccer:["gp", "d"], aussie:["fm", "d"], league:["fm", "d"], cricket:["gp"]};
 let tmPen = null;
 function tmWidth(t, px){ tmPen = tmPen || document.createElement("canvas").getContext("2d"); tmPen.font = "650 " + px + "px " + getComputedStyle(document.body).fontFamily; return tmPen.measureText(t).width; }
 function tmRoom(){ const el = $("tab-teams"), c = el && getComputedStyle(el); return el ? el.clientWidth - parseFloat(c.paddingLeft || 0) - parseFloat(c.paddingRight || 0) : 0; }
@@ -10439,6 +10518,7 @@ function tmCell(k, v){
   if (k === "st") return /^W/.test(v) ? '<span class="pos">' + esc(v) + '</span>' : /^L/.test(v) ? '<span class="neg">' + esc(v) + '</span>' : esc(v);
   if (k === "pct") return esc(/^\d{2,}/.test(v) ? (+v).toFixed(1) : v);
   if (k === "nrr") return esc((+v > 0 ? "+" : "") + (+v).toFixed(2));
+  if (k === "pts" && +v >= 1000) return esc((+v).toLocaleString("en-AU"));
   return esc(v);
 }
 function tmLeagueHtml(){
@@ -10446,40 +10526,46 @@ function tmLeagueHtml(){
   let h = '<div class="chips tm-sp" data-keepx="sp">' + TM_SP.filter(([k]) => tmLeagues(k).length).map(([k, l]) => '<button class="chip-btn' + (k === m.sp ? " on" : "") + '" data-tsp="' + k + '">' + sportIcon(k) + '<span>' + esc(l) + '</span></button>').join("") + '</div>';
   if (L.length > 1){
     const some = L.length <= 5 || m.all ? L : L.filter((l, i) => i < 6 || l.key === lg || favLeague(l.key));
-    h += '<div class="fchips tm-lg' + (m.all && L.length > 5 ? " fwrap" : "") + '" data-keepx="lg-' + esc(m.sp) + '">' + some.map(l => '<button data-tlg="' + esc(l.key) + '" class="' + (l.key === lg ? "on" : "") + '">' + esc(l.name.length > 18 && l.short && !m.all ? l.short : l.name) + '</button>').join("") +
+    h += '<div class="fchips tm-lg' + (m.all && L.length > 5 ? " fwrap" : "") + '" data-keepx="lg-' + esc(m.sp) + '">' + some.map(l => '<button data-tlg="' + esc(l.key) + '" class="' + (l.key === lg ? "on" : "") + '">' + esc(TOURS[l.key] || {nrlw:"NRLW", rlint:"Internationals", aflw:"AFLW"}[l.key] || (l.name.length > 18 && l.short && !m.all ? l.short : l.name)) + '</button>').join("") +
       (L.length > 5 ? '<button data-tall="1" class="tm-all">' + (m.all ? "Fewer" : "All " + L.length) + '</button>' : '') + '</div>';
   }
   h += '<input class="search" id="tmsearch" type="search" autocomplete="off" placeholder="Find any team or player" value="' + esc(m.q) + '">';
   const q = m.q.trim();
   if (q.length >= 3) return h + tmFindHtml(q);
-  const fav = favs().t.filter(t => t.lg && tmLeagues(sportOf(t.lg)).some(l => l.key === t.lg));
+  const fav = favs().t.filter(t => t.lg && tmLeagues(spOf(t.lg)).some(l => l.key === t.lg));
   if (fav.length && !q) h += '<div class="tm-fav" data-keepx="fav">' + fav.map(t => '<button data-tfav="' + esc(t.lg + "|" + t.a) + '">' + tmFavLogo(t) + '<span>' + esc(tmFavName(t)) + '</span></button>').join("") + '</div>';
   const k = tmGet("/api/teams?lg=" + encodeURIComponent(lg)), D = k.d;
   if (!D) return h + (k.err && !k.busy ? tmErr(k) : tmWait("Reading the table"));
   const rows = [].concat(...D.groups.map(g => g.rows));
-  let cols = (TM_LAD[D.sport] || []).filter(c => rows.some(r => r[c[1]] != null && r[c[1]] !== "" && r[c[1]] !== "-" && !(c[1] === "d" && D.sport !== "soccer" && !rows.some(x => +x.d > 0))));
-  const nq = norm(q), name = D.name + (D.season ? '<small>' + esc(tmSeason(D.season, D.name)) + '</small>' : '');
+  const kind = TOURS[D.lg] ? "tour" : TESTS[D.lg] ? "tests" : D.sport, tn = D.sport === "tennis";
+  let cols = (TM_LAD[kind] || []).filter(c => rows.some(r => r[c[1]] != null && r[c[1]] !== "" && r[c[1]] !== "-" && !((c[1] === "d" && D.sport !== "soccer" || c[1] === "nr") && !rows.some(x => +x[c[1]] > 0))));
+  const nq = norm(q), name = D.name + (D.season ? '<small>' + esc(tmSeason(D.season, D.name)) + '</small>' : tn && D.at ? '<small>Rankings, ' + esc(tmDay(D.at).replace(/^\w+, /, "")) + '</small>' : D.since ? '<small>Last two years</small>' : '');
   h += '<h2 class="tm-h">' + name + '</h2>';
-  const wide = c => c[1] === "fm" ? 79 : c[1] === "pct" || c[1] === "nrr" || c[1] === "df" ? 40 : c[1] === "ten" ? 34 : c[1] === "st" ? 31 : 25;
+  const wide = c => c[1] === "fm" ? 79 : tn && c[1] === "pts" ? 46 : c[1] === "wp" ? 38 : c[1] === "pct" || c[1] === "nrr" || c[1] === "df" ? 40 : c[1] === "ten" ? 34 : c[1] === "st" ? 31 : 25;
   // on a narrow phone the columns that matter least go, until the names fit
   const box = tmRoom(), small = innerWidth < 375, name1 = r => r.s || r.n, need = Math.min(128, Math.max(...rows.map(r => tmWidth(name1(r), (name1(r).length > 10 ? 13 : 14.5) - (small ? 1 : 0)) + (favTeam(D.lg, r.a) ? 18 : 0))) + 3);
   const room = () => box - (small ? 16 : 22) - 52 - cols.reduce((a, c) => a + wide(c), 0) - (cols.length + 2) * (small ? 4 : 6);
-  (TM_DROP[D.sport] || []).forEach(k => { if (box && room() < need) cols = cols.filter(c => c[1] !== k); });
+  (TM_DROP[kind] || []).forEach(k => { if (box && room() < need) cols = cols.filter(c => c[1] !== k); });
   const grid = "grid-template-columns:22px 30px minmax(0,1fr) " + cols.map(c => wide(c) + "px").join(" ");
   const zones = {};
   let any = false;
   D.groups.forEach(g => {
     const R = g.rows.filter(r => !nq || norm(r.n + " " + r.a).includes(nq)); if (!R.length) return;
     any = true;
-    h += '<div class="card tm-lad"><div class="tm-r hd" style="' + grid + '"><b class="g">' + esc(D.groups.length > 1 ? g.name || "Teams" : "Team") + '</b>' + cols.map(c => '<span title="' + esc(c[2]) + '">' + esc(c[0]) + '</span>').join("") + '</div>' +
+    h += '<div class="card tm-lad"><div class="tm-r hd" style="' + grid + '"><b class="g">' + esc(D.groups.length > 1 ? g.name || "Teams" : tn ? "Player" : "Team") + '</b>' + cols.map(c => '<span title="' + esc(c[2]) + '">' + esc(c[0]) + '</span>').join("") + '</div>' +
       R.map(r => { const z = D.sport === "soccer" ? tmZone(r.nt) : ""; if (z && r.nt) zones[z] = zones[z] || r.nt; return '<button class="tm-r ' + z + '" style="' + grid + '" data-tid="' + esc(r.id) + '"><i class="rk">' + esc(cols.length ? g.rows.indexOf(r) + 1 : "") + '</i>' + logoHtml(r.l, "", r.a) + '<b' + ((r.s || r.n).length > 10 && room() < 130 ? ' class="s"' : '') + '>' + esc(r.s || r.n) + (favTeam(D.lg, r.a) ? '<em>' + STAR(true) + '</em>' : '') + '</b>' + cols.map(c => '<span class="' + (c[1] === "pts" ? "k" : "") + '">' + tmCell(c[1], r[c[1]]) + '</span>').join("") + '</button>'; }).join("") + '</div>';
   });
   if (!any) h += '<div class="empty"><b>No team by that name in the ' + esc(D.name) + '</b>Type a bit more to look through every league.</div>';
   const zk = Object.keys(zones).sort();
   if (zk.length) h += '<div class="tm-key">' + zk.map(z => '<span class="' + z + '"><i></i>' + esc(zones[z]) + '</span>').join("") + '</div>';
-  h += '<div class="small muted tm-note">Tap a team for its last 20 results and every player\'s season. Real results only, no projections in here.</div>';
+  h += '<div class="small muted tm-note">' + (tn ? "Tap a player for the last 20 matches. Wins and losses are this season\'s." : D.since ? "Every " + (TESTS[D.lg] ? "Test" : "match between these sides") + " since " + esc(tmDay(D.since)) + ", by the share won. It isn\'t the " + (TOURS[D.lg] ? "ICC\'s rankings" : "world rankings") + ". Tap a side for its results and players. " + tmFrom(D.lg) : "Tap a team for its last 20 results" + (ALONE[D.lg] ? "" : " and every player\'s season") + ". Real results only, no projections in here. " + tmFrom(D.lg)) + '</div>';
   return h;
 }
+// who a league's results come from, where it isn't ESPN
+const tmLink = (u, n) => '<a href="https://' + u + '" target="_blank" rel="noopener">' + n + '</a>';
+const tmFrom = lg => TOURS[lg] ? TM_CRIC : lg === "nrlw" ? "Results and stats from Champion Data." : lg === "rlint" ? "Results and stats from Champion Data, with the 2025 and 2026 results from " + tmLink("www.thesportsdb.com", "TheSportsDB") + " and " + tmLink("fixturedownload.com", "Fixture Download") + "." :
+  lg === "superleague" ? "Results from " + tmLink("www.thesportsdb.com", "TheSportsDB") + "." : lg === "aflw" ? "Results from " + tmLink("fixturedownload.com", "Fixture Download") + "." : "";
+const TM_CRIC = 'Results from <a href="https://cricsheet.org" target="_blank" rel="noopener">Cricsheet</a>.';
 const tmSeason = (s, name) => String(s).replace(name, "").replace(/^\s*(english|spanish|italian|german|french|australian|scottish|uefa|turkish|dutch|portuguese|belgian|saudi|mexican)\b.*$/i, "").replace(/\s+(english|spanish|italian|german|french|australian|scottish|uefa|turkish|dutch|portuguese|belgian|saudi|mexican|futebol|a-league|mls|laliga|serie|bundesliga|ligue|premier|championship|super|pro|liga|eredivisie|primeira|swedish|norwegian|danish|austrian|swiss|greek|japanese|chinese|indian|irish|argentine|brasileiro)\b.*$/i, "").trim() || String(s).slice(0, 7);
 // a favourite is kept by its letters: its crest comes from a table that's been read, else from the games on
 function tmFavRow(t){ const k = S.tmd["/api/teams?lg=" + encodeURIComponent(t.lg)]; return k && k.d ? [].concat(...k.d.groups.map(g => g.rows)).find(r => r.a === t.a) : null; }
@@ -10491,62 +10577,123 @@ function tmFindHtml(q){
   if (!D) return k && k.err && !k.busy ? tmErr(k) : tmWait("Looking for " + q);
   // the ones with that very word come first, then the ones with a word starting that way, and the list they're in
   const starts = x => { const n = " " + norm(x.n) + " ", w = " " + norm(q); return n.includes(w + " ") ? 0 : n.includes(w) ? 1 : 2; }, T = (D.teams || []).slice().sort((a, b) => starts(a) - starts(b)), P = (D.players || []).slice().sort((a, b) => starts(a) - starts(b));
-  if (!T.length && !P.length) return '<div class="empty"><b>Nobody by that name</b>Check the spelling. Tennis players are on their match pages.</div>';
+  if (!T.length && !P.length) return '<div class="empty"><b>Nobody by that name</b>Check the spelling.</div>';
   const teams = (T.length ? '<h2 class="tm-h">Teams</h2><div class="card tm-lad">' + T.map(t => '<button class="tm-r fd" data-tgo="' + esc(t.lg + "|" + t.id) + '">' + logoHtml(t.l, "", t.n) + '<b>' + esc(t.n) + '</b><span>' + esc(t.lgn) + '</span></button>').join("") + '</div>' : ''), players =
-    (P.length ? '<h2 class="tm-h">Players</h2><div class="card tm-lad">' + P.map(p => { const fi = faceInner(p.lg, sportOf(p.lg), p.id, p.n, 96, "", initials(p.n)); return '<button class="tm-r fd" data-tgo="' + esc([p.lg, p.t, p.id, p.n].join("|")) + '"><span class="av s"><span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</span></span><b>' + esc(p.n) + '<small>' + esc(p.tn) + '</small></b><span>' + esc(p.lgn) + '</span></button>'; }).join("") + '</div>' : '');
+    (P.length ? '<h2 class="tm-h">Players</h2><div class="card tm-lad">' + P.map(p => { const fi = faceInner(p.lg, sportOf(p.lg), p.id, p.n, 96, "", initials(p.n)); return '<button class="tm-r fd" data-tgo="' + esc([p.lg, p.t, p.solo ? "" : p.id, p.n].join("|")) + '"><span class="av s"><span class="face"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</span></span><b>' + esc(p.n) + (p.tn ? '<small>' + esc(p.tn) + '</small>' : '') + '</b><span>' + esc(p.lgn) + '</span></button>'; }).join("") + '</div>' : '');
   return T.length && P.length && starts(T[0]) > starts(P[0]) ? players + teams : teams + players;
 }
 
 /* ----- a team ----- */
-const TM_WORDS = {basketball:["Scored", "Conceded", "Total"], football:["Scored", "Conceded", "Total"], hockey:["Goals", "Conceded", "Total"], soccer:["Goals", "Conceded", "Total"], aussie:["Scored", "Conceded", "Total"], league:["Scored", "Conceded", "Total"], cricket:["Runs", "Conceded", "Total"]};
+const TM_WORDS = {basketball:["Scored", "Conceded", "Total"], football:["Scored", "Conceded", "Total"], hockey:["Goals", "Conceded", "Total"], soccer:["Goals", "Conceded", "Total"], aussie:["Scored", "Conceded", "Total"], league:["Scored", "Conceded", "Total"], cricket:["Runs", "Conceded", "Total"], test:["1st innings", "Conceded", "Both"], tennis:["Games won", "Games lost", "Total games"]};
+// its next game: the engine's, else the first one on the app's own list
+function tmNextOf(D, lg, id){
+  if (D.next && D.next.id) return D.next;
+  const g = (S.games || []).filter(x => x.league === lg && x.state !== "post" && !x.off && x.home && x.away && [x.home.id, x.away.id].some(y => String(y) === String(id))).sort((a, b) => a.start < b.start ? -1 : 1)[0];
+  if (!g) return null;
+  const home = String(g.home.id) === String(id), o = home ? g.away : g.home;
+  return {id:g.id, d:g.start, at:home ? "v" : "@", o:{id:o.id, n:o.name}, live:g.state === "in"};
+}
+function tmNextHtml(nx){
+  if (!nx || !nx.id) return "";
+  const at = new Date(nx.d);
+  return '<button class="tm-next" data-game="' + esc(nx.id) + '"><span>' + (nx.live ? '<i class="ondot"></i>On now' : 'Next') + '</span><b>' + (nx.at === "@" ? "at " : "v ") + esc(nx.o.n) + '</b><em>' + esc(nx.live ? "Follow it" : dayLabel(nx.d) + " " + at.toLocaleTimeString("en-AU", {hour:"numeric", minute:"2-digit"}).replace(" ", "").toLowerCase()) + '</em><span class="chev" aria-hidden="true">&rsaquo;</span></button>';
+}
 function tmTeamHtml(){
+  if (S.tm.sp === "tennis") return tmTennisHtml();
   const m = S.tm, lg = tmLg(), l = tmLeagues(m.sp).find(x => x.key === lg) || {}, k = tmGet(tmU("", {lg, id:m.id})), D = k.d, lad = tmGet("/api/teams?lg=" + encodeURIComponent(lg)).d;
   const row = lad ? [].concat(...lad.groups.map(g => g.rows.map((r, i) => Object.assign({grp:g.name, n0:lad.groups.length, at:i + 1}, r)))).find(r => r.id === m.id) : null;
   let h = '<button class="tm-back" data-tback="1">&lsaquo; ' + esc(m.from && !m.from.pid ? "Back to the game" : l.short || l.name || "Teams") + '</button>';
   if (!D) return h + (k.err && !k.busy ? tmErr(k) : tmWait("Reading the results"));
   const t = Object.assign({}, D.team, row ? {n:row.n, l:row.l || D.team.l, a:row.a} : {}), G = D.games || [];
   h += tmHero(t, row, D, l, G);
+  if (ALONE[lg]) return h + tmResultsHtml(D, G);
   h += '<div class="segs">' + [["results", "Results"], ["players", "Players"]].map(([s, w]) => '<button data-tseg="' + s + '" class="' + (m.seg === s ? "on" : "") + '">' + w + '</button>').join("") + '</div>';
   return h + (m.seg === "players" ? tmSquadHtml(lg) : tmResultsHtml(D, G));
 }
 const tmRec = r => { const a = [r.w, r.x].concat(+r.d > 0 ? [r.d] : []).concat(r.ot != null && +r.ot >= 0 && r.pts != null ? [r.ot] : []); return a.every(x => x != null && x !== "") ? a.join("-") : ""; };
 function tmHero(t, row, D, l, G){
-  const glow = teamGlow(t.c, 0.42), rec = row ? D.sport === "soccer" ? [row.w, row.d, row.x].join("-") : tmRec(row) : "", place = row && row.rk && (D.sport !== "cricket" || +row.gp > 0) ? ordn(row.at) + (row.n0 > 1 && row.grp ? " in the " + row.grp.replace(/^(American|National) Football Conference$/, "$1 Conference") : "") : "";
+  const glow = teamGlow(t.c, 0.42), rec = row ? D.sport === "soccer" ? [row.w, row.d, row.x].join("-") : tmRec(row) : "", place = row && row.rk && (D.sport !== "cricket" || +row.gp > 0) ? ordn(row.at) + (row.n0 > 1 && row.grp ? " in the " + row.grp.replace(/^(American|National) Football Conference$/, "$1 Conference") : "") : TOURS[D.lg] || TESTS[D.lg] ? "over the last two years" : "";
   const on = favTeam(D.lg, t.a), f = G.slice(0, 5).map(g => g.r).join("");
-  const nx = D.next, at = nx ? new Date(nx.d) : null;
+  const nx = tmNextOf(D, D.lg, t.id || S.tm.id);
   return '<div class="card gcard tm-hero" style="' + (glow ? "--ha:" + glow + ";--hb:" + glow : "") + '"><button class="gico l' + (on ? " on" : "") + '" data-tstar="1" aria-pressed="' + on + '" aria-label="Favourite">' + STAR(on) + '</button><span class="badge lg">' + esc(l.name || "") + '</span>' +
     '<div class="tm-crest">' + logoHtml(t.l, t.c, t.a).replace(/&w=64&h=64/g, "&w=200&h=200") + '</div><h1>' + esc(t.n) + '</h1>' +
     '<div class="tm-sub">' + (rec ? '<b>' + esc(rec) + '</b>' : '') + (place ? '<span>' + esc(place) + '</span>' : '') + (f ? tmForm(f.replace(/N/g, "D")) : '') + '</div>' +
-    (nx && nx.id ? '<button class="tm-next" data-game="' + esc(nx.id) + '"><span>' + (nx.live ? '<i class="ondot"></i>On now' : 'Next') + '</span><b>' + (nx.at === "@" ? "at " : "v ") + esc(nx.o.n) + '</b><em>' + esc(nx.live ? "Follow it" : dayLabel(nx.d) + " " + at.toLocaleTimeString("en-AU", {hour:"numeric", minute:"2-digit"}).replace(" ", "").toLowerCase()) + '</em><span class="chev" aria-hidden="true">&rsaquo;</span></button>' : '') + '</div>';
+    tmNextHtml(nx) + '</div>';
 }
 function tmResultsHtml(D, G){
-  const m = S.tm, sp = D.sport, cr = sp === "cricket", F = G.filter(g => m.at === "all" || (m.at === "home") === (g.at !== "@")), N = F.slice(0, m.n);
+  // (an international on neither side's ground is neither home nor away)
+  const m = S.tm, sp = D.sport, cr = sp === "cricket", tour = !!TOURS[D.lg], F = G.filter(g => m.at === "all" || (m.at === "home" ? g.at !== "@" && g.at !== "n" : g.at === "@")), N = F.slice(0, m.n);
   if (!G.length) return '<div class="empty"><b>No results yet</b>They\'ll be here once it has played.</div>';
   let h = '<div class="tm-ctl"><div class="fchips">' + [["all", "All"], ["home", "Home"], ["away", "Away"]].map(([k, w]) => '<button data-tat="' + k + '" class="' + (m.at === k ? "on" : "") + '">' + w + '</button>').join("") + '</div><div class="fchips n">' + [5, 10, 20].map(n => '<button data-tn="' + n + '" class="' + (m.n === n ? "on" : "") + '">Last ' + n + '</button>').join("") + '</div></div>';
   if (!N.length) return h + '<div class="empty"><b>None of its last ' + G.length + ' were ' + (m.at === "home" ? "at home" : "away") + '</b></div>';
-  const us = N.map(g => tmRuns(g.us)), th = N.map(g => tmRuns(g.th)), avg = a => a.reduce((x, y) => x + y, 0) / a.length, c = r => N.filter(g => g.r === r).length, dp = sp === "soccer" || sp === "hockey" ? 2 : cr ? 0 : 1;
-  const w = c("W"), lo = c("L"), d = c("D") + c("N"), W = TM_WORDS[sp] || TM_WORDS.basketball;
+  const O = tour ? N.filter(g => g.r !== "N" && g.us && g.th) : N, us = O.map(g => tmRuns(g.us)), th = O.map(g => tmRuns(g.th)), avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, c = r => N.filter(g => g.r === r).length, dp = sp === "soccer" || sp === "hockey" ? 2 : cr ? 0 : 1;
+  const w = c("W"), lo = c("L"), d = c("D") + c("N"), W = TM_WORDS[D.lg] || TM_WORDS[sp] || TM_WORDS.basketball;
   h += '<div class="card tm-sum"><div class="csum"><div><b>' + w + '-' + (sp === "soccer" ? d + '-' + lo : lo + (d ? '-' + d : '')) + '</b><span>' + (N.length < m.n ? "In " + N.length + " games" : "Last " + m.n) + '</span></div>' + [us, th, us.map((x, i) => x + th[i])].map((a, i) => '<div><b>' + avg(a).toFixed(dp) + '</b><span>' + W[i] + '</span></div>').join("") + '</div>' + (cr ? '' : tmMargins(N, sp)) + '</div>';
   let y = null;
   h += '<div class="card tm-res">' + N.map(g => {
-    const brk = g.y && y !== null && g.y !== y ? '<div class="tm-yr">' + esc(g.y) + ' season</div>' : ''; y = g.y || y;
+    const brk = g.y && y !== null && g.y !== y ? '<div class="tm-yr">' + esc(g.y) + (TESTS[D.lg] ? '' : ' season') + '</div>' : ''; y = g.y || y;
+    if (tour) return tmTourRow(g, D.lg);
     const sc = '<span class="sc">' + esc(tmScore(g.us)) + '<i>' + (cr ? "v" : "-") + '</i>' + esc(tmScore(g.th)) + '</span>', tag = [g.c, g.x].filter(Boolean).join(", ");
-    return brk + '<button class="tm-g"' + (g.id ? ' data-game="' + esc(g.id) + '"' : ' disabled') + '><i class="wl ' + g.r.toLowerCase() + '">' + (g.r === "N" ? "-" : g.r) + '</i>' + logoHtml(g.o.l, "", g.o.a) + '<span class="o"><b>' + (g.at === "@" ? '<em>at</em> ' : '') + esc(g.o.n) + '</b><small>' + esc(tmDay(g.d)) + (tag ? '<u>' + esc(tag) + '</u>' : '') + '</small></span>' + sc + '</button>';
+    return brk + '<button class="tm-g"' + (g.id ? ' data-game="' + esc(g.id) + '"' : ' disabled') + '><i class="wl ' + g.r.toLowerCase() + '">' + (g.r === "N" ? "-" : g.r) + '</i>' + logoHtml(g.o.l, "", g.o.a) + '<span class="o"><b>' + (g.at === "@" ? '<em>at</em> ' : g.at === "n" ? '<em>v</em> ' : '') + esc(g.o.n) + '</b><small>' + esc(tmDay(g.d)) + (tag ? '<u>' + esc(tag) + '</u>' : '') + '</small></span>' + sc + '</button>';
   }).join("") + '</div>';
-  if (N.length < m.n && F.length < m.n && m.at === "all") h += '<div class="small muted tm-note">That\'s every result ESPN has for it lately.</div>';
-  return h + '<div class="small muted tm-note">Tap a game for its box score.</div>';
+  if (N.length < m.n && F.length < m.n && m.at === "all") h += '<div class="small muted tm-note">That\'s every result ' + (NEWLG[D.lg] && D.lg !== "rugby" ? "there is for it here" : "ESPN has for it lately") + '.</div>';
+  return h + '<div class="small muted tm-note">' + (ALONE[D.lg] ? "" : "Tap a game for its box score. ") + tmFrom(D.lg) + '</div>';
+}
+// an international: how it went in words, and a Test's four scores on two lines
+function tmTourRow(g, lg){
+  const how = g.r === "W" ? "Won" + (g.x && g.x !== "Super over" ? " " + g.x : g.x ? " in a super over" : "") : g.r === "L" ? "Lost" + (g.x && g.x !== "Super over" ? " " + g.x : g.x ? " in a super over" : "") : g.x || "Drawn", none = !g.us && !g.th;
+  const sc = none ? '' : lg === "test" ? '<span class="sc two"><b>' + esc(g.us || "-") + '</b><small>' + esc(g.th || "-") + '</small></span>' : '<span class="sc">' + esc(g.us || "-") + '<i>v</i>' + esc(g.th || "-") + '</span>';
+  return '<button class="tm-g ci" data-game="' + esc(g.id) + '"><i class="wl ' + g.r.toLowerCase() + '">' + (g.r === "N" ? "-" : g.r) + '</i>' + logoHtml(g.o.l, "", g.o.a) + '<span class="o"><b>' + (g.at === "@" ? '<em>at</em> ' : g.at === "n" ? '<em>v</em> ' : '') + esc(g.o.n) + '</b><small class="hw">' + esc(how) + '</small><small>' + esc(tmDay(g.d).replace(/^\w+, /, "") + (g.c ? ", " + g.c : "")) + '</small></span>' + sc + '</button>';
 }
 // each result as a bar up for a win and down for a loss, as long as the margin; the newest is on the right
 function tmMargins(N, sp){
-  const xs = N.slice().reverse(), v = xs.map(g => tmRuns(g.us) - tmRuns(g.th)), n = xs.length, top = Math.max(sp === "soccer" || sp === "hockey" ? 3 : 10, ...v.map(Math.abs));
+  const tn = sp === "tennis", xs = N.slice().reverse(), gap0 = g => tn ? g.gw - g.gl : tmRuns(g.us) - tmRuns(g.th), v = xs.map(g => tn ? (g.r === "W" ? 1 : -1) * Math.max(0.5, Math.abs(gap0(g))) : gap0(g)), n = xs.length, top = Math.max(sp === "soccer" || sp === "hockey" ? 3 : 10, ...v.map(Math.abs));
   const W = 340, H = 104, mid = H / 2, gap = n > 14 ? 4 : n > 8 ? 6 : 10, bw = Math.min(26, (W - gap * (n - 1)) / n), x0 = (W - (bw * n + gap * (n - 1))) / 2;
   let s = '<svg class="tm-mg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The margin in each of the last ' + n + ', oldest first"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '"/>';
   xs.forEach((g, i) => {
     const x = x0 + i * (bw + gap), hgt = v[i] === 0 ? 3 : Math.max(5, (mid - 13) * Math.abs(v[i]) / top), y = v[i] > 0 ? mid - 1 - hgt : v[i] < 0 ? mid + 1 : mid - 1.5, c = g.r === "W" ? "w" : g.r === "L" ? "l" : "d";
     s += '<g class="' + c + '"' + (g.id ? ' data-game="' + esc(g.id) + '"' : '') + '><rect class="hit" x="' + (x - gap / 2).toFixed(1) + '" y="0" width="' + (bw + gap).toFixed(1) + '" height="' + H + '"/><rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(4, bw / 3, hgt / 2).toFixed(1) + '"/>' +
-      (bw >= 11 ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (v[i] < 0 ? y + hgt + 10 : y - 4).toFixed(1) + '">' + (v[i] ? Math.abs(v[i]) : "0") + '</text>' : '') + '<title>' + esc((g.at === "@" ? "at " : "v ") + g.o.n + ", " + tmScore(g.us) + "-" + tmScore(g.th)) + '</title></g>';
+      (bw >= 11 ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (v[i] < 0 ? y + hgt + 10 : y - 4).toFixed(1) + '">' + (tn ? ((gap0(g) < 0) !== (v[i] < 0) && gap0(g) ? "-" : "") + Math.abs(gap0(g)) : v[i] ? Math.abs(v[i]) : "0") + '</text>' : '') + '<title>' + esc((g.at === "@" ? "at " : "v ") + g.o.n + ", " + (tn ? g.sets || g.x : tmScore(g.us) + "-" + tmScore(g.th))) + '</title></g>';
   });
-  return s + '</svg><div class="tm-mgk"><span>Oldest</span><span>Won by, lost by</span><span>Newest</span></div>';
+  return s + '</svg><div class="tm-mgk"><span>Oldest</span><span>' + (tn ? "Won by, lost by, in games" : "Won by, lost by") + '</span><span>Newest</span></div>';
+}
+
+/* ----- a tennis player ----- */
+// his results are the page: the card up top, this season by surface, then his last matches with the sets, tournament by tournament
+const TN_SF = [["hard", "Hard"], ["clay", "Clay"], ["grass", "Grass"]];
+function tmTennisHtml(){
+  const m = S.tm, lg = tmLg(), l = tmLeagues("tennis").find(x => x.key === lg) || {}, k = tmGet(tmU("", {lg, id:m.id})), D = k.d, lad = tmGet("/api/teams?lg=" + encodeURIComponent(lg)).d;
+  const row = lad ? [].concat(...lad.groups.map(g => g.rows)).find(r => r.id === m.id) : null;
+  let h = '<button class="tm-back" data-tback="1">&lsaquo; ' + esc(m.from ? "Back to the match" : l.short || "Tennis") + '</button>';
+  if (!D) return h + (k.err && !k.busy ? tmErr(k) : tmWait("Reading the matches"));
+  const t = D.team, G = D.games || [], nx = tmNextOf(D, lg, t.id);
+  h += tnCard(t, row, lg);
+  if (nx) h += '<div class="card tn-nx">' + tmNextHtml(nx) + '</div>';
+  const sf = t.sf || [];
+  if (t.w + t.x > 0) h += '<div class="card tm-sum"><h3 class="tm-h3 tn-yr">' + esc(t.year) + ' season</h3><div class="csum">' + TN_SF.map(([q, w], i) => '<div><b>' + (sf[i * 2] || sf[i * 2 + 1] ? sf[i * 2] + '-' + sf[i * 2 + 1] : "-") + '</b><span>' + w + '</span></div>').join("") + '<div><b>' + t.titles + '</b><span>' + (t.titles === 1 ? "Title" : "Titles") + '</span></div></div></div>';
+  if (!G.length) return h + '<div class="empty"><b>No results yet</b></div>';
+  const has = TN_SF.filter(([q]) => G.some(g => g.sf === q)), F = G.filter(g => m.at === "all" || g.sf === m.at), N = F.slice(0, m.n);
+  h += '<div class="tm-ctl"><div class="fchips">' + [["all", "All"]].concat(has.length > 1 ? has : []).map(([q, w]) => '<button data-tat="' + q + '" class="' + (m.at === q ? "on" : "") + '">' + w + '</button>').join("") + '</div><div class="fchips n">' + [5, 10, 20].map(n => '<button data-tn="' + n + '" class="' + (m.n === n ? "on" : "") + '">' + (has.length > 2 ? "" : "Last ") + n + '</button>').join("") + '</div></div>';
+  // (a match that wasn't finished doesn't count towards the averages, and one that wasn't played isn't a win or a loss)
+  const P = N.filter(g => g.how !== 2), O = N.filter(g => !g.how), c = r => P.filter(g => g.r === r).length, avg = f => O.length ? (O.reduce((a, g) => a + f(g), 0) / O.length).toFixed(1) : "-", W = TM_WORDS.tennis;
+  h += '<div class="card tm-sum"><div class="csum"><div><b>' + c("W") + '-' + c("L") + '</b><span>' + (N.length < m.n ? "In " + N.length + " matches" : "Last " + m.n) + '</span></div>' + [g => g.gw, g => g.gl, g => g.gw + g.gl].map((f, i) => '<div><b>' + avg(f) + '</b><span>' + W[i] + '</span></div>').join("") + '</div>' + (P.length ? tmMargins(P, "tennis") : '') + '</div>';
+  let ev = null;
+  h += '<div class="card tm-res">' + N.map(g => {
+    const brk = g.c !== ev ? '<div class="tm-yr">' + esc(g.c) + '<i class="sf ' + esc(g.sf) + '">' + esc((TN_SF.find(x => x[0] === g.sf) || ["", ""])[1]) + '</i></div>' : ''; ev = g.c;
+    const sets = g.how === 2 ? '<span class="sc st"><i>Walkover</i></span>' : '<span class="sc st">' + String(g.sets || "").split(" ").filter(Boolean).map(x => { const q = /^(\d+)-(\d+)(?:\((\d+)\))?/.exec(x) || [x, 0, 0]; return '<i class="' + (+q[1] > +q[2] ? "" : "b") + '">' + q[1] + '-' + q[2] + (q[3] ? '<sup>' + q[3] + '</sup>' : '') + '</i>'; }).join("") + '</span>';
+    return brk + '<button class="tm-g tn" data-game="' + esc(g.id) + '"><i class="wl ' + (g.how === 2 ? "n" : g.r.toLowerCase()) + '">' + g.r + '</i>' + logoHtml(g.o.l, "", initials(g.o.n), true) + '<span class="o"><b>' + esc(nameIn(g.o.n, 13)) + '</b><small>' + esc(tmDay(g.d).replace(/^\w+, /, "")) + '<u>' + esc(roundShort(g.rd) === "final" ? "Final" : roundShort(g.rd)) + '</u>' + (g.how === 1 ? '<u>Retired</u>' : '') + '</small></span>' + sets + '</button>';
+  }).join("") + '</div>';
+  return h + '<div class="small muted tm-note">Main draws and qualifying in singles. Tap a match for its page, then the other player for theirs.</div>';
+}
+function tnCard(t, row, lg){
+  const ph = photoFor(lg, t.id, 320), on = favPlayer(t.id), pl = t.w + t.x;
+  if ((ph.want || ph.miss) && t.n) wantPhoto(lg, "tennis", t.id, t.n, true);
+  return '<div class="pcard t-none tm-p tn"><div class="pc-art"' + (ph.fk ? ' data-fk="' + esc(ph.fk) + '"' : '') + '>' +
+    (ph.u && ph.kind === "cut" ? '<img class="pc-face" src="' + esc(ph.u) + '" alt="" onerror="faceErr(this)" data-nm="' + esc(t.n) + '" data-sp="tennis">' : ph.u ? '<figure class="pc-photo"><img src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.remove()"></figure>' : t.l ? '<img class="pc-flag" src="' + esc(t.l) + '" alt="">' : '') + '</div>' +
+    (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + photoCredit(ph.u) + '</a>' : '<span class="pc-cred">' + photoCredit(ph.u) + '</span>') : '') +
+    '<div class="pc-top">' + (row ? '<span class="pc-pos">No. ' + esc(row.rk) + '</span>' : '') + '<span class="pc-team tn-cc">' + (t.l ? '<img src="' + esc(t.l) + '" alt="">' : '') + esc(t.a) + '</span><button class="tm-pst' + (on ? " on" : "") + '" data-tpstar="' + esc(t.n) + '" aria-pressed="' + on + '" aria-label="Favourite">' + STAR(on) + '</button></div>' +
+    tmNameHtml(t.n) +
+    (pl ? '<div class="pc-hero"><span class="pc-ol"></span><b>' + t.w + '-' + t.x + '</b><span class="pc-lab">won and lost in ' + esc(t.year) + '</span>' + (row ? '<span class="pc-sub">' + esc((+row.pts).toLocaleString("en-AU")) + ' ranking points</span>' : '') + '</div>' : '') + '</div>';
 }
 
 /* ----- its players ----- */
@@ -10564,25 +10711,31 @@ const TM_COL = {
   goalies:[["W", "Won", v => v[0]], ["L", "Lost", v => v[1]], ["SV", "Saves", v => v[2], 1, "t"], ["SA", "Shots faced", v => v[3], 1, "t"], ["GA", "Goals let in", v => v[4], 2, "t"], ["SV%", "Share of shots saved", v => v[3] ? (v[2] / v[3]).toFixed(3).replace(/^0/, "") : ""]],
   soccer:[["G", "Goals", v => v[1], 2, "t"], ["A", "Assists", v => v[2], 2, "t"], ["SH", "Shots", v => v[3], 1, "t"], ["SOT", "Shots on target", v => v[4], 1, "t"], ["FC", "Fouls", v => v[5], 1, "t"], ["FS", "Times fouled", v => v[6], 1, "t"], ["YC", "Yellow cards", v => v[8], 2, "t"], ["RC", "Red cards", v => v[9], 2, "t"], ["OFF", "Offsides", v => v[7], 1, "t"], ["SV", "Saves", v => v[10], 1, "t"], ["GA", "Goals let in by the keeper", v => v[11], 1, "t"], ["SUB", "Times he came off the bench", v => v[0]]],
   aussie:[["D", "Disposals", v => v[0], 1, "t"], ["K", "Kicks", v => v[1], 1, "t"], ["HB", "Handballs", v => v[2], 1, "t"], ["M", "Marks", v => v[3], 1, "t"], ["T", "Tackles", v => v[4], 1, "t"], ["G", "Goals", v => v[5], 1, "t"], ["CL", "Clearances", v => v[7], 1, "t"], ["HO", "Hitouts", v => v[6], 1, "t"], ["GA", "Goal assists", v => v[8], 1, "t"]],
-  league:[["TRY", "Tries", v => v[0], 2, "t"], ["MR", "Run metres", v => v[3], 0, "t"], ["TK", "Tackles", v => v[4], 1, "t"], ["LB", "Line breaks", v => v[2], 2, "t"], ["TA", "Try assists", v => v[1], 2, "t"]],
-  bat:[["R", "Runs", v => v[0], 1, "t"], ["AVG", "Runs each time out", v => v[2] ? (v[0] / v[2]).toFixed(1) : ""], ["SR", "Runs per 100 balls", v => tmPc(v[0], v[1])], ["HS", "Highest score", v => v[5]], ["4s", "Fours", v => v[3], 1, "t"], ["6s", "Sixes", v => v[4], 1, "t"]],
-  bowl:[["W", "Wickets", v => v[2], 1, "t"], ["ECO", "Runs an over", v => v[0] ? (v[1] / v[0] * 6).toFixed(2) : ""], ["AVG", "Runs a wicket", v => v[2] ? (v[1] / v[2]).toFixed(1) : ""], ["RC", "Runs given away", v => v[1], 1, "t"], ["DOT%", "Dot balls, out of 100", v => tmPc(v[3], v[0])]]
+  // (an international's row ends with how many of his Tests have more than the tries: what's a game goes by those)
+  league:[["TRY", "Tries", v => v[0], 2, "t"], ["MR", "Run metres", v => v[3], 0, "t", 5], ["TK", "Tackles", v => v[4], 1, "t", 5], ["LB", "Line breaks", v => v[2], 2, "t", 5], ["TA", "Try assists", v => v[1], 2, "t", 5]],
+  bat:[["R", "Runs", v => v[0], 1, "t"], ["AVG", "Runs each time out", v => v[2] ? (v[0] / v[2]).toFixed(1) : ""], ["SR", "Runs per 100 balls", v => tmPc(v[0], v[1])], ["HS", "Highest score", v => v[5]], ["100s", "Hundreds", v => v[7]], ["50s", "Fifties, not counting the hundreds", v => v[6]], ["4s", "Fours", v => v[3], 1, "t"], ["6s", "Sixes", v => v[4], 1, "t"]],
+  bowl:[["W", "Wickets", v => v[2], 1, "t"], ["ECO", "Runs an over", v => v[0] ? (v[1] / v[0] * 6).toFixed(2) : ""], ["AVG", "Runs a wicket", v => v[2] ? (v[1] / v[2]).toFixed(1) : ""], ["RC", "Runs given away", v => v[1], 1, "t"], ["DOT%", "Dot balls, out of 100", v => tmPc(v[3], v[0])], ["BEST", "Most wickets in an innings", v => v[4]]]
 };
 const TM_TITLE = {passing:"Passing", rushing:"Rushing", receiving:"Receiving", kicking:"Kicking", defensive:"Defence", skaters:"Skaters", goalies:"Goalies", bat:"Batting", bowl:"Bowling"};
 // what a table is sorted by until a heading's tapped
 const TM_SORT = {basketball:"PTS", league:"MR", soccer:"GP"};
 // the spots the matchup games go by, in words short enough for a row
-const TM_POS = {DEF:"Def", MID:"Mid", WNG:"Wing", KF:"Key fwd", GF:"Fwd", RUC:"Ruck", FB:"Fullback", LW:"Wing", RW:"Wing", LC:"Centre", RC:"Centre", HV:"Half", HK:"Hooker", MF:"Prop", SR:"Back row", IN:"Bench"};
+const TM_POS = {CE:"Centre", IC:"Centre", OC:"Centre", FH:"Fly-half", SH:"Scrum-half", BR:"Back row", BF:"Flanker", OF:"Flanker", N8:"No. 8", LK:"Lock", FR:"Prop", PR:"Prop", FE:"Five-eighth", HB:"Halfback", INT:"Bench", DEF:"Def", MID:"Mid", WNG:"Wing", KF:"Key fwd", GF:"Fwd", RUC:"Ruck", FB:"Fullback", LW:"Wing", RW:"Wing", LC:"Centre", RC:"Centre", HV:"Half", HK:"Hooker", MF:"Prop", SR:"2nd row", RSV:"Bench", IN:"Bench"};
+// (a W or a C in league is a wing or a centre whose number doesn't say which side)
+const tmPos = (p, sp) => sp === "league" && (p === "W" || p === "C") ? (p === "W" ? "Wing" : "Centre") : TM_POS[p] || p;
+// (8.6.27: by the name as it's shown, "J. Suaalii", not all of it: long first names went small and lost their position)
+const tmWide = r => bxName(r[1]).length;
 function tmVal(c, r, per){
   const v = r.slice(6), n = +r[5] || 0, x = c[2](v, n);
   if (c[4] !== "t") return x === "" || x == null || x !== x ? "" : String(x);
-  return per === "sum" ? String(Math.round(x * 10) / 10) : n ? (x / n).toFixed(c[3]) : "";
+  const of = c[5] && v.length > c[5] ? +v[c[5]] : n;
+  return of !== n && !of ? "" : per === "sum" ? String(Math.round(x * 10) / 10) : of ? (x / of).toFixed(c[3]) : "";
 }
 function tmSquadHtml(lg){
   const m = S.tm, k = tmGet(tmU("/squad", {lg, id:m.id})), D = k.d;
   if (!D) return k.err && !k.busy ? '<div class="empty"><b>' + esc(k.err) + '</b>' + (/yet/.test(k.err) ? '' : '<button class="btn small" data-tretry="1">Try again</button>') + '</div>' : tmWait("Adding up the season");
   const cr = D.sport === "cricket", fav = favs().p.map(p => String(p.id));
-  let h = '<div class="tm-ctl"><div class="small muted">' + esc(cr ? "The Big Bash since " + D.season : (D.sport === "soccer" ? tmSeason(D.season, "") : D.season) + " season") + '</div><div class="fchips n">' + [["avg", "A game"], ["sum", "In all"]].map(([v, w]) => '<button data-tper="' + v + '" class="' + (m.per === v ? "on" : "") + '">' + w + '</button>').join("") + '</div></div>';
+  let h = '<div class="tm-ctl"><div class="small muted">' + esc(TOURS[lg] ? TOURS[lg] + " over the last two years" : lg === "rlint" ? "Tests with player numbers, the last three years" : TESTS[lg] ? "Tests over the last two years" : cr ? "The Big Bash since " + D.season : (D.sport === "soccer" ? tmSeason(D.season, "") : D.season) + " season") + '</div><div class="fchips n">' + [["avg", TOURS[lg] === "Tests" ? "An innings" : "A game"], ["sum", "In all"]].map(([v, w]) => '<button data-tper="' + v + '" class="' + (m.per === v ? "on" : "") + '">' + w + '</button>').join("") + '</div></div>';
   D.tables.forEach(t => {
     const cols = (TM_COL[t.k] || []).filter(c => t.rows.some(r => { const x = tmVal(c, r, "sum"); return x !== "" && x !== "0"; })), so = (S.tmsort || {})[t.k], by = so || TM_SORT[t.k] || (cols[0] || [])[0];
     const gp = ["GP", cr ? "Innings" : "Games", null], C = [gp].concat(cols), num = (r, c) => c === gp ? +r[5] : bxNum(tmVal(c, r, m.per)), ci = C.find(c => c[0] === by) || C[1] || gp;
@@ -10592,30 +10745,38 @@ function tmSquadHtml(lg){
     const most = Math.max(...played.map(r => +r[5]), 1), few = r => m.per === "avg" && +r[5] < Math.min(3, most / 4) ? 1 : 0;
     const R = played.slice().sort((a, b) => few(a) - few(b) || val(b) - val(a) || +b[5] - +a[5]), key = "sq-" + t.k, open = !!(S.tmopen || {})[m.id + key], cut = t.k === "defensive" ? 8 : 40, rows = open ? R : R.slice(0, cut);
     h += (TM_TITLE[t.k] ? '<h3 class="tm-h3">' + TM_TITLE[t.k] + '</h3>' : '') + '<div class="card bx tm-sq"><div class="bx-s" data-keepx="' + key + '"><table><tr class="hd"><th class="n" scope="col">' + (R.length === 1 ? "Player" : R.length + " players") + '</th>' + C.map(c => '<th scope="col"><button data-tsort="' + esc(t.k + "|" + c[0]) + '" class="' + (c === ci ? "on" : "") + '" title="' + esc(c[1]) + '">' + esc(c === gp && cr ? "INN" : c[0]) + '</button></th>').join("") + '</tr>' +
-      rows.map(r => '<tr data-tpid="' + esc(r[0]) + '"><th class="n" scope="row">' + (fav.includes(String(r[0])) ? '<i class="fv">' + STAR(true) + '</i>' : '') + '<span' + (r[1].length > 19 ? ' class="xl"' : r[1].length > 15 ? ' class="lg"' : '') + '>' + esc(bxName(r[1])) + '</span>' + (r[3] && r[1].length < 17 ? '<small>' + esc(TM_POS[r[3]] || r[3]) + '</small>' : '') + '</th>' + C.map(c => { const x = c === gp ? String(r[5]) : tmVal(c, r, m.per); return '<td class="' + (c === ci ? "by" : "") + (/^[0.:]*$/.test(x) ? " z" : "") + '">' + esc(x === "" ? "-" : x) + '</td>'; }).join("") + '</tr>').join("") + '</table></div>' +
+      rows.map(r => '<tr data-tpid="' + esc(r[0]) + '"><th class="n" scope="row">' + (fav.includes(String(r[0])) ? '<i class="fv">' + STAR(true) + '</i>' : '') + '<span' + (tmWide(r) > 19 ? ' class="xl"' : tmWide(r) > 15 ? ' class="lg"' : '') + '>' + esc(bxName(r[1])) + '</span>' + (r[3] && tmWide(r) < 15 ? '<small>' + esc(tmPos(r[3], D.sport)) + '</small>' : '') + '</th>' + C.map(c => { const x = c === gp ? String(r[5]) : tmVal(c, r, m.per); return '<td class="' + (c === ci ? "by" : "") + (/^[0.:]*$/.test(x) ? " z" : "") + '">' + esc(x === "" ? "-" : x) + '</td>'; }).join("") + '</tr>').join("") + '</table></div>' +
       (R.length > cut ? '<button class="tkhead' + (open ? " on" : "") + '" data-topen="' + esc(m.id + key) + '"><span class="tkt"><b>' + (open ? "Show fewer" : "Everyone else") + '</b></span><i>' + (R.length - cut) + '</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>' : '') +
       (none.length ? '<div class="tm-none">Yet to play: ' + esc(none.map(r => bxName(r[1])).join(", ")) + '</div>' : '') + '</div>';
   });
-  return h + '<div class="small muted tm-note">Tap a heading to sort by it, or a player for his last 20 games.</div>';
+  return h + '<div class="small muted tm-note">Tap a heading to sort by it, or a player for his last 20 ' + (TOURS[lg] ? "matches. " : "games. ") + tmFrom(lg) + (lg === "rugby" ? "ESPN has tackles and metres for some Tests only, so those are a game over the ones that have them." : "") + '</div>';
 }
 
 /* ----- a player ----- */
 // the numbers his games table has, in the order they read best (a bet's own keys)
 const TM_LOG = {basketball:["PTS", "REB", "AST", "3PM", "PRA", "STL", "BLK", "TO"], football:["PASS_YDS", "PASS_TD", "CMP", "PASS_ATT", "INT", "RUSH_YDS", "RUSH_ATT", "REC", "REC_YDS", "ATD", "TGT", "LONG_REC", "LONG_RUSH", "TACKLES", "SACKS", "KICK_PTS", "FGM"], hockey:["PTS", "G", "A", "SOG", "BS", "HT", "PIM", "SV"],
-  soccer:["G", "A", "SH", "SOT", "FC", "FS", "CARDS", "OFF", "SV"], aussie:["D", "K", "HB", "M", "T", "G", "TC", "HO", "GA"], league:["TRY", "MR", "TK", "LB", "TA", "PTS", "OL"], cricket:["R", "BF", "4S", "6S", "W", "RC"]};
+  soccer:["G", "A", "SH", "SOT", "FC", "FS", "CARDS", "OFF", "SV"], aussie:["D", "K", "HB", "M", "T", "G", "TC", "HO", "GA"], league:["TRY", "MR", "TK", "LB", "TA", "PTS", "OL"], cricket:["R", "BF", "4S", "6S", "W", "RC"], test:["R1", "R", "W1", "W", "BF", "4S", "6S", "RC"]};
 function tmStats(D){
-  const has = k => D.games.some(g => g.v[k] != null), some = k => D.games.some(g => +g.v[k] > 0), P = D.props || [], order = TM_LOG[D.sport] || [];
+  const has = k => D.games.some(g => g.v[k] != null), some = k => D.games.some(g => +g.v[k] > 0), P = D.props || [], order = TM_LOG[D.lg] || TM_LOG[D.sport] || [];
   const list = order.map(k => P.find(p => p.key === k)).filter(p => p && has(p.key) && some(p.key));
   return list.concat(P.filter(p => !order.includes(p.key) && has(p.key) && some(p.key) && !["DD", "TD", "SB"].includes(p.key) && p.comps > 1)).slice(0, 14);
 }
+// what a player's page opens on: a bowler's on his wickets
+function tmFirstStat(L, D){
+  if (!D || D.sport !== "cricket") return L[0];
+  const mean = k => { const v = D.games.map(g => g.v[k]).filter(x => x != null); return v.length ? v.reduce((a, x) => a + +x, 0) / v.length : 0; };
+  return mean("W") >= 0.8 && mean(D.lg === "test" ? "R1" : "R") < 24 ? L.find(p => p.key === (D.lg === "test" ? "W1" : "W")) || L[0] : L[0];
+}
+// 8.6.27: an international has no season: his Tests are every one since the first there is
+const tmSince = D => D && TESTS[D.lg] && D.games.length ? "since " + String(D.games[D.games.length - 1].date).slice(0, 4) : "";
 function tmPlayerHtml(){
-  const m = S.tm, lg = tmLg(), k = tmGet(tmU("/player", {lg, id:m.pid, team:m.id})), D = k.d, tk = tmGet(tmU("", {lg, id:m.id})).d, sq = (S.tmd[tmU("/squad", {lg, id:m.id})] || {}).d || (m.who ? null : tmGet(tmU("/squad", {lg, id:m.id})).d);
-  const r = sq ? [].concat(...sq.tables.map(t => t.rows)).find(x => String(x[0]) === m.pid) : null, name = r ? r[1] : (m.who && m.who.n) || "", team = tk && tk.team ? tk.team : {}, sp = m.sp;
+  const m = S.tm, sp0 = m.sp === "union" ? "league" : m.sp, lg = tmLg(), k = tmGet(tmU("/player", {lg, id:m.pid, team:m.id})), D = k.d, tk = tmGet(tmU("", {lg, id:m.id})).d, sq = (S.tmd[tmU("/squad", {lg, id:m.id})] || {}).d || (m.who ? null : tmGet(tmU("/squad", {lg, id:m.id})).d);
+  const r = sq ? [].concat(...sq.tables.map(t => t.rows)).find(x => String(x[0]) === m.pid) : null, name = r ? r[1] : (m.who && m.who.n) || "", team = tk && tk.team ? tk.team : {}, sp = sp0;
   let h = '<button class="tm-back" data-tback="1">&lsaquo; ' + esc(m.from && m.from.pid === m.pid ? "Back to the game" : team.n || "Back") + '</button>';
-  const L = D ? tmStats(D) : [], st = L.find(p => p.key === m.stat) || L[0];
+  const L = D ? tmStats(D) : [], st = L.find(p => p.key === m.stat) || tmFirstStat(L, D);
   // (a game's day is the day it was here, as on the team's results: his log has the day in America)
   const by = {}; ((tk && tk.games) || []).forEach(g => { by[g.id] = g; });
-  const G = D ? D.games.map(g => { const r = by[lg + ":" + g.id], t = r && new Date(r.d); return r && !isNaN(t) ? Object.assign({}, g, {date:t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0")}) : g; }) : [];
+  const G = D ? D.games.map(g => { const r = by[lg + ":" + g.id], t = r && String(r.d).length > 10 && new Date(r.d); return t && !isNaN(t) ? Object.assign({}, g, {date:t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0")}) : g; }) : [];
   h += tmCard(D, r, name, team, sp, lg, st);
   if (!D) return h + (k.err && !k.busy ? '<div class="empty"><b>' + esc(k.err) + '</b><button class="btn small" data-tretry="1">Try again</button></div>' : tmWait("Reading his games"));
   if (!st) return h + '<div class="empty"><b>No numbers in his games yet</b></div>';
@@ -10627,43 +10788,48 @@ function tmPlayerHtml(){
   const tile = (gs, w, id) => { const v = gs.map(g => +g.v[st.key]); let b = "-", s = "", c = ""; if (v.length){ if (!hasLine){ b = dp(v.reduce((a, x) => a + x, 0) / v.length); s = "avg"; } else { const hit = v.filter(x => more ? x > line : x < line).length, q = hit / v.length; b = hit + "/" + v.length; s = pct(q); c = (q >= 0.7 ? " hot" : q >= 0.55 ? " warm" : q < 0.4 ? " cold" : "") + (v.length < 10 ? " soft" : ""); } }
     return '<button class="rt' + c + (cur === id ? " on" : "") + (v.length ? "" : " none") + '" data-tpn="' + id + '"><span>' + esc(w) + '</span><b>' + esc(b) + '</b><small>' + esc(s) + '</small></button>'; };
   const T = [[all.slice(0, 5), "Last 5", 5], [all.slice(0, 10), "Last 10", 10], [all.slice(0, 20), "Last 20", 20]];
-  if (now.length > 0 && now.length !== all.slice(0, 20).length) T.push([now, D.season ? tmSeason(D.season, "") : "Season", 99]);
+  if (now.length > 0 && now.length !== all.slice(0, 20).length) T.push([now, tmSince(D) ? tmSince(D).replace("s", "S") : D.season ? tmSeason(D.season, "") : "Season", 99]);
   const shown = (cur === 99 ? now : all.slice(0, cur));
   h += '<div class="cpanel"><div class="rtiles n' + T.length + '">' + T.map(x => tile(x[0], x[1], x[2])).join("") + '</div><div class="fchips" style="margin:12px 0 0">' + [["all", "All"], ["home", "Home"], ["away", "Away"]].map(([q, w]) => '<button data-tat="' + q + '" class="' + (m.at === q ? "on" : "") + '">' + w + '</button>').join("") + '</div>';
   if (shown.length){
     const v = shown.map(g => +g.v[st.key]), s = v.slice().sort((a, b) => a - b), med = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2, mins = shown.map(g => g.min).filter(x => x != null);
     h += '<div class="csum"><div><b>' + dp(v.reduce((a, x) => a + x, 0) / v.length) + '</b><span>Average</span></div><div><b>' + dp(med) + '</b><span>Median</span></div><div><b>' + fmt(s[s.length - 1]) + '</b><span>Best</span></div><div>' + (mins.length ? '<b>' + Math.round(mins.reduce((a, x) => a + +x, 0) / mins.length) + '</b><span>Minutes</span>' : '<b>' + fmt(s[0]) + '</b><span>Lowest</span>') + '</div></div>' +
-      '<div class="cwrap' + (shown.length > 20 ? " scroll" : "") + '">' + chartSvg(shown.slice().reverse(), st.key, hasLine ? line : NaN, more, sp) + '</div><div class="cwhat">' + esc(st.name) + ", " + (cur === 99 ? "this season" : "last " + shown.length) + (m.at === "all" ? "" : m.at === "home" ? " at home" : " away") + ', oldest to newest</div>';
+      '<div class="cwrap' + (shown.length > 20 ? " scroll" : "") + '">' + chartSvg(shown.slice().reverse(), st.key, hasLine ? line : NaN, more, sp) + '</div><div class="cwhat">' + esc(st.name) + ", " + (cur === 99 ? tmSince(D) || "this season" : "last " + shown.length) + (m.at === "all" ? "" : m.at === "home" ? " at home" : " away") + ', oldest to newest</div>';
   } else h += '<div class="small muted" style="margin:14px 2px 2px">No games like that.</div>';
   h += '<div class="cctl"><div class="linebox"><button class="iconbtn" data-tline="-1" aria-label="Line down">&minus;</button><input id="tmline" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Try a line" aria-label="Line" value="' + esc(m.line) + '"><button class="iconbtn" data-tline="1" aria-label="Line up">+</button></div><div class="seg"><button class="more' + (more ? " on" : "") + '" data-tside="more">Over</button><button class="less' + (more ? "" : " on") + '" data-tside="less">Under</button></div></div>' +
     '<div class="small muted cnote">' + (hasLine ? "How often he's gone " + (more ? "over " : "under ") + esc(fmt(line)) + ". Clear it for his averages." : "Put a line in to see how often he's cleared it.") + '</div></div>';
   // every game, a row each
-  const C = (TM_LOG[sp] || []).map(x => L.find(p => p.key === x)).filter(Boolean), mins = L20.some(g => g.min != null), won = L20.some(g => by[lg + ":" + g.id]);
+  // (a Test's innings are written out, "151 & 55" and "3/49 & 0/36", so its table has fewer numbers of its own)
+  const test = lg === "test", C = (TM_LOG[lg] || TM_LOG[sp] || []).filter(x => !test || !["R1", "R", "W1", "W", "RC"].includes(x)).map(x => L.find(p => p.key === x)).filter(Boolean), T2 = test ? [["bt", "Batting"], ["bw", "Bowling"]].filter(([q]) => L20.some(g => g[q])) : [], mins = L20.some(g => g.min != null), won = L20.some(g => by[lg + ":" + g.id]);
   let y = false;
-  h += '<h3 class="tm-h3">Last ' + L20.length + ' games</h3><div class="card bx tm-sq"><div class="bx-s" data-keepx="log"><table><tr class="hd"><th class="n" scope="col">Game</th>' + (won ? '<th scope="col">Result</th>' : '') + (mins ? '<th scope="col">MIN</th>' : '') + C.map(p => '<th scope="col"><button data-tstat="' + esc(p.key) + '" class="' + (p === st ? "on" : "") + '" title="' + esc(p.name) + '">' + esc(p.short) + '</button></th>').join("") + '</tr>' +
+  h += '<h3 class="tm-h3">Last ' + L20.length + (TOURS[lg] ? " matches" : " games") + '</h3><div class="card bx tm-sq"><div class="bx-s" data-keepx="log"><table><tr class="hd"><th class="n" scope="col">Game</th>' + (won ? '<th scope="col">Result</th>' : '') + T2.map(x => '<th scope="col" class="tx">' + x[1] + '</th>').join("") + (mins ? '<th scope="col">MIN</th>' : '') + C.map(p => '<th scope="col"><button data-tstat="' + esc(p.key) + '" class="' + (p === st ? "on" : "") + '" title="' + esc(p.name) + '">' + esc(p.short) + '</button></th>').join("") + '</tr>' +
     L20.map(g => {
-      const res = by[lg + ":" + g.id], brk = g.prev && !y ? '<tr class="hd sub"><th class="n" scope="row">' + esc(D.before ? tmSeason(D.before, "") : "Last season") + '</th><td colspan="' + (C.length + (won ? 1 : 0) + (mins ? 1 : 0)) + '"></td></tr>' : ''; if (g.prev) y = true;
+      const res = by[lg + ":" + g.id], brk = g.prev && !y ? '<tr class="hd sub"><th class="n" scope="row">' + esc(D.before ? tmSeason(D.before, "") : "Last season") + '</th><td colspan="' + (C.length + T2.length + (won ? 1 : 0) + (mins ? 1 : 0)) + '"></td></tr>' : ''; if (g.prev) y = true;
       return brk + '<tr' + (g.id ? ' data-game="' + esc(lg + ":" + g.id) + '"' : '') + '><th class="n" scope="row"><span>' + esc((g.at === "@" ? "@ " : g.at === "v" ? "v " : "") + (g.opp || g.comp || "")) + '</span><small>' + esc(tmDay(g.date).replace(/^\w+, /, "").replace(/^\w{3} /, x => /\d/.test(x) ? x : "")) + (sp === "soccer" && res && res.c ? '<u>' + esc(res.c) + '</u>' : '') + '</small></th>' +
-        (won ? '<td class="rs">' + (res ? '<i class="wl ' + res.r.toLowerCase() + '">' + res.r + '</i>' + esc(tmScore(res.us) + "-" + tmScore(res.th)) : '-') + '</td>' : '') + (mins ? '<td>' + (g.min == null ? "-" : Math.round(g.min)) + '</td>' : '') +
+        (won ? '<td class="rs">' + (res ? '<i class="wl ' + res.r.toLowerCase() + '">' + (res.r === "N" ? "-" : res.r) + '</i>' + (TOURS[lg] ? '' : esc(tmScore(res.us) + "-" + tmScore(res.th))) : '-') + '</td>' : '') + T2.map(x => '<td class="tx">' + esc(g[x[0]] || "-") + '</td>').join("") + (mins ? '<td>' + (g.min == null ? "-" : Math.round(g.min)) + '</td>' : '') +
         C.map(p => { const x = g.v[p.key], ok = hasLine && p === st && x != null ? (more ? x > line : x < line) : null; return '<td class="' + (p === st ? "by" : "") + (x == null || +x === 0 ? " z" : "") + (ok === true ? " ov" : ok === false ? " un" : "") + '">' + (x == null ? "-" : fmt(x)) + '</td>'; }).join("") + '</tr>';
     }).join("") + '</table></div></div>';
-  return h + '<div class="small muted tm-note">Tap a heading to chart it, or a game for its box score.</div>';
+  return h + '<div class="small muted tm-note">Tap a heading to chart it, or a ' + (TOURS[lg] ? "match for its box score. " : "game for its box score. ") + tmFrom(lg) + '</div>';
 }
-function tmCard(D, r, name, team, sp, lg, st){
-  const m = S.tm, ph = photoFor(lg, m.pid, 320);
-  if ((ph.want || ph.miss) && name) wantPhoto(lg, sp, m.pid, name, true);
+// a name on a card: the first names small over the last
+function tmNameHtml(name){
   const parts = String(name).trim().split(/\s+/); let cut = parts.length > 1 ? parts.length - 1 : parts.length;
   if (cut > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[cut])) cut--;
   if (cut > 1 && /^(de|van|von|der|le|la|el|al|te|di|da|dos|del|mac|st\.?)$/i.test(parts[cut - 1])) cut--;
   const one = parts.length < 2, first = one ? "" : parts.slice(0, cut).join(" "), last = one ? parts.join(" ") : parts.slice(cut).join(" ");
+  return '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last || "…") + '</b></div>';
+}
+function tmCard(D, r, name, team, sp, lg, st){
+  const m = S.tm, ph = photoFor(lg, m.pid, 320);
+  if ((ph.want || ph.miss) && name) wantPhoto(lg, sp, m.pid, name, true);
   const G = D ? D.games.filter(g => st && g.v[st.key] != null) : [], S1 = G.filter(g => !g.prev), use = S1.length >= 1 ? S1 : G, a = use.length ? use.reduce((t, g) => t + +g.v[st.key], 0) / use.length : null, small = ["soccer", "hockey", "league"].includes(sp);
-  const on = favPlayer(m.pid), pos = r ? TM_POS[r[3]] || r[3] : "";
+  const on = favPlayer(m.pid), pos = r ? tmPos(r[3], sp) : "";
   return '<div class="pcard t-none tm-p"><div class="pc-art"' + (ph.fk ? ' data-fk="' + esc(ph.fk) + '"' : '') + '>' +
     (ph.u && ph.kind === "cut" ? '<img class="pc-face" src="' + esc(ph.u) + '" alt="" onerror="faceErr(this)" data-nm="' + esc(name) + '" data-sp="' + esc(sp) + '">' : ph.u ? '<figure class="pc-photo"><img src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.remove()"></figure>' : jerseySvg(team.c, (r && r[4]) || initials(name), sp, "pc-jsy")) + '</div>' +
     (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + photoCredit(ph.u) + '</a>' : '<span class="pc-cred">' + photoCredit(ph.u) + '</span>') : '') +
     '<div class="pc-top">' + (pos ? '<span class="pc-pos">' + esc(pos) + '</span>' : '') + '<span class="pc-team">' + esc([team.a, r && r[4] ? "#" + r[4] : ""].filter(Boolean).join(" · ")) + '</span>' + (name ? '<button class="tm-pst' + (on ? " on" : "") + '" data-tpstar="' + esc(name) + '" aria-pressed="' + on + '" aria-label="Favourite">' + STAR(on) + '</button>' : '') + '</div>' +
-    '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last || "…") + '</b></div>' +
-    (a == null ? '' : '<div class="pc-hero"><span class="pc-ol"></span><b>' + esc(small && a < 10 ? a.toFixed(2) : fmt(+a.toFixed(1))) + '</b><span class="pc-lab">' + esc(st.name.replace(/\bTDs\b/, "TDs")) + ' a game</span><span class="pc-sub">' + use.length + (use.length === 1 ? " game" : " games") + (S1.length && D.season ? " in " + esc(tmSeason(D.season, "")) : "") + '</span></div>') + '</div>';
+    tmNameHtml(name) +
+    (a == null ? '' : '<div class="pc-hero"><span class="pc-ol"></span><b>' + esc(small && a < 10 ? a.toFixed(2) : fmt(+a.toFixed(1))) + '</b><span class="pc-lab">' + esc(st.name.replace(/\bTDs\b/, "TDs").replace(/ in the match$/, "")) + (TOURS[lg] ? ' a match</span>' : ' a game</span>') + '<span class="pc-sub">' + (TOURS[lg] ? "His last " + use.length + (use.length === 1 ? " match" : " matches") : tmSince(D) ? use.length + (use.length === 1 ? " Test " : " Tests ") + tmSince(D) : use.length + (use.length === 1 ? " game" : " games")) + (S1.length && D.season && !tmSince(D) ? " in " + esc(tmSeason(D.season, "")) : "") + '</span></div>') + '</div>';
 }
 
 function bindTeams(el){
@@ -10672,7 +10838,7 @@ function bindTeams(el){
   on("[data-tlg]", b => { m.lg[m.sp] = b.dataset.tlg; m.all = false; tmKeep(); renderTeams(); });
   on("[data-tall]", () => { m.all = !m.all; renderTeams(); });
   on("[data-tid]", b => tmGo({id:b.dataset.tid, seg:"results", at:"all", q:""}));
-  on("[data-tfav]", b => { const [lg, a] = b.dataset.tfav.split("|"), sp = sportOf(lg), u = "/api/teams?lg=" + encodeURIComponent(lg); m.sp = sp; m.lg[sp] = lg; tmKeep();
+  on("[data-tfav]", b => { const [lg, a] = b.dataset.tfav.split("|"), sp = spOf(lg), u = "/api/teams?lg=" + encodeURIComponent(lg); m.sp = sp; m.lg[sp] = lg; tmKeep();
     const go = () => { const r = tmFavRow({lg, a}); if (r) tmGo({id:r.id, seg:"results", at:"all", q:""}); else renderTeams(); }, k = tmGet(u);
     if (k.d) go(); else { let n = 0; const t = setInterval(() => { if (S.tmd[u] && !S.tmd[u].busy || ++n > 60){ clearInterval(t); go(); } }, 200); renderTeams(); } });
   on("[data-tgo]", b => { const [lg, id, pid, n] = b.dataset.tgo.split("|"); openTeam(lg, id, pid, pid ? {n} : null); });
@@ -10690,8 +10856,8 @@ function bindTeams(el){
   on("[data-tretry]", () => { Object.keys(S.tmd).forEach(k => { if (S.tmd[k].err) delete S.tmd[k]; }); renderTeams(); });
   on("[data-game]", (b, e) => { e.stopPropagation(); openGame(b.dataset.game); });
   on("[data-tstar]", () => { const D = tmGet(tmU("", {lg:tmLg(), id:m.id})).d, r = tmFavTeamOf(D); if (r) toggleFav("t", r); });
-  on("[data-tpstar]", b => { const D = tmGet(tmU("", {lg:tmLg(), id:m.id})).d, r = tmFavTeamOf(D); toggleFav("p", {id:m.pid, n:b.dataset.tpstar, lg:tmLg(), tm:r ? r.a : ""}); });
-  const bump = d => { const D = tmGet(tmU("/player", {lg:tmLg(), id:m.pid, team:m.id})).d, L = D ? tmStats(D) : [], st = L.find(p => p.key === m.stat) || L[0]; if (!st) return;
+  on("[data-tpstar]", b => { const D = tmGet(tmU("", {lg:tmLg(), id:m.id})).d, r = tmFavTeamOf(D); toggleFav("p", {id:m.pid || m.id, n:b.dataset.tpstar, lg:tmLg(), tm:r && m.pid ? r.a : ""}); });
+  const bump = d => { const D = tmGet(tmU("/player", {lg:tmLg(), id:m.pid, team:m.id})).d, L = D ? tmStats(D) : [], st = L.find(p => p.key === m.stat) || tmFirstStat(L, D); if (!st) return;
     let v = parseFloat(m.line); if (isNaN(v)){ const x = D.games.slice(0, 20).map(g => +g.v[st.key]).filter(q => q === q); v = x.length ? Math.floor(x.reduce((a, b) => a + b, 0) / x.length) + 0.5 : st.line; } else v = Math.max(0.5, v + d * (v >= 100 ? 5 : 1)); m.line = String(v); renderTeams(); };
   on("[data-tline]", b => bump(+b.dataset.tline));
   const li = $("tmline"); if (li) li.onchange = () => { const v = parseFloat(li.value); m.line = isNaN(v) || v < 0 ? "" : String(v); renderTeams(); };
@@ -11339,7 +11505,7 @@ function renderSheet(){
   else if (x.stat === "HWIN" || x.stat === "AWIN" || x.stat === "DRAW") h += '<div class="small muted" style="margin-top:8px">' + (g.sport === "soccer" ? "Settles on the score after 90 minutes." : g.sport === "tennis" ? "Settles on the result. If a player retires it still stands once a set is done." : "Settles on the final score.") + ' You get one alert with the result.</div>';
   else if (g.sport === "tennis") h += '<div class="small muted" style="margin-top:8px">If a player retires, this stands only if it was already decided. Otherwise it\'s void.</div>';
   h += '<div id="sheeterr" class="err" style="margin-top:10px"></div><div class="sheetbar"><button class="btn" id="scancel">Cancel</button><button class="btn primary grow" id="sadd">' + addLabel(x) + '</button></div>';
-  $("sheetin").innerHTML = h;
+  $("sheetin").innerHTML = herHtml(S.sheet && S.sheet.g ? S.sheet.g.league : "", h);
   const fbx = $("formbox");
   if (fbx){
     fbx.onclick = e => {
@@ -11406,6 +11572,16 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.27", "23 Dec 2026", "Rugby union, the NRLW and more leagues", [
+    "New: international rugby union. The Six Nations, Rugby Championship, Nations Championship, World Cup, Lions tours and Tests, with everything the NRL has: the try board, the try map, the first try, matchup grades, predicted scores, live stats and the box score",
+    "New: the NRLW, the same way and live. Five seasons of it are in there already",
+    "New: the rugby league internationals. Ladders and results for every side since 2023, the Ashes and the World Cup included, and live player stats for the ones Champion Data covers",
+    "New: the Super League and the AFLW, with ladders, results and predicted scores, and the fixtures as they come out. No live scores or player stats for those two: there's no open feed of them yet",
+    "Teams has tennis now (the rankings, and any player's last 20 matches with the sets) and the cricket internationals (Tests, one-dayers and T20s, with every side's results and players)",
+    "NRL players' last games and head to heads are filled in, from two seasons of box scores, and so is each side's recent form",
+    "Rugby teams are listed the way a team sheet has them, 1 to 13 and then the bench, not by first name",
+    "The women's leagues say she and her",
+    "Fixed: the last update squashed the strip of wins and losses on a game's Tips"]],
   ["8.6.26", "23 Dec 2026", "Every team, all the time, and tidier player lists", [
     "New: Teams, along the bottom. Pick the sport, then the league, then the team, whether it's playing or not. You get the ladder, a team's last 20 scores, home and away, and every player's season averages",
     "Tap a player there for his last 5, 10 and 20 games, with every game on its own row and a chart for any stat. Put in a line to see how often he's gone past it. No projections or prices, just what he's done",
@@ -11852,7 +12028,7 @@ function homeTile(tab, n, cls, label, sub, extra, tcls){
   return '<button data-htab="' + tab + '"' + (tcls ? ' class="' + tcls + '"' : '') + '><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span>' + (extra || '') + '</button>';
 }
 // 8.6.12: the home page's banner, leagues and next games
-const LG_WEIGHT = {nfl:60, nba:55, "uefa.champions":46, "eng.1":42, nhl:40, afl:40, nrl:40, "esp.1":36, "ita.1":34, "ger.1":34, "fra.1":30, nbl:30, bbl:30, test:50, odi:38, t20i:34, "aus.1":26, wnba:24};
+const LG_WEIGHT = {rugby:44, rlint:38, nrlw:30, superleague:26, aflw:26, nfl:60, nba:55, "uefa.champions":46, "eng.1":42, nhl:40, afl:40, nrl:40, "esp.1":36, "ita.1":34, "ger.1":34, "fra.1":30, nbl:30, bbl:30, test:50, odi:38, t20i:34, "aus.1":26, wnba:24};
 // a team's colour as a light behind its crest: dark colours lifted so navy on navy still shows
 function teamGlow(hex, a){
   if (!/^[0-9a-f]{6}$/i.test(hex || "")) return "";
@@ -11913,6 +12089,7 @@ function heroHtml(g){
 const SPORT_ICON = {
   aussie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v10M9.3 4v16M14.7 4v16M20 10v10"/></svg>',
   league: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 3v18M17.5 3v18M6.5 13h11"/></svg>',
+  union: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="6.4" transform="rotate(-35 12 12)"/><path d="M5.5 11.5c3.2-.6 5.6-2.4 7-5.3M11.5 17.8c1.4-2.9 3.8-4.7 7-5.3"/></svg>',
   basketball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>',
   football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.4C3 12 7 5.5 19.4 4.6 21 12 17 18.5 4.6 19.4z"/><path d="M9 15l6-6M10.5 10.5l1.6 1.6M12.4 8.6l1.6 1.6M8.6 12.4l1.6 1.6"/></svg>',
   hockey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3l-5 13.5a2 2 0 0 1-1.9 1.3H4v-3h3.5"/><ellipse cx="17" cy="18.5" rx="3.5" ry="1.8"/></svg>',
@@ -11932,7 +12109,7 @@ function leagueRail(G){
   });
   if (!order.length) return '';
   order.sort((a, b) => (by[b].live > 0) - (by[a].live > 0) || by[b].w - by[a].w);
-  return '<div class="hlgs">' + order.map(k => { const L = by[k]; return '<button data-hlg="' + esc(k) + '"><span class="sp">' + sportIcon(L.sport) + '</span>' + esc(L.name) +
+  return '<div class="hlgs">' + order.map(k => { const L = by[k]; return '<button data-hlg="' + esc(k) + '"><span class="sp">' + sportIcon(spOf(k, L.sport)) + '</span>' + esc(L.name) +
     '<span class="c' + (L.live ? " live" : "") + '">' + (L.live ? L.live + " live" : L.n) + '</span></button>'; }).join("") + '</div>';
 }
 function nextGames(G, skip, live){
@@ -12058,8 +12235,9 @@ const GUIDES = {
     ["h", "American football"], ["p", "NFL. Passing, rushing and receiving yards, completions, catches and anytime touchdowns, with the weather in the chances."],
     ["h", "Ice hockey"], ["p", "NHL. Goals, assists, points, shots on goal, blocked shots, hits and saves."],
     ["h", "Soccer"], ["p", "The Premier League, Championship and the English cups, LaLiga, Serie A, the Bundesliga, Ligue 1, the Champions League, Europa League and Conference League, the A-League, MLS and more. Goals, shots, shots on target, assists, cards and saves, plus both teams to score and corners."],
-    ["h", "Aussie rules"], ["p", "AFL. Disposals, goals, marks, tackles, kicks, handballs, hitouts, clearances and goal assists."],
-    ["h", "Rugby league"], ["p", "NRL. Tries, run metres, tackles, points, try assists, line breaks and offloads."],
+    ["h", "Aussie rules"], ["p", "AFL. Disposals, goals, marks, tackles, kicks, handballs, hitouts, clearances and goal assists. The AFLW has fixtures, predicted scores, results and its ladder: nobody has an open feed of its players' numbers."],
+    ["h", "Rugby league"], ["p", "The NRL, the NRLW and the internationals. Tries, run metres, tackles, points, try assists, line breaks and offloads, with a try board, a try map and the first try for every game. The Super League has fixtures, predicted scores, results and its ladder: nobody has an open feed of its players' numbers."],
+    ["h", "Rugby union"], ["p", "The internationals: the Six Nations, Rugby Championship, Nations Championship, World Cup, Lions tours and Tests. The same bets and the same try board as rugby league. ESPN has tackles and metres for some of them only: when a Test ends without them, a bet on those is void."],
     ["h", "Cricket"], ["p", "The Big Bash, and Tests, one-dayers and T20s between the full member countries. Runs, fours, sixes, balls faced, wickets, runs conceded and top team batter. In a Test they're for the first innings, and the match has the draw. A batter who's out short of his runs is a loss straight away."],
     ["h", "Tennis"], ["p", "ATP and WTA. Games won, to win a set, the first set, total games, total sets and a tiebreak in the match. Each tournament has a page with the draw and every player's chance of winning it."],
     ["h", "Every sport"], ["p", "Head to head, the line, the total, each side's score, and halves or quarters where they're played."],
@@ -12067,7 +12245,7 @@ const GUIDES = {
   ]},
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
-    ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Cricketers' form and the grounds come from Cricsheet, weather forecasts from Open-Meteo and most player photos from Wikimedia Commons."],
+    ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. The NRLW's and the league internationals' are Champion Data's, the Super League's results are from TheSportsDB and the AFLW's from Fixture Download. Cricketers' form and the grounds come from Cricsheet, weather forecasts from Open-Meteo and most player photos from Wikimedia Commons."],
     ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. NBA Elite and Great picks are graded on Sportsbet's own line where it prices the stat both ways; other picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked, shows the one that's going on your lock screen, and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
@@ -12566,7 +12744,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.26";
+    s.src = "engine.js?v=8.6.27";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

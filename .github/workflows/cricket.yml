@@ -1,6 +1,7 @@
 # Overline's cricket research data, rebuilt twice a day from Cricsheet's ball-by-ball files (cricsheet.org, Open Data
 # Commons Attribution Licence) and committed when it changes: cricket-bbl.json (with the squads on ESPN's coming BBL
-# games) and the internationals, cricket-test.json, cricket-odi.json and cricket-t20i.json.
+# games), the internationals, cricket-test.json, cricket-odi.json and cricket-t20i.json, and their results and players for
+# the Teams tab, hist/test.json, hist/odi.json and hist/t20i.json.
 name: Cricket data
 on:
   schedule:
@@ -40,7 +41,7 @@ jobs:
       - name: The internationals
         id: int
         continue-on-error: true
-        run: python3 -I .github/cricket/internationals.py cric/raw cric/people.csv cric/int
+        run: python3 -I .github/cricket/internationals.py cric/raw cric/people.csv cric/int hist
       - name: Commit it if it changed
         run: |
           set +e
@@ -52,6 +53,9 @@ jobs:
           take cric/new.json cricket-bbl.json
           for f in cricket-test.json cricket-odi.json cricket-t20i.json; do
             if [ -s "cric/int/$f" ]; then take "cric/int/$f" "$f"; else bad=1; fi
+          done
+          for f in test odi t20i; do
+            if [ -s "cric/int/hist-$f.json" ]; then mkdir -p hist; take "cric/int/hist-$f.json" "hist/$f.json"; else bad=1; fi
           done
           set -e
           if ! git diff --cached --quiet; then

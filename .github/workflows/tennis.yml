@@ -1,5 +1,6 @@
 # Overline's tennis data, twice a day from ESPN's scoreboards and committed when it changes: every ATP and WTA player's
-# rating (tennis-ratings.json) and the draws of the tournaments on now (tennis-draws.json).
+# rating (tennis-ratings.json), the draws of the tournaments on now (tennis-draws.json), and the current players' last
+# matches for the Teams tab (hist/atp.json and hist/wta.json).
 name: Tennis data
 on:
   schedule:
@@ -20,9 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: New results and draws
         run: python3 -I .github/tennis/ratings.py update .
+      - name: The players' last matches
+        continue-on-error: true
+        run: python3 -I .github/tennis/history.py update hist
       - name: Commit them if they changed
         run: |
-          git add tennis-ratings.json tennis-draws.json
+          git add tennis-ratings.json tennis-draws.json hist/atp.json hist/wta.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

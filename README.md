@@ -22,12 +22,14 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Posts to Discord.** Add a webhook and the app can post its daily bets and tick them off as they finish.
 - **Keeps your picks in your account.** Sign in with your email (no password, just a code we email you) and your picks, slips, results and most settings are on every phone and browser you sign in on. See [Accounts and privacy](https://overlinestats.com/privacy.html).
 - **Tennis tournaments.** Each one has a page with the draw and every player's chance of winning it, from ratings on each surface.
-- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis.
+- **Every team, all the time.** The Teams tab has each league's ladder, a team's last 20 results and its players' numbers, and any player's last 5, 10 and 20 games.
+- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.27** (23 Dec 2026): Rugby union, the NRLW and more leagues
 - **8.6.26** (23 Dec 2026): Every team, all the time, and tidier player lists
 - **8.6.25** (22 Dec 2026): Overline on X, and a few things tidied up
 - **8.6.24** (22 Dec 2026): A box score for every game, and a bar for each stat on double doubles
@@ -39,7 +41,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.18** (21 Dec 2026): A player's stats show their grade
 - **8.6.17** (21 Dec 2026): Elite and great picks on the game page
 - **8.6.16** (21 Dec 2026): Discord bets only from the bookie's lines
-- **8.6.14** (21 Dec 2026): Team logos on every card
 
 ## How to use it
 

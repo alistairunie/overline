@@ -1,12 +1,13 @@
-"""Builds the site's history files for the Teams tab and the NBL's squads: hist/nbl.json and hist/nrl.json (8.6.26).
+"""Builds the site's history file for the NBL and its squads: hist/nbl.json and hist/nbl-squads.json (8.6.26). The NRL's, and
+the other rugby leagues', are tools/data/rugby_hist.py's (8.6.27).
 
     python3 tools/data/espn_fetch.py nbl 20250917 20260406 --types 2,3,5     (once a season: last season's box scores)
     python3 tools/data/espn_fetch.py nbl 20260915 <today> --types 2,3,5      (this season's; only new games are fetched)
-    python3 tools/data/hist_seed.py OUT_DIR [--data /home/claude/bt] [--nrl DIR]
+    python3 tools/data/hist_seed.py OUT_DIR [--data /home/claude/bt]
     python3 tools/data/hist_seed.py OUT_DIR --update     (the site's job: only the games since the files in OUT_DIR, from ESPN)
 
-ESPN has no NBL squads worth using (its rosters mix in years of old players), no NBL season averages and no team schedules
-for the NRL. Its box scores have all of it, so the app gets them in one small file each:
+ESPN has no NBL squads worth using (its rosters mix in years of old players) and no NBL season averages. Its box scores have
+all of it, so the app gets them in one small file:
 
 nbl.json  {"v": 1, "lg", "to": the last day in it, "cols": what each number is, "teams": {id: [abbr, name, short]},
            "names": {player: [name, short, position, number]},
@@ -16,9 +17,8 @@ nbl.json  {"v": 1, "lg", "to": the last day in it, "cols": what each number is, 
           20 games and his averages a year ago).
 nbl-squads.json  {"v": 1, "to", "squads": {team: [[player, name, short name, position, number]]}}: who's at each club, for
           matching a bookie's names (the lines server reads this one, so it's small).
-nrl.json  the same as nbl.json with no rows, and the round in place of extra time: two seasons of results.
 
-The app adds the games after "to" itself: the NBL's from its matchup games (Dvp, 84 days), the NRL's from ESPN's scoreboards.
+The app adds the games after "to" itself, from its matchup games (Dvp, 84 days).
 The files are built whole for a release (release.sh HIST=1), and the job in the public repository (docs/site-github-job:
 workflows/history.yml and history/history.py, a copy of this file) adds each day's games to them, so the squads stay right
 between releases.
@@ -27,9 +27,6 @@ import argparse, datetime, gzip, glob, json, os, re, sys, time, urllib.error, ur
 
 UA = "LivePropTracker/4.2.1 (personal use)"
 COLS = ["MIN", "PTS", "REB", "AST", "STL", "BLK", "3PM", "3PA", "FGM", "FGA", "FTM", "FTA", "TO", "PF"]
-# the codes people know the clubs by: ESPN's own have three NEWs and two CANs
-NRL = {"289195": "BRI", "289197": "CBY", "289202": "NQL", "289346": "DOL", "289209": "SGI", "289194": "PAR", "289207": "NEW", "289199": "PEN", "289205": "SOU",
-       "289198": "CBR", "289204": "SYD", "289196": "MAN", "289203": "CRO", "289208": "MEL", "289206": "GLD", "289201": "WAR", "289200": "WST", "289317": "NSW", "289318": "QLD"}
 # positions for the men ESPN has as "NA" (its box scores and rosters both); anyone with enough games is placed by what he does
 # anyway (Dvp.bbPos), so this is mostly for the ones who hardly play
 POS = {"Kouat Noi": "F", "Jason Spurgin": "C", "Nick Rakocevic": "C", "David Johnson": "G", "Harry Wessels": "C", "Will Johnston": "G", "D'Shawn Schwartz": "F", "Skylar Mays": "G",
@@ -184,56 +181,6 @@ def update_nbl(doc):
     return new
 
 
-def update_nrl(doc):
-    """This year's NRL results, read again. How many are new."""
-    year = datetime.date.today().year
-    d = espn("rugby-league/3/scoreboard?dates=%d&limit=400" % year)
-    if d is None:
-        sys.exit("ESPN's NRL results couldn't be read")
-    was = {g[0]: g for g in doc["games"]}
-    fresh = nrl_games(d, year, doc["teams"])
-    for g in fresh:
-        was[g[0]] = g
-    new = len(was) - len(doc["games"])
-    games = sorted(was.values(), key=lambda g: g[1])
-    doc["games"] = [g for g in games if g[2] >= games[-1][2] - 1]
-    doc["to"] = doc["games"][-1][1][:10]
-    return new
-
-
-def nrl_games(d, y, teams):
-    games = []
-    for e in d.get("events", []):
-        c = e["competitions"][0]
-        if not e["status"]["type"].get("completed"):
-            continue
-        side = {t["homeAway"]: t for t in c["competitors"]}
-        for t in c["competitors"]:
-            i = t["team"]["id"]
-            teams[i] = [NRL.get(i, t["team"]["abbreviation"]), t["team"]["displayName"], t["team"].get("shortDisplayName") or t["team"]["displayName"]]
-        # the finals are weeks 28 to 31 in ESPN's count
-        final = "final" in (e.get("season") or {}).get("slug", "")
-        games.append([e["id"], e["date"], (e.get("season") or {}).get("year") or y, side["home"]["team"]["id"], side["away"]["team"]["id"], num(side["home"]["score"]), num(side["away"]["score"]),
-                      "Finals" if final else "Round %s" % (e.get("week") or {}).get("number", ""), []])
-    return games
-
-
-def nrl(folder):
-    teams, games = {}, []
-    year = datetime.date.today().year
-    for y in (year - 1, year, year + 1):
-        f = os.path.join(folder, "nrl%d.json" % y)
-        if not os.path.exists(f):
-            if y > year:
-                continue
-            req = urllib.request.Request("https://site.api.espn.com/apis/site/v2/sports/rugby-league/3/scoreboard?dates=%d&limit=400" % y, headers={"User-Agent": UA})
-            os.makedirs(folder, exist_ok=True)
-            open(f, "wb").write(urllib.request.urlopen(req, timeout=60).read())
-        games += nrl_games(json.load(open(f)), y, teams)
-    games.sort(key=lambda g: g[1])
-    return {"v": 1, "lg": "nrl", "to": games[-1][1][:10], "cols": "", "teams": teams, "names": {}, "games": games}
-
-
 def write(out, name, doc):
     path = os.path.join(out, name + ".json")
     with open(path, "w", encoding="utf-8") as f:
@@ -245,18 +192,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--data", default=os.environ.get("DATA", "/home/claude/bt"))
-    ap.add_argument("--nrl", default="/home/claude/bt/nrl")
     ap.add_argument("--update", action="store_true")
     o = ap.parse_args()
     os.makedirs(o.out, exist_ok=True)
     if o.update:
-        docs = [json.load(open(os.path.join(o.out, lg + ".json"), encoding="utf-8")) for lg in ("nbl", "nrl")]
-        n = [update_nbl(docs[0]), update_nrl(docs[1])]
-        print("new games: NBL %d, NRL %d" % tuple(n))
-        if not any(n):
+        docs = [json.load(open(os.path.join(o.out, "nbl.json"), encoding="utf-8"))]
+        n = update_nbl(docs[0])
+        print("new games: NBL %d" % n)
+        if not n:
             return
     else:
-        docs = [nbl(o.data), nrl(o.nrl)]
+        docs = [nbl(o.data)]
     short = squads(docs[0])
     thin = [docs[0]["teams"][t][0] for t, p in short["squads"].items() if len(p) < 8]
     if len(short["squads"]) < 10 and not o.update or thin:
