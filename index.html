@@ -1952,6 +1952,88 @@ nav.tabs button.on:before{top:2px;width:16px;height:2.5px;margin-left:-8px}
 .pick.live .bt-row.on .bt-n{color:var(--accent2)}
 .pick.hit .bt-row.on .bt-n,.pick.won .bt-row.on .bt-n{color:var(--green)}
 .pick.bust .bt-row.on .bt-n,.pick.lost .bt-row.on .bt-n{color:var(--red)}
+/* 8.6.24: a double double or a triple double, a bar each for the five that count: green at ten, whatever the bet's still
+   doing. Once it's landed, one it didn't need goes grey; once it's lost, what fell short goes red. */
+.btts.dbl{padding-bottom:5px}
+.btts.dbl .bt-row{grid-template-columns:minmax(0,1fr) auto}
+.btts.dbl .bt-nm,.pick.live .btts.dbl .bt-n{color:var(--text)}
+.btts.dbl .bt-n{min-width:55px;color:var(--text)}
+.btts.dbl .bt-n small{margin-left:1px;font:700 16px/1 var(--num);color:var(--faint)}
+.btts.dbl .bt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.btts.dbl .bt-two .bt-row{column-gap:9px}
+.btts.dbl .bt-two .bt-n{min-width:41px;font-size:25px}
+.btts.dbl .bt-two .bt-n small{font-size:13px}
+.pick .btts.dbl .nil .bt-n,.pick.waiting .btts.dbl .bt-n{color:var(--faint)}
+.pick .btts.dbl .nil .bt-nm,.pick.waiting .btts.dbl .bt-nm{color:var(--muted)}
+.pick .btts.dbl .bt-row.on .track i{background:linear-gradient(90deg,#1fd17f,var(--green))}
+.pick .btts.dbl .bt-row.on .bt-n{color:var(--green)}
+.pick.hit .btts.dbl .bt-row:not(.on) .track i,.pick.won .btts.dbl .bt-row:not(.on) .track i{background:var(--faint)}
+/* "no double double": ten of one is on its way to losing, so it keeps the bet's own colour */
+.pick .btts.dbl.no .bt-row.on .track i{background:linear-gradient(90deg,#ffb347,var(--accent))}
+.pick .btts.dbl.no .bt-row.on .bt-n{color:var(--accent2)}
+.pick.bust .btts.dbl.no .bt-row.on .track i,.pick.lost .btts.dbl.no .bt-row.on .track i{background:linear-gradient(90deg,#d63b54,var(--red))}
+.pick.bust .btts.dbl.no .bt-row.on .bt-n,.pick.lost .btts.dbl.no .bt-row.on .bt-n{color:var(--red)}
+.pick.bust .btts.dbl.no .bt-row:not(.on) .track i,.pick.lost .btts.dbl.no .bt-row:not(.on) .track i{background:var(--faint)}
+/* 8.6.24: the box score: names held still, the numbers slide under them */
+.gseg{flex-wrap:nowrap}
+.gseg.g5 button{flex:1 1 auto;padding-left:5px;padding-right:5px;white-space:nowrap}
+.gseg.g6 button{flex:1 1 auto;padding-left:3px;padding-right:3px;font-size:12.5px;white-space:nowrap}
+.bxt button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.bxt .tlogo{width:22px;height:22px;opacity:.55;transition:opacity .2s}
+.bxt .on .tlogo{opacity:1}
+.bxt b{font:800 17px/1 var(--num);font-variant-numeric:tabular-nums}
+.bxt.n3 button,.bxt.n4 button{flex-direction:column;gap:3px;padding:7px 2px;font-size:12px}
+.card.bx{position:relative;padding:0;overflow:hidden;background:var(--card);margin:0 0 12px}
+.bx-s{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.bx-s::-webkit-scrollbar{display:none}
+/* a mouse can't slide it, so on a computer it has a bar */
+@media (hover:hover) and (pointer:fine){.bx-s{scrollbar-width:thin;scrollbar-color:#33415f transparent}.bx-s::-webkit-scrollbar{display:block;height:8px}.bx-s::-webkit-scrollbar-thumb{background:#33415f;border-radius:4px}}
+.bx table{width:100%;border-collapse:separate;border-spacing:0;font:600 14.5px/1 var(--ui);font-variant-numeric:tabular-nums;color:#d3dcea}
+.bx th,.bx td{height:36px;padding:0 6px;border-top:1px solid var(--line);text-align:center;vertical-align:middle;white-space:nowrap;min-width:34px}
+.bx tr:first-child > *{border-top:0}
+.bx .n{position:sticky;left:0;z-index:2;min-width:124px;max-width:158px;padding:0 10px 0 13px;background:var(--card);border-right:1px solid var(--line);text-align:left;font-weight:650;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.bx .n small{margin-left:6px;font:600 11.5px/1 var(--ui);color:var(--faint)}
+.bx .n .lg{font-size:13px}
+.bx .n .xl{font-size:12px;letter-spacing:-.01em}
+.bx .n .ondot{width:7px;height:7px;margin-right:7px;box-shadow:none}
+.bx .hd > *{height:33px;background:var(--card2);color:var(--muted);font:700 12px/33px var(--ui)}
+.bx .hd .n{color:var(--text)}
+.bx .hd button{display:block;width:100%;height:33px;padding:0 1px;font:inherit;color:inherit;white-space:nowrap}
+.bx .hd button.on{color:var(--accent2);box-shadow:inset 0 -2px 0 var(--accent)}
+.bx tr[data-bp]{cursor:pointer}
+.bx tr[data-bp]:active > *{background:var(--card2)}
+.bx td{position:relative}
+.bx td.z{color:var(--faint)}
+.bx td.ov{color:var(--green);font-weight:750}
+/* round a bet you're tracking: orange while it's on, green once it's landed, red when it's gone. A bet made of several numbers
+   that sit together has one box round the lot (start, middle, end) */
+.bx td.bxk{--bk:rgba(255,122,26,.09)}
+.bx td.bxk.kw{--bk:rgba(47,232,143,.09)}
+.bx td.bxk.kl{--bk:rgba(255,77,97,.08)}
+.bx td.bxk::after{content:"";position:absolute;inset:3px 2px;border:2px solid var(--accent);border-radius:9px;background:var(--bk);pointer-events:none}
+.bx td.bxk.kw::after{border-color:var(--green)}
+.bx td.bxk.kl::after{border-color:var(--red)}
+.bx td.bxk.k1::after,.bx td.bxk.k2::after{background:linear-gradient(var(--bk),var(--bk)) 0 0/calc(100% - 1px) 100% no-repeat}
+.bx td.bxk.k1::after{right:-1px;border-right:0;border-radius:9px 0 0 9px}
+.bx td.bxk.k2::after{left:0;right:-1px;border-left:0;border-right:0;border-radius:0}
+.bx td.bxk.k3::after{left:0;border-left:0;border-radius:0 9px 9px 0}
+.bx td.bxk.z{color:var(--text)}
+.bx td.up{animation:bxup 3s ease-out both}
+@keyframes bxup{0%,25%{background:rgba(255,122,26,.34);color:#fff}100%{background:transparent}}
+.bx .tot > *{background:var(--card2);font-weight:750;color:var(--text)}
+.bx .tot.ex > *{background:var(--card);font-weight:600;color:var(--muted)}
+/* more to the right: the edge fades; slid along: the names cast a shadow */
+.bx::after{content:"";position:absolute;top:0;bottom:0;right:0;width:30px;pointer-events:none;background:linear-gradient(90deg,rgba(18,27,46,0),var(--card));opacity:0;transition:opacity .2s}
+.bx.more::after{opacity:1}
+.bx.slid .n{box-shadow:7px 0 9px -5px rgba(0,0,0,.6)}
+.bx-note{margin:-3px 3px 10px;line-height:1.45}
+.bx-kb{padding:0 3px 8px}
+.bx-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px 16px;margin-top:4px;font-size:13px}
+.bx-key div{display:flex;gap:10px}
+.bx-key b{flex:0 0 42px;color:var(--text)}
+.bx-key span{color:var(--muted)}
+@media (max-width:350px){.bx .n{min-width:108px;padding-left:11px}}
+@media (prefers-reduced-motion:reduce){.bx td.up{animation:none;color:var(--accent2)}}
 /* over the line: the line stays a line, and the bar runs through it and on out the other side, like the mark.
    Green when being over wins, red when it's an under that has gone. */
 .pick .track.over i{border-radius:999px 0 0 999px}
@@ -3602,6 +3684,8 @@ function pickChip(p){
   if (p.done_why && !p.final && (p.status === "hit" || p.status === "bust")) return '<span class="chip ' + esc(p.status) + '">' + (p.status === "bust" ? "LOST" : "WON") + '</span>';
   const map = {hit:p.mono ? "HIT" : "Over", bust:p.mono ? "BUST" : "Over", won:"WON", lost:"LOST", push:"PUSH", void:"VOID", done:"FINAL", waiting:"Not started", tracking:"Tracking"};
   if (p.status === "live"){
+    const dbl = dblOf(p);
+    if (dbl && dbl.hit && p.side === "more") return '<span class="chip live">' + dbl.hit + ' of ' + dbl.need + ' hit</span>';
     if (p.yesno) return '<span class="chip live">' + (p.side === "more" ? "Not yet" : "So far so good") + '</span>';
     const need = p.side === "more" ? Math.floor(p.line) + 1 - p.value : Math.ceil(p.line) - 1 - p.value;
     return '<span class="chip live">' + (p.side === "more" ? "Needs " + fmt(need) : (need > 0 ? fmt(need) + " to spare" : "On the edge")) + '</span>';
@@ -3695,6 +3779,33 @@ function bttsHtml(p, landed){
   };
   return '<div class="btts">' + row("home", 0) + row("away", 1) + '</div>';
 }
+// 8.6.24: a double double or a triple double as a bar each for the five that count (Al, 22 Dec 2026, on a triple double
+// that was a big 0 over an empty bar: "List the stats points, rebounds and assists. Like you did for both teams to score.
+// And if 2 of the 3 hit double double, if 3 of 3 hit triple double", then "points, rebounds, assists, steals, and blocks.
+// these all count"). A bar runs to ten and goes green once he has ten of it, with his chance of getting there in the time
+// left beside it until then. Steals and blocks share the last row, and say a chance once there is one. The numbers come on
+// the pick (Pace.keepDoubles), so a settled one keeps them; one settled before this version has none and keeps its old look.
+const DBL_OF = [["PTS", "Points"], ["REB", "Rebounds"], ["AST", "Assists"], ["STL", "Steals"], ["BLK", "Blocks"]];
+const isDbl = p => (p.stat === "DD" || p.stat === "TD") && (p.sport || (p.game || {}).sport) === "basketball";
+function dblOf(p){
+  if (!isDbl(p)) return null;
+  const by = p.by && p.by.PTS != null ? p.by : p.status === "waiting" ? {} : null;
+  if (!by) return null;
+  const rows = DBL_OF.map(([k, name], at) => ({k, name, at, n: Math.max(0, +by[k] || 0)}));
+  return {rows, hit: rows.filter(r => r.n >= 10).length, need: p.stat === "TD" ? 3 : 2};
+}
+function dblHtml(p, d, landed){
+  const g = p.game || {}, sides = (p.pace && p.pace.sides) || [], was = (S.prevBy || {})[p.id] || {}, live = g.state === "in" && !p.final;
+  const row = r => {
+    const on = r.n >= 10, half = r.at > 2, c = sides[r.at], up = live && was[r.k] != null && r.n > was[r.k];
+    const say = c == null ? null : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)));
+    const note = live && !on && say != null && (!half || say > 0) ? '<small>' + say + '%' + (half ? '' : ' to get there') + '</small>' : '';
+    return '<div class="bt-row' + (on ? " on" : r.n ? "" : " nil") + '"><div class="bt-mid"><div class="bt-nm"><span>' + r.name + '</span>' + note + '</div>' +
+      '<div class="track" role="img" aria-label="' + esc(r.name + " " + fmt(r.n) + " of 10") + '"><i style="width:' + Math.min(100, r.n * 10) + '%"></i><b style="left:100%"></b>' + (landed && on ? sparksHtml(100) : '') + '</div></div>' +
+      '<span class="bt-n"><span' + (up ? ' data-from="' + was[r.k] + '" data-to="' + r.n + '"' : '') + '>' + fmt(r.n) + '</span>' + (on ? '' : '<small>/10</small>') + '</span></div>';
+  };
+  return '<div class="btts dbl' + (p.side === "less" ? " no" : "") + '">' + d.rows.slice(0, 3).map(row).join("") + '<div class="bt-two">' + d.rows.slice(3).map(row).join("") + '</div></div>';
+}
 // 8.5.17: a pick tracked from a Discord post says which
 // 8.6.4: the NBA post is overs or unders now, so it's the NBA bets
 const POST_SRC = {postnba:"NBA bets", postnhl:"NHL bets", postelite:"Elite", postbest:"Best bets", postnfl:"NFL plays"};
@@ -3723,13 +3834,14 @@ function pickCard(p){
   // 8.1: what he has stacked over the line, the rule between them in the pick's colour
   const of = isComboPick(p) ? '<span class="of">of ' + Math.round(+p.line + 0.5) + '</span>' : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<span class="of" aria-label="the line">' + fmt(p.line) + '</span>' : '';
   const pg = sideGlow(p.team, g, 0.24);
+  const dbl = dblOf(p), bars = isBtts(p) ? bttsHtml(p, !!landed) : dbl ? dblHtml(p, dbl, !!landed) : "";
   return '<div class="card pick ' + esc(p.status) + landed + (sel ? " selecting" : "") + '"' + (sel ? ' data-selp="' + esc(p.id) + '"' : '') + (pg ? ' style="--gca:' + pg + '"' : '') + '>' +
     (sel ? '<span class="sel' + (S.sel[p.id] ? " on" : "") + '">' + (S.sel[p.id] ? "&#10003;" : "") + '</span>'
       : S.selecting ? '' : (S.armed === p.id ? '<button class="x armed" data-del="' + esc(p.id) + '">Remove</button>' : '<button class="x" data-del="' + esc(p.id) + '" aria-label="Remove">&#x2715;</button>')) +
     '<div class="head" data-gopen="' + esc(p.game_id) + '" data-aid="' + esc(p.athlete_id) + '">' + avatarHtml(p) + '<div class="grow"><div class="who">' + esc(who) + (p.athlete_id !== "match" && p.team ? ' <span class="muted small">' + esc(p.team) + '</span>' : '') + (p.source === "ladder" ? ' <span class="badge ladder">Ladder</span>' : POST_SRC[p.source] ? ' <span class="badge postsrc">' + POST_SRC[p.source] + '</span>' : '') + '</div>' +
     '<div class="what">' + pickWhat(p) + '</div>' + pickBadges(p) + (p.sub ? '<div class="subl">Off ' + esc(p.sub.min || "") + ', ' + esc(p.sub.short || p.sub.name) + ' took over the bet</div>' : '') + '</div>' +
-    (isBtts(p) ? '<span class="bt-chip">' + pickChip(p) + '</span>' : '') + '</div>' +
-    (isBtts(p) ? '<div class="numrow pmeter bt"><div class="pm-r">' + bttsHtml(p, !!landed) + '</div></div>' :
+    (bars ? '<span class="bt-chip">' + pickChip(p) + '</span>' : '') + '</div>' +
+    (bars ? '<div class="numrow pmeter bt"><div class="pm-r">' + bars + '</div></div>' :
     '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
     '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>') + paceHtml(p) +
     '<div class="foot">' + foot.join("") + '</div></div>';
@@ -3830,6 +3942,8 @@ function renderPicks(){
   if (fin.length && !S.selecting) h += '<button class="btn block" id="clearfin" style="margin-top:6px">Clear finished picks</button>';
   if (S.selecting) h += '<div style="height:70px"></div>';
   picks.forEach(p => { S.prevVals[p.id] = p.value; });
+  S.prevBy = S.prevBy || {};
+  picks.forEach(p => { if (p.by && isDbl(p)) S.prevBy[p.id] = p.by; });
   S.prevStatus = S.prevStatus || {};
   picks.forEach(p => { S.prevStatus[p.id] = p.status; });
   countUp(document.getElementById("tab-picks"));
@@ -5234,6 +5348,8 @@ function sharePick(p){
     const good = p.result === "won" || (!p.final && p.status === "hit"), bad = p.result === "lost" || (!p.final && p.status === "bust");
     cells.push([fmt(p.value), done ? "final" : "so far", good ? "#2fe693" : bad ? "#ff5169" : null]);
   }
+  const dbl = g.state !== "pre" ? dblOf(p) : null;
+  if (dbl) cells.push([dbl.rows.slice(0, 3).map(r => fmt(r.n)).join("/"), "pts/reb/ast", p.result === "won" || (!p.final && p.status === "hit") ? "#2fe693" : p.result === "lost" || (!p.final && p.status === "bust") ? "#ff5169" : null]);
   if (live && p.pace && p.pace.chance != null) cells.push([pct(p.pace.chance), "chance now"]);
   const game = g.away && g.home ? g.away + " @ " + g.home : "";
   const team = p.athlete_id === "match";
@@ -5323,6 +5439,7 @@ var HELP = {
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
     "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
     "Each player's boxes are his main stats: our projection in big numbers with the bookie's line beside it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form.",
+    "Box score has every player's numbers in one table, a team at a time (an innings at a time in cricket), at nought until the game starts. Slide it across for the rest, tap a heading to sort by it, or a player to open his card. A number goes green once it reaches our projection for him, and a bet you're tracking has a box round it: orange while it's on, green once it's landed.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
@@ -8112,6 +8229,8 @@ async function refreshGame(){
 const followText = sp => sp === "cricket" ? "Each wicket, the innings break and the result" : sp === "soccer" ? "Goals, half time and full time" : sp === "football" ? "Every score, quarter breaks and the final" : sp === "tennis" ? "Each set and the result" : sp === "hockey" ? "Goals, period breaks and the final" : sp === "league" ? "Half time and the final score" : "Quarter breaks and the final score";
 function renderGame(keepSearch){
   const w = $("gamewrap");
+  // 8.6.24: a box score under a finger, or still sliding, isn't redrawn until it stops
+  if (S.game && S.gview === "box" && boxBusy() && w.querySelector(".bx")){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 350); return; }
   // 8.6.0: the game page's own ?, for its explanations (the top bar is behind it)
   let h = '<div class="gtop"><button class="back" id="gback">&#8249; Back</button>' + (S.game ? '<button class="bell helpq" id="ghelp" aria-label="How this page works">?</button>' : '') + '</div>';
   if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = closeGame; return; }
@@ -8172,12 +8291,21 @@ function renderGame(keepSearch){
   const showTips = tipsOn(g), showCric = cricOn(g) || nbaPrevOn(g), showOut = withoutOn(g);
   // 8.5.14: a BBL game has a Preview too (the ground, batter v bowler), before it starts and after
   // 8.5.16: Teammates out has a view of its own (it sat above the views and pushed them down)
-  const showTries = triesOn(g), showGoals = goalsOn(g);
+  const showTries = triesOn(g), showGoals = goalsOn(g), showBox = boxOn(g);
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
   // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat(showTips || showCric || showOut || showTries || showGoals ? [["players", "Players"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat(showTips || showCric || showOut || showTries || showGoals || showBox ? [["players", "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : "players";
-  if (views.length > 1) h += '<div class="segs gseg">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  if (views.length > 1) h += '<div class="segs gseg' + (views.length > 4 ? " g" + Math.min(6, views.length) : "") + '">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
+  if (showBox && gv === "box"){
+    h += boxHtml(g);
+    w.innerHTML = h;
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindWithout(w, g);
+    bindBox(w, g);
+    return;
+  }
   if (showOut && gv === "out"){
     const wo = withoutHtml(g), c = (S.wo || {})[g.id];
     h += wo || (c && c.r && !c.loading ? '<div class="card"><div class="small muted">Nobody who usually plays is out for either side.</div></div>' : '<div class="card"><div class="cload"><div class="spin"></div>Reading each side\'s game logs for who\'s missing</div></div>');
@@ -9593,6 +9721,7 @@ function lineOf(m){
   const a = (m.alts || [])[0];
   return a ? {lab: Math.ceil(a[0]) + "+", at: a[0]} : null;
 }
+const projShown = (v, ln) => ln && +v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : +v >= 20 && (!ln || Math.abs(+v - ln.at) >= 1) ? String(Math.round(+v)) : fmt(v);
 function propGrid(g, p){
   // (8.6.23: fours are a Test's bet, sixes a T20's)
   const keys = g.league === "test" ? ["R", "4S", "W"] : PROJ_KEYS[g.sport];
@@ -9624,7 +9753,7 @@ function propGrid(g, p){
     const cls = v == null || !ln ? "" : v > ln.at ? "up" : v < ln.at ? "dn" : "";
     // a projection that rounds to the line shows two places, so its colour never sits on the same number
     // (8.6.23: and one of 20 or more, clear of its line, is a whole number, so it fits beside it: 64 and 87.5)
-    const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : +v >= 20 && (!ln || Math.abs(+v - ln.at) >= 1) ? String(Math.round(+v)) : fmt(v);
+    const shown = v == null ? '–' : projShown(v, ln);
     // 8.6.12 (Al: "the lines tracking and predictions look better maybe like we track in my picks"): a track with
     // the line as the white tick, filled to his projection before the game and to what he has once it's on (his
     // projection a faint mark); the big number is the projection, then what he has
@@ -9673,6 +9802,285 @@ function lineChips(m, pr){
   (m.alts_under || []).forEach(a => { if (m.line != null && Math.abs(a[0] - m.line) < 1e-6 && m.under) return; alts.push({line:a[0], side:"less", price:a[1], label:"Under " + fmt(a[0])}); });
   alts.filter(c => c.price >= 1.01 && c.price <= 6).sort((a, b) => a.line - b.line || (a.side === "more" ? -1 : 1)).slice(0, 10).forEach(c => out.push(c));
   return out;
+}
+
+/* ---------- 8.6.24: the box score (Al, 22 Dec 2026: "I want a box score tab. Beside the players tab. For all sports. That
+   has a compact view that you can slide across to view all together rather then in players tab") ----------
+   A table a side, the names held still while the numbers slide under them. The engine hands over every column ESPN has for
+   the open game (Espn.readBox); this says which of them show, in what order, and which bet each one goes with. A column is
+   [heading, what it means, how to get it from ESPN's columns, the bet, false when a side's total of it means nothing]. */
+const bxHalf = (x, i) => { const m = String(x == null ? "" : x).split(/[-\/]/); return m.length === 2 && m[i] !== "" ? m[i] : ""; };
+const bxIs = l => v => v(l), bxPart = (l, i) => v => bxHalf(v(l), i), bxOf = l => v => bxHalf(v(l), 1) === "" ? "" : bxHalf(v(l), 0) + "/" + bxHalf(v(l), 1);
+const bxRate = (a, b) => b === "" || b == null || isNaN(b) ? "" : +b > 0 ? String(Math.round(a / b * 100)) : "0", bxPct = l => v => bxRate(+bxHalf(v(l), 0), bxHalf(v(l), 1));
+const bxAdd = (...ls) => v => ls.some(l => v(l) !== "" && v(l) != null) ? String(ls.reduce((a, l) => a + (+v(l) || 0), 0)) : "";
+// two pointers are the shots that weren't threes; efficiency is the leagues' own sum, the good less the misses and turnovers
+const bxTwo = v => bxHalf(v("FG"), 1) === "" ? "" : (bxHalf(v("FG"), 0) - (+bxHalf(v("3PT"), 0) || 0)) + "/" + (bxHalf(v("FG"), 1) - (+bxHalf(v("3PT"), 1) || 0));
+const bxEff = v => bxHalf(v("FG"), 1) === "" ? "" : String(["PTS", "REB", "AST", "STL", "BLK"].reduce((a, l) => a + (+v(l) || 0), 0) - (bxHalf(v("FG"), 1) - bxHalf(v("FG"), 0)) - ((+bxHalf(v("FT"), 1) || 0) - (+bxHalf(v("FT"), 0) || 0)) - (+v("TO") || 0));
+const bxRet = [["NO", "How many", bxIs("NO")], ["YDS", "Yards", bxIs("YDS")], ["AVG", "Yards each", bxIs("AVG")], ["LONG", "Longest", bxIs("LONG")], ["TD", "Touchdowns", bxIs("TD"), "KR_TD"]];
+const BOX = {
+  basketball: [["MIN", "Minutes", bxIs("MIN"), "", false], ["PTS", "Points", bxIs("PTS"), "PTS"], ["REB", "Rebounds", bxIs("REB"), "REB"], ["AST", "Assists", bxIs("AST"), "AST"],
+    ["STL", "Steals", bxIs("STL"), "STL"], ["BLK", "Blocks", bxIs("BLK"), "BLK"], ["3PM", "Threes made", bxPart("3PT", 0), "3PM"], ["PRA", "Points, rebounds and assists together", bxAdd("PTS", "REB", "AST"), "PRA"],
+    ["FG", "Shots made and taken", bxOf("FG")], ["FG%", "Shots made, out of 100", bxPct("FG")], ["2PT", "Twos made and taken", bxTwo], ["2P%", "Twos made, out of 100", v => { const x = bxTwo(v); return bxRate(+bxHalf(x, 0), bxHalf(x, 1)); }], ["3PT", "Threes made and taken", bxOf("3PT")], ["3P%", "Threes made, out of 100", bxPct("3PT")],
+    ["FT", "Free throws made and taken", bxOf("FT")], ["FT%", "Free throws made, out of 100", bxPct("FT")], ["OREB", "Offensive rebounds", bxIs("OREB")], ["DREB", "Defensive rebounds", bxIs("DREB")],
+    ["TO", "Turnovers", bxIs("TO"), "TO"], ["PF", "Fouls", bxIs("PF"), "PF"], ["+/-", "How the score moved while on the court", bxIs("+/-"), "", false], ["EFF", "Efficiency: points, rebounds, assists, steals and blocks, less missed shots and turnovers", bxEff, "", false]],
+  passing: [["CMP", "Passes completed and thrown", bxOf("C/ATT"), "CMP"], ["YDS", "Passing yards", bxIs("YDS"), "PASS_YDS"], ["TD", "Passing touchdowns", bxIs("TD"), "PASS_TD"], ["INT", "Interceptions thrown", bxIs("INT"), "INT"],
+    ["CMP%", "Passes completed, out of 100", bxPct("C/ATT")], ["AVG", "Yards a pass", bxIs("AVG")], ["SACK", "Times sacked and yards lost", v => String(v("SACKS") || "").replace("-", " for ")], ["RTG", "Passer rating", bxIs("RTG")], ["QBR", "ESPN's quarterback rating, out of 100", bxIs("QBR")]],
+  rushing: [["CAR", "Carries", bxIs("CAR"), "RUSH_ATT"], ["YDS", "Rushing yards", bxIs("YDS"), "RUSH_YDS"], ["TD", "Rushing touchdowns", bxIs("TD"), "RUSH_TD"], ["AVG", "Yards a carry", bxIs("AVG")], ["LONG", "Longest rush", bxIs("LONG"), "LONG_RUSH"]],
+  receiving: [["REC", "Catches", bxIs("REC"), "REC"], ["TGT", "Times thrown to", bxIs("TGTS"), "TGT"], ["YDS", "Receiving yards", bxIs("YDS"), "REC_YDS"], ["TD", "Receiving touchdowns", bxIs("TD"), "REC_TD"], ["AVG", "Yards a catch", bxIs("AVG")], ["LONG", "Longest catch", bxIs("LONG"), "LONG_REC"]],
+  fumbles: [["FUM", "Fumbles", bxIs("FUM")], ["LOST", "Fumbles lost", bxIs("LOST")], ["REC", "Fumbles recovered", bxIs("REC")]],
+  defensive: [["TKL", "Tackles", bxIs("TOT"), "TACKLES"], ["SOLO", "Tackles made alone", bxIs("SOLO")], ["SACK", "Sacks", bxIs("SACKS"), "SACKS"], ["TFL", "Tackles for a loss", bxIs("TFL")], ["PD", "Passes knocked down", bxIs("PD")], ["HIT", "Hits on the quarterback", bxIs("QB HTS")], ["TD", "Defensive touchdowns", bxIs("TD"), "DEF_TD"]],
+  interceptions: [["INT", "Interceptions", bxIs("INT")], ["YDS", "Yards from them", bxIs("YDS")], ["TD", "Touchdowns from them", bxIs("TD")]],
+  kickReturns: bxRet, puntReturns: bxRet.map(c => c[3] === "KR_TD" ? ["TD", c[1], c[2], "PR_TD"] : c),
+  kicking: [["FG", "Field goals made and tried", bxOf("FG"), "FGM"], ["XP", "Extra points made and tried", bxOf("XP")], ["PTS", "Kicking points", bxIs("PTS"), "KICK_PTS"], ["LONG", "Longest field goal", bxIs("LONG")]],
+  punting: [["NO", "Punts", bxIs("NO")], ["YDS", "Yards", bxIs("YDS")], ["AVG", "Yards a punt", bxIs("AVG")], ["IN 20", "Punts inside the 20", bxIs("In 20")], ["TB", "Touchbacks", bxIs("TB")], ["LONG", "Longest punt", bxIs("LONG")]],
+  skaters: [["G", "Goals", bxIs("G"), "G"], ["A", "Assists", bxIs("A"), "A"], ["PTS", "Goals and assists together", bxAdd("G", "A"), "PTS"], ["SOG", "Shots on goal", bxIs("S"), "SOG"], ["TOI", "Time on the ice", bxIs("TOI"), "", false],
+    ["+/-", "Goals for less goals against while on the ice, power plays left out", bxIs("+/-"), "", false], ["HIT", "Hits", bxIs("HT"), "HT"], ["BLK", "Shots blocked", bxIs("BS"), "BS"], ["PIM", "Penalty minutes", bxIs("PIM"), "PIM"], ["PP", "Time on the power play", bxIs("PPTOI"), "", false],
+    ["FO", "Faceoffs won and taken", v => +v("FW") + +v("FL") > 0 ? v("FW") + "/" + (+v("FW") + +v("FL")) : ""], ["FO%", "Faceoffs won, out of 100", v => bxRate(+v("FW"), +v("FW") + +v("FL"))], ["TK", "Takeaways", bxIs("TK")], ["GV", "Giveaways", bxIs("GV")], ["MISS", "Shots that missed the net", bxIs("SM")], ["SHF", "Shifts", bxIs("SHFT"), "", false]],
+  goalies: [["SV", "Saves", bxIs("SV"), "SV"], ["SA", "Shots faced", bxIs("SA")], ["GA", "Goals let in", bxIs("GA"), "GA"], ["SV%", "Share of shots saved", bxIs("SV%")], ["TOI", "Time on the ice", bxIs("TOI")], ["EV", "Saves at even strength", bxIs("ESSV")], ["PP", "Saves against the power play", bxIs("PPSV")], ["SH", "Saves with the other side short", bxIs("SHSV")]],
+  soccer: [["MIN", "Minutes", bxIs("~min"), "", false], ["G", "Goals", bxIs("totalGoals"), "G"], ["A", "Assists", bxIs("goalAssists"), "A"], ["SH", "Shots", bxIs("totalShots"), "SH"], ["SOT", "Shots on target", bxIs("shotsOnTarget"), "SOT"], ["FC", "Fouls", bxIs("foulsCommitted"), "FC"], ["FS", "Times fouled", bxIs("foulsSuffered"), "FS"],
+    ["OFF", "Offsides", bxIs("offsides"), "OFF"], ["YC", "Yellow cards", bxIs("yellowCards"), "CARDS"], ["RC", "Red cards", bxIs("redCards")], ["SV", "Saves", bxIs("saves"), "SV"], ["GA", "Goals let in by the keeper", bxIs("~ga")]],
+  aussie: [["D", "Disposals", bxIs("D"), "D"], ["K", "Kicks", bxIs("K"), "K"], ["HB", "Handballs", bxIs("H"), "HB"], ["M", "Marks", bxIs("M"), "M"], ["T", "Tackles", bxIs("T"), "T"], ["G", "Goals", bxIs("G"), "G"], ["B", "Behinds", bxIs("B")], ["CP", "Contested possessions", bxIs("CP")], ["UP", "Uncontested possessions", bxIs("UP")],
+    ["CL", "Clearances", bxIs("TC"), "TC"], ["HO", "Hitouts", bxIs("HO"), "HO"], ["I50", "Inside 50s", bxIs("I50")], ["R50", "Rebound 50s", bxIs("R50")], ["SI", "Score involvements", bxIs("SI")], ["GA", "Goal assists", bxIs("GA"), "GA"], ["DE%", "Disposals that hit their target, out of 100", v => v("DE") === "" || v("DE") == null ? "" : String(Math.round(+v("DE")))],
+    ["CM", "Contested marks", bxIs("CM")], ["FF", "Frees for", bxIs("FF")], ["FA", "Frees against", bxIs("FA")], ["1%", "One percenters", bxIs("1%")], ["CLG", "Clangers", bxIs("C")]],
+  league: [["TRY", "Tries", bxIs("tries"), "TRY"], ["PTS", "Points", v => String(Math.max(+v("points") || 0, 4 * (+v("tries") || 0) + 2 * ((+v("conversionGoals") || 0) + (+v("penaltyGoals") || 0)) + (+v("dropGoalsConverted") || 0))), "PTS"], ["MR", "Run metres", bxIs("metres"), "MR"], ["RUN", "Runs", bxIs("runs")], ["TK", "Tackles", bxIs("tackles"), "TK"], ["MT", "Missed tackles", bxIs("missedTackles")], ["LB", "Line breaks", bxIs("cleanBreaks"), "LB"], ["TA", "Try assists", bxIs("tryAssists"), "TA"],
+    ["OFF", "Offloads", bxIs("offload"), "OL"], ["G", "Conversions and penalty goals", bxAdd("conversionGoals", "penaltyGoals")], ["FG", "Field goals", bxIs("dropGoalsConverted")], ["ERR", "Knock ons", bxIs("turnoverKnockOn")], ["PC", "Penalties given away", bxIs("penaltiesConceded")], ["PAS", "Passes", bxIs("passes")], ["BIN", "Sin bins", bxIs("yellowCards")]],
+  bat: [["R", "Runs", bxIs("R"), "R"], ["B", "Balls faced", bxIs("B"), "BF"], ["4s", "Fours", bxIs("4"), "4S"], ["6s", "Sixes", bxIs("6"), "6S"], ["SR", "Runs per 100 balls", v => v("SR") === "" ? "" : String(Math.round(+v("SR")))], ["MIN", "Minutes batting", bxIs("MIN")]],
+  bowl: [["O", "Overs", bxIs("O")], ["M", "Maidens", bxIs("M")], ["R", "Runs given away", bxIs("R"), "RC"], ["W", "Wickets", bxIs("W"), "W"], ["ECO", "Runs an over", bxIs("ECO")], ["0s", "Dot balls", bxIs("0")], ["4s", "Fours hit off the bowling", bxIs("4")], ["6s", "Sixes hit off the bowling", bxIs("6")], ["WD", "Wides", bxIs("WD")], ["NB", "No balls", bxIs("NB")]]
+};
+const BX_BAT = ["R", "B", "4", "6", "SR", "MIN"], BX_BOWL = ["O", "M", "R", "W", "ECO", "0", "4", "6", "WD", "NB"];
+const BX_FOOT = {passing:"Passing", rushing:"Rushing", receiving:"Receiving", defensive:"Defence", interceptions:"Interceptions", fumbles:"Fumbles", kicking:"Kicking", punting:"Punting", kickReturns:"Kick returns", puntReturns:"Punt returns"};
+// a heading more than one table uses, said once for all of them
+const BX_SAME = {YDS:"Yards", TD:"Touchdowns", AVG:"Yards each time", LONG:"The longest", INT:"Interceptions", REC:"Catches, or fumbles recovered", NO:"How many", R:"Runs, or runs given away for a bowler", "4s":"Fours", "6s":"Sixes", PP:"On the power play", TOI:"Time on the ice"};
+// a tracked bet with no column of its own goes round the ones it's about: any two or three of the five for a double double
+// or a triple double, a batter's runs for top batter. The rest (points and rebounds) go by what the bet's made of. A # is a
+// column by its heading, for the ones no bet of their own goes with.
+const BX_FIVE = ["PTS", "REB", "AST", "STL", "BLK"], BX_OF = {DD:BX_FIVE, TD:BX_FIVE, "3PA":["#3PT"], PASS_ATT:["#CMP"], TOPBAT:["R"], S1:["#Set 1"], FB:[]};
+// the NFL's tables by who's in them before the ball's snapped, and after it for whoever hasn't got a number yet
+const BX_POS = {passing:["QB"], rushing:["RB", "QB"], receiving:["WR", "TE", "RB"], kicking:["K"]};
+const boxWord = g => g.sport === "cricket" ? "Scorecard" : "Box score";
+function boxOn(g){ return !!(g && !g.demo && !g.off); }
+// "Jordan Love" is J. Love here; a name that's one word stays
+function bxName(n){ const t = String(n || "").trim(), i = t.indexOf(" "); return i > 1 && t.charAt(i - 1) !== "." ? t.charAt(0) + ". " + t.slice(i + 1) : t; }
+const bxNum = x => { const m = /^([+-]?\d*\.?\d+)(?::(\d+))?/.exec(String(x == null ? "" : x)); return m ? +m[1] + (m[2] ? +m[2] / 60 : 0) : null; };
+// nought, the way each of ESPN's columns has it
+const bxZero = l => /^(FG|3PT|FT|C\/ATT|XP)$/.test(l) ? "0/0" : /TOI$/.test(l) ? "0:00" : "0";
+// a side's sum of a column, for the sports ESPN gives no totals for
+function bxSum(rows, i){
+  const xs = rows.map(r => r.v && r.v[i]).filter(x => x != null && x !== "" && x !== "--");
+  return xs.length && xs.every(x => /^[+-]?\d+(\.\d+)?$/.test(x)) ? String(Math.round(xs.reduce((a, x) => a + +x, 0) * 10) / 10) : "";
+}
+// soccer: ESPN has the minutes of the subs, not the minutes played
+function bxMinutes(r, g){
+  const at = x => { const m = /^(\d+)/.exec(String(x || "")); return m ? +m[1] : null; }, subs = (r.m || []).map(at);
+  const now = g.state === "in" ? (/half/i.test(g.detail || "") && !/\d/.test(g.detail || "") ? 45 : Math.min(120, at(g.clock) || at(g.detail) || 0)) : g.period > 2 ? 120 : 90;
+  const from = r.u ? subs[0] : 0, to = r.o ? subs[r.u ? 1 : 0] : now;
+  return from == null || to == null ? "" : String(Math.max(r.u || !to ? 0 : 1, to - from));
+}
+// who's expected to play: not the ones out, left out lately or outside the squad (unless he's tracked)
+function bxMen(team, mine){
+  const away = /^(out|didn.t play|not in|rest of|defence and others)/i, all = (team && team.players) || [], named = all.some(p => p.group && p.group !== "Squad" && !away.test(p.group));
+  return all.filter(p => mine[p.id] || (!away.test(p.group || "") && !(named && p.group === "Squad")));
+}
+const bxNone = p => ({i:String(p.id), p, n:bxName(p.name), j:p.jersey || "", none:true, get:bxZero});
+/* The tables of the open side: [{k, cols, parts:[{t, rows}], tot, end, note}]; a row is {i, n, j, get(label)}, and none is
+   on it when ESPN has nothing for him yet, so he shows noughts. Before the start everyone does (Al, 22 Dec: "The tab stays
+   before game starts. But only shows 0s"), and so does a man who's yet to come on. */
+function bxTables(g, box, side, mine){
+  const T = [], who = {}, pre = g.state === "pre", live = g.state === "in", team = S.game.teams.find(t => t.side === side);
+  S.game.teams.forEach(t => t.players.forEach(p => { who[p.id] = p; }));
+  const get = (c, v) => { const ix = {}; c.forEach((l, i) => { if (!(l in ix)) ix[l] = i; }); return l => v[ix[l]]; };
+  const man = (c, r, more) => {
+    const p = who[r.i], none = !r.v.length, v = none ? bxZero : get(c, r.v);
+    return Object.assign({}, r, {p, none, n: bxName(p && g.sport === "cricket" ? p.name : r.n || (p && p.name)), j: r.j || (p && p.jersey) || "", get: more ? l => l in more ? more[l] : v(l) : v});
+  };
+  const list = xs => xs.map(r => r.n).join(", "), men = bxMen(team, mine), by = xs => { const P = []; xs.forEach(p => { let x = P.find(q => q.t === (p.group || "Player")); if (!x) P.push(x = {t:p.group || "Player", rows:[]}); x.rows.push(bxNone(p)); }); return P; };
+  // tennis: ESPN has the sets and nothing on serve, so it's each set's games, then sets and games
+  if (g.sport === "tennis"){
+    const st = !pre && (g.sets || []).length ? g.sets : [[0, 0]], over = (x, k) => k < st.length - 1 || setDone(x) || (g.state === "post" && !/ret|walk|w\/o|def/i.test(g.detail || "")), won = i => st.filter((x, k) => over(x, k) && x[i] > x[1 - i]).length, games = i => st.reduce((a, x) => a + (+x[i] || 0), 0), of = f => l => String(l === "sets" ? f(won) : l === "games" ? f(games) : f(i => +st[l][i] || 0));
+    T.push({k:"tennis", cols:st.map((x, k) => ["Set " + (k + 1), "Games won in set " + (k + 1), bxIs(k), "", true, r => over(x, k) && x[r.at] < x[1 - r.at]]).concat([["Sets", "Sets won", bxIs("sets"), "SW"], ["Games", "Games won", bxIs("games"), "GW"]]),
+      parts:[{t:"Player", rows:[g.home, g.away].map((t, i) => ({i:String(t.id), p:who[t.id], n:bxName(t.name), at:i, get:of(f => f(i))}))}], tot:of(f => f(0) + f(1)), note:"ESPN has the scores for tennis but nothing on aces or serve."});
+    return T;
+  }
+  if (g.sport === "cricket"){
+    const I = pre ? null : (box.inns || []).find(x => x.p === side), bats = g.league === "test" ? BOX.bat : BOX.bat.filter(c => c[0] !== "MIN");
+    if (pre){
+      const bowlers = men.filter(p => /bowl|round/i.test(p.pos || "")), nm = (team && team.abbr) || (side === "away" ? g.away : g.home).abbr;
+      if (men.length) T.push({k:"bat", cols:bats, parts:[{t:nm + " batting", rows:men.map(bxNone)}], end:[["Extras", 0], ["Total <small>0 ov</small>", "0/0"]]});
+      if (bowlers.length) T.push({k:"bowl", cols:BOX.bowl, parts:[{t:nm + " bowling", rows:bowlers.map(bxNone)}]});
+      return T;
+    }
+    if (!I) return T;
+    const order = (a, b) => (a.q || 99) - (b.q || 99), bat = I.bat.map(r => man(BX_BAT, r)).sort(order), bowl = I.bowl.map(r => man(BX_BOWL, r)).sort(order), did = bat.filter(r => !r.x), yet = bat.filter(r => r.x);
+    const m = I.more || [], bits = [["b", m[1]], ["lb", m[2]], ["w", m[3]], ["nb", m[4]]].filter(x => x[1]).map(x => x[0] + " " + x[1]).join(", "), nm = I.side === "home" ? g.home : g.away, ot = I.side === "home" ? g.away : g.home;
+    // a batter still to come in keeps his place at nought; once the innings is over he's under the table
+    const still = I.now ? yet : yet.filter(r => mine[r.i]);
+    still.forEach(r => { r.none = true; r.get = bxZero; r.h = I.now ? "to bat" : "didn't bat"; });
+    // a bowler you're tracking is there before he's had a bowl
+    if (I.now) ((S.game.teams.find(t => t.side !== I.side) || {}).players || []).forEach(p => { if ((mine[p.id] || []).some(x => x.stat === "W" || x.stat === "RC") && !bowl.some(r => r.i === String(p.id))) bowl.push(bxNone(p)); });
+    T.push({k:"bat", cols:BOX.bat, parts:[{t:(nm.abbr || nm.name) + " batting", rows:did.concat(still)}], end:[["Extras" + (bits ? ' <small>' + esc(bits) + '</small>' : ''), m[0] || 0], ["Total <small>" + esc(I.ov + " ov") + '</small>', I.runs + (I.down < 10 ? "/" + I.down : "") + (/declared/i.test(I.how || "") ? "d" : "")]],
+      note: yet.length > still.length ? "Didn't bat: " + list(yet.filter(r => !still.includes(r))) : ""});
+    if (bowl.length) T.push({k:"bowl", cols:BOX.bowl, parts:[{t:(ot.abbr || ot.name) + " bowling", rows:bowl}]});
+    return T;
+  }
+  const groups = (!pre && box && box[side]) || [];
+  if (g.sport === "football"){
+    Object.keys(BX_FOOT).forEach(k => {
+      const G = groups.find(x => x.k === k), rows = G ? G.r.map(r => man(G.c, r)) : [], n = rows.length;
+      // the ones with nothing yet, by position: all of them until it's over, then only the ones you're tracking
+      (BX_POS[k] || []).forEach(pos => men.forEach(p => { if (p.group === pos && (pre || live || bxTracks(k, mine[p.id])) && !rows.some(r => r.i === String(p.id))) rows.push(bxNone(p)); }));
+      if (k === "defensive") men.forEach(p => { if (bxTracks(k, mine[p.id]) && !rows.some(r => r.i === String(p.id))) rows.push(bxNone(p)); });
+      if (rows.length) T.push({k, cols:BOX[k], parts:[{t:BX_FOOT[k], rows}], tot: rows.length < 2 ? null : !n ? bxZero : G.t.length ? get(G.c, G.t.map(x => x === "--" ? "" : x)) : null});
+    });
+    return T;
+  }
+  if (g.sport === "hockey"){
+    if (pre){
+      const P = by(men), gk = P.filter(x => /^goal/i.test(x.t)), sk = P.filter(x => !/^goal/i.test(x.t));
+      if (sk.length) T.push({k:"skaters", cols:BOX.skaters, parts:sk, tot:bxZero});
+      if (gk.length) T.push({k:"goalies", cols:BOX.goalies, parts:gk});
+      return T;
+    }
+    const F = groups.find(x => x.k === "forwards"), D = groups.find(x => x.k === "defenses"), K = groups.find(x => x.k === "goalies"), byTime = (a, b) => bxNum(b.get("TOI")) - bxNum(a.get("TOI"));
+    const on = G => G ? G.r.map(r => man(G.c, r)).filter(r => bxNum(r.get("TOI")) > 0 || (live && (r.p || {}).group !== "Out") || mine[r.i]).sort(byTime) : [], all = on(F).concat(on(D)), c = (F || D || {}).c;
+    if (all.length) T.push({k:"skaters", cols:BOX.skaters, parts:[{t:"Forwards", rows:on(F)}, {t:"Defence", rows:on(D)}].filter(x => x.rows.length), tot:get(c, c.map((l, i) => bxSum(all, i)))});
+    if (on(K).length) T.push({k:"goalies", cols:BOX.goalies, parts:[{t:on(K).length > 1 ? "Goalies" : "Goalie", rows:on(K)}]});
+    return T;
+  }
+  if (pre){ const P = by(men); if (P.length) T.push({k:g.sport, cols:BOX[g.sport], parts:P, tot:bxZero}); return T; }
+  const G = groups[0];
+  if (!G || !G.c.length) return T;
+  let rows = G.r.map(r => man(G.c, r)), first = [], bench = [], out = [], word = "Didn't play", names = ["Starters", "Bench"];
+  // who stays in the table with nothing beside his name: anyone still in the side until it's over, then the ones you're tracking
+  const stays = r => mine[r.i] || (live && (r.p || {}).group !== "Out"), some = r => r.v.some(x => +x > 0);
+  if (g.sport === "basketball"){
+    const byMin = (a, b) => (bxNum(b.get("MIN")) || 0) - (bxNum(a.get("MIN")) || 0), on = r => !r.x && bxNum(r.get("MIN")) > 0;
+    rows.sort(byMin); first = rows.filter(r => r.s); bench = rows.filter(r => !r.s && (on(r) || stays(r))); out = rows.filter(r => !r.s && !on(r) && !stays(r));
+  } else if (g.sport === "soccer"){
+    rows = G.r.map(r => { const pos = (who[r.i] || {}).pos, v = get(G.c, r.v), more = {"~min": r.s || r.u ? bxMinutes(r, g) : "0"}; more["~ga"] = /^(G|GK)$/i.test(pos || "") || +v("saves") > 0 ? v("goalsConceded") : ""; return man(G.c, r, more); });
+    names[1] = "Subs"; word = "Not used";
+    first = rows.filter(r => r.s); bench = rows.filter(r => !r.s && r.u).concat(rows.filter(r => !r.s && !r.u && stays(r))); out = rows.filter(r => !r.s && !r.u && !stays(r));
+  } else if (g.sport === "league"){
+    const n = r => +r.j || 99; rows.sort((a, b) => n(a) - n(b));
+    first = rows.filter(r => n(r) <= 13 && (some(r) || stays(r))); bench = rows.filter(r => n(r) > 13 && (some(r) || stays(r))); out = rows.filter(r => !some(r) && !stays(r));
+  } else {
+    names[0] = "Player"; first = rows.filter(r => some(r) || stays(r)).sort((a, b) => (+b.get("D") || 0) - (+a.get("D") || 0)); out = rows.filter(r => !some(r) && !stays(r));
+  }
+  const parts = [{t:names[0], rows:first}, {t:names[1], rows:bench}].filter(x => x.rows.length);
+  if (parts.length) T.push({k:g.sport, cols:BOX[g.sport], parts, tot:get(G.c, G.t.length ? G.t.map(x => x === "--" ? "" : x) : G.c.map((l, i) => bxSum(rows, i))), note:out.length ? word + ": " + list(out) : ""});
+  return T;
+}
+// the columns a tracked bet is about in one table: its own, else what it's made of; nothing when it isn't in this one
+function bxCols(cols, stat){
+  if (BX_OF[stat]) return cols.map((c, i) => BX_OF[stat].includes(c[3] || "-") || BX_OF[stat].includes("#" + c[0]) ? i : -1).filter(i => i >= 0);
+  const own = cols.findIndex(c => c[3] === stat);
+  if (own >= 0) return [own];
+  const q = ((S.game.props && S.game.props.player) || []).find(x => x.key === stat), parts = (q && q.comps) || [];
+  return cols.map((c, i) => c[3] && parts.includes(c[3]) ? i : -1).filter(i => i >= 0);
+}
+const bxTracks = (k, picks) => (picks || []).some(x => bxCols(BOX[k], x.stat).length);
+/* The boxes round what you're tracking (Al, 22 Dec: "put a box around the box score you are tracking in the app"): column to
+   class. A bet on one number has its own box; one made of several has a single box right round them where they sit together. */
+function bxBoxes(cols, picks){
+  const at = {}, runs = [];
+  (picks || []).forEach(x => { const ix = bxCols(cols, x.stat); if (ix.length === 1) at[ix[0]] = x.st; else if (ix.length) runs.push([ix, x.st]); });
+  runs.forEach(([ix, st]) => {
+    const left = ix.filter(i => !(i in at));
+    left.forEach((i, k) => { const a = left[k - 1] === i - 1, b = left[k + 1] === i + 1; at[i] = st + (a && b ? " k2" : a ? " k3" : b ? " k1" : ""); });
+  });
+  return at;
+}
+function boxBusy(){ return Date.now() - (S.boxAt || 0) < 450 || Date.now() - (S.boxTouch || 0) < 8000; }
+function boxHtml(g){
+  const pre = g.state === "pre", box = S.game.box, mine = {}, props = ((S.game.props && S.game.props.player) || []), bets = props.map(x => x.key);
+  const picks = S.state ? S.state.picks.filter(p => p.game_id === g.id && p.athlete_id && p.athlete_id !== "match") : [];
+  // orange while it's on, green once it's landed, red when it's gone
+  picks.forEach(p => { (mine[p.athlete_id] = mine[p.athlete_id] || []).push({stat:p.stat, line:p.side === "less" ? null : p.line, st:p.status === "won" || p.status === "hit" ? "kw" : p.status === "lost" || p.status === "bust" ? "kl" : "kg"}); });
+  // whose: the side with your picks when they're all on one, else home; in cricket an innings, the one that's on
+  const both = g.sport === "tennis", inns = !pre && g.sport === "cricket" ? (box && box.inns) || [] : null, ids = {home:0, away:0};
+  picks.forEach(p => S.game.teams.forEach(t => { if (t.players.some(q => q.id === p.athlete_id)) ids[t.side]++; }));
+  const key = g.id + (inns ? "#i" : ""), kept = (S.boxSide || {})[key], side = inns ? (inns.some(x => x.p === kept) ? kept : ((inns.find(x => x.now) || inns[0] || {}).p)) : kept || (ids.away && !ids.home ? "away" : "home");
+  const crest = t => logoHtml(t.logo, t.color, t.abbr), seg = (k, t, more) => '<button data-bxs="' + k + '" class="' + (String(k) === String(side) ? "on" : "") + '">' + (more ? '' : crest(t)) + '<span>' + esc(t.abbr || t.name) + '</span>' + (more ? '<b>' + esc(more) + '</b>' : '') + '</button>';
+  let h = '<div class="bx-w">' + (both ? '' : inns ? (inns.length > 1 ? '<div class="segs bxt n' + inns.length + '">' + inns.map(x => seg(x.p, x.side === "home" ? g.home : g.away, x.runs + (x.down < 10 ? "/" + x.down : "") + (/declared/i.test(x.how || "") ? "d" : ""))).join("") + '</div>' : '')
+    : '<div class="segs bxt">' + seg("home", g.home) + seg("away", g.away) + '</div>');
+  // his projection for a column, as the app shows it (what the number has to reach to go green)
+  const pd = (((S.proj || {})[g.id] || {}).d) || {}, pj = pd.p || {}, pm = pd.more || {};
+  const proj = (i, k) => {
+    const one = x => { const a = (pj[i] || {})[x], b = (pm[i] || {})[x]; return a != null ? +a : b != null ? +b : null; }, v = one(k);
+    if (v != null) return v;
+    const cs = ((props.find(x => x.key === k) || {}).comps || []).map(one);
+    return cs.length > 1 && cs.every(x => x != null) ? cs.reduce((a, x) => a + x, 0) : null;
+  };
+  if (!pre && PROJ_KEYS[g.sport]) setTimeout(() => loadProj(g), 0);
+  let T = pre || both || box ? bxTables(g, box, side, mine) : [];
+  // a column ESPN has nothing in for anyone is left out (the minutes batted in the BBL)
+  if (!pre && !both) T = T.map(t => Object.assign(t, {cols:t.cols.filter(c => t.parts.every(P => P.rows.every(r => r.none)) || t.parts.some(P => P.rows.some(r => { const x = r.none ? "" : c[2](r.get); return x != null && x !== "" && x !== "--"; })))})).filter(t => t.cols.length);
+  const word = boxWord(g).toLowerCase();
+  if (!T.length) return h + '<div class="empty"><b>' + (pre ? "No team lists yet" : box ? "ESPN has no " + word + " for this one" : "Reading the " + word) + '</b>' + (pre ? "The " + word + " fills in once the game starts." : box ? "The score and the plays are still followed." : "It'll be here in a few seconds.") + '</div></div>';
+  // what's gone up since the last look lights up for a moment
+  const seen = S.boxSeen && S.boxSeen.id === g.id ? S.boxSeen : (S.boxSeen = {id:g.id, v:{}, up:{}}), now = Date.now(), used = {};
+  let ring = false, green = false;
+  T.forEach(t => {
+    const so = S.boxSort && S.boxSort.g === g.id && S.boxSort.t === t.k ? S.boxSort.c : "", cx = t.cols.findIndex(c => c[0] === so);
+    const val = (r, c) => { const x = c[2](r.get); return x === "" || x == null || x === "--" ? "0" : String(x); };
+    let parts = t.parts;
+    if (cx >= 0){ const n = r => { const x = bxNum(val(r, t.cols[cx])); return x == null ? -1e9 : x; }; parts = [{t:parts.length === 1 ? parts[0].t : "Everyone", rows:[].concat(...parts.map(x => x.rows)).sort((a, b) => n(b) - n(a))}]; }
+    t.cols.forEach(c => { used[c[0]] = !used[c[0]] || used[c[0]] === c[1] ? c[1] : BX_SAME[c[0]] || used[c[0]]; });
+    const head = name => '<tr class="hd"><th class="n" scope="col">' + esc(name) + '</th>' + t.cols.map(c => '<th scope="col"><button data-bxc="' + esc(t.k + "|" + c[0]) + '"' + (c[0] === so ? ' class="on"' : '') + ' title="' + esc(c[1]) + '">' + esc(c[0]) + '</button></th>').join("") + '</tr>';
+    const row = r => {
+      const boxes = bxBoxes(t.cols, mine[r.i]);
+      return '<tr' + (r.p ? ' data-bp="' + esc(r.i) + '"' : '') + '><th class="n" scope="row">' + (r.on || (r.p && r.p.on) ? '<span class="ondot"></span>' : '') + '<span' + (r.n.length > 18 ? ' class="xl"' : r.n.length > 14 ? ' class="lg"' : '') + '>' + esc(r.n) + '</span>' + (r.h ? (r.on && r.h === "not out" ? '' : '<small>' + esc(r.h) + '</small>') : r.j && g.sport !== "cricket" && r.n.length < 15 ? '<small>' + esc(r.j) + '</small>' : '') + '</th>' + t.cols.map((c, i) => cell(r, c, boxes[i])).join("") + '</tr>';
+    };
+    const cell = (r, c, boxed) => {
+      const x = val(r, c), bet = c[3] && r.p && bets.includes(c[3]) ? c[3] : "", cls = [], n = bxNum(x), id = [side, t.k, r.i, c[0]].join("|");
+      if (boxed){ cls.push("bxk", boxed); ring = true; }
+      if (/^[0:.\/]*$/.test(x) || (c[5] && c[5](r))) cls.push("z");
+      // green once it's at his projection or past it (Al, 22 Dec: "if he was projected 2. But gets 2 or over make it green"); a
+      // bet you're tracking that has no projection goes by its own line
+      if (!pre && c[3] && n > 0){
+        const v = proj(r.i, c[3]), own = v == null && boxed ? (mine[r.i] || []).find(p => p.stat === c[3] && p.line != null) : null;
+        if (v != null ? n >= +projShown(v) : own && n > +own.line){ cls.push("ov"); green = true; }
+      }
+      if (seen.v[id] != null && n != null && n > seen.v[id] && c[4] !== false && g.state === "in") seen.up[id] = now;
+      if (n != null) seen.v[id] = n;
+      const lit = seen.up[id] && now - seen.up[id] < 3000 ? now - seen.up[id] : -1;
+      return '<td' + (bet ? ' data-st="' + esc(bet) + '"' : '') + ' class="' + cls.join(" ") + (lit >= 0 ? " up" : "") + '"' + (lit >= 0 ? ' style="animation-delay:-' + lit + 'ms"' : '') + '>' + esc(x) + '</td>';
+    };
+    h += '<div class="card bx"><div class="bx-s" data-bx="' + esc(t.k) + '"><table>' + parts.map(P => head(P.t) + P.rows.map(row).join("")).join("") +
+      (t.tot ? '<tr class="tot"><th class="n" scope="row">Total</th>' + t.cols.map(c => '<td>' + (c[4] === false ? "" : esc(c[2](t.tot) || (pre ? "0" : ""))) + '</td>').join("") + '</tr>' : '') +
+      (t.end || []).map((e, i) => '<tr class="tot' + (i ? "" : " ex") + '"><th class="n" scope="row">' + e[0] + '</th><td>' + esc(e[1]) + '</td><td colspan="' + (t.cols.length - 1) + '"></td></tr>').join("") + '</table></div></div>' + (t.note ? '<div class="small muted bx-note">' + esc(t.note) + '</div>' : '');
+  });
+  const says = [pre ? "The " + word + " fills in once the game starts" : "", green ? "Green is at or past our projection" : "", ring ? "The box is a bet you're tracking" : "", "Tap a heading to sort by it, or a player to open their card"].filter(Boolean);
+  // (a table headed in words, as the tennis one is, needs no list of what they mean)
+  const coded = Object.keys(used).some(k => k.length < 5 && !/^set/i.test(k) && used[k].toLowerCase() !== k.toLowerCase());
+  h += '<div class="small muted bx-note">' + esc(says.join(". ")) + '.</div>' + (coded ? '<button class="linkbtn bx-kb" id="bxkey" aria-expanded="' + !!S.boxKey + '">' + (S.boxKey ? "Hide what the letters mean" : "What the letters mean") + '</button>' +
+    (S.boxKey ? '<div class="card bx-key">' + Object.keys(used).map(k => '<div><b>' + esc(k) + '</b><span>' + esc(used[k]) + '</span></div>').join("") + '</div>' : '') : '');
+  return h + '</div>';
+}
+function bindBox(w, g){
+  const again = () => { S.boxAt = 0; S.boxTouch = 0; renderGame(true); };
+  w.querySelectorAll("[data-bxs]").forEach(b => b.onclick = () => { const inns = g.state !== "pre" && g.sport === "cricket"; S.boxSide = S.boxSide || {}; S.boxSide[g.id + (inns ? "#i" : "")] = inns ? +b.dataset.bxs : b.dataset.bxs; again(); });
+  w.querySelectorAll("[data-bxc]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const i = b.dataset.bxc.indexOf("|"), t = b.dataset.bxc.slice(0, i), c = b.dataset.bxc.slice(i + 1), was = S.boxSort;
+    S.boxSort = was && was.g === g.id && was.t === t && was.c === c ? null : {g:g.id, t, c};
+    again();
+  });
+  const k = $("bxkey"); if (k) k.onclick = () => { S.boxKey = !S.boxKey; again(); };
+  w.querySelectorAll("[data-bp]").forEach(r => r.onclick = e => {
+    const c = e.target.closest("[data-st]");
+    for (const t of S.game.teams){ const p = t.players.find(x => String(x.id) === r.dataset.bp); if (p){ openSheet(p, g, c ? c.dataset.st : undefined); break; } }
+  });
+  // each table stays where it was slid to through every refresh, and on the other side as well (sliding across to the
+  // shooting on one team keeps it there on the next); the edges say whether there's more
+  S.boxX = S.boxX || {};
+  w.querySelectorAll(".bx-s").forEach(s => {
+    const id = g.id + "|" + s.dataset.bx, card = s.parentNode, ends = () => { card.classList.toggle("more", s.scrollLeft + s.clientWidth < s.scrollWidth - 3); card.classList.toggle("slid", s.scrollLeft > 3); };
+    if (S.boxX[id]) s.scrollLeft = S.boxX[id];
+    s.addEventListener("scroll", () => { S.boxX[id] = s.scrollLeft; if (s._set) S.boxAt = Date.now(); ends(); }, {passive:true});
+    s.addEventListener("touchstart", () => { S.boxTouch = Date.now(); }, {passive:true});
+    ["touchend", "touchcancel"].forEach(ev => s.addEventListener(ev, () => { S.boxTouch = 0; S.boxAt = Date.now(); }, {passive:true}));
+    requestAnimationFrame(() => { s._set = 1; ends(); });
+  });
 }
 
 /* ---------- player form ---------- */
@@ -10373,6 +10781,14 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.24", "22 Dec 2026", "A box score for every game, and a bar for each stat on double doubles", [
+    "New: Box score, beside Players, in every sport. A whole team's numbers are in one table and you slide it across for the rest, with the names staying put. Tap a heading to sort by it, or a player to open his card. Cricket gets the full scorecard, an innings at a time",
+    "Live numbers only, at 0 until the game starts. A number lights up when it moves and goes green once it reaches our projection for him",
+    "Anything you're tracking has a box round it: orange while it's on, green once it's landed. A triple double gets one box round all five",
+    "Double double and triple double bets in My picks show a bar each for points, rebounds, assists, steals and blocks, since all five count. A bar goes green at 10, and until then it says his chance of getting there in the time left. Two green and the double double's landed, three for the triple double. NBA, WNBA and NBL",
+    "Slips, alerts, the bet on your lock screen and the share picture say what he has too, like 14 points, 8 rebounds and 14 assists",
+    "A passer's live chance of a double double read a little high. It's put right, checked on 1,579 finished NBA games",
+    "Fixed: an NRL player's points always read nought, so a points bet on him could never land. They're now worked out from his tries and goals"]],
   ["8.6.23", "22 Dec 2026", "Live chances put right, the same picks for everyone, Tests and the Australian Open", [
     "Live chances put right, in every sport with a clock. With no price on a pick, the app took the line itself as the player's average, so a safe leg read far too low. It now starts from the bookie's number on him, or his own average, and works from there on what's left of the game. A safe NBA leg that used to say 52% now says 71%, which is how often they land",
     "Everyone sees the same picks. The website, and any phone that isn't the one making the picks, used to swap in its own list after about 20 seconds. Now it stays on the shared one, which also cuts nearly all of the loading",
@@ -11506,7 +11922,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.23";
+    s.src = "engine.js?v=8.6.24";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

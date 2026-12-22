@@ -16,6 +16,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Shows the best picks first.** The Elite tab has the day's best picks across every sport, each with why it's there and how it's going once the game starts.
 - **Finds plays.** Tips, a multi builder, a same game multi builder, a bet checker, a ladder helper and a screener.
 - **Reads every game.** A predicted score, each side's chance, the main markets, the matchups and the likely team lists before the start.
+- **Box scores.** Every player's numbers in one table you slide across, live, in every sport, with a full scorecard for the cricket. The bets you're tracking have a box round them.
 - **Player cards.** A player's projection against your line, his matchup, his last 10 as a graph and how often he clears the line.
 - **Team news.** A heads up when a player in your picks is ruled out, questionable or on the bench.
 - **Posts to Discord.** Add a webhook and the app can post its daily bets and tick them off as they finish.
@@ -27,6 +28,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.24** (22 Dec 2026): A box score for every game, and a bar for each stat on double doubles
 - **8.6.23** (22 Dec 2026): Live chances put right, the same picks for everyone, Tests and the Australian Open
 - **8.6.22** (22 Dec 2026): Both teams to score, a bar for each team
 - **8.6.21** (22 Dec 2026): Soccer goals, team ratings and graded match bets
@@ -38,7 +40,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.14** (21 Dec 2026): Team logos on every card
 - **8.6.12** (20 Dec 2026): A fresh look: the game of the night, team logos and colours, and lines that track like My picks
 - **8.6.11** (20 Dec 2026): The real fix for the app filling its memory
-- **8.6.10** (20 Dec 2026): A memory guard, so the app stops filling up and closing
 
 ## How to use it
 
