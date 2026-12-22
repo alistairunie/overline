@@ -5747,11 +5747,12 @@ var HELP = {
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
-    "Today's best matchups, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
+    "Today's picks, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
     "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written (tested on its closing lines for 178 games: the grades held as well as on DraftKings'). Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
-    "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways and a 55% chance or better. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid.",
+    "In the NBA and WNBA a pick goes by our chance and its price together. Every over on points, rebounds, assists, threes and their combos that's priced both ways is looked at, for anyone on 20 minutes a game or more. Elite is a 58% chance or better and Great is 55%, and either way the price has to pay at least a cent in the dollar more than break even. The defence, his form, his minutes, who's out, his side's chance and the other bookies' lines are all in that chance, and the words under a pick say what's behind it. Steals and blocks overs have landed less often than priced all season, so they read Avoid.",
     "Overline's chance is one number everywhere: on these cards, on a player's own card and on your picks. It starts from the bookies' prices with their cut taken out (or his own games when nobody has a line on him), then moves with the matchup, his form and minutes, who's out and the game itself. Open a player and it moves as you move the line.",
-    "Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better."]}),
+    "Elsewhere a pick is a matchup. Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only. NHL Great needs the over at 55% or better and a price of $1.40 or more.",
+    "Checked on this season's closing prices, each day by the games before it: NBA Elite landed about 2 in 3 at $1.68 on average, NBA Great about half at $1.82, and NHL Great 2 in 3 at $1.56. Every pick made since is in Record."]}),
   "elite.board": () => {
     const R = S.mu || {};
     const body = ["Every graded spot in the next day and a half, or the day you pick: Elite (the best spots, on a bookie's line), then Great, Good, Even and Avoid. Tap a league to see just its spots, filter by position and stat, or see every team. Tap a spot to pick a line."];
@@ -6414,7 +6415,11 @@ function muMiss(x){
   // 7.6.7: NBA points and pts + reb need an elite matchup (their great ones landed 44% this season)
   if (x.miss === "pts") return "Great matchup, but points lines are priced sharper, so points and pts + reb need an elite one to be picked";
   // 8.6.23: basketball's Elite and Great picks need a 55% chance or better, as the NHL's do
-  if (x.miss === "low") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but only a " + pct(x.p_low) + " chance at this price, and it takes 55% to be picked";
+  if (x.miss === "low") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but we make it only a " + pct(x.p_low) + " chance, and it takes 55% to be picked";
+  // 8.6.29: an NBA pick's price has to pay for its chance, and an NHL Great can't be shorter than $1.40
+  if (x.miss === "short") return x.p_low != null ? (x.mt === "elite" ? "Elite" : "Great") + " matchup, but " + money(x.price) + " is too short for a " + pct(x.p_low) + " chance"
+    : "Great matchup, but too short at " + money(x.price) + ": they have to be $1.40 or more to be picked";
+  if (x.miss === "few") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but he's only playing " + fmt(Math.round(x.p_low)) + " minutes a game, and it takes 20 to be picked";
   if (x.miss === "fav"){
     if (x.one_way) return "Great matchup, but the line's only priced one way so far";
     if (x.sport === "hockey") return "Great matchup, but the bookie gives the over less than a 55% chance";
@@ -6429,7 +6434,8 @@ function muLine(t){
   // 8.6.21: a graded soccer match bet (over or under the goals, both to score, the corners)
   if (m.mb) return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + TIER_NAME[m.tier] + ' bet.</b> ' + esc(m.text) + '</div>';
   // 8.2: own = the grade is the stat's own record (NBA steals and blocks), not this matchup's
-  return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + (m.own ? (m.tier === "tough" ? "Avoid" : TIER_NAME[m.tier]) + '.' : TIER_NAME[m.tier] + ' matchup.') + '</b> ' + esc(m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
+  // 8.6.29: pk = an NBA pick, which goes on our chance and its price, so it says why it's one
+  return '<div class="t3 mut ' + m.tier + '">' + tierGem(m.tier) + '<b>' + (m.own ? (m.tier === "tough" ? "Avoid" : TIER_NAME[m.tier]) + '.' : TIER_NAME[m.tier] + (m.pk ? ' pick.' : ' matchup.')) + '</b> ' + esc(m.pk && m.why || m.text) + (pj ? ". " + esc(pj) + "." : "") + '</div>';
 }
 // 8.6.0 (Al: "Compact rows, tap for more"): the player, the bet, the game, the chance and the price; a tap opens the
 // reasons (form, the matchup, the weather) and whose price it is, with a link to the game
@@ -6617,7 +6623,8 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="tk">' + esc(x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc([x.bucket, x.team].filter(Boolean).join(" · ")) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
-    '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') +
+    // (8.6.29: an NBA pick says what's behind it; its matchup may be only part of that)
+    '<div class="t3">' + esc(x.pk && x.short_text ? x.short_text : x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text && !(x.pk && x.short_text) ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') +
     // 8.6.21 (number 13): goals spots in the NHL and soccer say when his finishing runs hot or due
     (x.hot_text ? '<div class="t3"><span class="gstag ' + (x.hot === "hot" ? "hot" : "due") + '" style="margin:0 6px 0 0">' + (x.hot === "hot" ? "Running hot" : "Due") + '</span>' + esc(x.hot_text.replace(/^(Running hot|Due): /, "")) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
     '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(ocOf(x)) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
@@ -7479,10 +7486,10 @@ function morningSettings(s){
     // 8.6.4 (Al, 19 Dec): the NBA's 3 best bets, overs or unders, on their chance and value; a multi under every post
     // 8.6.5 (Al, 19 Dec: "We want to target starters not subs", "bigger lines and bigger player minutes"): 24+ minutes, big lines first
     // 8.6.7 (Al, 20 Dec: "back to the 70% landing"): only bets the model gives 58% or better, 6+ lines after the 8.5+ ones
-    kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders, each one the model gives a 58% chance or better (64% for assists), picked on their chance and value, each from $1.50" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), and bets on bigger lines (8.5 or more, then 6 or more) go first.", s.morning_on, "mtime", s.morning_time || "05:00") +
+    kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders. Each has a 58% chance or better (64% for assists) at a price that pays for it, from $1.50, and the likeliest go first" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), with a little extra for overs and for bigger lines (6 or more, then 8.5 or more).", s.morning_on, "mtime", s.morning_time || "05:00") +
     // 8.6.15 (Al, 21 Dec: "Do number 3"): the day's NHL Great picks, their own post
     '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 of the day's NHL Great matchup overs on the bookie's line, the likeliest first, each from $1.50 to $2.00, from different games where the day allows" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ".", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
-    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The likeliest bets across every sport for the 24 hours to the next one" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The best of our own picks for the 24 hours to the next one, one a game and the likeliest first: the NBA's and NHL's Elite and Great from $1.50, then the likeliest bets in every other sport where there aren't three" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.50.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (s.elite_on && acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : true) +
@@ -7491,7 +7498,7 @@ function morningSettings(s){
     // 7.9.7: the night before the Friday, Monday and Tuesday games, our time, once their lines are in
     // 8.5.4 (Al, 17 Dec): singles from $1.50, 3 to 5 for a day of one or two games, one from each game of a full day, no multi
     // 8.6.4 (Al, 19 Dec): the best 5 on a one game day, else the best 3 from each game, and a 3 leg multi
-    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game, and Monday (the Sunday slate) the one likeliest from each, from $1.50 whatever price is set below (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
+    '<div style="margin-top:12px">' + kind("nfl", "NFL plays", "NFL singles, overs and X+, each from the price below: passing yards and TDs, receptions, receiving yards and anytime TDs. A game day with one game gets its best 5. A day with two or more gets the best 3 from each game, and Monday (the Sunday slate) the one likeliest from each, from $1.50 whatever price is set below (a full Sunday slate goes up as a few messages, whole games in each)" + (s.morning_multi ? ", and a 3 leg multi of the three likeliest" : "") + ". It goes up the night before each game day you pick, once every game's lines are in (it waits up to 2 hours for them). They're at Sportsbet's prices, or the fair price from DraftKings' line for a game Sportsbet hasn't priced. Tracked in units like the rest.",
       s.nfl_on, "ntime", s.nfl_time || "22:00",
       nflDaysRow(s) +
       '<div class="rule"><span>Each single from</span><select id="nmin">' + [1.1, 1.2, 1.3, 1.5].map(f => '<option value="' + f + '"' + (Math.abs((+s.nfl_min || 1.5) - f) < 1e-6 ? " selected" : "") + '>' + money(f) + '</option>').join("") + '</select></div>') + '</div>';
@@ -10012,6 +10019,7 @@ function pickedSpot(x, live){
   return Object.assign({}, s, {athlete_id:x.athlete_id, game_id:x.game_id, name:team ? (x.short || x.name) + " to win" : s.name || x.name, team:s.team || (team ? "" : x.team),
     stat:x.stat, stat_name:team ? "Head to head" : s.stat_name || x.stat_name, bucket:s.bucket || "",
     def_text:s.def_text || x.why || "", me_text:s.def_text ? s.me_text || "" : "", team_text:s.def_text ? s.team_text : "", miss:null,
+    pk:(x.league === "nba" || x.league === "wnba") && !team && !!x.why, short_text:x.why || "",
     tier:x.tier, conf:x.conf != null ? x.conf : s.conf, chance:x.chance != null ? x.chance : s.chance, p_mkt:x.p_mkt != null ? x.p_mkt : s.p_mkt, oc:x.oc, ob:x.ob,
     line:x.mark, mark:x.mark, mark_src:x.mark != null ? "line" : s.mark_src, proj:s.proj != null ? s.proj : x.proj,
     price:x.price || s.price || null, book:x.price ? x.book : s.book,
@@ -11730,7 +11738,7 @@ function matchupInner(x, pr){
   if (!m) return base.matchup && base.matchup[pr.key] ? '<div class="small muted">' + esc(base.matchup[pr.key].text) + '</div>' : "";
   const tier = x.side === "less" ? m.tier_less : m.tier, d = m.d || {}, me = m.m || {}, pos = String(D.pos_name || "players").toLowerCase();
   const bar = (rank, of) => of ? Math.max(4, Math.round((of - rank + 1) / of * 100)) : 0;
-  let h = '<div class="mgrade t-' + esc(tier || "even") + '"><b>' + esc(GRADE[tier] || "C") + '</b><div><div class="t">' + esc((TIER_NAME[tier] || "Even") + " matchup" + (x.side === "less" ? " for the under" : "")) + '</div><div class="small muted">' + esc(m.text) + '.</div></div></div>';
+  let h = '<div class="mgrade t-' + esc(tier || "even") + '"><b>' + esc(GRADE[tier] || "C") + '</b><div><div class="t">' + esc((TIER_NAME[tier] || "Even") + (m.pk && x.side !== "less" ? " pick" : " matchup") + (x.side === "less" ? " for the under" : "")) + '</div><div class="small muted">' + esc(m.pk && x.side !== "less" && m.why || m.text) + '.</div></div></div>';
   if (d.rank && d.of) h += '<div class="mrow"><div class="ml"><b>' + esc(d.team || base.opp || "") + '</b> give up ' + esc(fmt(d.allowed)) + ' ' + esc(pr.short || "") + ' to ' + esc(pos) + '</div><div class="mbar"><i style="width:' + bar(d.rank, d.of) + '%"></i></div><div class="mr">' + esc(ordn(d.rank <= (d.of + 1) / 2 ? d.rank : d.of - d.rank + 1)) + (d.rank <= (d.of + 1) / 2 ? " most" : " fewest") + '<small>of ' + esc(d.of) + ' · avg ' + esc(fmt(d.avg)) + '</small></div></div>';
   if (me.rank && me.of) h += '<div class="mrow"><div class="ml"><b>' + esc(shortName(x.p)) + '</b> averages ' + esc(fmt(me.avg)) + '</div><div class="mbar me"><i style="width:' + bar(me.rank, me.of) + '%"></i></div><div class="mr">#' + esc(me.rank) + '<small>of ' + esc(me.of) + ' ' + esc(pos) + '</small></div></div>';
   if ((d.rank && d.of) || (me.rank && me.of)) h += '<div class="small muted" style="margin-top:6px">' + esc(muWindow(D)) + '</div>';
@@ -11852,7 +11860,7 @@ function dvpBox(base, x, pr){
   if (!m) return "";
   const tier = x.side === "less" ? m.tier_less : m.tier;
   const pj = muProj(m, x.line);
-  return '<div class="mubox ' + esc(tier) + '"><span class="t">' + esc((TIER_NAME[tier] || "Even") + " matchup" + (x.side === "less" ? " for the under" : "")) + '.</span> ' + esc(m.text) + '. ' + esc(m.me) + '.' +
+  return '<div class="mubox ' + esc(tier) + '"><span class="t">' + esc((TIER_NAME[tier] || "Even") + (m.pk && x.side !== "less" ? " pick" : " matchup") + (x.side === "less" ? " for the under" : "")) + '.</span> ' + esc(m.pk && x.side !== "less" && m.why || m.text) + '. ' + esc(m.me) + '.' +
     (pj ? '<div class="pj">' + esc(pj) + '.</div>' : '') + '</div>';
 }
 
@@ -12072,6 +12080,14 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.29", "23 Dec 2026", "NBA picks are back, and every model checked", [
+    "NBA picks are back on Elite. A pick now goes by Overline's chance and what its price pays, with everything we know in it: the matchup, his form and minutes, who's out and the other bookies' lines. It had gone by the matchup alone, and hardly any got through",
+    "Each NBA pick says what's behind it, like his last 10, who's out beside him, or another bookie having his line higher",
+    "The daily NBA bets come from every over and under on the main stats now, so there's a post on most days again",
+    "Soccer: Overline's chance on player bets had been about 8 points too high, because the bookies take far more out of those prices than the rest. It's right now, checked on 54,000 prices",
+    "NHL: a Great has to be $1.40 or more. The shorter ones had lost money",
+    "NFL: the chance goes by the bookies' lines where they're priced both ways, and the daily NFL plays leave out rushing yards, whose overs have lost all season",
+    "The daily best bets start from our own NBA and NHL picks, likeliest first"]],
   ["8.6.28", "23 Dec 2026", "Overline's chance", [
     "New: Overline's chance. One number on every pick for how likely it is to land, in place of the bookie's chance on some cards and confidence on others. The bookies' own chance is small under it",
     "Open a player and it's there for any line on him. Move the line with the minus and plus, or tap a number under the dial, and it moves with you: 42% for 9 or more assists, 95% for 4 or more",
@@ -13253,7 +13269,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.28";
+    s.src = "engine.js?v=8.6.29";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
