@@ -96,6 +96,8 @@ h3{font:600 13.5px/1.3 var(--ui);color:var(--muted);margin:16px 2px 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:14px;background:var(--card2);font-weight:650;color:var(--text)}
 .btn.primary{background:var(--accent);color:#1d0c00}
 .btn.block{width:100%}
+.btn.secmore{margin:-4px 0 14px}
+.tip.evencall .t1{color:var(--muted)}.tip.evencall .pc{color:var(--text)}
 .btn.small{padding:8px 13px;font-size:13.5px;border-radius:12px}
 .btn:disabled{opacity:.45}
 .iconbtn{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--card2);flex:none;color:var(--muted)}
@@ -803,7 +805,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .pc-g b small{font-size:15px;opacity:.7}
 .pc-g span.pc-win{font-size:10px;opacity:.6;margin-top:1px}
 .pc-g span{display:block;font:650 11px/1.25 var(--ui);opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-inj{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:10px;background:rgba(9,15,28,.4);color:#ffd0d7;font:700 12.5px/1.3 var(--ui)}
+.pc-inj{display:inline-block;max-width:62%;margin-top:10px;padding:6px 10px;border-radius:10px;background:rgba(9,15,28,.4);color:#ffd0d7;font:700 12.5px/1.3 var(--ui)}
 .stabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:2px 18px 4px}
 .stabs::-webkit-scrollbar{display:none}
 .stabs button{flex:none;min-width:64px;padding:9px 12px 8px;border-radius:14px;background:var(--card2);font:750 14px/1.1 var(--ui);text-align:center;color:var(--text)}
@@ -1097,6 +1099,11 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .trch{text-align:right;flex:none;min-width:70px}
 .trch b{display:block;font-size:20px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
 .trch small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+/* 8.6.23: a game that's on: scored, off, and the first goal or try once there is one */
+.trrow.got{background:linear-gradient(90deg,transparent,rgba(52,235,152,.07))}
+.trch.got b{color:var(--green)}.trch.got small:first-of-type{color:var(--text);font-weight:650}
+.trrow.off{opacity:.45}.trch.offc b{font-size:15px;color:var(--muted)}
+.opnd{display:flex;align-items:center;gap:12px}.opnd .grow b{display:block;font-size:16px}.opnd .grow small{color:var(--muted);font-size:12.5px}
 .trpx{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:8px;font-size:11.5px;font-weight:750;background:var(--card2);color:var(--muted);white-space:nowrap}
 .trpx.up{background:rgba(47,224,138,.14);color:var(--green)}
 .trpx.dn{background:rgba(255,77,99,.11);color:var(--red)}
@@ -1184,6 +1191,49 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .ldg-top b{font-family:var(--num);font-size:26px;font-weight:800;line-height:1.1;color:var(--text)}
 .ldg-top b.pos{color:var(--green)}.ldg-top b.neg{color:var(--red)}
 .ldg-top span{font-size:12px;color:var(--faint)}
+/* 8.6.23: a tennis tournament's page: the court behind its name, each player's chance on a bar, the draw round by round */
+.tn-hero{position:relative;overflow:hidden;text-align:center;padding:26px 18px 20px;--ct:56,132,255}
+.tn-hero.clay{--ct:236,112,58}.tn-hero.grass{--ct:62,186,108}
+.tn-hero{background:radial-gradient(90% 120% at 50% 118%,rgba(var(--ct),.42),transparent 70%),linear-gradient(180deg,#131c33,#0f1729)}
+.tn-hero svg{position:absolute;left:50%;bottom:-8px;width:420px;max-width:120%;transform:translateX(-50%);opacity:.5}
+.tn-hero h2{position:relative;margin:0;font:800 30px/1.05 var(--num);color:var(--text)}
+.tn-hero p{position:relative;margin:8px 0 0;font-size:13px;color:var(--soft,#b8c4e0)}
+.tn-hero .tn-in{position:relative;display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(7,12,24,.55);font-weight:700;font-size:12.5px}
+.tn-hero .tn-in b{color:#ffa45c}
+.tn-l{padding:4px 14px}
+.tn-r{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.tn-r:first-child{border-top:0}
+.tn-r .tn-n{width:18px;flex:none;text-align:center;font:800 15px/1 var(--num);color:var(--muted)}
+.tn-r .nm{font-weight:600}
+.tn-s img{width:17px;height:12px;object-fit:cover;border-radius:2px;vertical-align:-1px}
+.tn-r .nm .rk,.tn-s i{font:800 11px/1 var(--num);color:var(--muted);font-style:normal;margin-left:5px}
+.tn-r small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.tn-r .tn-b{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:7px;overflow:hidden}
+.tn-r .tn-b em{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff7a1a,#ffa45c)}
+.tn-r strong{flex:none;min-width:52px;text-align:right;font:800 22px/1 var(--num)}
+.tn-r strong.wee{font:700 12.5px/1 var(--ui);color:var(--muted)}
+.tn-r.out{opacity:.45}
+.tn-m{display:block;width:100%;text-align:left;padding:11px 0;border-top:1px solid var(--line);background:none;color:inherit}
+.tn-m:first-child{border-top:0}
+.tn-s{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px}
+.tn-s b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-s .st{margin-left:auto;display:flex;gap:9px;font:800 15px/1 var(--num);color:var(--muted)}
+.tn-s .st u{text-decoration:none;min-width:9px;text-align:center}.tn-s .st u.w{color:var(--text)}
+.tn-s em{margin-left:auto;font:800 16px/1 var(--num);font-style:normal;color:var(--muted)}
+.tn-s em.up{color:var(--text)}
+.tn-s.lose{opacity:.5}.tn-s.win b{font-weight:800}
+.tn-m small{color:var(--muted);font-size:12px}.tn-m small .lv{color:var(--green);font-weight:700}
+.tn-go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 2px 2px;margin-top:12px;border-top:1px solid var(--line);background:none;color:var(--text);font-weight:600;font-size:14px;text-align:left}
+.tn-go span{color:var(--muted);font-weight:500;font-size:12.5px;display:block;margin-top:2px}
+.tn-row{margin-bottom:14px}
+.tn-h3{display:flex;align-items:center;justify-content:space-between}
+.tn-h3 button{background:none;color:#ffa45c;font-weight:700;font-size:13px;padding:6px 2px}
+/* 8.6.23: a Test ground, innings by innings */
+.tginn{margin-top:12px}
+.tginn div{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:10px;padding:4px 0;font-size:12.5px;color:var(--muted)}
+.tginn i{height:8px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;display:block}
+.tginn em{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff7a1a,#ffa45c)}
+.tginn b{font:800 15px/1 var(--num);color:var(--text);text-align:right}
 /* 7.5.2: cricket scores. Runs for wickets big, the overs small, a dot on the side batting */
 .game .team .cscore{display:flex;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .game .team .cscore b{font:800 21px/1 var(--num);color:var(--muted)}
@@ -1459,6 +1509,7 @@ h4.sh{font:700 14px/1.3 var(--ui);margin:18px 2px 8px;color:var(--text)}
 .btn.small{padding:7px 12px;font-size:13px;border-radius:10px}
 .btn.primary{box-shadow:0 6px 16px rgba(255,122,26,.18)}
 .iconbtn{width:34px;height:34px;border-radius:10px}
+.iconbtn.add{position:relative}.iconbtn.add::after{content:"";position:absolute;inset:-9px}
 .search,.inp{border-radius:12px;padding:11px 13px;font-size:14.5px}
 .search{background:var(--card);box-shadow:0 0 0 1px var(--line)}
 select{border-radius:10px;padding:8px 11px;font-size:13.5px}
@@ -2394,8 +2445,11 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .hero .hk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:rgba(245,248,253,.86)}
 .hero .hk .k{display:flex;align-items:center;gap:7px}
 .hero .hk .k:before{content:"";width:16px;height:3px;border-radius:2px;background:var(--accent)}
-.hero.live .hk .k:before{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,235,152,.6);animation:hpulse 1.8s infinite}
-@keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(52,235,152,.55)}70%{box-shadow:0 0 0 9px rgba(52,235,152,0)}100%{box-shadow:0 0 0 0 rgba(52,235,152,0)}}
+.hero.live .hk .k{position:relative}
+.hero.live .hk .k:before{width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* 8.6.23: the ring is a layer of its own that only grows and fades, so a live game doesn't redraw the page 60 times a second */
+.hero.live .hk .k:after{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(52,235,152,.55);will-change:transform,opacity;animation:hpulse 1.8s infinite}
+@keyframes hpulse{0%{transform:scale(1);opacity:1}70%{transform:scale(3.2);opacity:0}100%{transform:scale(3.2);opacity:0}}
 .hero .hk .lg{font-weight:600;color:rgba(245,248,253,.62);white-space:nowrap}
 .hero .hm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:12px 0 10px}
 .hero .ht{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
@@ -2523,11 +2577,15 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .card.gcard .scorebox .crest .tlogo{box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
 .card.predcard{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(55% 60% at 0% 0%,var(--ha,transparent),transparent 72%),radial-gradient(55% 60% at 100% 0%,var(--hb,transparent),transparent 72%),var(--card)}
 .pg{gap:6px;max-width:min(360px,calc(var(--n) * 118px))}
-.pg-c{position:relative;text-align:left;padding:7px 8px 8px;border-radius:12px;background:linear-gradient(180deg,#121b2f,#0c1426)}
+.pg-c{position:relative;text-align:left;padding:7px 7px 8px;border-radius:12px;background:linear-gradient(180deg,#121b2f,#0c1426)}
 .pg-c .pg-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
 .pg-c .pg-h span{font:650 10.5px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pg-c .pg-h b{font:800 13px/1 var(--num);color:var(--text);white-space:nowrap}
-.pg-c i{font:800 22px/1 var(--num);margin-top:5px}
+.pg-c .pg-v{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-top:5px;min-width:0}
+.pg-c .pg-v b{font:800 12.5px/1 var(--num);color:var(--text);white-space:nowrap}
+@media (max-width:400px){.pg{gap:4px}.pg-c{padding:7px 5px 8px}.pg-c .pg-v{gap:2px}.pg-c .pg-v i{font-size:18px}.pg-c .pg-v b{font-size:11.5px}.pg-c em,.pg-c .pg-h span{font-size:9.5px}}
+.pg-c i{font:800 22px/1 var(--num)}
+.pg-c .pg-v.tt i{font-size:19px}.pg-c .pg-v.tt b{font-size:11.5px}
+@media (max-width:400px){.pg-c .pg-v.tt i{font-size:16px}.pg-c .pg-v.tt b{font-size:10.5px}}
 .pg-c .pg-t{position:relative;height:7px;margin:6px 0 4px;border-radius:4px;background:#0a1120;box-shadow:inset 0 0 0 1px var(--line)}
 .pg-c .pg-t u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#4b5a78,#7a89a6)}
 .pg-c.up .pg-t u,.pg-c.hit .pg-t u{background:linear-gradient(90deg,#1fd17f,var(--green))}
@@ -2537,6 +2595,8 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .pg-c .pg-t q{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(245,248,253,.45)}
 .pg-c .pg-t q:before,.pg-c .pg-t q:after{content:none}
 .pg-c em{display:block;font:650 10px/1.2 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0}
+@media (max-width:400px){.pg-c em,.pg-c .pg-h span{font-size:9.5px}}
+@media (max-width:370px){.pg-c em,.pg-c .pg-h span{font-size:9px;letter-spacing:-.01em}}
 .pg-c.hit{box-shadow:inset 0 0 0 1.5px rgba(52,235,152,.45)}
 .pg-c.hit em{color:var(--green)}
 .pg-c.hit i{color:var(--green)}
@@ -2614,6 +2674,7 @@ h3.muh small{font-size:12.5px;color:var(--muted);font-weight:650}
 </div>
 
 <div class="panel" id="gamepanel"><div class="wrap" id="gamewrap"></div></div>
+<div class="panel" id="tournpanel"><div class="wrap" id="tournwrap"></div></div>
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet"><div class="in" id="sheetin"></div></div>
 <div class="toast" id="toast"><div class="ttl" id="toastt"></div><div class="body" id="toastb"></div></div>
@@ -2761,6 +2822,7 @@ function pageTitle(){
 function wideNow(){ return (S.tab === "home" && !S.homeView) || (S.tab === "elite" && ["today", "board"].includes(S.muView || "today")); }
 function setWide(){ document.body.classList.toggle("wide2", wideNow()); }
 function setTab(t){
+  if (S.tn && !S.tn.wait) closeTourn();
   S.tab = t;
   document.body.dataset.tab = t;
   setWide();
@@ -2953,10 +3015,13 @@ function initials(name){
   if (!w.length) return "?";
   return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase();
 }
+// 8.6.23: the men's internationals, a league for each kind of game (the engine's Leagues.tours)
+const TOURS = {test:"Tests", odi:"One-dayers", t20i:"T20s"};
+function isCric(lg){ return lg === "bbl" || !!TOURS[lg]; }
 const FACES = {nba:"nba", wnba:"wnba", nfl:"nfl", nhl:"nhl", atp:"tennis", wta:"tennis"};
 function faceUrl(league, id, w){
   if (!/^\d+$/.test(String(id || ""))) return "";
-  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : league === "bbl" ? "cricket" : league === "nbl" ? "nba" : "");
+  const f = FACES[league] || (String(league || "").includes(".") ? "soccer" : isCric(league) ? "cricket" : league === "nbl" ? "nba" : "");
   return f ? CDN + "/combiner/i?img=/i/headshots/" + f + "/players/full/" + id + ".png&w=" + (w || 128) + "&h=" + Math.round((w || 128) * 0.727) : "";
 }
 // If an image fails: try the fallback in data-alt once, then show the monogram underneath.
@@ -2978,7 +3043,7 @@ const photoDead = {}, espnMiss = {};
 let espnLooks = 0;
 const photoQ = [];
 let photoBusy = false, photoPause = 0;
-const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : lg === "bbl" ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
+const sportOf = lg => lg === "afl" ? "aussie" : lg === "nrl" ? "league" : isCric(lg) ? "cricket" : ["nbl", "nba", "wnba"].includes(lg) ? "basketball" : lg === "nfl" ? "football" :
   lg === "nhl" ? "hockey" : lg === "atp" || lg === "wta" ? "tennis" : String(lg || "").includes(".") ? "soccer" : "";
 // {u: the picture, kind: "cut" for an ESPN cut-out or "pic" for a photo, fk: the key to fill in later, want: look it up}
 function photoFor(league, id, w){
@@ -2989,7 +3054,7 @@ function photoFor(league, id, w){
   if (photoDead[k]) return {u:"", fk:k};
   if (v && v.u) return {u:v.u, kind:"pic", page:photoPage(v), fk:k};
   // soccer, the Big Bash and the NBL (ESPN keeps its NBA headshot for an NBL player it knows from there): ESPN's until it's missed
-  if (!espn && (String(league).includes(".") || league === "bbl" || league === "nbl") && !v && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
+  if (!espn && (String(league).includes(".") || isCric(league) || league === "nbl") && !v && !espnMiss[k]) return {u:faceUrl(league, id, w), kind:"cut", fk:k};
   // miss: looked up before and not found (the photo list may still have him)
   return v ? {u:"", fk:k, miss:true} : {u:"", fk:k, want:true};
 }
@@ -2999,7 +3064,7 @@ function photoFor(league, id, w){
 // Wikidata has it (soccer, the NBA, NFL, NHL, tennis, cricket), else by name within his sport and country. A player
 // who isn't on it is still looked up the old way. The pictures are Wikimedia Commons files, credited as before.
 let SEED = null, seedWait = null;
-const seedDead = {};
+const seedDead = {}, photoTry = {};
 function loadSeed(){
   if (!seedWait) seedWait = fetch("faces/seed.json").then(r => r.ok ? r.json() : {}).then(j => { SEED = j && j.ids ? j : {}; }, () => { SEED = {}; });
   return seedWait;
@@ -3013,7 +3078,7 @@ function seedFile(league, id, name){
   if (!SEED || !SEED.ids || seedDead[league + ":" + id]) return "";
   const sp = sportOf(league), nm = SEED.names || {};
   const ik = sp === "soccer" ? "soccer" : sp === "cricket" ? "cricket" : sp === "tennis" ? "tennis" : sp === "football" ? "nfl" : sp === "hockey" ? "nhl" :
-    league === "nba" || league === "nbl" ? "nba" : "";
+    sp === "league" || sp === "aussie" ? sp : league === "nba" || league === "nbl" ? "nba" : "";
   const byId = ik && SEED.ids[ik] ? SEED.ids[ik][id] : "";
   if (byId) return byId;
   const key = seedName(name);
@@ -3083,6 +3148,14 @@ async function pumpPhotos(){
   } finally { photoBusy = false; }
 }
 function savePhotos(){ clearTimeout(savePhotos.t); savePhotos.t = setTimeout(() => LS.set("photos-v2", PHOTOS), 400); }
+// 8.6.23: Commons turns some pictures away when a whole squad's are asked for at once. One more go a little later before
+// a picture from the list counts as gone (another face of the same player in the same go doesn't count as the second).
+function photoAgain(k, v){
+  const t = photoTry[k] || 0, now = Date.now();
+  if (!v || !v.s) return false;
+  if (!t){ photoTry[k] = now; setTimeout(() => showPhoto(k), 4000 + Math.random() * 9000); return true; }
+  return now - t < 3500;
+}
 // A photo turned up: put it in every face waiting for it, and redraw the card if it's his.
 function showPhoto(k){
   const v = PHOTOS[k];
@@ -3090,11 +3163,11 @@ function showPhoto(k){
   document.querySelectorAll('[data-fk="' + k + '"]').forEach(box => {
     if (box.querySelector("img")) return;
     const img = new Image();
-    img.className = "pic"; img.alt = "";
+    img.className = "pic"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
     img.onload = () => box.classList.add("haspic");
-    img.onerror = () => { img.remove(); photoDead[k] = true; if (v.s){ seedDead[k] = true; delete PHOTOS[k]; savePhotos(); } };
-    img.src = v.u;
+    img.onerror = () => { img.remove(); if (photoAgain(k, v)) return; photoDead[k] = true; if (v.s){ seedDead[k] = true; delete PHOTOS[k]; savePhotos(); } };
     box.appendChild(img);
+    img.src = v.u;
   });
   if (S.sheet && S.sheet.g && S.sheet.g.league + ":" + S.sheet.p.id === k) updateFormBox();
 }
@@ -3107,6 +3180,7 @@ function faceErr(img){
   const v = PHOTOS[k];
   const i = k.indexOf(":"), lg = k.slice(0, i);
   if (v && v.u && src === v.u){
+    if (photoAgain(k, v)) return;
     photoDead[k] = true;
     // a picture from the list that has gone from Commons: forget it, and look him up the old way next time he's shown
     if (v.s){ seedDead[k] = true; delete PHOTOS[k]; savePhotos(); }
@@ -3140,7 +3214,7 @@ function faceInner(league, sport, id, name, w, hex, label){
   const ph = photoFor(league, id, w);
   if (ph.want || ph.miss) wantPhoto(league, sport, id, name);
   const under = sport === "tennis" || !sport ? '<span class="mono">' + esc(initials(name)) + '</span>' : jerseySvg(hex, label || initials(name), sport);
-  const img = ph.u ? '<img class="' + (ph.kind === "pic" ? "pic" : "cut") + '" src="' + esc(ph.u) + '" alt="" onload="this.parentNode.classList.add(\'haspic\')" onerror="faceErr(this)" data-nm="' + esc(name) + '" data-sp="' + esc(sport) + '">' : '';
+  const img = ph.u ? '<img class="' + (ph.kind === "pic" ? "pic" : "cut") + '" loading="lazy" decoding="async" src="' + esc(ph.u) + '" alt="" onload="this.parentNode.classList.add(\'haspic\')" onerror="faceErr(this)" data-nm="' + esc(name) + '" data-sp="' + esc(sport) + '">' : '';
   return {html:under + img, fk:ph.fk || ""};
 }
 function logoImg(logo, w){
@@ -3235,14 +3309,15 @@ function render(fromPoll){
   $("alertcount").hidden = !S.unseen || S.tab === "alerts"; $("alertcount").textContent = S.unseen > 99 ? "99+" : S.unseen;
 }
 
-function gameBadge(g){
+function gameBadge(g, day){
   if (g.demo && g.state !== "post") return '<span class="badge demo">Demo ' + (g.state === "in" ? esc(g.detail) : "starting") + '</span>';
   if (g.state === "in") return '<span class="badge live">Live ' + esc(g.detail) + '</span>';
   if (g.state === "post") return '<span class="badge">' + esc(g.detail) + '</span>';
   if (g.detail === "Postponed") return '<span class="badge">Postponed</span>';
   // 8.5.9: ESPN hasn't started it 20 minutes on (late, or put off and not yet known)
   if (g.stuck) return '<span class="badge late">Not started</span>';
-  return '<span class="badge">' + esc(timeText(g.start)) + '</span>';
+  // (8.6.23: on its own page a game that isn't today says the day)
+  return '<span class="badge">' + esc((day ? startText : timeText)(g.start)) + '</span>';
 }
 function gameCard(g, showDay){
   const picks = S.state ? S.state.picks.filter(p => p.game_id === g.id) : [];
@@ -3260,7 +3335,7 @@ function gameCard(g, showDay){
   };
   // 7.8: the status in its own column (time, live clock or result) with the league under it
   const st = gameStatus(g, showDay);
-  const lgName = g.demo ? "Demo" : (tennis && g.round ? g.league_short + " " + g.round : g.league_short);
+  const lgName = g.demo ? "Demo" : (tennis && g.round ? g.league_short + " " + roundShort(g.round) : TOURS[g.league] && g.event ? g.event : g.league_short);
   const pk = gamePicks()[g.id], gx = [];
   if (pk && pk.e) gx.push('<span class="gtag elite">' + tierGem("elite") + pk.e + ' elite</span>');
   if (pk && pk.g) gx.push('<span class="gtag great">' + tierGem("great") + pk.g + ' great</span>');
@@ -3313,6 +3388,7 @@ function picksBanner(){
 function filterGames(){
   let gs = S.games || [];
   if (S.filter === "soccer" || S.filter === "tennis") gs = gs.filter(g => g.sport === S.filter || g.demo);
+  else if (S.filter === "intl") gs = gs.filter(g => TOURS[g.league]);
   else if (S.filter === "fav") gs = gs.filter(g => favGame(g));
   else if (S.filter !== "all") gs = gs.filter(g => g.league === S.filter || g.demo);
   const q = norm(S.search.trim());
@@ -3438,12 +3514,14 @@ function renderGames(){
   const on = (S.state && S.state.settings.leagues) || [];
   const chipsList = [["all", "All"]];
   ["nbl","nba","wnba","nfl","nhl","afl","nrl","bbl"].forEach(k => { if (on.includes(k)) chipsList.push([k, k.toUpperCase()]); });
+  // 8.6.23: the internationals under one chip, when there are any about
+  if (S.games.some(g => TOURS[g.league])) chipsList.push(["intl", "Internationals"]);
   if (S.games.some(g => g.sport === "soccer") || on.some(k => k.includes("."))) chipsList.push(["soccer", "Soccer"]);
   if (S.games.some(g => g.sport === "tennis") || on.some(k => k === "atp" || k === "wta")) chipsList.push(["tennis", "Tennis"]);
   // 8.5.13: your favourites' games on their own
   if (hasFavs()) chipsList.splice(1, 0, ["fav", "Favourites"]);
   if (!chipsList.some(c => c[0] === S.filter)) S.filter = "all";
-  const liveCount = k => S.games.filter(g => g.state === "in" && (k === "all" || g.league === k || (k === "fav" && favGame(g)) || ((k === "soccer" || k === "tennis") && g.sport === k))).length;
+  const liveCount = k => S.games.filter(g => g.state === "in" && (k === "all" || g.league === k || (k === "intl" && TOURS[g.league]) || (k === "fav" && favGame(g)) || ((k === "soccer" || k === "tennis") && g.sport === k))).length;
   let h = '<div class="chips">' + chipsList.map(([k, l]) => { const n = liveCount(k); return '<button class="chip-btn' + (S.filter === k ? " on" : "") + '" data-f="' + k + '">' + esc(l) + (n ? '<span class="n">' + n + ' live</span>' : '') + '</button>'; }).join("") + '</div>';
   h += '<input class="search" id="gsearch" type="search" placeholder="Search teams or players" value="' + esc(S.search) + '">';
   const gs = filterGames();
@@ -3455,7 +3533,7 @@ function renderGames(){
   const block = list => list.length ? '<div class="list">' + list.map(g => gameCard(g)).join("") + '</div>' : '';
   // soccer splits by league and tennis by tournament when that filter is on
   const subOf = g => S.filter === "soccer" && g.sport === "soccer" ? leagueName(g.league) : S.filter === "tennis" && g.sport === "tennis" ? (g.event || leagueName(g.league)) : "";
-  const grouped = list => { let out = "", last = null, buf = []; list.forEach(g => { const k = subOf(g); if (k !== last && buf.length){ out += block(buf); buf = []; } if (k && k !== last) out += '<h3>' + esc(k) + '</h3>'; last = k; buf.push(g); }); return out + block(buf); };
+  const grouped = list => { let out = "", last = null, buf = []; list.forEach(g => { const k = subOf(g); if (k !== last && buf.length){ out += block(buf); buf = []; } if (k && k !== last) out += g.sport === "tennis" && tnId(g) ? '<div class="tn-h3"><h3>' + esc(k) + '</h3><button data-tourn="' + esc(tnId(g)) + '" data-tour="' + esc(g.league) + '">Draw and chances &#8250;</button></div>' : '<h3>' + esc(k) + '</h3>'; last = k; buf.push(g); }); return out + block(buf); };
   // 8.6.0: Top plays left Games: the same tips are Plays' first tab
   const showTop = false;
   // 8.5.13: your favourites' games first (live and to come), then everything as before
@@ -3464,6 +3542,9 @@ function renderGames(){
     if (fv.length) h += '<h2 class="favh">' + STAR(true) + 'Your favourites</h2>' + block(fv);
   }
   if (!S.search) h += picksBanner();
+  // 8.6.23: a major that's coming up, at the head of the Tennis list until its own matches are in it
+  const mj = S.filter === "tennis" && !S.search ? tnComing() : null;
+  if (mj && !gs.some(g => tnId(g) === mj.id)) h += '<div class="hlist tn-row">' + majorRow(mj, "data-tourn") + '</div>';
   if (showTop){ h += topRail(); S.topDrawn = topSig(); }
   if (live.length) h += '<h2>Live now</h2>' + grouped(live);
   let lastDay = null, day = [];
@@ -3482,6 +3563,7 @@ function renderGames(){
   bindTop(el);
   if (showTop) wantTop();
   el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.filter = b.dataset.f; LS.set("filter", S.filter); renderGames(); });
+  el.querySelectorAll("[data-tourn]").forEach(b => b.onclick = () => openTourn(b.dataset.tourn, b.dataset.tour));
   const onChip = el.querySelector(".chip-btn.on"), row = onChip && onChip.parentNode;
   if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, onChip.getBoundingClientRect().left - row.getBoundingClientRect().left - 40);
   const gsI = $("gsearch");
@@ -3541,7 +3623,7 @@ function pickWhat(p){
   if (p.stat === "DRAW") return (p.side === "more" ? "Draw" : "No draw") + at;
   if (p.yesno) return esc(p.stat_name) + (p.stat === "FB" && p.fb_ft ? " (free throws count)" : "") + ": " + (p.side === "more" ? "Yes" : "No") + at;
   if (p.line == null) return "Tracking " + esc(p.stat_name);
-  return (p.side === "more" ? "More " : "Less ") + fmt(p.line) + " " + esc(p.stat_name) + at;
+  return (p.side === "more" ? "Over " : "Under ") + fmt(p.line) + " " + esc(p.stat_name) + at;
 }
 function gameHead(g0){
   if (!g0.home) return "Game";
@@ -3559,7 +3641,7 @@ function gameHead(g0){
 // 7.5.2, cricket: "258/2" big, the overs small, a dot on the side batting; "Yet to bat" before they do
 function cricketScore(t, live){
   if (!t.note) return '<span class="cscore yet">' + (live ? "Yet to bat" : "") + '</span>';
-  const m = /^(\S+)\s*(?:\((.*)\))?$/.exec(t.note) || [t.note, t.note, ""];
+  const m = /^([^(]+?)\s*(?:\((.*)\))?$/.exec(t.note) || [t.note, t.note, ""];
   return '<span class="cscore">' + (live && t.batting ? '<i class="bat" aria-label="Batting"></i>' : '') + '<b>' + esc(m[1]) + '</b>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</span>';
 }
 // The line track: the fill is where the stat is now, the tick is the line. Win picks centre the tick at level.
@@ -4259,6 +4341,7 @@ function bindAppSettings(s){
 window.appBack = function(){
   if (S.sheet){ closeSheet(); return true; }
   if (S.selecting){ S.selecting = false; S.sel = {}; renderPicks(); updateSlipBar(); return true; }
+  if (S.tn && !S.tn.wait){ closeTourn(); return true; }
   if (S.gameId){ closeGame(); return true; }
   if (S.tab !== "games" && S.tab !== "picks"){ setTab("picks"); return true; }
   return false;
@@ -5041,6 +5124,7 @@ async function shareCanvas(card){
   if (card.legs) end += 150 + Math.min(6, card.legs.length) * 116 + 40 + (card.legs.length > 6 ? 50 : 0);
   else {
     end += 108 + scLines(c, card.name, "800 112px " + NUM, W - 2 * P, 2) * 104 + 10 + scLines(c, card.bet, "800 76px " + NUM, W - 2 * P, 2) * 74 + 40;
+    if (card.inj) end += 58;
     if (card.why) end += scLines(c, card.why, "500 32px " + UI, W - 2 * P, 3) * 44 + 30;
   }
   const cellsTop = Math.max(end, H - 470), inBand = done && cellsTop - end >= 170;
@@ -5073,6 +5157,7 @@ async function shareCanvas(card){
     y += 108 + n * 104 + 10;
     const m = scWrap(c, card.bet || "", P, y, "800 76px " + NUM, T[1], W - 2 * P, 74, 2);
     y += m * 74 + 40;
+    if (card.inj){ scText(c, card.inj, P, y, "700 34px " + UI, "#ffc53d", W - 2 * P); y += 58; }
     if (card.why) { const k = scWrap(c, card.why, P, y, "500 32px " + UI, "#c4cede", W - 2 * P, 44, 3); y += k * 44 + 30; }
   }
   // the numbers
@@ -5136,7 +5221,8 @@ function shareElite(x){
   if (x.l10n) cells.push([x.l10 + "/" + x.l10n, "last " + x.l10n]);
   const game = (x.away_abbr || "") + " @ " + (x.home_abbr || "");
   const res = x.status === "won" ? "won" : x.status === "lost" ? "lost" : "";
-  return {tier: x.tier || "elite", name: team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name, bet, cells, result: res,
+  const inj = !team && !res && x.injury ? "Listed " + String(x.injury).toLowerCase() + (x.injury_what ? ", " + String(x.injury_what).toLowerCase() : "") : "";
+  return {tier: x.tier || "elite", name: team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name, bet, cells, result: res, inj,
     when: [x.league_short, game, x.status === "upcoming" ? startText(x.start) : ""].filter(Boolean).join(" · "), why: team ? "" : x.def_text || x.why || "",
     text: (team ? "" : x.name + " ") + bet + (x.price > 1 ? " @ $" + (+x.price).toFixed(2) : "") + " · " + game + " · via Overline", alt: (x.name || "") + " " + bet};
 }
@@ -5236,13 +5322,13 @@ var HELP = {
   "game": () => ({title:"This game", body:[
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
     "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
-    "Each player's boxes are his main stats: the bookie's line on top and our projection under it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form.",
+    "Each player's boxes are his main stats: our projection in big numbers with the bookie's line beside it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
     "Today's best matchups, most confident first: Elite, then Great. Each card has the price, where he projects, the chances and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
     "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written (tested on its closing lines for 178 games: the grades held as well as on DraftKings'). Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
-    "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie's chance moved by that lift.",
+    "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways and a 55% chance or better. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie's chance moved by that lift.",
     "Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better."]}),
   "elite.board": () => {
     const R = S.mu || {};
@@ -5905,6 +5991,8 @@ function muMiss(x){
   if (x.miss === "pos") return "Great matchup, but " + (x.sport === "football" ? (x.bucket === "QB" ? "quarterbacks" : "tight ends") : "guards") + " need an elite one to be picked";
   // 7.6.7: NBA points and pts + reb need an elite matchup (their great ones landed 44% this season)
   if (x.miss === "pts") return "Great matchup, but points lines are priced sharper, so points and pts + reb need an elite one to be picked";
+  // 8.6.23: basketball's Elite and Great picks need a 55% chance or better, as the NHL's do
+  if (x.miss === "low") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but only a " + pct(x.p_low) + " chance at this price, and it takes 55% to be picked";
   if (x.miss === "fav"){
     if (x.one_way) return "Great matchup, but the line's only priced one way so far";
     if (x.sport === "hockey") return "Great matchup, but the bookie gives the over less than a 55% chance";
@@ -6165,7 +6253,8 @@ async function loadMuDay(){
   const here = () => muHere("today");
   // 7.5: the Games tab's pick tags and the Elite count come from it too, so it keeps ticking over there
   // 8.6.3 (Al, 19 Dec: "Speed it up"): while it's still reading, ask again in 2.5 seconds, not 8
-  S.muDayTimer = setTimeout(() => { if (here() || S.tab === "games" || S.tab === "home") loadMuDay(); }, here() ? (reading ? 2500 : busy ? 8000 : 60000) : 90000);
+  // 8.6.23 (number 15): a list from the posting phone costs one small look, and only live games' scores are read
+  S.muDayTimer = setTimeout(() => { if (!resting() && (here() || S.tab === "games" || S.tab === "home")) loadMuDay(); }, here() ? (reading ? 2500 : busy ? (D.shared_at ? 20000 : 8000) : 60000) : 90000);
   eliteCount();
   if (here() && !busyTyping() && !S.sheet) renderMu();
   else if (S.tab === "games" && (!S.gameId || splitOn()) && !busyTyping()) renderGames();
@@ -6224,7 +6313,8 @@ function muDayRow(x, i){
   const at = (S.dayLanded || {})[mudKey(x)], landed = st === "won" && at && Date.now() - at < 2600 ? " landed" : "";
   return '<div class="tip dayrow pk mu-' + tier + ' t-' + tier + ' ' + S0[1] + landed + '" data-mud="' + i + '" style="--i:' + (i % 14) + '">' +
     (tier === "elite" && !done ? '<span class="pk-fx" aria-hidden="true"><i></i><i></i></span>' : '') +
-    '<div class="pk-hd">' + tierMark(tier) + when + '<button class="pk-share" data-mushare="' + i + '" aria-label="Share this pick">' + SHARE_ICON + '</button></div>' +
+    // 8.6.23 (the second review, number 16): a pick on a player who's on the injury list says so, as the Board does
+    '<div class="pk-hd">' + tierMark(tier) + (team || done ? '' : injBadge(x.injury)) + when + '<button class="pk-share" data-mushare="' + i + '" aria-label="Share this pick">' + SHARE_ICON + '</button></div>' +
     '<div class="pk-top">' + avatarHtml(muPick(x), true) + '<div class="grow pk-who"><b class="t1">' + esc(team ? (x.home ? x.team + " v " + x.opp : x.opp + " v " + x.team) : x.name) + '</b><small>' + esc(team ? (mb ? (crn ? "Corners" : "Goals") : "Head to head") + (x.league_short ? " · " + x.league_short : "") : sub) + '</small>' +
     '<div class="pk-bet">' + bet + '</div></div>' + num + '</div>' +
     prog + strip +
@@ -6427,6 +6517,13 @@ function recUnits(U){
     row("Elite player picks", E.player) + row("Elite team wins", E.team) + row("Great picks", G) +
     (sd ? '<div class="small muted" style="margin-top:8px">' + esc(sd.charAt(0).toUpperCase() + sd.slice(1)) + '.</div>' : '') + '</div>';
 }
+// 8.6.23 (the second review, number 18): leagues with fewer than 5 results go in one row, so 2 of 2 isn't a full green bar
+function recFold(L){
+  const big = L.filter(x => x.n >= 5), few = L.filter(x => x.n < 5);
+  if (few.length < 2) return L;
+  const o = few.reduce((a, x) => { a.n += x.n || 0; a.won += x.won || 0; return a; }, {n: 0, won: 0});
+  return big.concat([{short: "Other leagues", name: "Other leagues", key: "", n: o.n, won: o.won, few: few.map(x => x.short || x.name)}]);
+}
 function renderMuRecord(el){
   const P = recPick(), H = P.H;
   if (!S.muHistLoading && (!S.muHist || Date.now() - (S.muHistAt || 0) > 5 * 60e3)) loadMuHist();
@@ -6455,7 +6552,7 @@ function renderMuRecord(el){
       '<span class="wn">' + (w.n || "") + '</span><span class="wl">' + esc(w.label.split(" ")[0]) + '</span></div>';
   }).join("") + '<div class="wk50"></div></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>' + esc(W.length ? "Week of " + W[0].label : "") + '</span><span>This week</span></div>' +
     '<div class="small muted" style="margin-top:6px">The bar is the hit rate, the number under it how many spots. The dashed line is 50%.</div></div>';
-  if ((H.leagues || []).length) h += '<h2>By league</h2><div class="card">' + recRows(H.leagues, "short") + '</div>';
+  if ((H.leagues || []).length) h += '<h2>By league</h2><div class="card">' + recRows(recFold(H.leagues), "short") + '</div>';
   if ((H.stats || []).length) h += '<h2>By stat</h2><div class="card">' + recRows(H.stats, "name") + '</div>';
   const M = H.marks || {};
   if ((M.line && M.line.n) || (M.avg && M.avg.n) || (M.team && M.team.n)) h += '<h2>By mark</h2><div class="card">' + recRows([Object.assign({name:"Bookie's line"}, M.line || {n:0, won:0}), Object.assign({name:"His average"}, M.avg || {n:0, won:0}), Object.assign({name:"Head to head"}, M.team || {n:0, won:0})].filter(x => x.n), "name") + '</div>';
@@ -7520,7 +7617,9 @@ function extraSettings(s){
     '<div style="height:12px"></div>' + tog("lna", "Price moves", "Before the game, tells you when the DraftKings price on a pick moves 8% or more", s.line_alerts) +
     '<div style="height:12px"></div>' + tog("nws", "Team news", "Before the game, tells you if a player in your picks is ruled out or questionable, and in soccer if they're on the bench once the line-up is out", s.news_alerts !== false) +
     '<div style="height:12px"></div>' + tog("mna", "Minutes alerts", "During NBA, WNBA and NBL games, on players you're holding: when a starter has sat 8 minutes or more, when he's in foul trouble early, and when it's a blowout and the starters are likely to sit", s.minutes_alerts !== false) +
-    '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) + '</div>';
+    '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) +
+    // 8.6.23: the bet that's going, on the lock screen (Notifications.bar; the app only, a website can't)
+    (APP ? '<div style="height:12px"></div>' + tog("lvb", "Your bet on the lock screen", "While a bet is going: the leg nearest to landing, and a bar with a piece for each leg of a multi. On Android 16 and up it stays at the top of the lock screen, and Samsung puts it in the Now Bar.", s.live_bar !== false) : "") + '</div>';
   if (FEAT().quiet){
     h += '<h2>Quiet hours</h2><div class="card">' + tog("qon", "Only results overnight", "Between these times you're only notified when a game finishes or a slip settles. Everything else still shows on the Alerts tab.", s.quiet_on);
     if (s.quiet_on) h += '<div class="rule" style="margin-top:8px"><span>From</span><input id="qfrom" type="time" value="' + esc(s.quiet_from || "23:00") + '"></div>' +
@@ -7544,6 +7643,7 @@ function extraSettings(s){
 function bindExtraSettings(s){
   const t = (id, key) => { const b = $(id); if (b) b.onclick = async () => { await api("/api/settings", {[key]: !s[key]}); await loadState(); renderSettings(); }; };
   t("htc", "halftime_check"); t("lna", "line_alerts"); t("qon", "quiet_on"); t("elp", "elite_push");
+  const lv = $("lvb"); if (lv) lv.onclick = async () => { await api("/api/settings", {live_bar: s.live_bar === false}); await loadState(); renderSettings(); };
   const mn = $("mna"); if (mn) mn.onclick = async () => { await api("/api/settings", {minutes_alerts: s.minutes_alerts === false}); await loadState(); renderSettings(); };
   const nw = $("nws"); if (nw) nw.onclick = async () => { await api("/api/settings", {news_alerts: s.news_alerts === false}); await loadState(); renderSettings(); };
   ["qfrom", "qto"].forEach(id => { const el = $(id); if (el) el.onchange = async () => {
@@ -7738,7 +7838,7 @@ function scanLeg(l, i){
   if (win) h += '<div class="row" style="gap:6px;margin-top:6px">' + px + '</div>';
   if (!win){
     h += '<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><select data-sst="' + i + '" style="max-width:52%">' + scanStatOptions(l) + '</select>' +
-      '<div class="seg" style="grid-template-columns:auto auto;padding:2px"><button class="more' + (l.side === "more" ? " on" : "") + '" data-ssd="' + i + ':more" style="padding:6px 10px">' + (yes ? "Yes" : "More") + '</button><button class="less' + (l.side === "less" ? " on" : "") + '" data-ssd="' + i + ':less" style="padding:6px 10px">' + (yes ? "No" : "Less") + '</button></div>' +
+      '<div class="seg" style="grid-template-columns:auto auto;padding:2px"><button class="more' + (l.side === "more" ? " on" : "") + '" data-ssd="' + i + ':more" style="padding:6px 10px">' + (yes ? "Yes" : "Over") + '</button><button class="less' + (l.side === "less" ? " on" : "") + '" data-ssd="' + i + ':less" style="padding:6px 10px">' + (yes ? "No" : "Under") + '</button></div>' +
       (yes ? '' : '<input data-sln="' + i + '" type="number" inputmode="decimal" step="0.5" min="0" value="' + (l.line == null ? "" : l.line) + '" placeholder="Line" style="width:72px;text-align:center;padding:7px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-weight:700">') + px + '</div>';
   }
   h += '<div class="small muted" style="margin-top:5px">' + esc(l.matchup) + ' · ' + esc(startText(l.start)) + ' · ' + esc(l.league_short) + '</div>';
@@ -7882,7 +7982,114 @@ async function openGame(id){
   await refreshGame();
   if (S.gameId === id && S.game && tipsOn(S.game.game)) loadTips(id);
 }
+/* ---------- a tennis tournament (8.6.23; Al, 22 Dec, number 27: the Australian Open) ---------- */
+// The next major, for the row on Home and the Tennis list from five weeks out: ESPN doesn't have it up until the week before.
+const MAJORS = [{id:"154-2027", name:"Australian Open", from:"2027-01-17", to:"2027-01-31", draw:"2027-01-14"}];
+function tnComing(){ const now = Date.now(); return MAJORS.find(m => now > Date.parse(m.from + "T00:00:00+11:00") - 35 * 864e5 && now < Date.parse(m.to + "T00:00:00+11:00") + 2 * 864e5) || null; }
+// "ATP Quarterfinal" didn't fit beside a match: QF, SF, R4, and Q2 for the qualifying rounds
+function roundShort(r){
+  const t = String(r || ""), n = (/\d+/.exec(t) || [""])[0];
+  return /qualif/i.test(t) ? "Q" + (n || (/final/i.test(t) ? "3" : "")) : /quarter/i.test(t) ? "QF" : /semi/i.test(t) ? "SF" : /^final/i.test(t) ? "final" : /^round/i.test(t) && n ? "R" + n : t;
+}
+// a long name in a tight spot: K. Caldwell-Pope
+function nameIn(n, most){ const t = String(n || ""), i = t.indexOf(" "); return t.length > most && i > 1 ? t.charAt(0) + ". " + t.slice(i + 1) : t; }
+function tnId(g){ const m = /^(?:atp|wta):(.+)\.\d+$/.exec((g && g.id) || ""); return m ? m[1] : ""; }
+function tnDay(d, year){ const x = new Date(String(d || "").slice(0, 10) + "T12:00:00"); return isNaN(x) ? "" : x.toLocaleDateString("en-AU", Object.assign({day:"numeric", month:"long"}, year ? {year:"numeric"} : {})); }
+function tnRange(a, b){ const x = tnDay(a), y = tnDay(b); return x.split(" ")[1] === y.split(" ")[1] ? x.split(" ")[0] + " to " + y : x + " to " + y; }
+function majorRow(m, attr){
+  return '<button ' + attr + '="' + esc(m.id) + '"><span><span class="ic">' + sportIcon("tennis") + '</span><span class="tx"><b>' + esc(m.name) + '</b><small>' +
+    esc(Date.now() < Date.parse(m.draw + "T00:00:00+11:00") ? "Who's best on hard courts. The draw is out on " + tnDay(m.draw) : "Everyone's chance, round by round") + '</small></span></span><span class="chev">&#8250;</span></button>';
+}
+function openTourn(id, tour){
+  S.tn = {id, tour:tour === "wta" ? "wta" : "atp", round:"", all:false, D:{}, err:""};
+  showTourn(); renderTourn(); loadTourn(); $("tournpanel").scrollTop = 0;
+}
+function showTourn(){ $("tournpanel").classList.add("show"); document.body.style.overflow = "hidden"; }
+function closeTourn(){
+  S.tn = null; $("tournpanel").classList.remove("show");
+  if (!S.gameId) document.body.style.overflow = "";
+}
+async function loadTourn(){
+  const T = S.tn;
+  if (!T || T.busy) return;
+  T.busy = true; const tour = T.tour;
+  let r = null;
+  try { r = await api("/api/tennis/event?id=" + encodeURIComponent(T.id) + "&tour=" + tour); } catch (e) { T.err = e.message; }
+  T.busy = false;
+  if (S.tn !== T) return;
+  if (r && r.ok){ T.D[tour] = r; T.err = ""; } else if (r) T.err = r.why || "Couldn't read the tournament just now.";
+  renderTourn();
+  if (T.tour !== tour) loadTourn();
+}
+const TN_COURT = '<svg viewBox="0 0 420 150" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.6" aria-hidden="true"><path d="M112 8H308L404 142H16Z"/><path d="M130 8 44 142M290 8l86 134M92 58H328M96 52h228M210 58v48M68 106h284"/></svg>';
+function renderTourn(){
+  const T = S.tn, w = $("tournwrap");
+  if (!T || !w) return;
+  const D = T.D[T.tour], any = D || T.D.atp || T.D.wta;
+  let h = '<div class="gtop"><button class="back" id="tnback">&#8249; Back</button></div>';
+  if (!any){ w.innerHTML = h + (T.err ? '<div class="empty"><b>Nothing to show yet</b>' + esc(T.err) + '</div>' : '<div class="spin"></div>'); $("tnback").onclick = closeTourn; return; }
+  const court = /^clay/.test(any.surface) ? "clay" : /^grass/.test(any.surface) ? "grass" : "hard";
+  const coming = Date.now() < Date.parse(String(any.from).slice(0, 10) + "T00:00:00+11:00"), days = Math.ceil((Date.parse(String(any.from).slice(0, 10) + "T00:00:00+11:00") - Date.now()) / 864e5);
+  h += '<div class="card tn-hero ' + court + '">' + TN_COURT + '<h2>' + esc(any.name) + '</h2><p>' + esc([any.place, court === "clay" ? "Clay" : court === "grass" ? "Grass" : /indoor/.test(any.surface) ? "Indoor hard court" : "Hard court", tnRange(any.from, any.to)].filter(Boolean).join(" · ")) + '</p>' +
+    (coming ? '<div class="tn-in"><b>' + days + '</b> ' + (days === 1 ? "day" : "days") + ' to go</div>' : '') + '</div>';
+  h += '<div class="segs">' + [["atp", "Men"], ["wta", "Women"]].map(([k, l]) => '<button data-tnt="' + k + '" class="' + (T.tour === k ? "on" : "") + '">' + l + '</button>').join("") + '</div>';
+  h += !D ? (T.err ? '<div class="empty">' + esc(T.err) + '</div>' : '<div class="spin"></div>') : (D.chances && D.chances.length ? tnChances(T, D) : tnBest(T, D)) + tnDraw(T, D) +
+    '<div class="small muted" style="margin:14px 4px 20px">Every ATP and WTA player has a rating from his or her results since 2021, moved more by the ones on this surface. The better the opponent, the more a win is worth, and an easy win counts for more than a close one. Results up to ' + esc(tnDay(D.through, true)) + (D.rounds && D.rounds.length ? ", and this tournament's as they finish" : "") + '. A player who has been out for months keeps the rating he left with.</div>';
+  const top = $("tournpanel").scrollTop;
+  w.innerHTML = h;
+  $("tournpanel").scrollTop = top;
+  $("tnback").onclick = closeTourn;
+  const onR = w.querySelector(".chip-btn.on"), row = onR && onR.parentNode;
+  if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, onR.getBoundingClientRect().right - row.getBoundingClientRect().right + 40);
+  w.querySelectorAll("[data-tnt]").forEach(b => b.onclick = () => { T.tour = b.dataset.tnt; T.round = ""; T.all = false; renderTourn(); if (!T.D[T.tour]) loadTourn(); });
+  w.querySelectorAll("[data-tnr]").forEach(b => b.onclick = () => { T.round = b.dataset.tnr; renderTourn(); });
+  const all = $("tnall"); if (all) all.onclick = () => { T.all = !T.all; renderTourn(); };
+  w.querySelectorAll("[data-tnm]").forEach(b => b.onclick = () => { T.wait = true; $("tournpanel").classList.remove("show"); openGame(b.dataset.tnm); });
+}
+function tnFace(D, id, name, flag){
+  const f = faceInner(D.tour, "tennis", id, name, 96, "", initials(name));
+  return '<span class="av"><span class="face"' + (f.fk ? ' data-fk="' + esc(f.fk) + '"' : '') + '>' + f.html + '</span>' + (flag ? '<span class="tm flag"><img src="' + esc(small(flag, 80)) + '" alt="" onerror="this.parentNode.remove()"></span>' : '') + '</span>';
+}
+function tnFlag(p){ return p.flag ? ' <img src="' + esc(small(p.flag, 40)) + '" alt="" onerror="this.remove()">' : ''; }
+function tnPct(v){ return v >= 0.995 ? (v >= 1 ? "100%" : "99%") : v > 0 && v < 0.01 ? "<1%" : Math.round(v * 100) + "%"; }
+function tnBig(v){ return v > 0 && v < 0.01 ? '<strong class="wee">under 1%</strong>' : '<strong>' + tnPct(v) + '</strong>'; }
+// each player's chance of winning it, worked through the draw, with the results so far in
+function tnChances(T, D){
+  const P = D.people || {}, all = D.chances.filter(c => P[c.id]), left = all.filter(c => !P[c.id].out), show = T.all ? all : left.slice(0, 8), n = (all[0].r || []).length, mx = Math.max(0.01, left.length ? left[0].r[n - 1] : 1);
+  return '<h3>Who wins it</h3><div class="card tn-l">' + show.map((c, i) => {
+    const p = P[c.id], t = c.r[n - 1], bits = [["Final", c.r[n - 2]], ["Semi final", c.r[n - 3]], ["Quarter final", c.r[n - 4]]].filter(x => x[1] != null && x[1] > 0 && x[1] < 1).slice(0, 2);
+    return '<div class="tn-r' + (p.out ? " out" : "") + '"><span class="tn-n">' + (i + 1) + '</span>' + tnFace(D, c.id, p.name, p.flag) + '<div class="grow" style="min-width:0"><div class="nm">' + esc(p.name) + (p.seed ? '<span class="rk">' + esc(p.seed) + '</span>' : '') + '</div>' +
+      '<div class="tn-b"><em style="width:' + (t / mx * 100).toFixed(1) + '%"></em></div><small>' + (p.out ? "Out" : bits.map(x => x[0] + " " + tnPct(x[1])).join(" · ") || (t >= 1 ? "Champion" : "")) + '</small></div>' + tnBig(t) + '</div>';
+  }).join("") + '</div>' + (all.length > 8 ? '<button class="btn small" id="tnall" style="width:100%;margin-top:8px">' + (T.all ? "Show the top 8" : "Show all " + all.length) + '</button>' : '');
+}
+// before the draw: the best on this surface
+function tnBest(T, D){
+  const L = D.best || [];
+  if (!L.length) return '<div class="card"><div class="small muted">The ratings haven\'t come in yet. Try again in a minute.</div></div>';
+  const court = /^clay/.test(D.surface) ? "clay" : /^grass/.test(D.surface) ? "grass" : "hard courts", mx = L[0].rating, mn = 1500, show = T.all ? L : L.slice(0, 10);
+  return (D.draw_on && !(D.rounds || []).length ? '<div class="card"><b>The draw is out on ' + esc(tnDay(D.draw_on)) + '</b><div class="small muted" style="margin-top:4px">From then this page shows every player\'s chance of winning it and of reaching each round. Until then, who\'s rated best on ' + court + '.</div></div>' : '') +
+    '<h3>Best on ' + court + '</h3><div class="card tn-l">' + show.map((p, i) => {
+      const gone = Date.now() - Date.parse(p.last + "T12:00:00Z") > 75 * 864e5;
+      return '<div class="tn-r"><span class="tn-n">' + (i + 1) + '</span>' + tnFace(D, p.id, p.name) + '<div class="grow" style="min-width:0"><div class="nm">' + esc(p.name) + '</div><div class="tn-b"><em style="width:' + Math.max(4, (p.rating - mn) / (mx - mn) * 100).toFixed(1) + '%"></em></div><small>' +
+        esc([p.rank ? "World No. " + p.rank : "", gone ? "last played " + tnDay(p.last) : ""].filter(Boolean).join(" · ") || "Last played " + tnDay(p.last)) + '</small></div><strong>' + fmt(p.rating) + '</strong></div>';
+    }).join("") + '</div>' + (L.length > 10 ? '<button class="btn small" id="tnall" style="width:100%;margin-top:8px">' + (T.all ? "Show the top 10" : "Show the top " + L.length) + '</button>' : '');
+}
+const TN_ROUND = {"Quarterfinal":"Quarters", "Semifinal":"Semis"};
+function tnDraw(T, D){
+  const R = D.rounds || [], P = D.people || {};
+  if (!R.length) return '';
+  const cur = R.find(r => r.name === T.round) || R.find(r => r.matches.some(m => m.state !== "post")) || R[R.length - 1];
+  const side = (m, k) => {
+    const p = P[m[k]] || {}, done = m.state === "post" && m.winner, won = done && m.winner === (k === "home" ? 1 : 2), S0 = m.sets || [], j = k === "home" ? 0 : 1, hp = m.p == null ? null : Math.round(m.p * 100), c = hp == null ? null : k === "home" ? hp : 100 - hp;
+    return '<div class="tn-s' + (done ? won ? " win" : " lose" : "") + '">' + tnFlag(p) + '<b>' + esc(p.name || "To be decided") + '</b>' + (p.seed ? '<i>' + esc(p.seed) + '</i>' : '') +
+      (S0.length ? '<span class="st">' + S0.map(x => '<u class="' + (x[j] > x[1 - j] ? "w" : "") + '">' + esc(x[j]) + '</u>').join("") + '</span>' : c == null ? '' : '<em class="' + (c >= 50 ? "up" : "") + '">' + c + '%</em>') + '</div>';
+  };
+  return '<h3>The draw</h3><div class="chips">' + R.map(r => '<button class="chip-btn' + (r === cur ? " on" : "") + '" data-tnr="' + esc(r.name) + '">' + esc(TN_ROUND[r.name] || r.name) + '</button>').join("") + '</div>' +
+    '<div class="card tn-l">' + cur.matches.map(m => '<button class="tn-m" data-tnm="' + esc(m.id) + '">' + side(m, "home") + side(m, "away") + '<small>' + (m.state === "in" ? '<span class="lv">Live</span> ' : '') + esc([m.state === "pre" ? startText(m.start) : m.detail, m.court].filter(Boolean).join(" · ")) + '</small></button>').join("") + '</div>';
+}
 function closeGame(){
+  // back from a match opened on a tournament's page: that page again
+  if (S.tn && S.tn.wait){ S.tn.wait = false; setTimeout(() => { if (S.tn){ showTourn(); renderTourn(); loadTourn(); } }, 0); }
   S.gameId = null; S.game = null;
   $("gamepanel").classList.remove("show");
   document.body.classList.remove("gopen");
@@ -7923,7 +8130,7 @@ function renderGame(keepSearch){
   const gha = teamGlow(g.home.color, 0.34), ghb = teamGlow(g.away.color, 0.34);
   h += '<div class="card gcard" style="' + (gha ? "--ha:" + gha + ";" : "") + (ghb ? "--hb:" + ghb : "") + '">' + (g.demo ? '' : (tennis ? '' : '<button class="gico l' + (favOn ? " on" : "") + '" id="gfavs" aria-label="Favourites" aria-expanded="' + !!S.gfavOpen + '">' + STAR(favOn) + '</button>') +
       '<button class="gico r' + (g.followed ? " on" : "") + '" id="follow" aria-pressed="' + !!g.followed + '" aria-label="' + (g.followed ? "Score alerts on" : "Score alerts") + '" title="' + esc(followText(g.sport)) + '">' + BELL + '</button>') +
-    '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g) + (g.demo ? '' : '<span class="badge lg">' + esc(g.league_short) + '</span>') + '</div>' +
+    '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g, true) + (g.demo ? '' : '<span class="badge lg">' + esc(TOURS[g.league] && g.event ? g.event : g.league_short) + '</span>') + '</div>' +
     (where ? '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(where) + '</div>' : '') +
     '<div class="scorebox">' + side(g.home) + '<div class="sc' + (cricket && !pre ? " cv" : pre ? " vs" : "") + '">' + (pre ? "vs" : cricket ? "v" : esc(g.home.score) + "-" + esc(g.away.score)) + '</div>' + side(g.away) + '</div>';
   if (cricket && g.note && !pre) h += '<div class="cnote">' + esc(g.note) + '</div>';
@@ -7932,6 +8139,7 @@ function renderGame(keepSearch){
     h += '<div class="setgrid" style="grid-template-columns:minmax(0,auto) repeat(' + n + ',26px)"><span class="nm"></span>' + g.sets.map((x, i) => '<span class="nm" style="text-align:center;font-size:11.5px;color:var(--faint)">' + (i + 1) + '</span>').join("") +
       [0, 1].map(i => { const t = i ? g.away : g.home; return '<span class="nm">' + esc(t.short || t.name) + '</span>' + g.sets.map((x, k) => '<span class="' + (live && k === n - 1 && !setDone(x) ? "now" : setDone(x) && x[i] > x[1 - i] ? "w" : "") + '">' + x[i] + '</span>').join(""); }).join("") + '</div>';
   }
+  if (tennis && !g.demo && tnId(g) && !(S.tn && S.tn.wait)) h += '<button class="tn-go" id="gtourn"><b>' + esc(g.event || "The tournament") + '<span>The draw and everyone\'s chances</span></b><span class="chev" aria-hidden="true">&#8250;</span></button>';
   h += matchLineRow(g);
   h += offControl(g);
   if (FEAT().screener && ((S.game.plays || []).length || (S.game.winprob || []).length > 2)) h += '<div style="text-align:center;margin-top:8px"><button class="linkbtn" id="topbp" style="padding:0">Win chance and play by play</button></div>';
@@ -8067,7 +8275,8 @@ function renderGame(keepSearch){
         (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') +
         (pgrid && mins ? '<span class="pmin">' + esc(mins) + '</span>' : '') + '</div>' +
         // 8.6.0: with the boxes up, his numbers are in them, so the line of stats under his name goes (his minutes stay)
-        (pgrid ? '' : (p.line ? '<div class="ln">' + esc(p.line) + '</div>' : '') + (p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '')) + pgrid + '</div><span class="iconbtn" aria-hidden="true">+</span></div>';
+        // (8.6.23: a Test's players keep theirs: the boxes are the first innings, the line has both)
+        (pgrid && !(g.league === "test" && g.state !== "pre") ? '' : (p.line ? '<div class="ln">' + esc(p.dnp && g.state === "in" ? "Not on yet" : p.line) + '</div>' : '') + (p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '')) + pgrid + '</div><span class="iconbtn" aria-hidden="true">+</span></div>';
     });
     h += '</div>';
   });
@@ -8122,7 +8331,15 @@ function rosterNote(g){
   return t + " Pick now and tracking starts at " + start + ".";
 }
 // 7.5.2: how each cricket bet settles, as the bookies do it
-function cricketRule(stat){
+function cricketRule(stat, league){
+  // 8.6.23: a Test's bets are on the first innings of each side
+  if (league === "test"){
+    if (["R", "4S", "6S", "BF"].includes(stat)) return "His first innings only. Void if he doesn't bat in it. It settles when he's out, or when the innings ends.";
+    if (["W", "RC"].includes(stat)) return "The other side's first innings only. Void if he doesn't bowl in it. It settles when that innings ends.";
+    if (stat === "TOPBAT") return "His side's top scorer in its first innings. Level top is a dead heat, which shows here as a push, so check your bookie's dead heat rules. Void if he's not in the XI.";
+    if (stat === "HOME" || stat === "AWAY") return "The side's first innings total. It settles when that innings ends, declared or all out.";
+    if (["HWIN", "AWIN", "DRAW"].includes(stat)) return "Settles on the result. A draw loses for either side to win.";
+  }
   if (["R", "4S", "6S", "BF"].includes(stat)) return "Void if he doesn't face a ball (unless he's out first ball). Super overs don't count.";
   if (["W", "RC"].includes(stat)) return "Void if he doesn't bowl a ball. Super overs don't count.";
   if (stat === "TOPBAT") return "Wins if he's his side's top scorer. Level top is a dead heat, which shows here as a push, so check your bookie's dead heat rules. Void if he's not in the XI.";
@@ -8180,6 +8397,7 @@ function bindOff(g){
 function bindGameTop(g){
   const w = $("gamewrap");
   $("gback").onclick = closeGame;
+  const gtn = $("gtourn"); if (gtn) gtn.onclick = () => openTourn(tnId(g), g.league);
   bindOff(g);
   const f = $("follow"); if (f) f.onclick = async () => {
     const on = !g.followed;
@@ -8200,7 +8418,8 @@ function bindGameTop(g){
   const mm = $("mpmore"); if (mm) mm.onclick = () => { S.mpAll = S.mpAll || {}; S.mpAll[g.id] = !S.mpAll[g.id]; renderGame(true); };
 }
 /* ---------- tips: the calls, the best bets and a same game multi for one game ---------- */
-function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo); }
+// (8.6.23: no tips on the internationals: there's nothing behind them yet)
+function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo && !TOURS[g.league]); }
 async function loadTips(id, force){
   const c = S.tips[id];
   if (!force && c && (c.loading || (c.data && Date.now() - c.at < 150000))) return;
@@ -8243,10 +8462,10 @@ function gapsHtml(d){
   const list = gapList(d);
   S.gapList = list;
   if (!list.length) return "";
-  return '<h3 class="muh">Value on the price<small>Sportsbet v DraftKings\' fair price</small></h3><div class="list">' + list.map((x, i) =>
+  return '<h3 class="muh">Value on the price<small>Sportsbet v DraftKings\' fair price</small></h3>' + topThree(S.game.game, "gaps", list.map((x, i) =>
     '<div class="tip" data-gap="' + i + '">' + avatarHtml(tipPick(x)) + '<div class="grow"><div class="t1">' + esc(x.name) + '</div><div class="t2">' + esc(gapWhat(x)) + '</div>' +
     '<div class="t3">' + esc("DraftKings has it at " + money(x.dk) + ", a fair price of " + money(x.fair)) + '</div></div>' +
-    '<div class="r"><div class="pc hi">+' + (x.ev * 100).toFixed(1) + '%</div><div class="pr">' + money(x.price) + ' <small>Sportsbet</small></div></div></div>').join("") + '</div>' +
+    '<div class="r"><div class="pc hi">+' + (x.ev * 100).toFixed(1) + '%</div><div class="pr">' + money(x.price) + ' <small>Sportsbet</small></div></div></div>')) +
     '<div class="small muted" style="margin:6px 4px 12px">The same line at both bookies, where Sportsbet pays more than DraftKings\' two sides say is fair. Bets like these returned 4.9% a unit on 669 this NBA season and landed about half the time: a price to take, not a likely one.</div>';
 }
 // the gap on the bet a card has up, if there is one
@@ -8340,7 +8559,7 @@ function predictCard(d, g){
   }
   if (d.weather) h += '<div class="small muted" style="margin-top:6px">Forecast for the game: ' + esc(d.weather) + '</div>';
   const src = (pr.sources || []).filter(x => x.home != null);
-  if (src.length > 1) h += '<div class="srcs">' + esc(g.home.short || g.home.name) + ' win chance: ' + src.map(x => esc(x.name === "Bookie" ? "bookie" : x.name.charAt(0) === "L" ? x.name.toLowerCase() : x.name) + ' ' + pct(x.home)).join(", ") + '</div>';
+  if (src.length > 1) h += '<div class="srcs">' + esc(g.home.short || g.home.name) + ' win chance: ' + src.map(x => esc(x.name === "Bookie" || x.name === "Rating" || x.name === "Rankings" || x.name.charAt(0) === "L" ? x.name.toLowerCase() : x.name) + ' ' + pct(x.home)).join(", ") + '</div>';
   return h + '</div>';
 }
 function distOver(arr, off, line){ let s = 0; (arr || []).forEach((v, i) => { if (i - off > line) s += v; }); return s; }
@@ -8388,6 +8607,25 @@ function sgmCard(s, i){
   h += '<button class="btn small' + (done ? '' : ' primary') + '" data-sgm="' + k + '" style="margin-top:8px"' + (done ? ' disabled' : '') + '>' + (done ? "Tracking all legs" : "Track all " + s.legs.length + " legs") + '</button>';
   return h + '</div>';
 }
+// 8.6.23 (the second review, number 19): a total or a line within 4.5 points of even is the bookie's own number read
+// back, not a call (all 20 of one morning's NBA and NFL ones said exactly 50%), so it says so instead of taking a side
+const EVEN_CALL = {TOTAL:1, HCAP:1, ACAP:1, HOME:1, AWAY:1};
+function evenCall(t){ return !!(t && EVEN_CALL[t.stat] && t.p != null && Math.abs(t.p - 0.5) < 0.0451); }
+function evenRow(t){
+  const k = "tp" + Object.keys(S.tipMap).length;
+  S.tipMap[k] = t;
+  const lab = t.title && t.label.indexOf(t.title + ": ") === 0 ? t.label.slice(t.title.length + 2) : t.label;
+  const at = t.stat === "TOTAL" || t.stat === "HOME" || t.stat === "AWAY" ? fmt(t.line) : lab;
+  return '<div class="tip evencall" data-tip="' + k + '">' + avatarHtml(tipPick(t)) + '<div class="grow">' + (t.title ? '<div class="tk">' + esc(t.title) + '</div>' : '') +
+    '<div class="t1">Too close to call</div><div class="t3">' + esc(t.price || +t.p_mkt > 0 || t.book ? "The bookie's line is " + at + " and the numbers sit right on it." : "The numbers sit right on " + at + ", so either side's a coin flip.") + '</div></div>' +
+    '<div class="r"><div class="pc">' + esc(t.stat === "TOTAL" || t.stat === "HOME" || t.stat === "AWAY" ? fmt(t.line) : (String(at).match(/[+-][\d.]+$/) || [fmt(t.line)])[0]) + '</div><div class="pr">line</div></div></div>';
+}
+// 8.6.23 (number 20): three rows of a section, and the rest a tap away
+function topThree(g, key, rows, n){
+  const k = g.id + "|" + key, all = (S.secAll || {})[k], keep = n || 3;
+  if (rows.length <= keep + 1) return '<div class="list">' + rows.join("") + '</div>';
+  return '<div class="list">' + (all ? rows : rows.slice(0, keep)).join("") + '</div><button class="btn small block secmore" data-secall="' + esc(key) + '" aria-expanded="' + !!all + '">' + (all ? "Show the top " + keep : "Show all " + rows.length) + '</button>';
+}
 function tipsHtml(g){
   S.tipMap = {};
   const c = S.tips[g.id] || {}, d = c.data;
@@ -8399,18 +8637,18 @@ function tipsHtml(g){
   if (d.none){ const mu = gameMatchups(g); return mu ? mu + '<div class="small muted" style="margin:4px 4px 12px">' + esc(d.none) + '</div>' : '<div class="empty"><b>No tips for this one</b>' + esc(d.none) + '</div>'; }
   let h = predictCard(d, g);
   const calls = d.calls || [];
-  if (calls.length) h += '<h3>The calls</h3><div class="list">' + calls.map(t => tipRow(t, t.title, [t.other, t.note])).join("") + '</div>';
+  if (calls.length) h += '<h3>The calls</h3><div class="list">' + calls.map(t => evenCall(t) ? evenRow(t) : tipRow(t, t.title, [t.other, t.note])).join("") + '</div>';
   if (g.sport === "tennis") h += checkerCard(d, g);
   const best = d.best || [];
-  if (best.length) h += '<h3>' + (best[0].tag === "form" ? "Lines they keep clearing" : "Best bets") + '</h3><div class="list">' + best.map(t => tipRow(t, "", [t.why, t.matchup_text])).join("") + '</div>';
+  if (best.length) h += '<h3>' + (best[0].tag === "form" ? "Lines they keep clearing" : "Best bets") + '</h3>' + topThree(g, "best", best.map(t => tipRow(t, "", [t.why, t.matchup_text])));
   // 8.6.17 (Al: "matchups should be listed under best bets"): the matchups next, the game's elite and great picks first
   h += gameMatchups(g);
   const val = d.value || [];
-  if (val.length) h += '<h3>Worth a look at the price</h3><div class="list">' + val.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  if (val.length) h += '<h3>Worth a look at the price</h3>' + topThree(g, "value", val.map(t => tipRow(t, "", [t.why])));
   // 8.6.19 (the review, number 3): NBA lines where Sportsbet's price is over DraftKings' fair price on the same line
   h += gapsHtml(d);
   const dd = d.doubles || [];
-  if (dd.length) h += '<h3>Double and triple doubles</h3><div class="list">' + dd.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  if (dd.length) h += '<h3>Double and triple doubles</h3>' + topThree(g, "dd", dd.map(t => tipRow(t, "", [t.why])));
   h += fbCard(d, g) + tdCard(d, g);
   const sg = d.sgm || [];
   if (sg.length) h += '<h3>Same game multi</h3>' + sg.map(sgmCard).join("") + '<div class="basis">' + (sg[0].joint ? "The chance counts how the legs move together. " : "Legs in one game often move together, so the real chance can sit either side of these. ") +
@@ -8449,7 +8687,7 @@ function fbCard(d, g){
     '<div class="fbteams"><span>' + esc(H.abbr) + ' score first <b>' + pct(ph) + '</b></span><span><b>' + pct(1 - ph) + '</b> ' + esc(A.abbr) + '</span></div></div>';
   const rows = F.players.map(r => modelTip(g, r, "FB", fbFt() ? "First basket (free throws count)" : "First basket", fbChance(r), fbWhy(r)));
   rows.sort((a, b) => b.p - a.p);
-  h += '<div class="list">' + rows.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
+  h += topThree(g, "fb", rows.map(t => tipRow(t, "", [t.why])));
   h += '<div class="basis">' + (F.starters === "named" ? "The starting fives as named. " : "Likely starters until the line-ups are out. ") +
     "From each starter's recent starts and the tip-off, then " + Number(F.sims).toLocaleString("en-AU") + " simulated openings. " +
     (fbFt() ? "Free throws count, as set in Settings. " : "The first field goal, the way DraftKings settles it. Settings has the switch if your bookie counts free throws. ") +
@@ -8471,9 +8709,7 @@ function tdCard(d, g){
   const side = (team, x) => x ? '<div><b>' + esc(team.abbr) + '</b><small>' + fmt(x.points) + ' points on the line, about ' + (+x.tds).toFixed(1) + ' touchdowns</small></div>' : '';
   let h = '<h3>Touchdowns</h3><div class="card tdc">' + side(g.home, tm.home) + side(g.away, tm.away) + '</div>' + tdWx(T.weather);
   const all = T.players.map(r => modelTip(g, r, "ATD", "Anytime touchdown", r.p, tdWhy(r)));
-  const shown = S.tdAll === g.id ? all : all.slice(0, 10);
-  h += '<div class="list">' + shown.map(t => tipRow(t, "", [t.why])).join("") + '</div>';
-  if (all.length > 10 && S.tdAll !== g.id) h += '<button class="btn small block" id="tdmore" style="margin:-4px 0 12px">Show all ' + all.length + '</button>';
+  h += topThree(g, "td", all.map(t => tipRow(t, "", [t.why])));
   h += '<div class="basis">Each side\'s touchdowns from its points on the ' + (T.from_line ? "betting line" : "projected score") + ', shared out by each player\'s recent targets, carries and red zone looks, then ' +
     Number(T.sims).toLocaleString("en-AU") + ' simulated games. Where DraftKings has a price it\'s mixed in half and half. Wind and rain take a little more off than the line does, and move touchdowns toward the running game. Tested on the 2025 and 2026 seasons, it said 19.7% of players would score and 19.7% did.</div>';
   return h;
@@ -8550,7 +8786,7 @@ function bestSpots(g){
       // a pick that's on, or done, says so
       const st = x.status === "won" ? ["won", "Hit"] : x.status === "lost" ? ["lost", "Miss"] : x.status === "live" ? ["live", "Live"] : null;
       return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
-        '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' +
+        '<b class="bs-nm">' + esc(x.short || x.name) + '</b><span class="bs-bet">' + esc(bet) + '</span>' + (team || (st && st[0] !== "live") ? '' : injBadge(x.injury)) +
         '<span class="bs-num"><b>' + esc(num[0]) + '</b><small>' + esc(num[1]) + '</small>' + (st ? '<i class="bs-st ' + st[0] + '">' + st[1] + '</i>' : '') + '</span></button>';
     }).join("") + '</div>';
 }
@@ -8735,7 +8971,7 @@ function guardsCard(g, d){
         (s.defs || []).map(df => {
           // a defender who held him a fifth under his usual, or let him score a fifth over it
           const lean = s.ppp && df.ppp != null ? (df.ppp <= s.ppp * 0.8 ? " bw" : df.ppp >= s.ppp * 1.2 ? " bt" : "") : "";
-          return '<div class="cbv-r gw-d' + lean + '"><span class="cbv-nm">v <b>' + esc(df.n) + '</b></span><span class="cbv-n"><b>' + per100(df.ppp) + '</b> a 100<small>' + df.pts + ' pts in ' + df.poss + ' poss · ' + df.fgm + ' of ' + df.fga + ' shooting</small></span></div>';
+          return '<div class="cbv-r gw-d' + lean + '"><span class="cbv-nm">v <b>' + esc(nameIn(df.n, 17)) + '</b></span><span class="cbv-n"><b>' + per100(df.ppp) + '</b> a 100<small>' + df.pts + ' pts in ' + df.poss + ' poss · ' + df.fgm + ' of ' + df.fga + ' shooting</small></span></div>';
         }).join("");
     });
   });
@@ -8764,7 +9000,7 @@ function bindNbaPrev(w, g){
     for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(s.id)); if (p) return openSheet(p, g, "PTS"); }
   });
 }
-function cricOn(g){ return !!(g && g.league === "bbl" && !g.demo); }
+function cricOn(g){ return !!(g && isCric(g.league) && !g.demo); }
 async function loadCric(g){
   if (!cricOn(g)) return;
   S.cric = S.cric || {};
@@ -8782,8 +9018,24 @@ function cricHtml(g){
   const c = (S.cric || {})[g.id], r = c && c.r;
   if (!r) return '<div class="card"><div class="cload"><div class="spin"></div>Reading the ground and the matchups</div></div>';
   if (!r.ok) return '<div class="card"><div class="small muted">' + esc(r.why || "Nothing to show for this game yet.") + '</div></div>';
+  if (r.tour) return tourGround(g, r);
   return groundCard(g, r) + bvbCard(g, r) +
     '<div class="small muted cg-src">Ball-by-ball data from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a>, to ' + esc(dayMonth(r.through)) + '. Shown, not counted in the tips yet: grounds with few games swing.</div>';
+}
+// 8.6.23: how the ground plays in this kind of game: each innings of a Test, both of a one-dayer or a T20
+function tourGround(g, r){
+  const v = r.ground, kind = TOURS[r.tour] || "games", name = v ? v.name : r.venue_name || "This ground";
+  let h = '<div class="card cg"><div class="cg-h"><b>The ground</b><span>' + esc(name) + '</span></div>';
+  if (!v) h += '<div class="small muted">Not enough ' + esc(kind) + ' there since 2015 to go on. The average first innings anywhere is ' + fmt(r.avg) + '.</div>';
+  else {
+    const A = (v.avg || []).filter(x => x != null), mx = Math.max.apply(null, A.concat([1])), F = v.first || [0, 0, 0], nth = ["1st", "2nd", "3rd", "4th"], diff = v.avg[0] - r.avg;
+    h += '<div class="small muted">' + v.n + ' ' + esc(kind) + ' since 2015</div>' +
+      '<div class="csum cg-sum"><div><b>' + fmt(v.avg[0]) + '</b><span>Average first innings</span></div><div><b class="' + (diff >= 15 ? "pos" : diff <= -15 ? "neg" : "") + '">' + (diff > 0 ? "+" : "") + fmt(diff) + '</b><span>v everywhere, ' + fmt(r.avg) + '</span></div>' +
+      '<div><b>' + fmt(v.lo) + '–' + fmt(v.hi) + '</b><span>Lowest to highest</span></div></div>' +
+      (v.avg.length > 2 ? '<div class="tginn">' + v.avg.map((x, i) => x == null ? "" : '<div><span>' + nth[i] + ' innings</span><i><em style="width:' + Math.round(x / mx * 100) + '%"></em></i><b>' + fmt(x) + '</b></div>').join("") + '</div>' : '<div class="cg-line"><b>Batting second</b> averages ' + fmt(v.avg[1]) + ' here.</div>') +
+      '<div class="cg-line"><b>Batting first</b> won ' + F[0] + ', lost ' + F[1] + (r.tour === "test" ? ', drew ' + F[2] : F[2] ? ', tied ' + F[2] : '') + '.</div>';
+  }
+  return h + '</div><div class="small muted cg-src">Ball-by-ball data from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a>, to ' + esc(dayMonth(r.through)) + ', between the 12 full member countries.</div>';
 }
 function groundCard(g, r){
   const v = r.venue, L = r.league || {}, LF = L.fi || {};
@@ -8916,16 +9168,18 @@ function triesBoard(g, T){
   if (!list.length) return '<div class="card"><div class="small muted">No line-ups for this game yet. They show once a side is named or has played.</div></div>';
   const side = S.tside === "home" || S.tside === "away" ? S.tside : "";
   let h = '<div class="segs trseg">' + [["", "Both"], ["home", g.home.abbr], ["away", g.away.abbr]].map(x => '<button data-tsd="' + x[0] + '" class="' + (side === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
-  h += '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and what the other side lets in there. ' + esc(triesSpan(T)) + '. Fair price is ours; the bookie\'s shows once it\'s up.</div>';
+  const L = T.live;
+  h += L ? '<div class="trnote">' + liveNote(L) + ' Who\'s crossed and when, then each starter\'s chance of a try from here.</div>'
+    : '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and what the other side lets in there. ' + esc(triesSpan(T)) + '. Fair price is ours; the bookie\'s shows once it\'s up.</div>';
   S.trList = list;
   h += '<div class="card" style="padding:0">' + list.map((x, i) => {
     if (side && x.side !== side) return "";
     const opp = x.side === "home" ? g.away.abbr : g.home.abbr, hot = x.let_rank && x.let_rank <= 3;
     const px = x.price ? '<span class="trpx ' + (x.value >= 0.05 ? "up" : x.value <= -0.1 ? "dn" : "") + '">' + money(x.price) + (x.value != null ? " " + (x.value >= 0 ? "+" : "") + Math.round(x.value * 100) + "%" : "") + '</span>' : '';
-    return '<div class="trrow" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+    return '<div class="trrow' + (x.scored ? " got" : "") + '" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(TRY_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
       '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(TRY_POSES[x.pos] || x.pos) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '') + '</span></div>' +
-      '<div class="trch"><b>' + pct(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + px + '</div></div>';
+      (L && liveCell(x, "again") || '<div class="trch"><b>' + pct(x.chance) + '</b><small>' + (x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
@@ -8963,7 +9217,8 @@ function triesFirst(g, T){
   const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0.5;
   const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
   const fx = (n, of) => of ? n + ' of ' + of : '-';
-  let h = '<div class="card"><h4 style="margin:0 0 2px">Who scores first</h4><div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div><div style="flex:' + (1 - ph) + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(1 - ph) + ' ' + esc(g.away.abbr) + '</div></div>' +
+  const O = F.opened;
+  let h = openedCard(g, O, "try") + '<div class="card"><h4 style="margin:0 0 ' + (O ? 6 : 2) + 'px">' + (O ? "Each side\'s first tries" : "Who scores first") + '</h4>' + (O ? '' : '<div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div><div style="flex:' + (1 - ph) + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(1 - ph) + ' ' + esc(g.away.abbr) + '</div></div>') +
     '<div class="trcols">' + [[g.home, H], [g.away, A]].map(x => '<div class="c"><b>' + esc(x[0].short || x[0].name) + '</b><div>Scored first <em>' + fx(x[1].first, x[1].games) + '</em><br>Let in first <em>' + fx(x[1].let, x[1].games) + '</em><br>First try at <em>' + (x[1].median != null ? x[1].median + ' min' : '-') + '</em> (median)</div></div>').join("") + '</div></div>';
   // the opening route: down which side each side's first try tends to come, met halfway with how the other lets one in
   const share = (a, i) => { const n = (a || []).reduce((s, v) => s + v, 0); return ((a || [])[i] + 1) / (n + 3); };
@@ -9004,6 +9259,24 @@ const SOC_POSES = {F:"forwards", M:"midfielders", D:"defenders"};
 const SOC_KIND = ["Forwards", "Midfielders", "Defenders", "Headers", "Penalties", "Own goals"];
 const SOC_BLOCKS = ["1-15", "16-30", "31-45", "46-60", "61-75", "76-90"];
 const f2 = v => (+v || 0).toFixed(2);
+// 8.6.23 (the second review, number 17): once a game's on, a scorer has a tick and his minute, a man who's come off is
+// greyed, and the rest show the chance in the time left. The same for the NRL's tries.
+function scoredCell(x, word){
+  const at = (x.at || []).filter(Boolean).join(", ");
+  return '<div class="trch got"><b>&#10003;' + (x.scored > 1 ? ' ' + x.scored : '') + '</b><small>' + esc(at || "Scored") + '</small>' + (!x.off && x.chance >= 0.01 ? '<small class="again">' + pct(x.chance) + ' ' + word + '</small>' : '') + '</div>';
+}
+function liveCell(x, word){
+  if (x.scored) return scoredCell(x, word);
+  if (x.off) return '<div class="trch offc"><b>Off</b><small>' + esc(x.off_at || "") + '</small></div>';
+  return null;
+}
+function openedCard(g, O, what){
+  if (!O) return "";
+  const t = O.side === "home" ? g.home : g.away;
+  return '<div class="card opened"><h4 style="margin:0 0 8px">First ' + what + '</h4><div class="opnd">' + avatarHtml(tipPick(O.own || !O.id ? {athlete_id:"match", name:t.name, team:t.abbr} : {athlete_id:O.id, name:O.name, team:t.abbr})) +
+    '<div class="grow"><b>' + esc(O.name || t.short || t.name) + '</b><small>' + esc((O.own ? "Own goal, to " : "") + (t.short || t.name)) + '</small></div><div class="trch got"><b>&#10003;</b><small>' + esc(O.at || "") + '</small></div></div></div>';
+}
+const liveNote = L => L.left > 0 ? "About " + L.left + (L.left === 1 ? " minute" : " minutes") + " left." : "In the last moments.";
 function goalsOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "soccer" && g.state !== "post" && S.game && S.game.matchups); }
 function goalsHtml(g){
   const M = S.game && S.game.matchups;
@@ -9028,7 +9301,9 @@ function goalsBoard(g, T){
   const side = S.gside === "home" || S.gside === "away" ? S.gside : "";
   let h = '<div class="segs trseg">' + [["", "Both"], ["home", g.home.abbr], ["away", g.away.abbr]].map(x => '<button data-gsd="' + x[0] + '" class="' + (side === x[0] ? "on" : "") + '">' + esc(x[1]) + '</button>').join("") + '</div>';
   const ex = T.exp || [];
-  h += '<div class="trnote">Each starter\'s chance to score, from his goals and shots on target, his position\'s and what the other side lets in there, shared out of the goals each side should get (' + f2(ex[0]) + ' v ' + f2(ex[1]) + '). ' +
+  const L = T.live;
+  h += L ? '<div class="trnote">' + liveNote(L) + ' Who\'s scored and when, then each man on the pitch\'s chance to score from here.</div>'
+    : '<div class="trnote">Each starter\'s chance to score, from his goals and shots on target, his position\'s and what the other side lets in there, shared out of the goals each side should get (' + f2(ex[0]) + ' v ' + f2(ex[1]) + '). ' +
     (T.lineup === "named" ? 'Line-ups as named. ' : 'Last line-ups: this game\'s aren\'t out yet. ') + 'Fair price is ours; the bookie\'s shows once it\'s up.</div>';
   S.gsList = list;
   h += '<div class="card" style="padding:0">' + list.map((x, i) => {
@@ -9036,10 +9311,10 @@ function goalsBoard(g, T){
     const px = x.price ? '<span class="trpx ' + (x.value >= 0.05 ? "up" : x.value <= -0.1 ? "dn" : "") + '">' + money(x.price) + (x.value != null ? " " + (x.value >= 0 ? "+" : "") + Math.round(x.value * 100) + "%" : "") + '</span>' : '';
     const tag = (x.hot === "hot" ? '<span class="gstag hot">Running hot</span>' : x.hot === "due" ? '<span class="gstag due">Due</span>' : '') + (x.pens ? '<span class="gstag pen">Pens</span>' : '');
     const form = x.starts ? x.goals + (x.goals === 1 ? ' goal' : ' goals') + ' and ' + x.sot + ' on target in ' + x.starts + (x.starts === 1 ? ' start' : ' starts') + (x.hot ? ' (' + f2(x.exp) + ' goals expected on those shots)' : '') : 'No starts in the last few weeks';
-    return '<div class="trrow" data-gs="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
-      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + tag + '</small>' +
-      '<span class="trlet' + (x.hot === "hot" ? " hot" : "") + '">' + esc(form) + '</span></div>' +
-      '<div class="trch"><b>' + pct(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + px + '</div></div>';
+    return '<div class="trrow' + (x.scored ? " got" : x.off ? " off" : "") + '" data-gs="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
+      '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + (x.came_on ? ' &middot; on ' + esc(x.came_on) : '') + (L ? '' : tag) + '</small>' +
+      (L ? '' : '<span class="trlet' + (x.hot === "hot" ? " hot" : "") + '">' + esc(form) + '</span>') + '</div>' +
+      (L && liveCell(x, "again") || '<div class="trch"><b>' + pct(x.chance) + '</b><small>' + (x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
@@ -9047,11 +9322,12 @@ function goalsFirst(g, T){
   const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0, pa = +F.p_away || 0, pn = +F.p_none || 0;
   const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
   const fx = (n, of) => of ? n + ' of ' + of : '-';
-  let h = '<div class="card"><h4 style="margin:0 0 2px">Who scores first</h4><div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div>' +
+  const O = F.opened;
+  let h = openedCard(g, O, "goal") + '<div class="card"><h4 style="margin:0 0 ' + (O ? 6 : 2) + 'px">' + (O ? "Each side\'s first goals" : "Who scores first") + '</h4>' + (O ? '' : '<div class="trwho"><div style="flex:' + ph + ';background:' + col(g.home, "rgba(255,122,26,.8)") + '">' + esc(g.home.abbr) + ' ' + pct(ph) + '</div>' +
     '<div style="flex:' + Math.max(pn, 0.06) + ';background:var(--sunk);color:var(--muted);justify-content:center">' + pct(pn) + '</div>' +
-    '<div style="flex:' + pa + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(pa) + ' ' + esc(g.away.abbr) + '</div></div>' +
+    '<div style="flex:' + pa + ';background:' + col(g.away, "rgba(92,168,255,.7)") + '">' + pct(pa) + ' ' + esc(g.away.abbr) + '</div></div>') +
     '<div class="trcols">' + [[g.home, H], [g.away, A]].map(x => '<div class="c"><b>' + esc(x[0].short || x[0].name) + '</b><div>Scored first <em>' + fx(x[1].first, x[1].games) + '</em><br>Let in first <em>' + fx(x[1].let, x[1].games) + '</em><br>No goal <em>' + fx(x[1].none, x[1].games) + '</em><br>First goal at <em>' + (x[1].median != null ? x[1].median + ' min' : '-') + '</em> (median)</div></div>').join("") + '</div>' +
-    '<div class="small muted" style="margin-top:8px">The middle is the chance of no goal. Each side\'s chance to open the scoring is its share of the goals both should get. Records over the last 12 months.</div></div>';
+    '<div class="small muted" style="margin-top:8px">' + (O ? 'Records over the last 12 months.' : (T.live ? 'No goal yet. ' + liveNote(T.live) + ' ' : '') + 'The middle is the chance of no goal' + (T.live ? ' from here' : '') + '. Each side\'s chance to open the scoring is its share of the goals both should get. Records over the last 12 months.') + '</div></div>';
   h += goalsTimes(g, T);
   const cs = F.contenders || [];
   if (cs.length){
@@ -9157,7 +9433,7 @@ function gameMatchups(g){
   if (!list.length) return "";
   S.gmuList = list;
   const n = rows.filter(x => x.tier === "elite").length, words = [n ? n + " elite" : "", rows.length - n ? (rows.length - n) + " great" : ""].filter(Boolean).join(", ");
-  return '<h3 class="muh">Matchups' + (words ? '<small>' + esc(words) + '</small>' : '') + '</h3><div class="list">' + list.map((x, i) => muRow(x, i, "gmu", true)).join("") + '</div>';
+  return '<h3 class="muh">Matchups' + (words ? '<small>' + esc(words) + '</small>' : '') + '</h3>' + topThree(g, "mu", list.map((x, i) => muRow(x, i, "gmu", true)), Math.max(3, Math.min(5, rows.length)));
 }
 // A picked spot in the game's matchups: the live spot's reasons, with the grade, line and price it was picked at.
 function pickedSpot(x, live){
@@ -9183,7 +9459,12 @@ async function trackTip(t, btn){
 }
 function bindTips(w, g){
   const rt = $("tipretry"); if (rt) rt.onclick = () => loadTips(g.id, true);
-  const tm = $("tdmore"); if (tm) tm.onclick = () => { S.tdAll = g.id; renderGame(); };
+  w.querySelectorAll("[data-secall]").forEach(b => b.onclick = () => {
+    S.secAll = S.secAll || {}; const k = g.id + "|" + b.dataset.secall, was = !!S.secAll[k]; S.secAll[k] = !was; const y = window.scrollY, top = b.getBoundingClientRect().top;
+    renderGame(true);
+    // folding a long list back up keeps its button under your thumb
+    if (was){ const nb = w.querySelector('[data-secall="' + CSS.escape(b.dataset.secall) + '"]'); if (nb) window.scrollTo(0, Math.max(0, y + nb.getBoundingClientRect().top - top)); }
+  });
   w.querySelectorAll("[data-tadd]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const t = S.tipMap[b.dataset.tadd];
@@ -9284,7 +9565,7 @@ function matchLineRow(g){
   if (m.TOTAL && m.TOTAL.line != null) bits.push('<b>Total</b> ' + fmt(m.TOTAL.line));
   if (!bits.length) return "";
   // 8.5.3: the game's own prices are Sportsbet's where Overline's server has them (match_provider), whoever the players' lines are from
-  return '<div class="lines" style="justify-content:center">' + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.match_provider || L.provider || "") + '</span></div>';
+  return '<div class="lines" style="justify-content:center">' + (g.state === "pre" ? '' : '<span>Before the start</span>') + bits.map(b => '<span>' + b + '</span>').join("") + '<span>' + esc(L.match_provider || L.provider || "") + '</span></div>';
 }
 const SUMMARY_KEYS = {basketball:["PTS","REB","AST","3PM"], football:["PASS_YDS","RUSH_YDS","REC_YDS","REC","ATD"], soccer:["G","SOT","SH"], aussie:["D","G","M","T"], league:["TRY","MR","TK"], cricket:["R","6S","W"]};
 /* ---------- 8.5.16: each player's main stats on the game page: the line, then the projection (Al: "display the line for
@@ -9313,7 +9594,8 @@ function lineOf(m){
   return a ? {lab: Math.ceil(a[0]) + "+", at: a[0]} : null;
 }
 function propGrid(g, p){
-  const keys = PROJ_KEYS[g.sport];
+  // (8.6.23: fours are a Test's bet, sixes a T20's)
+  const keys = g.league === "test" ? ["R", "4S", "W"] : PROJ_KEYS[g.sport];
   if (!keys || p.dnp || g.demo) return "";
   const L = gameLines(), pm = (L && L.players && L.players[p.id]) || {}, props = (S.game.props && S.game.props.player) || [];
   const pj = (((S.proj || {})[g.id] || {}).d || {}).p || {}, mine = pj[p.id] || {};
@@ -9341,7 +9623,8 @@ function propGrid(g, p){
     const ln = lineOf(pm[k]) || (now != null && pr && pr.line === 0.5 ? {lab: "1+", at: 0.5} : null);
     const cls = v == null || !ln ? "" : v > ln.at ? "up" : v < ln.at ? "dn" : "";
     // a projection that rounds to the line shows two places, so its colour never sits on the same number
-    const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : fmt(v);
+    // (8.6.23: and one of 20 or more, clear of its line, is a whole number, so it fits beside it: 64 and 87.5)
+    const shown = v == null ? '–' : ln && v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : +v >= 20 && (!ln || Math.abs(+v - ln.at) >= 1) ? String(Math.round(+v)) : fmt(v);
     // 8.6.12 (Al: "the lines tracking and predictions look better maybe like we track in my picks"): a track with
     // the line as the white tick, filled to his projection before the game and to what he has once it's on (his
     // projection a faint mark); the big number is the projection, then what he has
@@ -9350,9 +9633,9 @@ function propGrid(g, p){
     const pos = x => Math.max(0, Math.min(100, x / scale * 100)).toFixed(1);
     const state = now != null ? (at != null && now > at ? "hit" : "go") : cls;
     const big = now != null ? esc(fmt(now)) : esc(shown);
-    const cap = now != null ? (at != null && now > at ? "Landed" : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "On the line";
-    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span><b>' + (ln ? esc(ln.lab) : '–') + '</b></div>' +
-      '<i class="' + (now != null ? "" : cls) + '">' + big + '</i>' +
+    const cap = now != null ? (at != null && now > at ? "Landed" : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
+    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span></div>' +
+      '<div class="pg-v' + (ln && /\+$/.test(ln.lab) && (big + ln.lab).length > 6 ? " tt" : "") + '"><i class="' + (now != null ? "" : cls) + '">' + big + '</i>' + (ln ? '<b>' + esc(ln.lab) + '</b>' : '') + '</div>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
       '<em>' + cap + '</em></div>';
   });
@@ -9492,7 +9775,7 @@ function cardInner(x, pr){
   const pos = D && D.pos_name ? D.pos_name : "";
   const posTag = p.pos || (pos ? pos.split(" ")[0] : "");
   const foot = [];
-  if (m) foot.push('<div class="pc-g"><b>' + esc(GRADE[tier] || "C") + '</b><span>' + esc((opp ? "vs " + opp : "Matchup") + " · " + (TIER_NAME[tier] || "Even")) + '</span></div>');
+  if (m) foot.push('<div class="pc-g"><b>' + esc(GRADE[tier] || "C") + '</b><span>' + esc((opp ? "vs " + opp : "Matchup") + " · " + (TIER_NAME[tier] || "Even") + (pkt && tier === pkt ? " pick" : "")) + '</span></div>');
   if (m && m.m && m.m.rank) foot.push('<div class="pc-g"><b>#' + esc(m.m.rank) + '</b><span>of ' + esc(m.m.of) + ' ' + esc(String(pos || "players").toLowerCase()) + '</span>' +
     (D && D.span ? '<span class="pc-win">' + esc(String(D.span).replace(/weeks?$/, w => w === "week" ? "wk" : "wks")) + '</span>' : '') + '</div>');
   if (hits != null && last10.length) foot.push('<div class="pc-g"><b>' + hits + '<small>/' + last10.length + '</small></b><span>last ' + last10.length + '</span></div>');
@@ -9516,9 +9799,9 @@ function cardInner(x, pr){
     '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") +
       (m && TIER_BADGE[tier] ? '<span class="pc-tier ' + esc(tier) + '">' + tierGem(tier) + '<b>' + TIER_BADGE[tier] + '</b></span>' : '') + '</div>' +
     '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
+    (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
     '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol"></span><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short && !mc && !statIn ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span>' + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
     (foot.length ? '<div class="pc-foot">' + foot.join("") + '</div>' : '') +
-    (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
     '</div>';
 }
 
@@ -9990,7 +10273,7 @@ function renderSheet(){
     if (x.stat === "HCAP" || x.stat === "ACAP"){
       const cp = side => capText({stat:x.stat, side, line:parseFloat(x.line) || 0, sport:g.sport, game:{home_name:g.home.short || g.home.name, away_name:g.away.short || g.away.name}});
       ctl += '<div class="seg"><button class="more' + (x.side === "more" ? " on" : "") + '" data-side="more">' + esc(cp("more")) + '</button><button class="less' + (x.side === "less" ? " on" : "") + '" data-side="less">' + esc(cp("less")) + '</button></div>';
-    } else ctl += '<div class="seg"><button class="more' + (x.side === "more" ? " on" : "") + '" data-side="more">More (over)</button><button class="less' + (x.side === "less" ? " on" : "") + '" data-side="less">Less (under)</button></div>';
+    } else ctl += '<div class="seg"><button class="more' + (x.side === "more" ? " on" : "") + '" data-side="more">Over</button><button class="less' + (x.side === "less" ? " on" : "") + '" data-side="less">Under</button></div>';
   } else {
     ctl += '<div class="seg"><button class="more' + (x.side === "more" ? " on" : "") + '" data-side="more">Yes</button><button class="less' + (x.side === "less" ? " on" : "") + '" data-side="less">No</button></div>';
   }
@@ -10020,7 +10303,7 @@ function renderSheet(){
   if (!SETTLE[x.stat]) h += '<div class="label">Alerts</div><div class="seg"><button data-al="all" class="' + (x.alerts === "all" ? "on" : "") + '">' + (p.isMatch && g.sport === "basketball" ? "Every score" : "Every change") + '</button><button data-al="key" class="' + (x.alerts === "key" ? "on" : "") + '">Result only</button></div>';
   if (x.stat === "HCAP" || x.stat === "ACAP") h += '<div class="small muted" style="margin-top:8px">Settles on the final margin' + (g.sport === "tennis" ? " in games" : "") + '. You get one alert with the result.</div>';
   else if (!pr.mono && !pr.yesno && !SETTLE[x.stat]) h += '<div class="small muted" style="margin-top:8px">Yards can go back down on a loss, so this one stays open until full time.</div>';
-  if (g.sport === "cricket") h += '<div class="small muted" style="margin-top:8px">' + cricketRule(x.stat) + '</div>';
+  if (g.sport === "cricket") h += '<div class="small muted" style="margin-top:8px">' + cricketRule(x.stat, g.league) + '</div>';
   else if (x.stat === "HWIN" || x.stat === "AWIN" || x.stat === "DRAW") h += '<div class="small muted" style="margin-top:8px">' + (g.sport === "soccer" ? "Settles on the score after 90 minutes." : g.sport === "tennis" ? "Settles on the result. If a player retires it still stands once a set is done." : "Settles on the final score.") + ' You get one alert with the result.</div>';
   else if (g.sport === "tennis") h += '<div class="small muted" style="margin-top:8px">If a player retires, this stands only if it was already decided. Otherwise it\'s void.</div>';
   h += '<div id="sheeterr" class="err" style="margin-top:10px"></div><div class="sheetbar"><button class="btn" id="scancel">Cancel</button><button class="btn primary grow" id="sadd">' + addLabel(x) + '</button></div>';
@@ -10070,7 +10353,7 @@ function renderSheet(){
       await api("/api/picks", {game_id:g.id, athlete_id:p.id, name:p.name, short:p.short, team:p.team, stat:x.stat, side:x.side, alerts:x.alerts, line: raw === "" ? null : parseFloat(raw), odds: x.odds || null, sub_on: subOk ? !!x.subs : undefined, streak: streak || undefined});
       LS.set("last-" + (g.sport || "basketball") + (p.isMatch ? "-m" : ""), {stat:x.stat, side:x.side});
       closeSheet(); await loadState(); renderGame();
-      const what = (pr.yesno ? pr.name + ": " + (x.side === "more" ? "Yes" : "No") : (raw === "" ? pr.name : (x.side === "more" ? "More " : "Less ") + raw + " " + pr.name)) + (x.odds ? " @ " + money(x.odds) : "");
+      const what = (pr.yesno ? pr.name + ": " + (x.side === "more" ? "Yes" : "No") : (raw === "" ? pr.name : (x.side === "more" ? "Over " : "Under ") + raw + " " + pr.name)) + (x.odds ? " @ " + money(x.odds) : "");
       toast({kind:"event", title:"Tracking " + (p.isMatch ? "the match" : p.name), body:what});
     }catch(e){ $("sheeterr").textContent = e.message; $("sadd").disabled = false; }
   };
@@ -10090,6 +10373,19 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.23", "22 Dec 2026", "Live chances put right, the same picks for everyone, Tests and the Australian Open", [
+    "Live chances put right, in every sport with a clock. With no price on a pick, the app took the line itself as the player's average, so a safe leg read far too low. It now starts from the bookie's number on him, or his own average, and works from there on what's left of the game. A safe NBA leg that used to say 52% now says 71%, which is how often they land",
+    "Everyone sees the same picks. The website, and any phone that isn't the one making the picks, used to swap in its own list after about 20 seconds. Now it stays on the shared one, which also cuts nearly all of the loading",
+    "NBA and WNBA Elite and Great picks now need a 55% chance or better, as the NHL's do. Expect fewer of them",
+    "A player's injury now shows on his Elite card, the share picture and the game's best spots",
+    "New in the Android app: your bet on the lock screen. The leg that's closest to landing, or your whole slip, with a bar, the score and the time left. On Android 16 and up it's a Live Update. There's a switch in Settings, Extra alerts",
+    "New: Tests, one-dayers and T20s between the full member countries, in time for the Boxing Day Test. First innings runs and wickets, fours and sixes, the result with the draw, each player's last 12 in that format and what the ground gives",
+    "New: a page for the Australian Open, and for every tournament that's on. Each player has a rating on hard courts, clay and grass from every result since 2021. It shows who's best on hard courts now, and from the draw on 14 January each player's chance of winning it and of reaching each round. The ratings also give a match its chance when there's no price",
+    "Fixed: at the men's majors the app pushed a favourite's chance up twice, so a bookie's 80% read as 85%",
+    "The soccer Goals view and the NRL Tries view keep up once a game's on: who has scored, everyone else's chance in the time left, and who has come off",
+    "About 3,500 more player photos come with the app: soccer (nine in ten EPL regulars now have one), the NBL, NRL, AFL, cricket and tennis",
+    "The Players list fits: stat names aren't cut short, and big numbers no longer run into their line. The calls say Too close to call when it's a coin flip. First basket and the other long lists show the top three, with the rest a tap away. Alerts and My picks say Over and Under",
+    "Less battery: the app's screens stop refreshing when your phone's locked or you're in another app. Tracking and alerts carry on"]],
   ["8.6.22", "22 Dec 2026", "Both teams to score, a bar for each team", [
     "Both teams to score bets in My picks show a bar for each team, filled once that team has scored, with its goals at the end and, for a team yet to score, its chance to get one in the time left",
     "The live chance on both teams to score now goes by the team still to score. It used to count the lower score as one total, so once one team had scored it read far too low (30% at 0-1 after 19 minutes, about 70% now)"]],
@@ -10501,7 +10797,7 @@ function homeTile(tab, n, cls, label, sub, extra, tcls){
   return '<button data-htab="' + tab + '"' + (tcls ? ' class="' + tcls + '"' : '') + '><span class="n' + (cls ? " " + cls : "") + '">' + esc(n) + '</span><span class="l">' + esc(label) + '</span><span class="s">' + esc(sub) + '</span>' + (extra || '') + '</button>';
 }
 // 8.6.12: the home page's banner, leagues and next games
-const LG_WEIGHT = {nfl:60, nba:55, "uefa.champions":46, "eng.1":42, nhl:40, afl:40, nrl:40, "esp.1":36, "ita.1":34, "ger.1":34, "fra.1":30, nbl:30, bbl:30, "aus.1":26, wnba:24};
+const LG_WEIGHT = {nfl:60, nba:55, "uefa.champions":46, "eng.1":42, nhl:40, afl:40, nrl:40, "esp.1":36, "ita.1":34, "ger.1":34, "fra.1":30, nbl:30, bbl:30, test:50, odi:38, t20i:34, "aus.1":26, wnba:24};
 // a team's colour as a light behind its crest: dark colours lifted so navy on navy still shows
 function teamGlow(hex, a){
   if (!/^[0-9a-f]{6}$/i.test(hex || "")) return "";
@@ -10582,15 +10878,14 @@ function leagueRail(G){
   return '<div class="hlgs">' + order.map(k => { const L = by[k]; return '<button data-hlg="' + esc(k) + '"><span class="sp">' + sportIcon(L.sport) + '</span>' + esc(L.name) +
     '<span class="c' + (L.live ? " live" : "") + '">' + (L.live ? L.live + " live" : L.n) + '</span></button>'; }).join("") + '</div>';
 }
-function nextGames(G, skip){
-  const now = Date.now();
-  return (G || []).filter(g => !g.demo && g.id !== skip && g.home && g.away && (g.state === "in" || homeSoon(g)))
-    .sort((a, b) => (b.state === "in") - (a.state === "in") || Date.parse(a.start || "") - Date.parse(b.start || "")).slice(0, 10);
+function nextGames(G, skip, live){
+  return (G || []).filter(g => !g.demo && g.id !== skip && g.home && g.away && (live ? g.state === "in" : homeSoon(g)))
+    .sort((a, b) => (live ? (LG_WEIGHT[b.league] || 10) - (LG_WEIGHT[a.league] || 10) : 0) || Date.parse(a.start || "") - Date.parse(b.start || "")).slice(0, 10);
 }
-function nextRail(G, skip){
-  const L = nextGames(G, skip);
+function nextRail(G, skip){ return gameRail("On now", nextGames(G, skip, true)) + gameRail("Up next", nextGames(G, skip)); }
+function gameRail(title, L){
   if (!L.length) return '';
-  return '<div class="hsec"><b>Up next</b><button data-htab="games">All games</button></div><div class="hnext">' + L.map(g => {
+  return '<div class="hsec"><b>' + title + '</b><button data-htab="games">All games</button></div><div class="hnext">' + L.map(g => {
     const live = g.state === "in", st = gameStatus(g), ca = teamGlow(g.home.color, 0.30), cb = teamGlow(g.away.color, 0.30);
     const ab = t => g.sport === "tennis" ? initials(t.name) : (t.abbr || initials(t.name));
     return '<div class="ng" data-hgame="' + esc(g.id) + '" tabindex="0" style="' + (ca ? "--ca:" + ca + ";" : "") + (cb ? "--cb:" + cb : "") + '"><div class="cr">' + crestHtml(g.home, g.sport, 108) + '<span class="v">' + (live ? "" : "v") + '</span>' + crestHtml(g.away, g.sport, 108) + '</div>' +
@@ -10642,6 +10937,7 @@ function renderHome(fromPoll){
   const hero = featuredGame(G);
   let h = '<div class="hcols"><div class="hcol">' + (hero ? heroHtml(hero) : '');
   h += leagueRail(G);
+  const major = tnComing();
   const liveG = G.filter(g => g.state === "in" && !g.demo);
   const liveCrests = crestStack([].concat(...liveG.map(g => [[g.home, g.sport], [g.away, g.sport]])), 4);
   const eliteRows = D && D.rows ? D.rows.filter(x => x.tier !== "great" && (x.status === "upcoming" || x.status === "live")) : [];
@@ -10656,7 +10952,9 @@ function renderHome(fromPoll){
   const RP = recPick().H, RA = RP && RP.elite ? RP.elite.all : null, R7 = RP && RP.elite ? RP.elite.d7 : null;
   const recRow = RA && RA.n ? '<button data-hlink="record"><span><span class="ic">' + HICON.record + '</span><span class="tx"><b>Overline\'s record</b><small>' +
     esc("Elite " + pct(RA.won / RA.n) + " all time" + (R7 && R7.n ? ", " + pct(R7.won / R7.n) + " the last 7 days" : " (" + RA.won + " of " + RA.n + ")")) + '</small></span></span><span class="chev">&#8250;</span></button>' : '';
-  h += '</div><div class="hcol"><div class="hlist">' + recRow +
+  // 8.6.23: a major that's on or coming up, a row of its own
+  const mjRow = major ? majorRow(major, "data-hmajor") : '';
+  h += '</div><div class="hcol"><div class="hlist">' + recRow + mjRow +
     '<button data-hgo="updates"><span><span class="ic">' + HICON.updates + '</span><span class="tx"><b>New in ' + esc(st ? st.version : "this version") + '</b><small>' + esc(UPDATES[0] ? UPDATES[0][2] : "Every update, newest first") + '</small></span></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="howto"><span><span class="ic">' + HICON.howto + '</span><span class="tx"><b>How to use Overline</b><small>Add picks, follow slips, get alerts</small></span></span><span class="chev">&#8250;</span></button>' +
     '<button data-hgo="sports"><span><span class="ic">' + HICON.sports + '</span><span class="tx"><b>Sports and bets</b><small>Every league covered and what you can follow</small></span></span><span class="chev">&#8250;</span></button>' +
@@ -10677,6 +10975,7 @@ function goHomeLink(k){
 }
 function bindHome(el){
   el.querySelectorAll("[data-hgame]").forEach(b => b.onclick = () => openGame(b.dataset.hgame));
+  el.querySelectorAll("[data-hmajor]").forEach(b => b.onclick = () => openTourn(b.dataset.hmajor));
   el.querySelectorAll("[data-hlg]").forEach(b => b.onclick = () => { S.filter = b.dataset.hlg; S.search = ""; setTab("games"); window.scrollTo(0, 0); });
   el.querySelectorAll("[data-htab]").forEach(b => b.onclick = () => goHomeLink(b.dataset.htab));
   el.querySelectorAll("[data-hlink]").forEach(b => b.onclick = () => goHomeLink(b.dataset.hlink));
@@ -10701,18 +11000,18 @@ const GUIDES = {
     ["h", "Soccer"], ["p", "The Premier League, Championship and the English cups, LaLiga, Serie A, the Bundesliga, Ligue 1, the Champions League, Europa League and Conference League, the A-League, MLS and more. Goals, shots, shots on target, assists, cards and saves, plus both teams to score and corners."],
     ["h", "Aussie rules"], ["p", "AFL. Disposals, goals, marks, tackles, kicks, handballs, hitouts, clearances and goal assists."],
     ["h", "Rugby league"], ["p", "NRL. Tries, run metres, tackles, points, try assists, line breaks and offloads."],
-    ["h", "Cricket"], ["p", "The Big Bash. Runs, fours, sixes, balls faced, wickets, runs conceded and top team batter. A batter who's out short of his runs is a loss straight away."],
-    ["h", "Tennis"], ["p", "ATP and WTA. Games won, to win a set, the first set, total games, total sets and a tiebreak in the match."],
+    ["h", "Cricket"], ["p", "The Big Bash, and Tests, one-dayers and T20s between the full member countries. Runs, fours, sixes, balls faced, wickets, runs conceded and top team batter. In a Test they're for the first innings, and the match has the draw. A batter who's out short of his runs is a loss straight away."],
+    ["h", "Tennis"], ["p", "ATP and WTA. Games won, to win a set, the first set, total games, total sets and a tiebreak in the match. Each tournament has a page with the draw and every player's chance of winning it."],
     ["h", "Every sport"], ["p", "Head to head, the line, the total, each side's score, and halves or quarters where they're played."],
     ["p", "Turn leagues on and off under Settings, Leagues."]
   ]},
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
-    ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Weather forecasts come from Open-Meteo."],
+    ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. Cricketers' form and the grounds come from Cricsheet, weather forecasts from Open-Meteo and most player photos from Wikimedia Commons."],
     ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. NBA Elite and Great picks are graded on Sportsbet's own line where it prices the stat both ways; other picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
-    ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
-    ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
+    ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked, shows the one that's going on your lock screen, and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
+    ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat, and he needs a 55% chance or better. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
     ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
     ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay. The update log on Home lists what changed in each one."],
     ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
@@ -11186,18 +11485,28 @@ async function loadServerSnaps(){
 }
 setTab(S.tab);
 loadState(); loadGames(); loadServerSnaps();
-setInterval(loadState, 3000);
-setInterval(() => { if ((S.tab === "games" || (S.tab === "home" && !S.homeView)) && (!S.gameId || splitOn()) && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
-setInterval(() => { if (S.gameId && !S.sheet && document.activeElement !== $("psearch")) refreshGame(); }, 10000);
-setInterval(() => { if (S.state) setFeed(S.state.feed); }, 5000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden){ loadState(); if (S.tab === "games" || S.tab === "home") loadGames(); } });
+// 8.6.23 (the second review, number 22): with the phone locked or the app behind another, the screens rest: tracking and
+// alerts run in the app's own service. The state is still asked for once a minute (posts and the shared lists go out on
+// it). The website carries on as before, as its alerts need the page.
+const resting = () => APP && document.hidden;
+let restAt = 0;
+setInterval(() => { if (resting()){ if (Date.now() - restAt < 60e3) return; restAt = Date.now(); } loadState(); }, 3000);
+setInterval(() => { if (resting()) return; if ((S.tab === "games" || (S.tab === "home" && !S.homeView)) && (!S.gameId || splitOn()) && document.activeElement !== $("gsearch")) loadGames(); }, 20000);
+setInterval(() => { if (!resting() && S.gameId && !S.sheet && document.activeElement !== $("psearch")) refreshGame(); }, 10000);
+setInterval(() => { if (S.state && !resting()) setFeed(S.state.feed); }, 5000);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  loadState(); if (S.tab === "games" || S.tab === "home") loadGames();
+  if (FEAT().matchups && !S.muDayLoading && ["home", "games", "elite"].includes(S.tab) && Date.now() - (S.muDayAt || 0) > 30e3) loadMuDay();
+  if (S.gameId && !S.sheet) refreshGame();
+});
 </script>
 <div id="othertab" style="display:none;position:fixed;inset:0;z-index:90;background:#090f1c;align-items:center;justify-content:center;padding:24px;text-align:center"><div style="max-width:340px"><div style="font-weight:700;font-size:18px;margin-bottom:8px">Overline is open in another tab</div><div style="color:#8d9ab2;font-size:15px">Use that one, or close it and this tab takes over.</div></div></div>
 <script>
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.22";
+    s.src = "engine.js?v=8.6.23";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

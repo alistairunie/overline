@@ -1,5 +1,6 @@
-# Overline's BBL research data (8.5.14): cricket-bbl.json rebuilt from Cricsheet's ball-by-ball files (cricsheet.org,
-# Open Data Commons Attribution Licence) and the squads on ESPN's coming BBL games, twice a day, and committed when it changes.
+# Overline's cricket research data, rebuilt twice a day from Cricsheet's ball-by-ball files (cricsheet.org, Open Data
+# Commons Attribution Licence) and committed when it changes: cricket-bbl.json (with the squads on ESPN's coming BBL
+# games) and the internationals, cricket-test.json, cricket-odi.json and cricket-t20i.json.
 name: Cricket data
 on:
   schedule:
@@ -26,7 +27,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cric
-          key: cricsheet-${{ steps.wk.outputs.week }}
+          key: cricsheet-2-${{ steps.wk.outputs.week }}
       - name: Every league (once a week)
         if: steps.cache.outputs.cache-hit != 'true'
         run: bash .github/cricket/fetch.sh full
@@ -36,21 +37,33 @@ jobs:
         run: python3 -I .github/cricket/squads.py cric/squads.json || echo "[]" > cric/squads.json
       - name: Build
         run: python3 -I .github/cricket/build.py cric/raw cric/people.csv cric/squads.json cric/new.json --keep cricket-bbl.json
+      - name: The internationals
+        id: int
+        continue-on-error: true
+        run: python3 -I .github/cricket/internationals.py cric/raw cric/people.csv cric/int
       - name: Commit it if it changed
         run: |
           set +e
-          python3 -I .github/cricket/check.py cricket-bbl.json cric/new.json
-          rc=$?
+          bad=0
+          take(){  # new file, the site's file
+            python3 -I .github/cricket/check.py "$2" "$1"
+            case $? in 0) cp "$1" "$2"; git add "$2" ;; 1) ;; *) bad=1 ;; esac
+          }
+          take cric/new.json cricket-bbl.json
+          for f in cricket-test.json cricket-odi.json cricket-t20i.json; do
+            if [ -s "cric/int/$f" ]; then take "cric/int/$f" "$f"; else bad=1; fi
+          done
           set -e
-          if [ $rc -eq 1 ]; then exit 0; fi
-          if [ $rc -ne 0 ]; then exit 1; fi
-          cp cric/new.json cricket-bbl.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cricket-bbl.json
-          git commit -m "Cricket data to $(python3 -I -c 'import json;print(json.load(open("cricket-bbl.json"))["through"])')"
-          git pull --rebase
-          git push
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Cricket data: $(git diff --cached --name-only | tr '\n' ' ')"
+            git pull --rebase
+            git push
+            pushed=1
+          fi
+          if [ "${pushed:-0}" = 0 ]; then exit $bad; fi
           # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
           curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null || echo "no Pages build asked for"
+          exit $bad

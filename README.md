@@ -10,7 +10,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 - **Tracks props live.** Pick a player, a stat and your line, then watch it count up as the game goes, with how far off he is, the pace he's on and his chance of getting there.
 - **Follows your slips.** Group your legs into the slip you placed. It ticks each leg off, settles the slip when the games finish and keeps your profit and hit rate.
-- **Sends alerts.** You get a notification when a pick lands or busts, or when a multi is one leg away, with quiet hours for the overnight games. Signed in, alerts can come through with Overline closed.
+- **Sends alerts.** You get a notification when a pick lands or busts, or when a multi is one leg away, with quiet hours for the overnight games. Signed in, alerts can come through with Overline closed. The Android app also shows the bet that's going on your lock screen.
 - **Adds bets from a screenshot.** Screenshot your bet slip and Overline reads the legs and their prices.
 - **Keeps your prices.** Prices on picks and on each leg of a slip, void legs, bonus bets, and what an open slip is worth right now.
 - **Shows the best picks first.** The Elite tab has the day's best picks across every sport, each with why it's there and how it's going once the game starts.
@@ -20,12 +20,14 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Team news.** A heads up when a player in your picks is ruled out, questionable or on the bench.
 - **Posts to Discord.** Add a webhook and the app can post its daily bets and tick them off as they finish.
 - **Keeps your picks in your account.** Sign in with your email (no password, just a code we email you) and your picks, slips, results and most settings are on every phone and browser you sign in on. See [Accounts and privacy](https://overlinestats.com/privacy.html).
-- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, the Big Bash, soccer and tennis.
+- **Tennis tournaments.** Each one has a page with the draw and every player's chance of winning it, from ratings on each surface.
+- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.23** (22 Dec 2026): Live chances put right, the same picks for everyone, Tests and the Australian Open
 - **8.6.22** (22 Dec 2026): Both teams to score, a bar for each team
 - **8.6.21** (22 Dec 2026): Soccer goals, team ratings and graded match bets
 - **8.6.20** (21 Dec 2026): NRL tries, AFL and NRL matchups, positions put right
@@ -37,7 +39,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.12** (20 Dec 2026): A fresh look: the game of the night, team logos and colours, and lines that track like My picks
 - **8.6.11** (20 Dec 2026): The real fix for the app filling its memory
 - **8.6.10** (20 Dec 2026): A memory guard, so the app stops filling up and closing
-- **8.6.9** (20 Dec 2026): No more running out of memory, players listed out who still have lines, and a higher bar for assists
 
 ## How to use it
 
@@ -45,7 +46,7 @@ The latest versions. The Update log in the app has every one.
 2. Put it on your home screen so it opens like an app.
    - **iPhone:** in Safari tap Share, then Add to Home Screen.
    - **Android:** open the browser menu, then tap Install app or Add to Home screen.
-3. Go to **Games**, tap a game, then tap a player (or **Match** for game bets). Pick the stat, your line and More or Less, then add it.
+3. Go to **Games**, tap a game, then tap a player (or **Match** for game bets). Pick the stat, your line and Over or Under, then add it.
 4. In **Settings**, turn on notifications and send yourself a test alert. On iPhone this only works once it's on your home screen.
 5. Leave it open during games.
 
