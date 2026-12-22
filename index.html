@@ -591,9 +591,9 @@ ol.steps li{margin:5px 0}
 .lm.open{box-shadow:inset 0 0 0 2px var(--faint)}
 .lm.live{box-shadow:inset 0 0 0 2px var(--amber)}
 .slip .tally{font-size:13px;color:var(--muted)}
-.slip .live{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2)}
-.slip .live .big{font:700 15px/1.3 var(--ui)}
-.slip .live .big b{font-size:18px}
+.slip div.live{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2)}
+.slip div.live .big{font:700 15px/1.3 var(--ui)}
+.slip div.live .big b{font-size:18px}
 .slip .legrow .who{cursor:pointer}
 .slip .money{display:flex;align-items:flex-end;gap:16px;margin-top:10px}
 .slip .money div{display:flex;flex-direction:column;gap:3px}
@@ -1112,9 +1112,11 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .trlane{position:relative;border-radius:12px;padding:10px 8px 9px;text-align:center;background:var(--sunk);overflow:hidden}
 .trlane i{position:absolute;inset:0;background:linear-gradient(180deg,var(--accent),rgba(255,122,26,.25));pointer-events:none}
 .trlane span,.trlane b,.trlane small{position:relative;display:block}
-.trlane span{font-size:11.5px;color:var(--muted);font-weight:650}
+.trlane span{font-size:11.5px;color:#c3cee2;font-weight:650}
 .trlane b{font-size:21px;font-weight:800;margin:2px 0 0}
-.trlane small{font-size:11.5px;color:var(--muted)}
+.trlane small{font-size:11.5px;color:#c3cee2}
+/* the lane that stands out is lit all the way down, so its dark words read (they sat on brown at the bottom) */
+.trlane.top i{background:linear-gradient(180deg,var(--accent),#f27318)}
 .trlane.top span,.trlane.top small{color:#1d0c00}.trlane.top b{color:#1d0c00}
 .trfield{position:relative;margin:0 0 6px;padding:0 0 4px}
 .trfield .tl{font-size:11px;color:var(--faint);text-align:center;letter-spacing:.04em;margin:0 0 6px}
@@ -2731,12 +2733,15 @@ h3.muh small{font-size:12.5px;color:var(--muted);font-weight:650}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overline">
 <meta property="og:title" content="Overline">
-<meta property="og:description" content="Live tracking for your player props, multis and slips. Free, and runs in your browser.">
+<meta property="og:description" content="Live tracking for your player props, multis and slips. Free, with no ads, in your browser or on Android.">
 <meta property="og:url" content="https://overlinestats.com/">
-<meta property="og:image" content="https://overlinestats.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://overlinestats.com/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Overline on a phone: the day's picks, and three bets that have landed">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@OverlineStats">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="t-elite" viewBox="0 0 24 24"><path style="fill:var(--g1,#fff4c8)" d="M8.6 3.5h6.8l1.2 5.8H7.4z"/><path style="fill:var(--g2,#f6d365)" d="M6.2 3.5h2.4L7.4 9.3H1.5z"/><path style="fill:var(--g3,#e3ae2f)" d="M15.4 3.5h2.4l4.7 5.8h-5.9z"/><path style="fill:var(--g3,#e3ae2f)" d="M1.5 9.3h5.9L12 21.5z"/><path style="fill:var(--g2,#f6d365)" d="M7.4 9.3h9.2L12 21.5z"/><path style="fill:var(--g4,#9c6c10)" d="M16.6 9.3h5.9L12 21.5z"/></symbol><symbol id="t-great" viewBox="0 0 24 24"><path style="fill:var(--g1,#e3fff1)" d="M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z"/><path style="fill:var(--g2,#7df5bf)" d="M12 2.5l8.5 4.75-4.2 2.25L12 7z"/><path style="fill:var(--g3,#2fe08a)" d="M20.5 7.25v9.5l-4.2-2.25v-5z"/><path style="fill:var(--g4,#0e8a56)" d="M20.5 16.75L12 21.5V17l4.3-2.5z"/><path style="fill:var(--g3,#2fe08a)" d="M12 21.5l-8.5-4.75 4.2-2.25L12 17z"/><path style="fill:var(--g2,#7df5bf)" d="M3.5 16.75v-9.5l4.2 2.25v5z"/><path style="fill:var(--g1,#e3fff1)" d="M3.5 7.25L12 2.5V7L7.7 9.5z"/></symbol><symbol id="t-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" style="fill:var(--g2,#66b6ff)"/><path style="fill:var(--g1,#e6f3ff)" d="M7.7 10.6a4.5 4.5 0 014.6-3.3 5.4 5.4 0 00-3.1 4.2z"/></symbol><symbol id="t-even" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6" fill="none" style="stroke:var(--g2,#6b7892)" stroke-width="2.4"/></symbol><symbol id="t-tough" viewBox="0 0 24 24"><path style="fill:var(--g2,#ff6b7d)" d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><rect x="7" y="10.4" width="10" height="3.2" rx="1" style="fill:var(--g1,#fff)"/></symbol><defs><linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff4f3a"/></linearGradient><linearGradient id="g-flame-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs><symbol id="i-flame" viewBox="0 0 16 20"><path fill="url(#g-flame)" d="M8.2.6c.5 3.3 3.1 4.9 4.6 7.3 1.3 2 1.9 4 1.5 6.2-.6 3.3-3.3 5.5-6.4 5.5S2 17.3 1.7 13.9c-.2-2.2.7-4.3 2.2-5.9.1 1.4.7 2.5 1.7 3.1-.4-3.9.6-7.5 2.6-10.5z"/><path fill="url(#g-flame-in)" d="M8.1 9.8c.4 1.6 2.6 2.6 2.6 4.8 0 1.5-1.2 2.6-2.7 2.6s-2.6-1.1-2.6-2.5c0-1.2.6-2 1.4-2.6.1.7.4 1.1.8 1.3-.2-1.3.1-2.6.5-3.6z"/></symbol><symbol id="i-mark" viewBox="0 0 40 63"><path fill="currentColor" fill-rule="evenodd" d="M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z"/><path fill="currentColor" d="M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z"/><path fill="currentColor" d="M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z"/></symbol></svg>
@@ -9325,7 +9330,7 @@ function triesMap(g, T){
   order.forEach(k => { const a = (A.att[k] || [])[iv] || 0, d = (D.def[k] || [])[iv] || 0, l = TRY_LANE[k] != null ? TRY_LANE[k] : 1; lanes[l] += (a + d) / 2; norm[l] += T.map.avg[k] || 0; });
   const lift = lanes.map((v, i) => norm[i] > 0 ? v / norm[i] - 1 : 0), top = lift.indexOf(Math.max.apply(null, lift));
   h += '<div class="card"><div class="trfield"><div class="tl">' + esc(aT.short || aT.name) + ' attacking this way &uarr;</div><div class="trlanes">' +
-    [["Left edge", 0], ["Middle", 1], ["Right edge", 2]].map(x => { const lf = lift[x[1]]; return '<div class="trlane' + (x[1] === top && lf > 0.05 ? " top" : "") + '"><i style="opacity:' + Math.max(0.1, Math.min(1, 0.35 + lf * 2.2)).toFixed(2) + '"></i><span>' + x[0] + '</span><b>' + lanes[x[1]].toFixed(1) + '</b><small>' + (Math.abs(lf) < 0.03 ? 'NRL average' : (lf > 0 ? '+' : '') + Math.round(lf * 100) + '% on the NRL') + '</small></div>'; }).join("") +
+    [["Left edge", 0], ["Middle", 1], ["Right edge", 2]].map(x => { const lf = lift[x[1]], lit = x[1] === top && lf > 0.05, heat = Math.max(0.1, Math.min(1, 0.35 + lf * 2.2)); return '<div class="trlane' + (lit ? " top" : "") + '"><i style="opacity:' + (lit ? Math.max(0.85, heat) : Math.min(0.5, heat)).toFixed(2) + '"></i><span>' + x[0] + '</span><b>' + lanes[x[1]].toFixed(1) + '</b><small>' + (Math.abs(lf) < 0.03 ? 'NRL average' : (lf > 0 ? '+' : '') + Math.round(lf * 100) + '% on the NRL') + '</small></div>'; }).join("") +
     '</div></div><div class="small muted">Tries a game ' + esc(aT.short || aT.name) + ' should get down each side: what they score there, met halfway with what ' + esc(dT.short || dT.name) + ' let in there, against the NRL average.</div></div>';
   let mx = 0.001;
   order.forEach(k => { mx = Math.max(mx, (A.att[k] || [])[iv] || 0, (D.def[k] || [])[iv] || 0, T.map.avg[k] || 0); });
@@ -10781,6 +10786,12 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.25", "22 Dec 2026", "Overline on X, and a few things tidied up", [
+    "Home has a link to Overline on X: @OverlineStats",
+    "Share overlinestats.com and the picture that comes up now shows the app",
+    "On an NRL try map, the lane that stands out is lit all the way down, so its numbers are easy to read",
+    "The ring on a slip's open leg is round again"
+  ]],
   ["8.6.24", "22 Dec 2026", "A box score for every game, and a bar for each stat on double doubles", [
     "New: Box score, beside Players, in every sport. A whole team's numbers are in one table and you slide it across for the rest, with the names staying put. Tap a heading to sort by it, or a player to open his card. Cricket gets the full scorecard, an innings at a time",
     "Live numbers only, at 0 until the game starts. A number lights up when it moves and goes green once it reaches our projection for him",
@@ -11316,7 +11327,8 @@ const HICON = {
   sports: SPORT_ICON.soccer,
   faq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
   web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
-  app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
+  app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+  at: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.7"/><path d="M15.7 8.6v4.7a2.35 2.35 0 0 0 4.7 0V12a8.4 8.4 0 1 0-3.5 6.8"/></svg>'
 };
 function homeLinks(){
   const L = [["games", "Games", "Scores, box scores and bookie lines for every game"]];
@@ -11377,6 +11389,8 @@ function renderHome(fromPoll){
     '<button data-hgo="faq"><span><span class="ic">' + HICON.faq + '</span><span class="tx"><b>FAQ</b><small>Prices, keys, the app and the website</small></span></span><span class="chev">&#8250;</span></button>' +
     (WEB ? '<a href="Overline.apk" download><span><span class="ic">' + HICON.app + '</span><span class="tx"><b>Get the Android app</b><small>Keeps tracking with your phone locked</small></span></span><span class="chev">&#8250;</span></a>'
       : '<a href="' + esc((st && st.site) || "https://overlinestats.com/") + '" target="_blank" rel="noopener"><span><span class="ic">' + HICON.web + '</span><span class="tx"><b>Open the website</b><small>The same Overline on any computer</small></span></span><span class="chev">&#8250;</span></a>') +
+    // 8.6.25 (Al, 22 Dec 2026): Overline's own X account, at the foot of the list
+    '<a href="https://x.com/OverlineStats" target="_blank" rel="noopener"><span><span class="ic">' + HICON.at + '</span><span class="tx"><b>Overline on X</b><small>Follow @OverlineStats for what\'s new</small></span></span><span class="chev">&#8250;</span></a>' +
     '</div>';
   h += '<div class="small muted homefoot">Overline is free. Chances are estimates, not locks. If betting stops being fun, Gambling Help Online is there any time on 1800 858 858.</div></div></div>';
   el.innerHTML = h;
@@ -11922,7 +11936,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.24";
+    s.src = "engine.js?v=8.6.25";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
