@@ -2605,6 +2605,117 @@ h2.favh svg{color:var(--gold)}
 .slimrow{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;margin:0 0 10px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:left;font-size:13.5px;color:var(--muted)}
 .slimrow b{color:var(--text);font-weight:750}
 .slimrow .chev{font-size:22px;line-height:1;color:var(--faint)}
+/* 8.6.28: the chance he gets there, for whatever line is on: a dial, what he normally gets, and the numbers either side to tap */
+.odds{background:var(--card);border-radius:var(--r2);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line);padding:14px 14px 12px;margin:0 0 10px}
+.odds:empty{display:none}
+.od-h{display:flex;align-items:center;gap:10px;margin:-3px -3px 12px}
+.od-h b{flex:1;min-width:0;text-align:center;font-size:16.5px;font-weight:750;line-height:1.25;text-wrap:balance}
+.od-h .iconbtn{width:44px;height:40px;border-radius:12px;font-size:22px;font-weight:700;color:var(--text)}
+.od-top{display:flex;align-items:center;gap:16px}
+.od-d{position:relative;flex:0 0 132px}
+.od-d svg{display:block;width:100%;height:auto;overflow:visible}
+.od-d path{fill:none;stroke-width:13;stroke-linecap:round}
+.od-d .bg{stroke:var(--sunk)}
+.od-d .fg{stroke:var(--amber);animation:odin .5s var(--ease) both}
+.odds.good .od-d .fg{stroke:var(--green)}.odds.bad .od-d .fg{stroke:var(--red)}
+@keyframes odin{from{stroke-dashoffset:var(--c0)}}
+.od-n{position:absolute;left:0;right:0;bottom:-3px;text-align:center}
+.od-n b{display:block;font:800 40px/.9 var(--num);font-variant-numeric:tabular-nums}
+.od-n span{font-size:11.5px;color:var(--muted)}
+.od-s{flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.od-s b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:var(--text);margin-bottom:4px}
+.od-s em{font-style:normal;font-weight:700;color:var(--text)}
+.od-s span{display:block}
+.od-r{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:14px}
+.od-r button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0 0 2px;border-radius:8px}
+.od-r i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:rgba(150,172,212,.26);min-height:3px}
+.od-r u{text-decoration:none;font:800 15px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted)}
+.od-r small{font-size:11.5px;font-weight:650;color:var(--muted)}
+.od-r .on i{background:var(--amber)}.odds.good .od-r .on i{background:var(--green)}.odds.bad .od-r .on i{background:var(--red)}
+.od-r .on u,.od-r .on small{color:var(--text)}
+.od-d{flex-basis:138px}
+.pk-stats b.ok{color:var(--green)}
+.pk-num small.bkc{margin-top:3px;font-weight:600;font-size:10.5px;opacity:.85}
+.od-n span{white-space:nowrap;letter-spacing:-.1px}
+.od-s .od-v{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(150,172,212,.12);color:var(--text)}
+.od-s .od-v.ok{background:rgba(55,226,141,.15);color:var(--green)}.od-s .od-v.no{background:rgba(255,92,117,.13);color:var(--red)}
+.od-w{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.od-w summary{display:flex;align-items:center;gap:10px;padding:9px 0 5px;font-size:13px;font-weight:700;cursor:pointer;list-style:none}
+.od-w summary span{flex:1;min-width:0;text-align:right;font-weight:600;font-size:12.5px}
+.od-w summary u{font-size:14px;margin-left:3px}.od-w summary u + i{margin-left:9px}.od-w summary i{font-style:normal}
+.od-w[open] summary{justify-content:space-between}.od-w[open] summary span{display:none}
+.od-w summary::-webkit-details-marker{display:none}
+.od-w summary:after{content:"";width:7px;height:7px;border:solid var(--faint);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px 0;transition:transform .2s var(--ease)}
+.od-w[open] summary:after{transform:rotate(-135deg);margin-bottom:-3px}
+.od-w div{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:5px 0;font-size:12.5px;line-height:1.35}
+.od-w div+div{border-top:1px solid var(--line)}
+.od-w b{font-weight:650}
+.od-w span{color:var(--muted)}
+.od-w u{text-decoration:none;font:800 15px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--faint);text-align:right;min-width:30px}
+.od-w u.up{color:var(--green)}.od-w u.dn{color:var(--red)}
+.od-w .tot u,.od-w .st u{color:var(--text)}
+.od-f{display:block;width:100%;margin-top:11px;padding:10px 0 0;border-radius:0;border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--muted);text-align:left}
+.od-f b{color:var(--text);font-weight:700}
+/* 8.6.28: do the chances hold up: ten steps, each as tall as it landed, with a white tick where we said it would be */
+.acch2{font-size:17px;font-weight:700;line-height:1.35;margin:16px 0 4px;text-wrap:balance}
+.acch2 b{font:800 25px/1 var(--num);color:var(--green);font-variant-numeric:tabular-nums}
+.acst{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;height:150px;margin:16px 0 0}
+.acst div{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.acst i{display:block;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),#ffc061)}
+.acst u{text-decoration:none;text-align:center;font:800 14px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--text);padding-bottom:6px}
+.acst s{position:absolute;left:-1px;right:-1px;height:2.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 1.5px var(--card)}
+.acst .no i{background:var(--sunk)}
+.acsx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:6px;text-align:center;font-size:11px;font-weight:650;color:var(--muted)}
+.acsk{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.acsk span{display:flex;align-items:center;gap:6px}
+.acsk i{width:14px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--accent),#ffc061)}
+.acsk i.t{height:2.5px;border-radius:2px;background:#fff}
+.accvh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 2px 6px;font-size:13px}
+.accvh b{font-weight:650}.accvh span{font-size:12px;color:var(--muted)}
+.accv .us b{color:var(--accent)}
+.accc .acst{flex:1;height:84px;margin:0;gap:4px}
+/* 8.6.28: how close the projections land: a gauge, then a bar a stat with the bookies' own line as the white tick */
+.accd{position:relative;margin:12px auto 0;max-width:290px}
+.accd svg{display:block;width:100%;height:auto;overflow:visible}
+.accd .bg{stroke:var(--sunk)}
+.accd .fg{animation:accin 1s var(--ease) both}
+.accd .nt{stroke:rgba(150,172,212,.3);stroke-width:1.5}
+.accd .bk{stroke:#fff;stroke-width:3.5;stroke-linecap:round}
+.accd text{fill:var(--muted);font:650 11.5px var(--ui)}
+.accd-n{position:absolute;left:0;right:0;bottom:-2px;text-align:center}
+.accd-n b{display:block;font:800 58px/.92 var(--num);font-variant-numeric:tabular-nums}
+.accd-n span{font-size:13.5px;color:var(--muted)}
+@keyframes accin{from{stroke-dashoffset:var(--c)}}
+.accs{text-align:center;text-wrap:balance;font-size:13.5px;line-height:1.45;color:var(--muted);margin:12px 6px 0}
+.accs b{color:var(--text)}
+.acch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 4px}
+.acch h3{margin:0;color:var(--text);font-size:15px;font-weight:700}
+.acch span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.acch span i{width:3px;height:12px;border-radius:2px;background:#fff;flex:none}
+.accr{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:12px;align-items:center;width:100%;padding:9px 0;text-align:left}
+.accr + .accr{border-top:1px solid var(--line)}
+.accr .nm{font-weight:650;font-size:13.5px;line-height:1.25}
+.accr .nm small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.accr .track{margin:0}
+.accr .n{text-align:right;font:800 19px/1 var(--num);font-variant-numeric:tabular-nums}
+.accr .n small{display:block;font:500 11px var(--ui);color:var(--muted);margin-top:3px;white-space:nowrap}
+.accv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center}
+.accv div{background:var(--sunk);border-radius:12px;padding:10px 6px}
+.accv b{display:block;font:800 24px/1 var(--num);font-variant-numeric:tabular-nums}
+.accv small{display:block;margin-top:4px;font-size:11.5px;line-height:1.25;color:var(--muted)}
+.accu{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;gap:8px;padding:8px 0;font-size:13.5px;align-items:baseline}
+.accu + .accu{border-top:1px solid var(--line)}
+.accu b{text-align:right;font:800 17px/1 var(--num);font-variant-numeric:tabular-nums}
+.accu.hd{font-size:11.5px;color:var(--muted);padding:2px 0 6px}.accu.hd span + span{text-align:right}
+.accw summary{cursor:pointer;font-weight:650;font-size:13.5px;color:var(--muted);padding:6px 0}
+.accw p{margin:0 0 9px;font-size:13px;line-height:1.5;color:var(--muted)}
+.slimrow.acc{padding:9px 12px;margin:0 0 10px}
+.slimrow.acc svg{width:34px;height:20px;flex:none;overflow:visible}
+.slimrow.acc .bk{stroke:#fff;stroke-width:2.6}
+.accc{display:flex;gap:14px;align-items:center}
+.accc .accd{flex:0 0 138px;margin:0}
+.accc .accd-n b{font-size:34px}
+.accc .accd-n span{font-size:11.5px}
 .slimnote{font-size:12.5px;color:var(--muted);margin:10px 4px}
 .recd summary{cursor:pointer;color:var(--accent2);font-weight:650;font-size:13.5px;margin-top:12px;list-style:none}
 .recd summary::-webkit-details-marker{display:none}
@@ -4885,7 +4996,7 @@ function paceHtml(p){
     for (let i = parts.length - 1; i >= 0; i--) if (/min left$/.test(parts[i])) parts.splice(i, 1);
     parts.push("about " + Math.round(pc.mins_more) + " more min");
   }
-  return '<div class="pace ' + cls + '">' + '<span>' + esc(parts.join(" · ")) + '</span>' + (pc.chance != null ? '<span class="pc">' + (c >= 1 ? 100 : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)))) + '%<small>chance</small></span>' : '') + '</div>';
+  return '<div class="pace ' + cls + '">' + '<span>' + esc(parts.join(" · ")) + '</span>' + (pc.chance != null ? '<span class="pc">' + (c >= 1 ? 100 : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)))) + '%<small>' + (pc.pre ? OURS : "chance") + '</small></span>' : '') + '</div>';
 }
 function moveHtml(p){
   if (!p.odds || !p.odds_now || p.status !== "waiting") return "";
@@ -5514,8 +5625,8 @@ function shareElite(x){
   const bet = x.mb ? x.bet : team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
   const cells = [];
   if (x.price > 1) cells.push(["$" + (+x.price).toFixed(2), "price"]);
-  if (x.conf != null) cells.push([pct(x.conf), "confidence"]);
-  else if (x.p_mkt != null) cells.push([pct(x.p_mkt), "bookie"]);
+  if (ocOf(x) != null) cells.push([pct(ocOf(x)), "Overline"]);
+  if (bkOf(x) != null) cells.push([pct(bkOf(x)), "bookies"]);
   if (x.l10n) cells.push([x.l10 + "/" + x.l10n, "last " + x.l10n]);
   const game = (x.away_abbr || "") + " @ " + (x.home_abbr || "");
   const res = x.status === "won" ? "won" : x.status === "lost" ? "lost" : "";
@@ -5629,15 +5740,17 @@ var HELP = {
     "Tap a team's crest for its last 20 results and its players' season.",
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
     "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
-    "Each player's boxes are his main stats: our projection in big numbers with the bookie's line beside it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form.",
+    "Each player's boxes are his main stats: our projection in big numbers with the bookie's line beside it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form. Once a soccer side's line-up is out, the men on its bench are projected as subs.",
+    "Tap a player for Overline's chance of any line: move the line and the number moves with it, with what's pushing it up or down underneath. The line over the players is how often those chances have landed. Tap it for every sport, and for how close the projections get.",
     "Box score has every player's numbers in one table, a team at a time (an innings at a time in cricket), at nought until the game starts. Slide it across for the rest, tap a heading to sort by it, or a player to open his card. A number goes green once it reaches our projection for him, and a bet you're tracking has a box round it: orange while it's on, green once it's landed.",
     "Once the game's on, a player who hasn't come on yet is in the drop-down at the foot of his side, and he moves up when he does. Before the start it has the ones who aren't likely to play. Anyone you're tracking stays up.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
-    "Today's best matchups, most confident first: Elite, then Great. Each card has the price, where he projects, the chances and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
+    "Today's best matchups, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
     "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written (tested on its closing lines for 178 games: the grades held as well as on DraftKings'). Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
-    "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways and a 55% chance or better. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid. Confidence is the bookie's chance moved by that lift.",
+    "In the NBA the grade is how far the numbers move an over past its price: the defence at his position, his team's chance of winning (overs for outsiders' players have landed more often than their price, favourites' less often), the stat, and guards a little behind. Elite is the biggest lift and Great the next, and both need a main line priced both ways and a 55% chance or better. Steals and blocks go by their own record instead: their overs have landed less often than priced all season whatever the matchup, so they read Avoid.",
+    "Overline's chance is one number everywhere: on these cards, on a player's own card and on your picks. It starts from the bookies' prices with their cut taken out (or his own games when nobody has a line on him), then moves with the matchup, his form and minutes, who's out and the game itself. Open a player and it moves as you move the line.",
     "Each day of the season was graded on the days before it only: Elite and Great spots went over 5 to 8 points more often than their prices said. Elsewhere Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only, and NHL Great needs the over at 55% or better."]}),
   "elite.board": () => {
     const R = S.mu || {};
@@ -5651,7 +5764,8 @@ var HELP = {
   },
   "elite.record": () => ({title:"The record", body:[
     "Each player's best spot in a game counts once, saved before the start and marked after it, on the bookie's line.",
-    "Before 7.4 a spot with no line was judged on the x.5 just under his average; those show as His average. The NBA's grades were rebuilt on 16 Dec (8.2), so its spots before then were picked by the old rules."]}),
+    "Before 7.4 a spot with no line was judged on the x.5 just under his average; those show as His average. The NBA's grades were rebuilt on 16 Dec (8.2), so its spots before then were picked by the old rules.",
+    "Projections is something else: how often every player's projection finishes near what he did, sport by sport. It isn't a hit rate for bets."]}),
   "elite.bets": () => ({title:"Daily bets", body:[
     "Every bet the app has posted to Discord, at 1 unit each: a winner pays its price less the stake, a loser is -1 and a void is 0.",
     "Posts still going are at the top, with Track to put their bets in My picks at the posted line and price.",
@@ -6272,9 +6386,8 @@ const pjf = v => { v = +v || 0; return v < 3 ? String(+v.toFixed(2)) : fmt(v); }
 function muProj(m, line){
   if (!m || m.proj == null) return "";
   const ln = parseFloat(line);
-  // 8.5.3: the grade's own line (DraftKings') can differ from the line in front of you (Sportsbet's): say which the confidence is for
-  const own = m.line != null && !isNaN(ln) && Math.abs(m.line - ln) > 1e-6 ? " on over " + fmt(m.line) : "";
-  const conf = (m.tier === "elite" || m.tier === "great") && m.conf != null ? ". Confidence " + pct(m.conf) + own : "";
+  // (8.6.28: the chance itself is Overline's, at the top of the card)
+  const conf = "";
   if (m.chance != null) return "About a " + pct(m.chance) + " chance of one or more" + conf;
   if (isNaN(ln)) return "Projects " + pjf(m.proj) + conf;
   const gap = +(m.proj - ln).toFixed(1);
@@ -6492,10 +6605,10 @@ function muPick(x){
 }
 // One graded spot: who, why, and on the right the grade with what he projects to against the line (or his average).
 function muRow(x, i, attr, inGame, lg){
-  const once = x.chance != null, conf = (x.tier === "elite" || x.tier === "great") && x.conf != null;
+  const once = x.chance != null, conf = (x.tier === "elite" || x.tier === "great") && ocOf(x) != null;
   let sub;
-  // elite: the confidence, and the bookie's line it's on with where he projects
-  if (conf) sub = '<span class="pl">confidence</span>' + (x.line != null ? '<span class="pl ' + (x.proj > x.line ? "up" : x.proj < x.line ? "down" : "") + '">line ' + fmt(x.line) +
+  // elite and great: Overline's chance, and the bookie's line it's on with where he projects
+  if (conf) sub = '<span class="pl">' + OURS + '</span>' + (x.line != null ? '<span class="pl ' + (x.proj > x.line ? "up" : x.proj < x.line ? "down" : "") + '">line ' + fmt(x.line) +
     (x.proj != null ? ' · proj ' + pjf(x.proj) : '') + '</span>' : '');
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
@@ -6507,7 +6620,7 @@ function muRow(x, i, attr, inGame, lg){
     '<div class="t3">' + esc(x.def_text) + '</div><div class="t3">' + esc(x.me_text) + '</div>' + (x.team_text ? '<div class="t3">' + esc(x.team_text) + '</div>' : '') +
     // 8.6.21 (number 13): goals spots in the NHL and soccer say when his finishing runs hot or due
     (x.hot_text ? '<div class="t3"><span class="gstag ' + (x.hot === "hot" ? "hot" : "due") + '" style="margin:0 6px 0 0">' + (x.hot === "hot" ? "Running hot" : "Due") + '</span>' + esc(x.hot_text.replace(/^(Running hot|Due): /, "")) + '</div>' : '') + (muMiss(x) ? '<div class="t3 muted">' + esc(muMiss(x)) + '</div>' : x.wx && x.wxf < 0.99 ? '<div class="t3 wxline">' + esc("Forecast: " + x.wx + ". Takes about " + Math.max(1, Math.round((1 - x.wxf) * 100)) + "% off this") + '</div>' : '') + '</div>' +
-    '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(x.conf) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
+    '<div class="mupj">' + (tierBadge(x.tier, "mutier") || '<span class="mutier ' + esc(x.tier) + '">' + esc(TIER_NAME[x.tier] || x.tier) + '</span>') + '<span class="pj">' + (conf ? pct(ocOf(x)) : once ? pct(x.chance) : pjf(x.proj)) + '</span>' + sub +
     (x.landed == null && x.line != null ? priceTag(x) : '') +
     (x.landed != null ? '<span class="mures ' + (x.landed ? "won" : "lost") + '">' + (x.landed ? "Hit " : "Miss ") + esc(fmt(x.actual)) + '</span>' : '') + '</div></div>';
 }
@@ -6572,6 +6685,25 @@ async function loadMuDay(){
   if (S.gameId && S.game && S.game.game && !busyTyping() && gameBestSig(S.game.game) !== S.gbSig) rerenderGame();
   if (S.sheet) paintStabs();
 }
+// 8.6.28 (Al, 23 Dec 2026: "maybe we change this to Overline's chance, not bookie chance or confidence... Can keep bookies chance
+// small under it"): one number on every pick, the same one his card has. The engine puts it on the day's rows (Pace.oursOn); a
+// board row or a game's spot takes it from the day's row for the same bet.
+function ocOf(x){
+  if (!x) return null;
+  if (x.oc != null) return +x.oc;
+  const k = mudKey(x), D = S.muDay || {}, r = [].concat(D.rows || [], (D.next && D.next.rows) || []).find(y => mudKey(y) === k);
+  return r && r.oc != null ? +r.oc : x.conf != null ? +x.conf : null;
+}
+function bkOf(x){
+  if (x.ob != null) return +x.ob;
+  const k = mudKey(x), D = S.muDay || {}, r = [].concat(D.rows || [], (D.next && D.next.rows) || []).find(y => mudKey(y) === k);
+  return r && r.ob != null ? +r.ob : x.p_mkt != null ? +x.p_mkt : null;
+}
+const OURS = "Overline\u2019s chance";
+// ours against what a price has to land to break even, in the whole points the cards show: 1 over it, 0 level, -1 up to three short, -2 more
+const priceGap = (c, price) => { const d = Math.round(c * 100) - Math.round(100 / price); return d > 0 ? 1 : d === 0 ? 0 : d >= -3 ? -1 : -2; };
+// likeliest first, by the number each card shows
+const byOurs = l => { const v = x => { const c = ocOf(x); return c != null ? c : +x.p_mkt || 0; }; return l.slice().sort((a, b) => v(b) - v(a)); };
 const DAY_STATUS = {won:["Hit", "won"], lost:["Miss", "lost"], void:["Void", "void"], live:["Live", "live"], upcoming:["", "up"]};
 // 8.1: one pick on the Elite tab, as a card worth pulling. The grade's gem and when it's on across the top; his portrait,
 // who, the bet in big type and the one number that matters; then the small numbers in a row and the why.
@@ -6596,20 +6728,22 @@ function muDayRow0(x, i){
     let big, small;
     if (done){ big = team && !crn ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = st === "won" ? "landed" : st === "lost" ? "missed" : "void"; }
     else if (going){ big = team && !crn ? esc(x.score || "") : esc(fmt(+x.value || 0)); small = crn ? "corners so far" : team ? (x.detail || "live") : "so far"; }
-    else if (x.conf != null){ big = pct(x.conf); small = "confidence"; shown = "conf"; }
-    else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookie's chance"; shown = "pm"; }
+    else if (ocOf(x) != null){ big = pct(ocOf(x)); small = OURS; shown = "oc"; }
+    else if (x.p_mkt != null){ big = pct(x.p_mkt); small = "bookies' chance"; shown = "pm"; }
     else if (x.chance != null){ big = pct(x.chance); small = "chance of 1+"; shown = "chance"; }
     else { big = esc(pjf(x.proj)); small = "projects"; shown = "proj"; }
-    num = '<div class="pk-num' + (String(big).length > 5 ? " long" : "") + '"><i class="ol"></i><b>' + big + '</b><small>' + esc(small) + '</small></div>';
+    num = '<div class="pk-num' + (String(big).length > 5 ? " long" : "") + '"><i class="ol"></i><b>' + big + '</b><small>' + esc(small) + '</small>' + (shown === "oc" && bkOf(x) != null ? '<small class="bkc">Bookies ' + pct(bkOf(x)) + '</small>' : '') + '</div>';
   }
   // the small numbers: the price, where he projects, the chances not already up top, his last ten
   const cells = [];
   if (x.price > 1) cells.push([money(x.price), x.book ? esc(x.book) : "price"]);
+  // what the price has to land to break even: over it, ours says the bet pays enough
+  if (x.price > 1 && shown === "oc") cells.push([pct(1 / x.price), "to break even", priceGap(ocOf(x), x.price) > 0 ? "ok" : ""]);
   if (!team && !x.yes && x.proj != null && shown !== "proj" && !done) cells.push([esc(pjf(x.proj)), "projects"]);
-  if (x.conf != null && shown !== "conf") cells.push([pct(x.conf), "confidence"]);
-  if (x.p_mkt != null && shown !== "pm") cells.push([pct(x.p_mkt), "bookie"]);
+  if (ocOf(x) != null && shown !== "oc") cells.push([pct(ocOf(x)), "Overline"]);
+  if (x.p_mkt != null && shown !== "pm" && shown !== "oc") cells.push([pct(x.p_mkt), "bookies"]);
   if (x.l10n && !done) cells.push([esc(x.l10 + "/" + x.l10n), "last " + x.l10n]);
-  const strip = cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '';
+  const strip = cells.length > (done ? 1 : 0) ? '<div class="pk-stats">' + cells.slice(0, 4).map(c => '<div><b' + (c[2] ? ' class="' + c[2] + '"' : '') + '>' + c[0] + '</b><small>' + c[1] + '</small></div>').join("") + '</div>' : '';
   let prog = "";
   if (going && !team && x.mark != null){
     const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
@@ -6634,7 +6768,7 @@ function muDayRow0(x, i){
 // 8.6.2 (Al, 19 Dec, with 8.6.0's one line and the card before it: "I like how this used to be"): the day's card is back
 function pkHero(word, D, rows, nextDay){
   const T = D.tally || {}, el = rows.filter(x => x.tier !== "great").length, gr = rows.length - el, done = (T.won || 0) + (T.lost || 0);
-  return '<div class="card dayhd pkhero' + (nextDay ? ' daynext' : '') + '"><div class="pkh-top"><div class="grow"><div class="pkh-t">Picks ' + word + '</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", most confident first" : "")) + '</div></div>' +
+  return '<div class="card dayhd pkhero' + (nextDay ? ' daynext' : '') + '"><div class="pkh-top"><div class="grow"><div class="pkh-t">Picks ' + word + '</div><div class="small muted">' + esc(D.title + (rows.length > 1 ? ", likeliest first" : "")) + '</div></div>' +
     '</div>' +
     (rows.length ? '<div class="pkh-n"><div class="e"><b data-from="0" data-to="' + el + '">' + el + '</b><small>elite</small></div><div class="g"><b data-from="0" data-to="' + gr + '">' + gr + '</b><small>great</small></div>' +
       (done ? '<div class="w"><b>' + T.won + '/' + done + '</b><small>landed so far</small></div>' : '<div class="w"><b>' + rows.length + '</b><small>' + (rows.length === 1 ? "pick" : "picks") + '</small></div>') + '</div>' : '') +
@@ -6727,13 +6861,13 @@ function renderMuToday(el){
     // 8.6.19 (the review, number 2; Al: "Do all numbers", then "Can we make them a tab in elite. H2H and Player. Rather
     // then lists after eachother"): the player picks and the head to heads each under a tab of Elite's own. One gold list
     // had an 89% favourite at $1.07 beside a 45% over at $2.29, and the short favourites filled its top. What's picked,
-    // the cards and the order under each tab (most confident first) are as they were.
+    // the cards and the order under each tab (likeliest first) are as they were.
     const pl = rs.filter(x => x.athlete_id !== "match"), hh = rs.filter(x => x.athlete_id === "match");
     const kind = eliteKind(pl.length + W.length, hh.length), mine = !rs.length ? rs : kind === "h2h" ? hh : pl;
     if (rs.length) b += eliteTabs(kind, pl, hh, W.length);
     // 8.5.13: your favourites' picks first, then the rest by grade
     const fv = mine.filter(favRow), rest = mine.filter(x => !favRow(x));
-    const el = rest.filter(x => x.tier !== "great"), gr = rest.filter(x => x.tier === "great");
+    const el = byOurs(rest.filter(x => x.tier !== "great")), gr = byOurs(rest.filter(x => x.tier === "great"));
     if (fv.length){ const fo = add(fv); b += '<div class="pksec fav">' + STAR(true) + '<span>Your favourites</span><b>' + fv.length + '</b></div><div class="pklist">' + fv.map((x, k) => muDayRow(x, fo + k)).join("") + '</div>'; }
     b += pkSection("Elite", "elite", el, add(el), kind === "h2h" && rs.length ? "Short favourites that land often. They pay best as the legs of a multi." : "") + pkSection("Great", "great", gr, add(gr));
     if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
@@ -6846,8 +6980,8 @@ function renderMuRecord(el){
   }
   const E = H.elite || {}, all = E.all || {};
   if (!all.n){
-    h += '<div class="empty"><b>No elite spots marked yet</b>Every elite spot is saved before its game and marked after it. The record builds up here, week by week.' + (H.pending ? " " + H.pending + " waiting on games now." : "") + '</div>';
-    el.innerHTML = h; bindMu(el); return;
+    h += '<div class="empty"><b>No elite spots marked yet</b>Every elite spot is saved before its game and marked after it. The record builds up here, week by week.' + (H.pending ? " " + H.pending + " waiting on games now." : "") + '</div>' + accCard();
+    el.innerHTML = h; bindMu(el); bindAcc(el); return;
   }
   h += '<div class="card"><div style="font-weight:700;font-size:17px">How elite spots have gone</div><div class="small muted">' + esc(H.since ? "Since " + H.since : "") + '</div>' +
     '<div class="rects">' + recTile("All time", all) + recTile("Last 30 days", E.d30) + recTile("Last 7 days", E.d7) + '</div>' +
@@ -6862,6 +6996,7 @@ function renderMuRecord(el){
       '<span class="wn">' + (w.n || "") + '</span><span class="wl">' + esc(w.label.split(" ")[0]) + '</span></div>';
   }).join("") + '<div class="wk50"></div></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>' + esc(W.length ? "Week of " + W[0].label : "") + '</span><span>This week</span></div>' +
     '<div class="small muted" style="margin-top:6px">The bar is the hit rate, the number under it how many spots. The dashed line is 50%.</div></div>';
+  h += accCard();
   if ((H.leagues || []).length) h += '<h2>By league</h2><div class="card">' + recRows(recFold(H.leagues), "short") + '</div>';
   if ((H.stats || []).length) h += '<h2>By stat</h2><div class="card">' + recRows(H.stats, "name") + '</div>';
   const M = H.marks || {};
@@ -6872,6 +7007,7 @@ function renderMuRecord(el){
     '<span class="v">' + (x.score ? esc(x.score) : x.v == null ? "-" : fmt(x.v)) + '</span></div>').join("") + '</div>';
   el.innerHTML = h;
   bindMu(el);
+  bindAcc(el);
 }
 
 /* 7.5.8: every bet the app has posted, a unit on each, counted in units won or lost */
@@ -8557,6 +8693,7 @@ function renderGame(keepSearch){
     const pj = (S.proj || {})[g.id], pd = pj && pj.d;
     // 8.6.0: what the colours mean is under the ?
     if (pd && pd.reading) h += '<div class="pgkey"><span class="pgread"><span class="spin sm"></span>Working out projections</span></div>';
+    h += accLine(g);
   }
   if (g.roster_only) h += '<div class="small muted" style="margin:4px 2px 10px">' + esc(rosterNote(g)) + '</div>';
   const q = norm(S.psearch.trim());
@@ -8840,6 +8977,7 @@ function bindGameTop(g){
   });
   w.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => openSheet(matchEntity(), g, b.dataset.mp));
   w.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => { S.gview = b.dataset.gv; renderGame(); if (S.gview === "tips") loadTips(g.id); });
+  bindAcc(w);
   const gc = $("gcombo"); if (gc) gc.onclick = () => openCombo(comboFromGame(g));
   const mm = $("mpmore"); if (mm) mm.onclick = () => { S.mpAll = S.mpAll || {}; S.mpAll[g.id] = !S.mpAll[g.id]; renderGame(true); };
 }
@@ -9185,7 +9323,7 @@ function gameBest(g){
     out.push(Object.assign({}, x, {tier: x.athlete_id !== "match" && x.tier === "great" ? "great" : "elite", picked: true, line: x.mark}));
   });
   if (!out.length) ((M && M.ready && M.spots) || []).forEach(x => { if (x.tier === "elite" || x.tier === "great") out.push(x); });
-  const sure = x => x.conf != null ? +x.conf : x.p_mkt != null ? +x.p_mkt : x.chance != null ? +x.chance : 0;
+  const sure = x => ocOf(x) != null ? ocOf(x) : x.p_mkt != null ? +x.p_mkt : x.chance != null ? +x.chance : 0;
   return out.sort((a, b) => (a.tier === "elite" ? 0 : 1) - (b.tier === "elite" ? 0 : 1) || sure(b) - sure(a));
 }
 function gameBestSig(g){ return gameBest(g).map(x => x.athlete_id + ":" + x.stat + ":" + x.tier + ":" + (x.status || "")).join(","); }
@@ -9208,7 +9346,7 @@ function bestSpots(g){
     '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
       const team = x.athlete_id === "match";
       const bet = team ? "To win" : x.yes ? String(x.stat_name || "") : x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
-      const num = x.conf != null ? [pct(x.conf), "confidence"] : x.p_mkt != null ? [pct(x.p_mkt), "bookie's chance"] : x.chance != null ? [pct(x.chance), x.yes || team ? "chance" : "chance of 1+"] : [pjf(x.proj), "projects"];
+      const num = ocOf(x) != null ? [pct(ocOf(x)), OURS] : x.p_mkt != null ? [pct(x.p_mkt), "bookies' chance"] : x.chance != null ? [pct(x.chance), x.yes || team ? "chance" : "chance of 1+"] : [pjf(x.proj), "projects"];
       // a pick that's on, or done, says so
       const st = x.status === "won" ? ["won", "Hit"] : x.status === "lost" ? ["lost", "Miss"] : x.status === "live" ? ["live", "Live"] : null;
       return '<button class="bs t-' + esc(x.tier) + '" data-bs="' + i + '" style="--i:' + i + '">' + '<span class="bs-top">' + avatarHtml(muPick(x)) + tierBadge(x.tier, "pk-tier") + '</span>' +
@@ -9874,7 +10012,7 @@ function pickedSpot(x, live){
   return Object.assign({}, s, {athlete_id:x.athlete_id, game_id:x.game_id, name:team ? (x.short || x.name) + " to win" : s.name || x.name, team:s.team || (team ? "" : x.team),
     stat:x.stat, stat_name:team ? "Head to head" : s.stat_name || x.stat_name, bucket:s.bucket || "",
     def_text:s.def_text || x.why || "", me_text:s.def_text ? s.me_text || "" : "", team_text:s.def_text ? s.team_text : "", miss:null,
-    tier:x.tier, conf:x.conf != null ? x.conf : s.conf, chance:x.chance != null ? x.chance : s.chance, p_mkt:x.p_mkt != null ? x.p_mkt : s.p_mkt,
+    tier:x.tier, conf:x.conf != null ? x.conf : s.conf, chance:x.chance != null ? x.chance : s.chance, p_mkt:x.p_mkt != null ? x.p_mkt : s.p_mkt, oc:x.oc, ob:x.ob,
     line:x.mark, mark:x.mark, mark_src:x.mark != null ? "line" : s.mark_src, proj:s.proj != null ? s.proj : x.proj,
     price:x.price || s.price || null, book:x.price ? x.book : s.book,
     landed:x.status === "won" ? true : x.status === "lost" ? false : null, actual:x.value,
@@ -10017,6 +10155,212 @@ async function loadProj(g){
   // redrawn when something's new (not on every look while it fills in)
   if (S.game && S.game.game && S.game.game.id === g.id && S.gview !== "tips" && (JSON.stringify((d && d.p) || {}) !== was || !(d && d.reading))) renderGame(true);
   if (d && d.reading) setTimeout(() => { if (S.game && S.game.game && S.game.game.id === g.id) loadProj(g); }, 3000);
+}
+/* ---------- 8.6.28: how close the projections land (Gabe on the Discord, 23 Dec 2026: "When you have players stats projections,
+   is there any way to have an overall accuracy meter/percentage for the systems projections") ----------
+   The site keeps a day at a time of it in accuracy.json (a job there asks the engine for each day once its games are over) and
+   the engine adds the days up (Proj.accuracyAll). A stat is twelve sums: how many counted, how many close, the misses, what they
+   did and what we said; then the ones the bookies had a line on: how many, ours close, theirs close, our misses, theirs; then the
+   lines at about even money: how many, and how many landed on our side. "near" is how close counts as close, nought for goals,
+   tries and touchdowns, which are only added up. Where there are lines, the players with one are who's counted, so ours and
+   theirs are the same players; in the other sports it's anyone whose projection is big enough to miss by that much.
+   "~" is the chances (Al the same morning: "I think projection more is like if you pick player x to get 4 assists what is the
+   projection like is it 90%"): ten bands, under 10%, the tens and so on to 90% and up, each {how many, what we said added up, how
+   many landed}, on the numbers his card would have shown before the game (Proj.accChance). They're the first thing on the page. */
+const ACC_SOC = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "aus.1"], ACC_CRIC = ["bbl", "test", "odi", "t20i"];
+const ACC_ALL = ["nba", "wnba", "nbl", "nfl", "nhl", "soccer", "afl", "nrl", "nrlw", "rlint", "rugby", "cricket"];
+const ACC_WIN = [["all", "Season"], ["d30", "Last 30 days"], ["d7", "Last 7 days"]];
+const accKey = lg => ACC_SOC.includes(lg) ? "soccer" : ACC_CRIC.includes(lg) ? "cricket" : lg;
+const accList = k => { const o = ACC_SOC.concat(ACC_CRIC); return ((S.acc && S.acc.d && S.acc.d.lgs) || []).filter(x => k === "all" || accKey(x.lg) === k).sort((a, b) => o.indexOf(a.lg) - o.indexOf(b.lg)); };
+const accName = k => k === "all" ? "All sports" : k === "soccer" ? "Soccer" : k === "cricket" ? "Cricket" : k === "rugby" ? "Rugby union" : ((accList(k)[0] || {}).short || k.toUpperCase());
+const accIn = k => ["soccer", "cricket", "rugby"].includes(k) ? accName(k).toLowerCase() : accName(k);
+const accDay = d => new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)).toLocaleDateString("en-AU", {day:"numeric", month:"short"});
+async function loadAcc(){
+  if (S.accLoading || (S.acc && Date.now() - S.acc.at < (S.acc.d ? 30 : 2) * 60e3)) return;
+  S.accLoading = true;
+  let d = null;
+  try { const r = await api("/api/accuracy"); d = r && r.ok ? r : null; } catch (e) {}
+  S.acc = {at: Date.now(), d: d || (S.acc && S.acc.d) || null};
+  S.accLoading = false;
+  if (!S.acc.d) { if (S.sheet && S.sheet.acc) renderAcc(); return; }
+  if (S.sheet && S.sheet.acc) renderAcc();
+  else if (S.sheet && S.sheet.p) updateFormBox();
+  else if (S.gameId && S.game && S.gview === "players" && !S.sheet) renderGame(true);
+  else if (muHere("record") && !busyTyping()) renderMu();
+}
+function accOf(k, win){
+  const o = {n:0, hit:0, ln:0, lo:0, lt:0, sn:0, sr:0, games:0, rows:[], sums:[], from:"", to:""};
+  accList(k).forEach(x => {
+    const w = x.w[win]; if (!w) return;
+    const all = (x.w.all || w).s, lined = x.keys.some(q => x.near[q] > 0 && all[q] && all[q][5] > 0);
+    o.games += w.g;
+    if (!o.from || x.from < o.from) o.from = x.from;
+    if (x.to > o.to) o.to = x.to;
+    x.keys.forEach(q => {
+      const v = w.s[q]; if (!v) return;
+      o.sn += v[10]; o.sr += v[11];
+      if (!(x.near[q] > 0)){ if (v[0]) o.sums.push({x, q, said:v[4], did:v[3]}); return; }
+      const n = lined ? v[5] : v[0]; if (!n) return;
+      const hit = lined ? v[6] : v[1];
+      o.n += n; o.hit += hit;
+      if (lined){ o.ln += n; o.lo += hit; o.lt += v[7]; }
+      o.rows.push({x, q, n, near:x.near[q], r:hit / n, off:(lined ? v[8] : v[2]) / n, them:lined ? v[7] / n : null, toff:lined ? v[9] / n : null});
+    });
+  });
+  return o;
+}
+// the ten bands of chances for a sport, and a run of them as one ({n, said, did} as shares)
+function accBands(k, win){
+  const b = Array.from({length: 10}, () => [0, 0, 0]);
+  accList(k).forEach(x => { const v = x.w[win] && x.w[win].s["~"]; if (v) b.forEach((q, i) => { for (let j = 0; j < 3; j++) q[j] += +v[i * 3 + j] || 0; }); });
+  return b;
+}
+// where our chance was three points or more off the bookies' on the same line, over theirs and under: {how many, theirs, ours, landed}
+function accVs(k, win){
+  const o = [0, 0, 0, 0, 0, 0, 0, 0];
+  accList(k).forEach(x => { const v = x.w[win] && x.w[win].s["~b"]; if (v) o.forEach((q, i) => { o[i] += +v[i] || 0; }); });
+  return [o.slice(0, 4), o.slice(4)].map(v => ({n: v[0], them: v[0] ? v[1] / v[0] : 0, us: v[0] ? v[2] / v[0] : 0, did: v[0] ? v[3] / v[0] : 0}));
+}
+const accFrom = (b, i, j) => { const q = b.slice(i, j == null ? 10 : j).reduce((a, v) => [a[0] + v[0], a[1] + v[1], a[2] + v[2]], [0, 0, 0]); return {n: q[0], said: q[0] ? q[1] / q[0] : 0, did: q[0] ? q[2] / q[0] : 0}; };
+const accBand = i => i >= 9 ? "90% or more" : i < 1 ? "under 10%" : i * 10 + " to " + (i * 10 + 9) + "%";
+// ten steps, each as tall as it landed, with the white tick where we said it would be
+const accStairs = (b, small) => '<div class="acst">' + b.map((q, i) => { const o = accFrom(b, i, i + 1), few = o.n < 25; return '<div class="' + (few ? "no" : "") + '" role="img" aria-label="' + esc("Said " + accBand(i) + (few ? ", not enough yet" : ", landed " + pct(o.did))) + '">' + (small || few ? '' : '<u>' + Math.round(o.did * 100) + '</u>') + '<i style="height:' + (few ? 3 : (o.did * 84).toFixed(1)) + '%"></i>' + (few ? '' : '<s style="bottom:calc(' + (o.said * 84).toFixed(1) + '% - 1px)"></s>') + '</div>'; }).join("") + '</div>' +
+  (small ? '' : '<div class="acsx">' + b.map((q, i) => '<span>' + (i < 1 ? "&lt;10" : i > 8 ? "90+" : i * 10 + "s") + '</span>').join("") + '</div><div class="acsk"><span><i></i>Landed, %</span><span><i class="t"></i>What we said</span></div>');
+// the line under a chance on his card: how that sort of chance has gone in his league
+function accTrust(g, c, more){
+  setTimeout(loadAcc, 0);
+  const k = accKey(g.league), i = Math.min(9, Math.max(0, Math.floor(c * 10))), one = accList(k).filter(x => x.lg === g.league), b = accBands(k, "all"), q = accFrom(b, i, i + 1);
+  if (!one.length || q.n < 50) return "";
+  const band = more ? accBand(i) : i >= 9 ? "under 10%" : i < 1 ? "90% or more" : (90 - i * 10) + " to " + (99 - i * 10) + "%";
+  return '<button class="od-f" data-accgo="' + esc(k) + '">When we\'ve said <b>' + band + '</b> in ' + (["soccer", "cricket", "rugby"].includes(k) ? "" : "the ") + esc(accIn(k)) + ', it\'s landed <b>' + pct(more ? q.did : 1 - q.did) + '</b> of the <span style="white-space:nowrap">time <span aria-hidden="true">&rsaquo;</span></span></button>';
+}
+// the gauge: a half circle, filled to ours, with the bookies' line as a white tick across it
+function accDial(r, them, words){
+  const R = 92, C = Math.PI * R, at = (v, d) => { const a = Math.PI * (1 - v); return (110 + d * Math.cos(a)).toFixed(1) + " " + (108 - d * Math.sin(a)).toFixed(1); };
+  const arc = 'd="M' + at(0, R) + ' A' + R + ' ' + R + ' 0 0 1 ' + at(1, R) + '" fill="none" stroke-width="15" stroke-linecap="round"';
+  const end = them == null ? null : at(them, R + 15).split(" ");
+  return '<div class="accd" role="img" aria-label="' + esc(pct(r) + " land close" + (them == null ? "" : ", the bookies' line " + pct(them))) + '"><svg viewBox="0 0 220 122" aria-hidden="true"><defs><linearGradient id="accg" x1="0" x2="1"><stop offset="0" stop-color="#ffc061"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>' +
+    '<path class="bg" ' + arc + '/><path class="fg" ' + arc + ' stroke="url(#accg)" style="--c:' + C.toFixed(1) + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - r)).toFixed(1) + '"/>' +
+    [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map(v => '<path class="nt" d="M' + at(v, R - 13) + ' L' + at(v, R - (v === 0.5 ? 20 : 17)) + '"/>').join("") +
+    (them == null ? '' : '<path class="bk" d="M' + at(them, R - 11) + ' L' + at(them, R + 11) + '"/>' + (words ? '<text x="' + end[0] + '" y="' + (+end[1] + 3).toFixed(1) + '" text-anchor="' + (them > 0.53 ? "start" : them < 0.47 ? "end" : "middle") + '">Bookies ' + pct(them) + '</text>' : '')) +
+    '</svg><div class="accd-n"><b>' + pct(r) + '</b><span>land close</span></div></div>';
+}
+function accMini(r, them){
+  const C = Math.PI * 14, at = (v, d) => { const a = Math.PI * (1 - v); return (17 + d * Math.cos(a)).toFixed(1) + " " + (17 - d * Math.sin(a)).toFixed(1); };
+  const arc = 'd="M3 17 A14 14 0 0 1 31 17" fill="none" stroke-width="5" stroke-linecap="round"';
+  return '<svg viewBox="0 0 34 20" aria-hidden="true"><path ' + arc + ' stroke="rgba(150,172,212,.18)"/><path ' + arc + ' stroke="var(--accent)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - r)).toFixed(1) + '"/>' +
+    (them == null ? '' : '<path class="bk" d="M' + at(them, 10.5) + ' L' + at(them, 17.5) + '"/>') + '</svg>';
+}
+const accRow = (name, sub, r, them, val, small, data) => '<' + (data ? 'button' : 'div') + ' class="accr"' + (data || '') + '><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="track"><i style="width:' + Math.round(r * 100) + '%"></i>' +
+  (them == null ? '' : '<b style="left:' + (them * 100).toFixed(1) + '%"></b>') + '</span><span class="n">' + esc(val) + (small ? '<small>' + esc(small) + '</small>' : '') + '</span></' + (data ? 'button' : 'div') + '>';
+// the line over the players: only where there are projections and enough of them marked
+function accLine(g){
+  if (g.demo || !PROJ_KEYS[g.sport]) return "";
+  setTimeout(loadAcc, 0);
+  const k = accKey(g.league), q = accFrom(accBands(k, "all"), 8);
+  if (q.n < 50) return "";
+  return '<button class="slimrow acc" data-accgo="' + esc(k) + '">' + accMini(q.did, q.said) + '<span class="grow">Tap a player for his chance of any line. ' + esc(accName(k)) + ' chances of 80% or more have landed <b>' + pct(q.did) + '</b> of the time</span><span class="chev" aria-hidden="true">&rsaquo;</span></button>';
+}
+const accChances = win => ACC_ALL.map(k => ({k, b:accBands(k, win)})).map(x => ({k:x.k, b:x.b, n:accFrom(x.b, 0).n, top:accFrom(x.b, 8)})).filter(x => x.top.n >= 25);
+const accSports = win => ACC_ALL.map(k => ({k, a:accOf(k, win)})).filter(x => x.a.n >= (win === "all" ? 50 : 20));
+const accSportRows = win => accSports(win).map(({k, a}) => accRow(accName(k), num0(a.n) + " counted", a.hit / a.n, a.ln ? a.lt / a.ln : null, pct(a.hit / a.n), a.ln ? "bookies " + pct(a.lt / a.ln) : "", ' data-acck="' + k + '"')).join("");
+const num0 = v => Math.round(+v || 0).toLocaleString("en-AU");
+// the card in Elite's Record
+function accCard(){
+  setTimeout(loadAcc, 0);
+  const b = accBands("all", "all"), q = accFrom(b, 9);
+  if (q.n < 50) return "";
+  return '<h2>Player chances</h2><div class="card"><div class="accc">' + accStairs(b, true) + '<div class="grow"><div style="font-weight:700">When we say 90% or more, it lands ' + pct(q.did) + '</div><div class="small muted">' + num0(accFrom(b, 0).n) + ' chances checked against what he did, every one from before the game. The white ticks are what we said.</div></div></div>' +
+    '<button class="btn small block" data-accgo="all" style="margin-top:12px">See it sport by sport</button></div>';
+}
+const bindAcc = el => el.querySelectorAll("[data-accgo]").forEach(b => b.onclick = () => openAcc(b.dataset.accgo));
+// (from a player's card it goes back to him)
+function openAcc(k, back){
+  S.sheet = {acc:true, k, win:"all", tab:"ch", back};
+  renderAcc();
+  openSheetPanel();
+  $("sheet").scrollTop = 0;
+  loadAcc();
+}
+function closeAcc(){ const x = S.sheet; if (!x || !x.back) { closeSheet(); return; } S.sheet = x.back; renderSheet(); $("sheet").scrollTop = 0; }
+const accShut = x => '<button class="btn block" id="accx" style="margin-top:14px">' + (x.back ? "Back to " + esc(x.back.p.name) : "Close") + '</button>';
+function renderAcc(){
+  const x = S.sheet;
+  if (!x || !x.acc) return;
+  const ch = x.tab !== "pj";
+  let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">How our numbers hold up</div>';
+  if (!S.acc || !S.acc.d){
+    h += S.accLoading || !S.acc ? '<div class="spin"></div>' : '<div class="empty" style="padding:22px 8px"><b>Couldn\'t get the numbers</b>Try again in a few minutes.</div>';
+    $("sheetin").innerHTML = h + accShut(x);
+    $("accx").onclick = closeAcc;
+    return;
+  }
+  const has = (ch ? accChances("all") : accSports("all")).map(s => s.k), k = x.k === "all" || has.includes(x.k) ? x.k : "all";
+  const wins = ACC_WIN.filter(w => w[0] === "all" || (ch ? accFrom(accBands(k, w[0]), 8).n >= 25 : accOf(k, w[0]).n >= 20)), win = wins.some(w => w[0] === x.win) ? x.win : "all";
+  const a = accOf(k, win), r = a.hit / a.n, them = k !== "all" && a.ln ? a.lt / a.ln : null, one = accList(k);
+  const stat = q => q.x.names[q.q] || q.q, much = (q, v) => (v >= 100 ? num0(v) : (Math.round(v * 10) / 10).toFixed(1));
+  h += '<div class="segs" style="margin-top:12px"><button data-acct="ch" class="' + (ch ? "on" : "") + '">Chances</button><button data-acct="pj" class="' + (ch ? "" : "on") + '">Projections</button></div>';
+  h += '<div class="fchips" style="margin-top:12px">' + ["all"].concat(has).map(s => '<button data-acck="' + s + '" class="' + (s === k ? "on" : "") + '">' + esc(accName(s)) + '</button>').join("") + '</div>';
+  if (wins.length > 1) h += '<div class="segs">' + wins.map(w => '<button data-accw="' + w[0] + '" class="' + (w[0] === win ? "on" : "") + '">' + esc(w[1]) + '</button>').join("") + '</div>';
+  const since = win === "all" && k !== "all" ? (Date.now() - new Date(+a.to.slice(0, 4), +a.to.slice(4, 6) - 1, +a.to.slice(6)) > 45 * 864e5 ? ', ' + accDay(a.from) + ' to ' + accDay(a.to) : ' since ' + accDay(a.from)) : '';
+  if (ch){
+    const b = accBands(k, win), top = accFrom(b, 9).n >= 25 ? 9 : 8, q = accFrom(b, top), all = accFrom(b, 0);
+    h += '<div class="acch2">When we say ' + (top > 8 ? "90%" : "80%") + ' or more, it lands <b>' + pct(q.did) + '</b> of the time</div>';
+    h += '<div class="small muted">' + num0(all.n) + ' chances checked, ' + num0(a.games) + ' games' + since + '</div>';
+    h += accStairs(b);
+    const rows = k === "all" ? accChances(win).map(z => ({nm:accName(z.k), o:z.top, k:z.k})) : one.length > 1 ? one.map(z => ({nm:z.short || z.name, o:accFrom(accBandsOf(z, win), 8)})).filter(z => z.o.n >= 25) : [];
+    if (rows.length > 1) h += '<div class="acch"><h3>80% or more, by ' + (k === "all" ? "sport" : "league") + '</h3><span><i></i>What we said</span></div>' + rows.map(z => accRow(z.nm, num0(z.o.n) + " checked", z.o.did, z.o.said, pct(z.o.did), "said " + pct(z.o.said), z.k ? ' data-acck="' + z.k + '"' : "")).join("");
+    // the same line, theirs and ours, where we were well apart
+    const vs = accVs(k, win), vsRow = (o, t) => o.n < 100 ? '' : '<div class="accvh"><b>' + t + '</b><span>' + num0(o.n) + ' lines</span></div><div class="accv"><div><b>' + pct(o.them) + '</b><small>the bookies said</small></div><div><b>' + pct(o.us) + '</b><small>we said</small></div><div class="us"><b>' + pct(o.did) + '</b><small>it landed</small></div></div>';
+    const vsH = vsRow(vs[0], "When we're higher than the bookies") + vsRow(vs[1], "When we're lower");
+    if (vsH) h += '<div class="acch"><h3>Against the bookies</h3><span>3 points or more apart</span></div>' + vsH;
+    h += '<details class="accw" style="margin-top:16px"><summary>How it\'s counted</summary>' +
+      '<p>Tap a player and pick a line, and his card has Overline\'s chance of it: 4 or more assists, 94%. It starts from the bookies\' price on him, or his last 15 games when there isn\'t one, and moves with the matchup, his form and minutes, who\'s out and the game itself.</p>' +
+      '<p>Here every one of those chances is set beside what happened, for the season so far. It uses only what was known before each game, with the chances worked out the way they are now. If 80% is right, he gets there 8 times in 10.</p>' +
+      '<p>How much each thing counts was set on these same games, so the days added from here on are the real test.</p>' +
+      '<p>It\'s the lines his card shows, from about 3% to 97%, on the main stats of players ' + (k === "all" ? "with a line, or anyone regular where the bookies have none" : a.ln ? "the bookies had a line on" : "with three games or more") + '. Live chances aren\'t in it.</p>' +
+      '<p>A 90% chance isn\'t a good bet by itself: that depends on the price. Up to ' + esc(accDay(S.acc.d.to)) + ', and added to every day.</p></details>' + accShut(x);
+    accShow(h, k);
+    return;
+  }
+  h += accDial(r, them, true);
+  h += '<div class="accs"><b>' + num0(a.hit) + '</b> of <b>' + num0(a.n) + '</b> ' + (k === "all" ? "projections" : esc(accIn(k)) + " projections") + ' landed close, ' + num0(a.games) + ' games' + since + '</div>';
+  const key = a.ln ? '<span><i></i>The bookies\' line</span>' : '';
+  if (k === "all"){
+    h += '<div class="acch"><h3>By sport</h3>' + key + '</div>' + accSportRows(win);
+  } else {
+    // (a sport of several leagues has a row for each)
+    h += '<div class="acch"><h3>' + (one.length > 1 ? "By league" : "By stat") + '</h3>' + key + '</div>' + a.rows.map(q => accRow(one.length > 1 ? q.x.short || q.x.name : stat(q), (one.length > 1 ? stat(q) + ", within " : "Within ") + fmt(q.near), q.r, q.them, pct(q.r), much(q, q.off) + " off")).join("");
+    h += '<div class="small muted" style="margin-top:4px">"Off" is the usual miss, over or under.</div>';
+    if (a.ln && a.sn >= 100){
+      h += '<div class="acch"><h3>Against the bookies</h3></div><div class="accv"><div><b>' + pct(a.lo / a.ln) + '</b><small>ours land close</small></div><div><b>' + pct(a.lt / a.ln) + '</b><small>their line lands close</small></div><div><b>' + pct(a.sr / a.sn) + '</b><small>we\'re on the right side of the line</small></div></div>' +
+        '<div class="small muted" style="margin-top:8px">At $1.91 a bet has to land 52.4% of the time to break even, so a projection is a guide and not a bet by itself. Our picks go on the matchup and his form as well, and how they\'ve gone is in Elite\'s Record.</div>';
+    }
+    if (a.sums.length){
+      const by = {};
+      a.sums.forEach(q => { const n = stat(q), b = by[n] = by[n] || {said:0, did:0}; b.said += q.said; b.did += q.did; });
+      h += '<div class="acch"><h3>Added up</h3></div><div class="accu hd"><span></span><span>We said</span><span>It was</span></div>' + Object.keys(by).map(n => '<div class="accu"><span>' + esc(n) + '</span><b>' + num0(by[n].said) + '</b><b>' + num0(by[n].did) + '</b></div>').join("") +
+        '<div class="small muted" style="margin-top:4px">Nobody has 0.3 of ' + (a.sums.some(q => q.q === "TRY") ? "a try" : a.sums.some(q => q.q === "ATD") ? "a touchdown" : a.sums.some(q => q.q === "W") ? "a wicket" : "a goal") + ', so these are totals for everyone who played.</div>';
+    }
+  }
+  h += '<details class="accw" style="margin-top:16px"><summary>How it\'s counted</summary>' +
+    '<p>Once a day\'s games are over, each player\'s projection is worked out from the games before that day and nothing after it, and set beside what he did. The season so far was done the same way with the projections as they are now.</p>' +
+    '<p>Close means within the number beside the stat: 5 points, 2 rebounds, 20 receiving yards.</p>' +
+    '<p>In the NBA, WNBA, NFL and NHL it\'s the players the bookies had a line on, so their line can sit beside ours. In the other sports it\'s anyone whose projection is bigger than that margin, as somebody down for 2 points can hardly miss by 5.</p>' +
+    '<p>It isn\'t a hit rate for bets. Up to ' + esc(accDay(S.acc.d.to)) + ', and added to every day.</p></details>' + accShut(x);
+  accShow(h, k);
+}
+function accBandsOf(z, win){ const v = z.w[win] && z.w[win].s["~"]; return Array.from({length: 10}, (_, i) => v ? [+v[i * 3], +v[i * 3 + 1], +v[i * 3 + 2]] : [0, 0, 0]); }
+function accShow(h, k){
+  const x = S.sheet;
+  $("sheetin").innerHTML = herHtml(k, h);
+  // the sport you're on stays in sight in the row of them
+  const chips = $("sheetin").querySelector(".fchips"), on = chips.querySelector(".on");
+  if (on) chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 60);
+  $("sheetin").querySelectorAll("[data-acck]").forEach(b => b.onclick = () => { const row = b.classList.contains("accr"); x.k = b.dataset.acck; x.win = "all"; renderAcc(); if (row) $("sheet").scrollTop = 0; });
+  $("sheetin").querySelectorAll("[data-accw]").forEach(b => b.onclick = () => { x.win = b.dataset.accw; renderAcc(); });
+  $("sheetin").querySelectorAll("[data-acct]").forEach(b => b.onclick = () => { x.tab = b.dataset.acct; x.win = "all"; renderAcc(); });
+  $("accx").onclick = closeAcc;
 }
 // a stat's line as the list shows it: the main line, else the first X+ rung ("1+"), with the number to compare against
 function lineOf(m){
@@ -10875,11 +11219,18 @@ function tmFavTeamOf(D){
 /* ---------- player form ---------- */
 async function loadForm(p, g, wo){
   const key = g.id + "|" + p.id + (wo ? "|" + wo : "");
-  if (S.forms[key] && !S.forms[key].error) { updateFormBox(); return; }
+  if (S.forms[key] && !S.forms[key].error) {
+    updateFormBox();
+    // 8.6.28: a card opened again a while later asks for the chances again, with whatever's come in since
+    const x = S.sheet;
+    if (!wo && x && x.p && x.p.id === p.id && !S.forms[key].loading && Date.now() - (S.forms[key].chAt || 0) > 120e3) loadOdds(x);
+    return;
+  }
   S.forms[key] = {loading:true};
   updateFormBox();
   try { S.forms[key] = await api("/api/player?game=" + encodeURIComponent(g.id) + "&id=" + encodeURIComponent(p.id) + (wo ? "&without=" + encodeURIComponent(wo) : "")); }
   catch(e){ S.forms[key] = {error:e.message}; }
+  S.forms[key].chAt = Date.now();
   updateFormBox();
 }
 /* ---------- 5.0: the player card ---------- */
@@ -10940,8 +11291,9 @@ function cardInner(x, pr){
     sub = (mc.price ? "Price " + money(mc.price) + " · fair " + money(1 / mc.p) : "Fair " + money(1 / mc.p)) + " · " + mc.sub;
     good = mc.price ? mc.p * mc.price > 1.05 : null;
   } else if (m && m.chance != null){
-    big = pct(m.chance); lab = "Chance of one or more"; sub = "Projects " + pjf(m.proj) + (hasLine ? " · line " + fmt(line) : "");
-    good = more ? m.chance >= 0.5 : m.chance < 0.5;
+    const one = odAt(odOf(x, key), 0.5, true), c1 = one != null ? one : m.chance;
+    big = pct(c1); lab = one != null ? OURS + " of 1+" : "Chance of one or more"; sub = "Projects " + pjf(m.proj) + (hasLine ? " · line " + fmt(line) : "");
+    good = more ? c1 >= 0.5 : c1 < 0.5;
   } else if (m && m.proj != null && hasLine){
     // 7.8: the projection itself, with how far it sits from the line under it
     const gap = +(m.proj - line).toFixed(1);
@@ -11022,6 +11374,149 @@ function cardInner(x, pr){
   ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, () => document.querySelectorAll(".pcard.t-elite.tilting").forEach(settle), {passive: true}));
   document.addEventListener("pointerout", e => { const c = cardOf(e); if (c && !c.contains(e.relatedTarget)) settle(c); }, {passive: true});
 })();
+
+/* ---------- 8.6.28: Overline's chance, on a player's card (Al, 23 Dec 2026: "if you pick player x to get 4 assists what is the
+   projection like is it 90% does he normally get 10", "It should take the model and all data into account. Not just how often he
+   hits that line", "maybe we change this to Overline's chance") ----------
+   The engine works out the chance of every number on him (Pace.chances): p[0] is one or more, p[1] two or more; b is the same by
+   the bookies' price alone, or by his own games where they've no line on him; w is what moved it. The card asks it for whatever
+   line is on, so it moves as the line does. While the game's on it's from what he has and what's left. */
+function odOf(x, key){ const b = sheetForm(x), c = b && b.ch; return c && c.ok && c.by ? c.by[key] || null : null; }
+// the chance of going over a line (or under it), or null with nothing to go on
+function odAt(o, line, more, of){
+  const p = o && (of ? o[of] : o.p);
+  if (!p || !p.length || line == null || isNaN(line)) return null;
+  const at = n => n <= 0 ? 1 : p[n - 1] || 0;
+  // a line on a whole number is a push when he lands on it, so an under is short of it
+  return more ? at(Math.floor(line) + 1) : 1 - at(Math.ceil(line));
+}
+// the X+ numbers worth showing: the smallest neat step that puts eight or fewer between 3% and 97% (Proj.rungs marks the same ones)
+function odRungs(p){
+  let r = [];
+  for (const st of [1, 2, 5, 10, 20, 25, 50, 100]){
+    r = [];
+    for (let n = st; n <= p.length; n += st) if (p[n - 1] >= 0.03 && p[n - 1] <= 0.97) r.push(n);
+    if (r.length <= 8) break;
+  }
+  return r;
+}
+// the bookies' own chance at a line: their price with their cut out of it, and up and down from there (the engine's own start)
+function odBook(o, line, more){ return o && o.by === 2 ? odAt(o, line, more, "b") : null; }
+const odPct = v => v >= 0.995 ? "99%+" : v < 0.005 ? "0%" : Math.max(1, Math.min(99, Math.round(v * 100))) + "%";
+const odCls = v => v >= 0.6 ? "good" : v >= 0.3 ? "mid" : "bad";
+// a pick's own card goes by the number on his card as soon as his has been read (it can have later lines or team news in it)
+function ocSync(x){
+  const b = x && x.p && !x.p.isMatch && sheetForm(x), c = b && b.ch, D = S.muDay;
+  if (!D || !c || !c.ok || c.on || !c.by) return;
+  [].concat(D.rows || [], (D.next && D.next.rows) || []).forEach(r => {
+    if (r.game_id !== x.g.id || String(r.athlete_id) !== String(x.p.id) || r.mark == null) return;
+    const o = c.by[r.stat], v = odAt(o, +r.mark, true), k = odBook(o, +r.mark, true);
+    if (v == null || Math.abs(v - (r.oc == null ? 9 : r.oc)) < 0.0005) return;
+    r.oc = v; if (k != null) r.ob = k;
+    S.ocMoved = true;
+  });
+}
+async function loadOdds(x){
+  const b = sheetForm(x);
+  if (!b || b.loading || x.odBusy) return;
+  x.odBusy = true;
+  try { const r = await api("/api/chance?game=" + encodeURIComponent(x.g.id) + "&id=" + encodeURIComponent(x.p.id)); if (r && r.ok) b.ch = r; } catch (e) {}
+  b.chAt = Date.now(); x.odBusy = false;
+  if (S.sheet === x) updateFormBox();
+}
+// What's in it: where it starts (the bookies' price, or his own games), and how many points each thing has moved it, adding up to ours.
+function odWhy(x, pr, o, c, from, more, last, line){
+  if (!o || !o.w || from == null) return "";
+  const base = sheetForm(x), g = x.g, say = (base.ch && base.ch.say) || {}, key = pr.key, w = o.w, sgn = more ? 1 : -1;
+  const lo = v => Math.log(Math.max(0.002, Math.min(0.998, v)) / (1 - Math.max(0.002, Math.min(0.998, v)))), pts = k => 100 * (1 / (1 + Math.exp(-(lo(from) + sgn * (+w[k] || 0)))) - from);
+  const total = Math.round(c * 100) - Math.round(from * 100), keys = ["matchup", "form", "minutes", "out", "game"], raw = {}, n = {};
+  keys.forEach(k => { raw[k] = pts(k); n[k] = Math.round(raw[k]); });
+  // what's left over is overs landing less (or more) than they're priced; a point of rounding goes to whatever was nearest to it
+  let left = total - keys.reduce((a, k) => a + n[k], 0);
+  if (Math.abs(left) < 2 && Math.abs(pts("rest")) < 0.5 && left){
+    const k = keys.slice().sort((a, b) => (left > 0 ? (raw[b] - n[b]) - (raw[a] - n[a]) : (raw[a] - n[a]) - (raw[b] - n[b])))[0];
+    n[k] += left; left = 0;
+  }
+  const D = base.dvp && base.dvp.ready && base.dvp.props ? base.dvp.props[key] : null, hits = last.filter(v => more ? v > line : v < line).length;
+  const avg = last.length ? last.reduce((a, v) => a + v, 0) / last.length : null, nm = l => l.slice(0, 3).map(shortSur).join(", ") + (l.length > 3 ? " and " + (l.length - 3) + " more" : "");
+  const bits = [];
+  const mt = D && D.text ? D.text : base.matchup && base.matchup[key] ? base.matchup[key].text : "";
+  if (mt) bits.push(["matchup", "Matchup", mt]);
+  if (avg != null) bits.push(["form", "Form", (pr.yesno ? "Yes in " : fmt(+avg.toFixed(1)) + " a game, " + (more ? Math.floor(line) + 1 + "+" : "under") + " in ") + hits + " of " + last.length]);
+  if (say.mins != null) bits.push(["minutes", "Minutes", fmt(say.mins) + " a game" + (Math.abs(say.mins3 - say.mins) >= 1.5 ? ", " + fmt(say.mins3) + " over the last three" : ", steady")]);
+  if (say.known != null){
+    const a = say.with || [], b = say.against || [];
+    bits.push(["out", "Who's out", !say.known ? "Team lists aren't in yet" : a.length || b.length ? [a.length ? nm(a) + " (" + (x.p.team || "his side") + ")" : "", b.length ? nm(b) + " (" + ((x.p.team === g.home.abbr ? g.away.abbr : g.home.abbr) || "them") + ")" : ""].filter(Boolean).join(", ") : n.out ? "Nobody new, and some are back" : "Nobody new"]);
+  }
+  bits.push(["game", "The game", (say.home ? "At home" : "Away") + (say.win != null ? ", " + pct(say.win) + " to win" : "")]);
+  // (one with a line of its own only when it has something to say)
+  const row = (k, lab, txt) => { const v = n[k]; return '<div><b>' + lab + '</b><span>' + esc(txt) + '</span><u class="' + (v > 0 ? "up" : v < 0 ? "dn" : "") + '">' + (v > 0 ? "+" + v : v < 0 ? "\u2212" + -v : "0") + '</u></div>'; };
+  // shut, it says the two that moved it most
+  const NM = {matchup:"Matchup", form:"Form", minutes:"Minutes", out:"Who's out", game:"The game", rest:more ? "Overs" : "Unders"}, sg = v => '<u class="' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" + v : "\u2212" + -v) + '</u>';
+  const top = keys.map(k => [k, n[k]]).concat([["rest", left]]).filter(v => v[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2);
+  let h = '<details class="od-w"' + (LS.get("odwhy", false) ? " open" : "") + '><summary>What\'s in it<span>' + top.map(v => '<i>' + NM[v[0]] + '</i>' + sg(v[1])).join("") + '</span></summary><div class="st"><b>' + (o.by === 2 ? "Bookies" : "His games") + '</b><span>' + (o.by === 2 ? "Their price, less their cut" : "His last " + Math.max(3, Math.min(15, (base.games || []).filter(z => z.v && z.v[key] != null).length)) + " on their own, no line on him yet") + '</span><u>' + odPct(from) + '</u></div>' + bits.map(b => row(b[0], b[1], b[2])).join("");
+  if (left){ n.rest = left; h += row("rest", more ? "Overs" : "Unders", left < 0 === more ? "Overs land a bit less than they're priced" : more ? "These overs land a bit more than they're priced" : "Overs land a bit more than they're priced"); }
+  return h + '<div class="tot"><b>Overline</b><span></span><u>' + odPct(c) + '</u></div></details>';
+}
+const shortSur = n => { const p = String(n || "").trim().split(/\s+/); return p.length < 2 ? p[0] || "" : p.slice(1).join(" "); };
+function oddsInner(x, pr){
+  const base = sheetForm(x), g = x.g, key = pr.key;
+  if (!base || base.loading || !base.ch || !base.ch.ok) return "";
+  const live = !!base.ch.on;
+  // while it's on it's asked for again every fifteen seconds, as long as the card's open
+  if (live && !x.odT) x.odT = setInterval(() => { if (S.sheet !== x) { clearInterval(x.odT); x.odT = 0; return; } if (!document.hidden) loadOdds(x); }, 15000);
+  const o = odOf(x, key), more = x.side !== "less", line = pr.yesno ? 0.5 : parseFloat(x.line), mc = pr.yesno && !(o && o.p) ? modelChance(x, key) : null;
+  const c = mc ? (more ? mc.p : 1 - mc.p) : odAt(o, line, more);
+  if (c == null) return "";
+  const n = Math.floor(line) + 1, name = String(pr.name || pr.short || "").toLowerCase(), low = Math.ceil(line) - 1;
+  const what = pr.yesno ? (more ? "" : "No ") + (key === "DD" ? "double double" : key === "TD" ? "triple double" : key === "ATD" ? "touchdown" : key === "FB" ? "first basket" : name)
+    : more ? n + " or more " + name : low <= 0 ? "No " + name : low + " or fewer " + name;
+  const last = (base.games || []).filter(gm => gm.v && gm.v[key] != null).slice(0, 10).map(gm => +gm.v[key]), avg = last.length ? last.reduce((a, v) => a + v, 0) / last.length : null;
+  const bk = live || mc ? null : odBook(o, line, more), from = bk != null ? bk : live || mc ? null : odAt(o, line, more, "b"), say = [];
+  if (live && o && o.has != null && !pr.yesno){
+    const need = n - o.has;
+    say.push(need > 0 ? "He has <em>" + fmt(o.has) + "</em>, " + (more ? "needs " + fmt(need) + " more" : need === 1 ? "and the next one's too many" : "room for " + fmt(need - 1) + " more") : "He has <em>" + fmt(o.has) + "</em>");
+  }
+  if (bk != null) say.push("Bookies <em>" + odPct(bk) + "</em>");
+  if (last.length >= 3 && !pr.yesno) say.push("He normally gets <em>" + fmt(+avg.toFixed(1)) + "</em>");
+  // the price in front of you: what it has to land to break even, and whether ours is over it
+  let val = "";
+  if (!live && x.odds > 1){
+    const g3 = priceGap(c, x.odds);
+    say.push(money(x.odds) + " needs <em>" + odPct(1 / x.odds) + "</em> to break even");
+    val = '<span class="od-v ' + (g3 > 0 ? "ok" : g3 < -1 ? "no" : "") + '">' + (g3 > 0 ? "Good price" : g3 === 0 ? "Fair price" : g3 > -2 ? "Just short on price" : "Price is too short") + '</span>';
+  }
+  const C = Math.PI * 58, was = S.odWas && S.odWas.k === g.id + x.p.id ? S.odWas.v : 0, off = v => (C * (1 - Math.max(0, Math.min(1, v)))).toFixed(1);
+  S.odWas = {k: g.id + x.p.id, v: c};
+  // the bet across the top with the line to move on either side of it, so the number moves while you're looking at it (Al: "the
+  // number should change on the card if we change the line"). Yards go in fives.
+  const by = o && o.p && o.p.length > 120 ? 5 : 1, bet = '<b>' + esc(what.charAt(0).toUpperCase() + what.slice(1)) + '</b>';
+  let h = '<div class="odds ' + odCls(c) + '"><div class="od-h">' + (pr.yesno ? bet : '<button class="iconbtn" data-ods="-' + by + '" aria-label="Line down">&minus;</button>' + bet + '<button class="iconbtn" data-ods="' + by + '" aria-label="Line up">+</button>') + '</div><div class="od-top"><div class="od-d" role="img" aria-label="' + esc(OURS + " of " + what + ": " + odPct(c)) + '"><svg viewBox="0 0 132 74" aria-hidden="true"><path class="bg" d="M8 67 A58 58 0 0 1 124 67"/>' +
+    (c >= 0.005 ? '<path class="fg" d="M8 67 A58 58 0 0 1 124 67" style="--c0:' + off(was) + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off(c) + '"/>' : '') + '</svg><div class="od-n"><b>' + odPct(c) + '</b><span>' + OURS + '</span></div></div>' +
+    '<div class="od-s">' + say.map(t => '<span>' + t + '</span>').join("") + val + '</div></div>';
+  if (!pr.yesno && o){
+    let r = odRungs(o.p);
+    if (n > 0 && !r.includes(n) && n <= o.p.length + 1){ r.push(n); r.sort((a, b) => a - b); if (r.length > 8) r.splice(r.indexOf(n) > r.length / 2 ? 0 : r.length - 1, 1); }
+    if (r.length > 1) h += '<div class="od-r" style="--n:' + r.length + '">' + r.map(k => { const v = odAt(o, k - 0.5, more); return '<button data-odn="' + k + '" class="' + (k === n ? "on" : "") + '" aria-label="' + esc((more ? k + " or more" : "under " + k) + ", " + odPct(v)) + '"><u>' + odPct(v) + '</u><i style="height:' + Math.round(3 + v * 44) + 'px"></i><small>' + (more ? k + "+" : "&lt;" + k) + '</small></button>'; }).join("") + '</div>';
+  }
+  if (!live && !mc && o && last.length) h += odWhy(x, pr, o, c, from, more, last, line);
+  return h + (live || mc ? "" : accTrust(g, more ? c : 1 - c, more)) + '</div>';
+}
+// a number tapped is the line just under it
+function odTap(x, n){ x.line = String(n - 0.5); x.odds = x.market ? priceAt(x.market, n - 0.5, x.side) : null; renderSheet(); }
+// moves the line by d through the card's own line box, so everything under it follows
+function odStep(x, d){
+  const inp = $("linein"), pr = x.list.find(q => q.key === x.stat) || {}, was = parseFloat(x.line), v = isNaN(was) ? +pr.line || 0.5 : Math.max(0.5, was + d);
+  if (!inp) return;
+  inp.value = String(+v.toFixed(1));
+  inp.dispatchEvent(new Event("input"));
+}
+document.addEventListener("toggle", e => { if (e.target && e.target.classList && e.target.classList.contains("od-w")) LS.set("odwhy", e.target.open); }, true);
+document.addEventListener("click", e => {
+  const at = q => e.target && e.target.closest ? e.target.closest(q) : null, b = at("[data-odn]"), f = at(".od-f"), m = at("[data-ods]");
+  if (!S.sheet || !S.sheet.p) return;
+  if (m) odStep(S.sheet, +m.dataset.ods); else if (b) odTap(S.sheet, +b.dataset.odn); else if (f) openAcc(f.dataset.accgo, S.sheet);
+});
 
 // The graph: each game a bar against the line, newest on the right, minutes as a line across the top.
 function chartSvg(games, key, line, more, sport){
@@ -11247,9 +11742,11 @@ function matchupInner(x, pr){
 function updateFormBox(){
   const x = S.sheet;
   if (!x) return;
+  ocSync(x);
   const pr = x.list.find(q => q.key === x.stat) || {};
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
   set("pcardbox", cardInner(x, pr));
+  set("oddsbox", herHtml(x.g.league, oddsInner(x, pr)));
   set("formbox", formInner(x, pr));
   const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
   set("l5box", l5); set("mubox2", mu); set("qbox", qs);
@@ -11442,7 +11939,10 @@ function statHint(p, q){
   if ((m.alts || []).length) return Math.ceil(m.alts[0][0]) + "+ " + money(m.alts[0][1]);
   return esc(q.name);
 }
-function closeSheet(){ $("sheetbg").classList.remove("show"); $("sheet").classList.remove("show"); S.sheet = null; updateSlipBar(); }
+function closeSheet(){
+  $("sheetbg").classList.remove("show"); $("sheet").classList.remove("show"); S.sheet = null; updateSlipBar();
+  if (S.ocMoved && !busyTyping()){ S.ocMoved = false; if (muHere("today")) renderMu(); else if (S.gameId) rerenderGame(); }
+}
 $("sheetbg").onclick = closeSheet;
 function curVal(p, pr){ const s = p.stats || {}; return pr.comps.reduce((a, k) => a + (+s[k] || 0), 0); }
 function renderSheet(){
@@ -11479,7 +11979,7 @@ function renderSheet(){
   const chips = x.chips.length ? '<div class="label">' + (mkb ? 'Lines from ' + esc(mkb) : 'Lines') + '</div><div class="lchips">' + x.chips.map((c, i) => '<button class="lchip' + (Math.abs(c.line - parseFloat(x.line)) < 1e-6 && c.side === x.side ? " on" : "") + '" data-lc="' + i + '">' + esc(c.label) + '<small>' + money(c.price) + '</small></button>').join("") + '</div>' + marketNote(x.market, pr)
     : (S.game && S.game.lines_note && !live ? '<div class="small muted" style="margin-top:10px">' + esc(S.game.lines_note) + '</div>' : '');
   if (cardOn){
-    h += '<div class="cpanel"><div id="formbox">' + formInner(x, pr) + '</div><div class="cctl">' + ctl + '</div>' + (!pr.yesno ? '<div class="small muted cnote">Clear the line to just get alerts with no target.</div>' : '') + '</div>';
+    h += '<div id="oddsbox">' + oddsInner(x, pr) + '</div><div class="cpanel"><div id="formbox">' + formInner(x, pr) + '</div><div class="cctl">' + ctl + '</div>' + (!pr.yesno ? '<div class="small muted cnote">Clear the line to just get alerts with no target.</div>' : '') + '</div>';
     h += chips;
     const l5 = last5Inner(x), mu = matchupInner(x, pr), qs = periodsInner(x, pr) + minutesInner(x);
     h += '<div id="qwrap"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
@@ -11572,6 +12072,15 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.28", "23 Dec 2026", "Overline's chance", [
+    "New: Overline's chance. One number on every pick for how likely it is to land, in place of the bookie's chance on some cards and confidence on others. The bookies' own chance is small under it",
+    "Open a player and it's there for any line on him. Move the line with the minus and plus, or tap a number under the dial, and it moves with you: 42% for 9 or more assists, 95% for 4 or more",
+    "It takes everything in: the bookies' prices, the matchup, his form and minutes, who's out on both sides and the game itself. Open What's in it to see how many points each one is worth",
+    "It says what the price needs as well. $1.90 has to land 53% of the time to break even, so you can see if a bet's worth it",
+    "It's in the NBA, WNBA, NBL, NFL, NHL, soccer, AFL, NRL, NRLW, rugby union and cricket, and on My picks before the start. Once a game's on it goes by what he has and the time left",
+    "New: how our numbers hold up. Every chance and projection is checked against what he did, back to the start of the season, with each day added once it's done. It's the line over the players on a game, and in Elite's Record",
+    "Fixed: a soccer player on the bench had the projection of a starter, about double what a sub does. Once the line-ups are out he's projected as a sub",
+    "Fixed: opening a game before the latest results had been read could leave older projections up for ten minutes. They're put right as soon as the results are in"]],
   ["8.6.27", "23 Dec 2026", "Rugby union, the NRLW and more leagues", [
     "New: international rugby union. The Six Nations, Rugby Championship, Nations Championship, World Cup, Lions tours and Tests, with everything the NRL has: the try board, the try map, the first try, matchup grades, predicted scores, live stats and the box score",
     "New: the NRLW, the same way and live. Five seasons of it are in there already",
@@ -12744,7 +13253,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.27";
+    s.src = "engine.js?v=8.6.28";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

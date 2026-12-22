@@ -18,6 +18,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Reads every game.** A predicted score, each side's chance, the main markets, the matchups and the likely team lists before the start.
 - **Box scores.** Every player's numbers in one table you slide across, live, in every sport, with a full scorecard for the cricket. The bets you're tracking have a box round them.
 - **Player cards.** A player's projection against your line, his matchup, his last 10 as a graph and how often he clears the line.
+- **Overline's chance.** How likely a bet is to land, on every pick and for any line on a player, from the bookies' prices, the matchup, his form and minutes and who's out. It moves as you move the line, and every one is checked against what he did.
 - **Team news.** A heads up when a player in your picks is ruled out, questionable or on the bench.
 - **Posts to Discord.** Add a webhook and the app can post its daily bets and tick them off as they finish.
 - **Keeps your picks in your account.** Sign in with your email (no password, just a code we email you) and your picks, slips, results and most settings are on every phone and browser you sign in on. See [Accounts and privacy](https://overlinestats.com/privacy.html).
@@ -29,6 +30,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.28** (23 Dec 2026): Overline's chance
 - **8.6.27** (23 Dec 2026): Rugby union, the NRLW and more leagues
 - **8.6.26** (23 Dec 2026): Every team, all the time, and tidier player lists
 - **8.6.25** (22 Dec 2026): Overline on X, and a few things tidied up
@@ -40,7 +42,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.19** (21 Dec 2026): Elite's Player and H2H tabs, a record for everyone, faster Plays
 - **8.6.18** (21 Dec 2026): A player's stats show their grade
 - **8.6.17** (21 Dec 2026): Elite and great picks on the game page
-- **8.6.16** (21 Dec 2026): Discord bets only from the bookie's lines
 
 ## How to use it
 

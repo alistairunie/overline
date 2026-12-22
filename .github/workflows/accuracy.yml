@@ -1,0 +1,45 @@
+# How close Overline's projections land, a day at a time (accuracy.json, for the app's accuracy page). run.js starts the site's
+# own engine and asks it for each finished day: every player's projection from the games before it, beside what he did. It
+# reads ESPN's public feeds, and keeps the games it has read between runs so a day is only read once.
+name: Projection accuracy
+on:
+  schedule:
+    - cron: "25 9 * * *"    # 8:25pm in Sydney (summer time), once America's games are over
+    - cron: "25 21 * * *"   # 8:25am, for a day the first run missed
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: accuracy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: ~/accuracy-store
+          key: accuracy-${{ github.run_id }}
+          restore-keys: accuracy-
+      - name: Mark the days that are over
+        run: node --max-old-space-size=3000 .github/accuracy/run.js . "$HOME/accuracy-store"
+      - name: Commit it if it changed
+        if: always()
+        run: |
+          git add accuracy.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          python3 -I -c "import json; d = json.load(open('accuracy.json')); assert d['v'] == 1 and len(d['lg']) > 5"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Projection accuracy to $(python3 -I -c "import json; print(json.load(open('accuracy.json'))['to'])")"
+          git pull --rebase
+          git push
+          # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null || echo "no Pages build asked for"
