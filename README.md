@@ -14,7 +14,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Adds bets from a screenshot.** Screenshot your bet slip and Overline reads the legs and their prices.
 - **Keeps your prices.** Prices on picks and on each leg of a slip, void legs, bonus bets, and what an open slip is worth right now.
 - **Shows the best picks first.** The Elite tab has the day's best picks across every sport, each with why it's there and how it's going once the game starts.
-- **Finds plays.** Tips, a multi builder, a same game multi builder, a bet checker, a ladder helper and a screener.
+- **Finds plays.** Tips, a multi from the best bet in every game at the price you type, the likeliest same game multi at any price, a bet checker, a ladder helper and a screener.
 - **Reads every game.** A predicted score, each side's chance, the main markets, the matchups and the likely team lists before the start.
 - **Box scores.** Every player's numbers in one table you slide across, live, in every sport, with a full scorecard for the cricket. The bets you're tracking have a box round them.
 - **Player cards.** A player's projection against your line, his matchup, his last 10 as a graph and how often he clears the line.
@@ -30,6 +30,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
 - **8.6.32** (23 Dec 2026): Mark a player out, and the rest are worked out again
 - **8.6.31** (23 Dec 2026): NFL picks rebuilt, and every Aussie bookie on the NBL
 - **8.6.30** (23 Dec 2026): Unders, ten bookies' lines and a sharper model
@@ -41,7 +42,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.24** (22 Dec 2026): A box score for every game, and a bar for each stat on double doubles
 - **8.6.23** (22 Dec 2026): Live chances put right, the same picks for everyone, Tests and the Australian Open
 - **8.6.22** (22 Dec 2026): Both teams to score, a bar for each team
-- **8.6.21** (22 Dec 2026): Soccer goals, team ratings and graded match bets
 
 ## How to use it
 
