@@ -1731,6 +1731,35 @@ nav.tabs .in.six button{font-size:10.3px}
 .tkin{padding:0 0 6px}
 .tkgp{padding:8px 2px 2px;font-size:12.5px;font-weight:700;color:var(--faint)}
 .ln.nol{color:var(--amber,#ffb547)}
+/* 8.6.32: a player marked out of a game: who's out and why above the lists, a button to mark somebody, and an Out button on each row
+   while you're at it */
+.outbar{margin:0 0 12px}
+.outrow{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,77,99,.07);box-shadow:inset 0 0 0 1px rgba(255,77,99,.2)}
+.outrow.in{background:rgba(52,235,152,.06);box-shadow:inset 0 0 0 1px rgba(52,235,152,.2)}
+.outrow:first-child{border-radius:14px 14px 0 0}.outrow:last-child{border-radius:0 0 14px 14px}.outrow:first-child:last-child{border-radius:14px}
+.outrow + .outrow{margin-top:2px}
+.outrow .grow{min-width:0}
+.outrow b{display:block;font:700 14px/1.25 var(--ui)}
+.outrow small{display:block;margin-top:1px;font:500 12.5px/1.35 var(--ui);color:var(--muted)}
+.outrow .linkbtn{flex:none;padding:8px 0 8px 8px}
+.outsay{margin:8px 2px 0;font:500 12.5px/1.45 var(--ui);color:var(--muted)}
+.outgo{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--card2);color:var(--muted);font:700 13.5px var(--ui)}
+.outrows ~ .outgo{margin-top:10px}.outrows + .outing{margin-top:8px}
+.outgo.on{background:var(--accent);color:#1b0f00}
+.outgo svg{flex:none}
+.outing{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,138,52,.09);box-shadow:inset 0 0 0 1px rgba(255,138,52,.28);font:600 13px/1.4 var(--ui)}
+.outpill{flex:none;min-width:48px;padding:9px 8px;border-radius:999px;text-align:center;font:750 13px/1.1 var(--ui);color:var(--red);box-shadow:inset 0 0 0 1.5px rgba(255,77,99,.5)}
+.outpill.in{color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(52,235,152,.45)}
+.outpill[disabled]{opacity:.45}
+.ln.why{color:var(--muted)}.ln.nol .linkbtn{padding:0 0 0 6px;font-size:12.5px}
+.pg-h{position:relative}
+.pg-h u{position:absolute;right:3px;top:0;text-decoration:none;font:750 10px/1.25 var(--num);font-variant-numeric:tabular-nums;color:var(--green)}
+.pg-h u.dn{color:#ff7d90}
+.pg-h.mv span{text-align:left;padding-left:4px}
+.pg-c .pg-h.mv span{padding-left:0}.pg-c .pg-h u{right:0}
+.marking .pg-c .pg-v i{font-size:18px}.marking .pg-c .pg-v b{font-size:11px;letter-spacing:-.01em}.marking .pg-c .pg-v{gap:2px}
+@media (max-width:400px){.marking .pg-c .pg-v i{font-size:15px}.marking .pg-c .pg-v b{font-size:10px}}
+.marking .pg-h u{display:none}.marking .pg-h.mv span{text-align:center;padding-left:0}
 .juston{display:inline-block;margin-left:7px;padding:3px 7px;border-radius:8px;background:rgba(47,232,143,.14);color:var(--green);font-size:11.5px;font-weight:750;line-height:1.2;vertical-align:1px;animation:juston .5s var(--ease) both}
 @keyframes juston{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 
@@ -3381,7 +3410,7 @@ const spName = sp => sp === "union" ? "Rugby union" : (S.state && S.state.sports
 const compOf = g => (TOURS[g.league] || NEWLG[g.league]) && g.event ? g.event : g.league_short;
 // the women's leagues: the engine and the page say he and his, so what's shown for them is put right on the way out
 const WOMEN = {wnba:1, wta:1, nrlw:1, aflw:1};
-const her = t => t.replace(/\b(he|him|his|himself|man|men)\b(?!\.)/gi, w => { const x = {he:"she", him:"her", his:"her", himself:"herself", man:"player", men:"players"}[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? x[0].toUpperCase() + x.slice(1) : x; });
+const her = t => t.replace(/\b(he|him|his|himself|men|man(?!\.))\b/gi, w => { const x = {he:"she", him:"her", his:"her", himself:"herself", man:"player", men:"players"}[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? x[0].toUpperCase() + x.slice(1) : x; });
 const herHtml = (lg, h) => WOMEN[lg] ? h.replace(/>([^<]+)</g, (m, t) => ">" + her(t) + "<") : h;
 const FACES = {nba:"nba", wnba:"wnba", nfl:"nfl", nhl:"nhl", atp:"tennis", wta:"tennis"};
 function faceUrl(league, id, w){
@@ -8437,7 +8466,7 @@ if (SPLIT_MQ){
   if (SPLIT_MQ.addEventListener) SPLIT_MQ.addEventListener("change", onSplit); else if (SPLIT_MQ.addListener) SPLIT_MQ.addListener(onSplit);
 }
 async function openGame(id){
-  S.gameId = id; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.gview = "tips"; S.likelyAgain = null; S.keepOpen = "";
+  S.gameId = id; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.gview = "tips"; S.likelyAgain = null; S.keepOpen = ""; S.outMode = null;
   showGamePanel();
   renderGame();
   await refreshGame();
@@ -8710,11 +8739,15 @@ function renderGame(keepSearch){
     if (pd && pd.reading) h += '<div class="pgkey"><span class="pgread"><span class="spin sm"></span>Working out projections</span></div>';
     h += accLine(g);
   }
+  h += outBar(g);
   if (g.roster_only) h += '<div class="small muted" style="margin:4px 2px 10px">' + esc(rosterNote(g)) + '</div>';
   const q = norm(S.psearch.trim());
   if (q && !S.game.teams.some(t => t.players.some(p => norm(p.name).includes(q) || String(p.jersey) === q))) h += '<div class="empty"><b>No players match that</b>Check the spelling, or search by shirt number.</div>';
   const teams = tennis ? [{name:"Players", side:"all", players:[].concat(...S.game.teams.map(t => t.players))}] : S.game.teams;
   nblLines(g, teams);
+  // 8.6.32: somebody marked out goes with the ones who are out, whatever list he was in
+  const M = marksNow();
+  teams.forEach(t => t.players.forEach(p => { if (M[p.id] && M[p.id].w === "out" && !p.played) p.group = "Out"; }));
   const muBest = (S.game.matchups && S.game.matchups.best) || {};
   // 8.6.17: the game's elite and great picks, picked out: the player's row, a tag for each pick and the stat's box
   const gbBy = {};
@@ -8779,7 +8812,9 @@ function renderGame(keepSearch){
         // 8.6.0: with the boxes up, his numbers are in them, so the line of stats under his name goes (his minutes stay)
         // (8.6.23: a Test's players keep theirs: the boxes are the first innings, the line has both)
         (pgrid && !(g.league === "test" && g.state !== "pre") ? '' : (p.line ? '<div class="ln">' + esc(p.dnp && g.state === "in" ? "Not on yet" : p.line) + '</div>' : '') + (p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '')) +
-        (pgrid && p.group === "Back in" && p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '') + (p.nol ? '<div class="ln nol">No lines on him, with ' + p.nol + ' of his side priced. He may be out.</div>' : '') + pgrid + '</div><span class="iconbtn" aria-hidden="true">+</span></div>';
+        (pgrid && p.group === "Back in" && p.last ? '<div class="ln">' + esc(p.last) + '</div>' : '') + (p.nol ? '<div class="ln nol">No lines on him, with ' + p.nol + ' of his side priced. He may be out.' + (markable(g, p) && S.outMode !== g.id ? '<button class="linkbtn" data-mark="' + esc(p.id) + '|out">Mark him out</button>' : '') + '</div>' : '') +
+        (M[p.id] && M[p.id].w === "out" ? '<div class="ln why">' + esc(MARK_WHY[M[p.id].by] || "") + '</div>' : '') + pgrid + '</div>' +
+        (S.outMode === g.id ? (markable(g, p) ? '<button class="outpill' + (markWord(p) === "out" ? "" : " in") + '" data-mark="' + esc(p.id) + '|' + markWord(p) + '">' + (markWord(p) === "out" ? "Out" : markWord(p) === "in" ? "In" : "Undo") + '</button>' : '') : '<span class="iconbtn" aria-hidden="true">+</span>') + '</div>';
     }
   });
   if (FEAT().screener) h += wpChart(g) + pbpHtml(g);
@@ -8787,6 +8822,7 @@ function renderGame(keepSearch){
   bindGameTop(g);
   bindBestSpots(w, g);
   bindWithout(w, g);
+  bindOut(w, g);
   if (S.focusPlayer && S.game){
     const row = w.querySelector('[data-p="' + CSS.escape(S.focusPlayer) + '"]');
     S.focusPlayer = "";
@@ -8796,12 +8832,14 @@ function renderGame(keepSearch){
       setTimeout(() => row.classList.remove("focus"), 2400);
     }
   }
+  w.classList.toggle("marking", S.outMode === g.id);
   const pm = $("pbpmore"); if (pm) pm.onclick = () => { S.pbpAll = !S.pbpAll; renderGame(); };
   const tp = $("topbp"); if (tp) tp.onclick = () => { const t = $("wph") || $("pbph"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); };
   const ps = $("psearch");
   ps.oninput = () => { S.psearch = ps.value; const pos = ps.selectionStart; renderGame(); const n = $("psearch"); n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} };
   w.querySelectorAll("[data-grp]").forEach(b => b.onclick = () => { S.open[b.dataset.grp] = !S.open[b.dataset.grp]; renderGame(); });
   w.querySelectorAll("[data-p]").forEach(r => r.onclick = e => {
+    if (S.outMode === g.id){ const b = r.querySelector("[data-mark]"); if (b && !b.disabled) b.click(); return; }
     const chip = e.target.closest("[data-mustat]");
     for (const t of S.game.teams){ const p = t.players.find(x => x.id === r.dataset.p); if (p) {
       // the chip is his pick (8.6.17) or his best spot: its sheet opens on its own line (8.5.3)
@@ -8831,6 +8869,9 @@ function footRegulars(t){
     const byTouch = xs.slice().sort((a, b) => (+b.tch || 0) - (+a.tch || 0));
     xs.forEach(p => { if (priced(p) || (+p.tch || 0) >= least) up.add(String(p.id)); });
     byTouch.slice(0, first).forEach(p => { if (+p.tch > 0) up.add(String(p.id)); });
+    // (8.6.32: whoever's in for a quarterback who's out hasn't thrown one: he's the one with a projection)
+    const st = k === "QB" && S.game && (((S.proj || {})[S.game.game.id] || {}).d || {}).stand;
+    if (st) xs.forEach(p => { if (st[p.id]) up.add(String(p.id)); });
   });
   return up;
 }
@@ -8895,7 +8936,7 @@ function rosterNote(g){
   // the NBL (7.4.9): squads come from box scores, and there's no injury list to go by
   // (8.6.26: everyone who has dressed for the side this season, with when he last played)
   if (g.box_squad) t = "Teams aren't named yet, so each side is set out by its last game" + (g.likely ? ", starters first" : "") +
-    ". Anyone who missed it is folded away at the bottom with when he last played. There's no NBL injury list, so go by the lines: a player with none may be out.";
+    ". Anyone who missed it is folded away at the bottom with when he last played. There's no NBL injury list, so a regular who no bookie has a line on is taken as out. If you know better, mark him yourself.";
   else if (g.likely){
     const how = "players are grouped by what they did last game, with anyone ruled out at the bottom.";
     if (g.sport === "soccer") t = "Line-ups aren't out yet, so this is the likely XI from each side's last three games, with anyone ruled out at the bottom. The real line-ups show here about an hour before kick-off.";
@@ -10170,7 +10211,7 @@ async function loadProj(g){
   S.proj[g.id] = {d, at: Date.now()};
   // redrawn when something's new (not on every look while it fills in)
   if (S.game && S.game.game && S.game.game.id === g.id && S.gview !== "tips" && (JSON.stringify((d && d.p) || {}) !== was || !(d && d.reading))) renderGame(true);
-  if (d && d.reading) setTimeout(() => { if (S.game && S.game.game && S.game.game.id === g.id) loadProj(g); }, 3000);
+  if (d && d.reading && S.outBusy !== g.id) setTimeout(() => { if (S.game && S.game.game && S.game.game.id === g.id) loadProj(g); }, 3000);
 }
 /* ---------- 8.6.28: how close the projections land (Gabe on the Discord, 23 Dec 2026: "When you have players stats projections,
    is there any way to have an overall accuracy meter/percentage for the systems projections") ----------
@@ -10387,15 +10428,19 @@ function lineOf(m){
   return a ? {lab: Math.ceil(a[0]) + "+", at: a[0]} : null;
 }
 const projShown = (v, ln) => ln && +v !== ln.at && +fmt(v) === ln.at ? (+v).toFixed(2) : +v >= 20 && (!ln || Math.abs(+v - ln.at) >= 1) ? String(Math.round(+v)) : fmt(v);
+// 8.6.32: a man the bookies haven't priced who's got a big part now somebody's marked out: what each stat has to be at
+const GROWN = {basketball:{PTS:8, REB:4, AST:3, "3PM":1.2}, football:{PASS_YDS:100, RUSH_YDS:15, REC_YDS:15, REC:1.5}, hockey:{SOG:1.5}, soccer:{SH:1, SOT:.5}, aussie:{D:12}, league:{MR:60, TK:15}};
 function propGrid(g, p){
   // (8.6.23: fours are a Test's bet, sixes a T20's)
   const keys = g.league === "test" ? ["R", "4S", "W"] : PROJ_KEYS[g.sport];
   if (!keys || p.dnp || g.demo) return "";
   const L = gameLines(), pm = (L && L.players && L.players[p.id]) || {}, props = (S.game.props && S.game.props.player) || [];
-  const pj = (((S.proj || {})[g.id] || {}).d || {}).p || {}, mine = pj[p.id] || {};
+  const pj = (((S.proj || {})[g.id] || {}).d || {}).p || {}, mine = pj[p.id] || {}, was = (((((S.proj || {})[g.id] || {}).d || {}).was) || {})[p.id] || {};
   const live = g.state !== "pre" && p.stats && Object.keys(p.stats).length;
-  // where the bookies have lines up, only the players they've priced get the boxes (a deep bench of zeros is noise)
-  if (L && L.players && Object.keys(L.players).length && !keys.some(k => lineOf(pm[k]))) return "";
+  // where the bookies have lines up, only the players they've priced get the boxes (a deep bench of zeros is noise), and
+  // (8.6.32) whoever's in for a quarterback who's out, or has a bigger part with somebody marked out
+  const grew = !!((((S.proj || {})[g.id] || {}).d || {}).stand || {})[p.id] || keys.some(k => was[k] != null && +mine[k] >= (GROWN[g.sport] || {})[k] && +mine[k] >= 1.1 * +was[k]);
+  if (L && L.players && Object.keys(L.players).length && !grew && !keys.some(k => lineOf(pm[k]))) return "";
   // 8.6.17: a stat he's picked on (elite or great) is ringed, and its box always shows
   const hi = {}, hu = {};
   ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]){ hi[x.stat] = x.tier; hu[x.stat] = isUn(x); } });
@@ -10428,13 +10473,90 @@ function propGrid(g, p){
     // (8.6.30: one he's picked to stay under turns red once he's over it)
     const state = now != null ? (at != null && now > at ? (hu[k] ? "dn" : "hit") : "go") : cls;
     const big = now != null ? esc(fmt(now)) : esc(shown);
+    // 8.6.32: with somebody marked out, how far that's moved it (the engine keeps what it was)
+    const had = now == null && v != null && was[k] != null ? projMove(v, was[k], want.length) : "";
     const cap = now != null ? (at != null && now > at ? (hu[k] ? "Gone over" : "Landed") : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
-    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span></div>' +
+    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h' + (had ? " mv" : "") + '"><span>' + esc(pr ? pr.short : k) + '</span>' + had + '</div>' +
       '<div class="pg-v' + (ln && /\+$/.test(ln.lab) && (big + ln.lab).length > 6 ? " tt" : "") + '"><i class="' + (now != null ? "" : cls) + '">' + big + '</i>' + (ln ? '<b>' + esc(ln.lab) + '</b>' : '') + '</div>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
       '<em>' + cap + '</em></div>';
   });
   return cells.length ? '<div class="pg" style="--n:' + cells.length + '">' + cells.join("") + '</div>' : "";
+}
+// how far a projection's moved: to a tenth, or a hundredth for a goal or a try where there's room for it
+function projMove(v, was, n){
+  const dp = +v < 1 && n < 4 ? 2 : 1, d = +(+v - +was).toFixed(dp);
+  return d ? '<u class="' + (d > 0 ? "" : "dn") + '">' + (d > 0 ? "+" : "&minus;") + esc(String(Math.abs(d))) + '</u>' : "";
+}
+/* ---------- 8.6.32: a player marked out (Al, 23 Dec 2026: "Add an ability on the projections page to mark a player out. And then the
+   projections get rerun with that player out for all sports. Example cole Anthony is out of nbl tonight but the app hasnt recognised") ----------
+   The engine keeps the marks and does the sums (Tracker.markPlayer, Pace.lift). S.game.marks has them: {player: {w: "out" or "in",
+   by: "you", "all" (from Overline, with today's picks) or "lines" (the NBL's, where no bookie has a line on him)}}. */
+const OUT_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7.5" r="3.7"/><path d="M3.5 20c.4-3.9 3-6 6.5-6 1.7 0 3.200.5 4.300 1.400M16 17.500h5.500"/></svg>';
+const canMark = g => !!(g && !g.demo && g.state !== "post" && g.sport !== "tennis" && !g.off && !scoreOnly(g));
+const marksNow = () => (S.game && S.game.marks) || {};
+const isOut = p => /^out|suspend|reserve/i.test(p.inj || "") || p.group === "Out";
+// his row on the open game's own list: a card can be opened from anywhere, and only that list can be marked
+const outRow = (g, p) => S.gameId === g.id && S.game && S.game.game && S.game.game.id === g.id && markable(g, p) && S.game.teams.some(t => t.players.some(q => String(q.id) === String(p.id)));
+const markable = (g, p) => canMark(g) && !p.played && !(p.dnp && g.state === "in");
+// what a tap on him means now: out, in (over the injury list, Overline or the lines), or your own mark taken off
+function markWord(p){ const m = marksNow()[p.id]; return m && m.by === "you" ? "" : isOut(p) ? "in" : "out"; }
+const MARK_WHY = {you:"Marked out by you", all:"Marked out on Overline", lines:"No bookie has a line on him"};
+function outBar(g){
+  if (!canMark(g)) return "";
+  const M = marksNow(), xs = [], on = S.outMode === g.id;
+  S.game.teams.forEach(t => t.players.forEach(p => { if (M[p.id]) xs.push({p, t, m:M[p.id]}); }));
+  const out = xs.filter(x => x.m.w === "out").length, moved = Object.keys((((S.proj || {})[g.id] || {}).d || {}).was || {}).length;
+  let h = '<div class="outbar">' + (xs.length ? '<div class="outrows">' + xs.map(({p, t, m}) => {
+    const w = m.w === "out", mine = m.by === "you";
+    const why = w ? (MARK_WHY[m.by] || "Marked out") : mine ? "Marked by you" : "Marked on Overline";
+    return '<div class="outrow' + (w ? "" : " in") + '"><div class="grow"><b>' + esc(p.name) + (w ? " is out" : " is playing") + '</b><small>' + esc((t.abbr || t.name) + ", " + why[0].toLowerCase() + why.slice(1)) + '</small></div>' +
+      '<button class="linkbtn" data-mark="' + esc(p.id) + '|' + (mine ? "" : w ? "in" : "out") + '">' + (mine ? "Undo" : w ? "He\'s playing" : "He\'s out") + '</button></div>';
+  }).join("") + '</div>' : '');
+  if (on) return h + '<div class="outing"><span class="grow">Tap <b>Out</b> beside anyone who isn\'t playing. The rest of his side get worked out again without him.</span><button class="outgo on" id="outgo">Done</button></div></div>';
+  if (out && PROJ_KEYS[g.sport]) h += '<div class="outsay">' + (projBusy(g) ? '<span class="pgread"><span class="spin sm"></span>Working out the rest of the side again</span>'
+    : "Projections and chances are worked out without " + (out > 1 ? "them" : "him") + (moved ? ". The small numbers are how far that\'s moved each one." : ".")) + '</div>';
+  return h + '<button class="outgo" id="outgo">' + OUT_ICON + '<span>Mark a player out</span></button></div>';
+}
+const projBusy = g => { const c = (S.proj || {})[g.id]; return !!(c && (S.outBusy === g.id || (c.d && c.d.reading))); };
+async function markOut(g, pid, word, btn){
+  const p = [].concat(...((S.game && S.game.teams) || []).map(t => t.players)).find(x => String(x.id) === String(pid)) || {name:"He"};
+  const say = t => WOMEN[g.league] ? her(t) : t;
+  if (btn) btn.disabled = true;
+  try {
+    await api("/api/out", {id:g.id, player:String(pid), word});
+    S.outBusy = g.id;
+    // his side's drop-down is opened the first time, so he's seen to go there
+    const t = S.game && S.game.teams.find(x => x.players.some(q => String(q.id) === String(pid)));
+    if (word === "out" && t) S.open[t.side + ":out"] = true;
+    toast({title:p.name + (word === "out" ? " is out" : word === "in" ? " is playing" : ": mark taken off"), body:word === "" ? "It\'s back to how it was." : say("Everyone else on his side is being worked out again."), tap:false, ms:4000});
+  } catch (e) {
+    toast({title:say("Couldn\'t mark him"), body:String((e && e.message) || e), tap:false, ms:6000});
+    if (btn) btn.disabled = false;
+    return;
+  }
+  // the game first (its lists and marks), then the projections, asked for till they're done, then the picks and anything else open on it
+  const here = () => S.gameId === g.id && S.game && S.game.game && S.game.game.id === g.id;
+  S.proj = S.proj || {};
+  if (S.proj[g.id]) S.proj[g.id].at = 0;
+  await refreshGame();
+  for (let i = 0; i < 40 && here(); i++){
+    if (S.proj[g.id]){ S.proj[g.id].at = 0; S.proj[g.id].loading = false; }
+    await loadProj(g);
+    if (!(S.proj[g.id] && S.proj[g.id].d && S.proj[g.id].d.reading)) break;
+    await new Promise(r => setTimeout(r, 500));
+  }
+  S.outBusy = null;
+  if (S.wo && S.wo[g.id]) delete S.wo[g.id];
+  if (S.tips && S.tips[g.id]) S.tips[g.id].at = 0;
+  if (here() && S.gview === "tips") loadTips(g.id, true);
+  if (here() && !S.sheet) renderGame(true);
+  if (!S.muDayLoading){ await loadMuDay(); if (here() && !S.sheet) renderGame(true); }
+}
+function bindOut(w, g){
+  const go = $("outgo");
+  if (go) go.onclick = () => { S.outMode = S.outMode === g.id ? null : g.id; renderGame(true); };
+  w.querySelectorAll("[data-mark]").forEach(b => b.onclick = e => { e.stopPropagation(); const [id, word] = b.dataset.mark.split("|"); markOut(g, id, word, b); });
 }
 function lineSummary(eid, sport){
   const L = gameLines(), pm = L && L.players && L.players[eid];
@@ -11303,7 +11425,10 @@ function cardInner(x, pr){
   let big = "", lab = "", sub = "", good = null, statIn = false;
   // the first basket and touchdown models have their own chance, ahead of the matchup's
   const mc = more ? modelChance(x, key) : null;
-  if (mc){
+  // 8.6.32: a man who's out isn't projected for anything (why is under his name)
+  if (g.state === "pre" && base && /^out|suspend|reserve/i.test(base.injury || "")){
+    big = "Out"; lab = "No projection"; statIn = true;
+  } else if (mc){
     big = pct(mc.p); lab = mc.lab;
     sub = (mc.price ? "Price " + money(mc.price) + " · fair " + money(1 / mc.p) : "Fair " + money(1 / mc.p)) + " · " + mc.sub;
     good = mc.price ? mc.p * mc.price > 1.05 : null;
@@ -11989,7 +12114,9 @@ function renderSheet(){
     h += '<div class="sheethead">' + av + '<div class="grow"><div style="font-weight:750;font-size:19px;line-height:1.2">' + title + '</div><div class="subrow">' + sub.map(t => '<span>' + esc(t) + '</span>').join("") + '</div></div></div>';
   }
   // 8.5.13: a player into your favourites, and out
-  if (!p.isMatch && !g.demo && p.id){ const fo = favPlayer(p.id); h += '<div class="favline"><button class="favbtn' + (fo ? " on" : "") + '" id="sfav" aria-pressed="' + fo + '">' + STAR(fo) + '<span>' + (fo ? "In your favourites" : "Add to favourites") + '</span></button>' + (tmSide(g, p) ? '<button class="favbtn" id="sall"><span>Last 20 games</span><i class="chev">&rsaquo;</i></button>' : '') + '</div>'; }
+  if (!p.isMatch && !g.demo && p.id){ const fo = favPlayer(p.id); h += '<div class="favline"><button class="favbtn' + (fo ? " on" : "") + '" id="sfav" aria-pressed="' + fo + '">' + STAR(fo) + '<span>' + (fo ? "In your favourites" : "Add to favourites") + '</span></button>' + (tmSide(g, p) ? '<button class="favbtn" id="sall"><span>Last 20 games</span><i class="chev">&rsaquo;</i></button>' : '') +
+    // 8.6.32: out of this game, or back in it
+    (outRow(g, p) ? '<button class="favbtn" id="smark" data-word="' + markWord(p) + '">' + OUT_ICON + '<span>' + (markWord(p) === "out" ? "Mark him out" : markWord(p) === "in" ? "He\'s playing" : "Take my mark off") + '</span></button>' : '') + '</div>'; }
   h += '<div class="stabs" role="tablist" aria-label="Stat">' + x.list.map(q => stabHtml(x, q, live)).join("") + '</div>';
   x.chips = lineChips(x.market, pr);
   // the line and the side: under the graph on a player, so moving the line moves the bars
@@ -12069,6 +12196,7 @@ function renderSheet(){
   $("sheetin").querySelectorAll("[data-al]").forEach(b => b.onclick = () => { x.alerts = b.dataset.al; renderSheet(); });
   const ss = $("ssub"); if (ss) ss.onclick = () => { x.subs = !x.subs; renderSheet(); };
   const sa = $("sall"); if (sa) sa.onclick = () => openTeam(g.league, tmSide(g, p), p.id, {n:p.name});
+  const sm = $("smark"); if (sm) sm.onclick = () => { const w = sm.dataset.word; sm.disabled = true; closeSheet(); if (S.gameId === g.id){ if (S.gview === "tips") S.gview = "players"; markOut(g, p.id, w); } };
   const sf = $("sfav"); if (sf) sf.onclick = () => { sf.disabled = true; toggleFav("p", {id:String(p.id), n:p.name, lg:g.league, tm:p.team || ""}); };
   $("scancel").onclick = closeSheet;
   $("sadd").onclick = async () => {
@@ -12100,6 +12228,14 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.32", "23 Dec 2026", "Mark a player out, and the rest are worked out again", [
+    "Mark a player out on a game's Players page, or from his card. Everyone left on his side gets a new projection and a new chance without him, and a small number beside each one says how far it's moved. Undo puts it back",
+    "It works in the NBA, WNBA, NBL, NFL, NHL, soccer, AFL, NRL, NRLW and rugby. How much the others pick up comes from about 5,000 games: in the NBA most of it goes to the bench, in the others to whoever plays the same spot",
+    "Anyone on the injury list counts the same way without you doing a thing. NBA players left with a bigger part had been scoring 20% more than we'd projected. That's down to 2%",
+    "The NBL has no injury list, so Overline goes by the bookies: a regular nobody has a line on is taken as out. Over the season's games we have lines for, 74 of the 82 like that sat out",
+    "You can put somebody back in too. Tap He's playing and the rest come back down",
+    "NFL: with the quarterback out, the next one up gets a projection from what his side usually throws for",
+    "Picks and posts go by it as well. Over the NBA season so far the Elites still landed 70%, and the Greats went from 60% to 62%"]],
   ["8.6.31", "23 Dec 2026", "NFL picks rebuilt, and every Aussie bookie on the NBL", [
     "NFL picks are made the way the NBA's are now: on Overline's chance and a price that pays for it, where they'd gone on the matchup alone. They're on quarterbacks' passing yards and on receiving yards, overs and X+ lines. Tried on six weeks it hadn't seen, the Elites landed 23 of 29",
     "That chance comes from three seasons of NFL lines, 695 games of them. Low passing lines have gone over more than they were priced to and high ones less, and favourites and high totals throw for a bit more",
@@ -13308,7 +13444,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.31";
+    s.src = "engine.js?v=8.6.32";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
