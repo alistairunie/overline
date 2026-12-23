@@ -437,8 +437,14 @@ def refresh(folder, lg, now):
     b, n, coming = Book(lg, was), 0, sorted(was.get("next", []))
     if lg == "nrl": n = espn_add(b, espn_board(b, "rugby-league/3", str(now.year), ""))
     elif lg == "rugby":
-        todo = []
-        for comp, name in COMPS.items(): todo += espn_board(b, "rugby/" + comp, str(now.year), name); time.sleep(.5)
+        todo, missed = [], []
+        for comp, name in COMPS.items():
+            # (8.6.34: one competition being down at ESPN's end, as the Nations Championship was on 23 December, doesn't stop the rest)
+            try: todo += espn_board(b, "rugby/" + comp, str(now.year), name)
+            except SystemExit: missed.append(name)
+            time.sleep(.5)
+        if len(missed) == len(COMPS): sys.exit("ESPN's rugby results couldn't be read")
+        if missed: print("rugby: not read this time: " + ", ".join(missed))
         n = espn_add(b, list({w[0]["id"]: w for w in todo}.values()))
     elif lg == "aflw": n = aflw(b, (now.year, now.year + 1))
     elif lg == "superleague":
