@@ -3756,7 +3756,7 @@ function picksBanner(){
   const top = use.slice(0, 3).map(x => avatarHtml(muPick(x))).join("");
   const words = [e ? e + " elite" : "", gr ? gr + " great" : ""].filter(Boolean).join(" and ");
   return '<button class="pbanner' + (e ? " gold" : "") + '" id="pbanner"><span class="pb-faces">' + top + '</span><span class="grow"><b>' + esc(words + (use.length === 1 ? " pick " : " picks ") + (rows.length ? "to come today" : "for tomorrow")) + '</b>' +
-    '<small>' + esc((use[0].mb ? use[0].home_abbr + " v " + use[0].away_abbr + ", " + use[0].bet : use[0].name + (use[0].athlete_id === "match" ? " to win" : (use[0].yes ? ", " + use[0].stat_name : ", over " + fmt(use[0].mark) + " " + String(use[0].stat_name || "").toLowerCase()))) + (use.length > 1 ? " and more" : "")) + '</small></span><span class="pb-go" aria-hidden="true">&#8250;</span></button>';
+    '<small>' + esc((use[0].mb ? use[0].home_abbr + " v " + use[0].away_abbr + ", " + use[0].bet : use[0].name + (use[0].athlete_id === "match" ? " to win" : (use[0].yes ? ", " + use[0].stat_name : ", " + ouOf(use[0]) + " " + fmt(use[0].mark) + " " + String(use[0].stat_name || "").toLowerCase()))) + (use.length > 1 ? " and more" : "")) + '</small></span><span class="pb-go" aria-hidden="true">&#8250;</span></button>';
 }
 function filterGames(){
   let gs = S.games || [];
@@ -5622,7 +5622,7 @@ async function openShare(card){
 // the cards' words, from what each screen has
 function shareElite(x){
   const team = x.athlete_id === "match";
-  const bet = x.mb ? x.bet : team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : "Over " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
+  const bet = x.mb ? x.bet : team ? (x.stat_name || "To win") : (x.yes ? x.stat_name : OuOf(x) + " " + fmt(x.mark) + " " + String(x.stat_name || "").toLowerCase());
   const cells = [];
   if (x.price > 1) cells.push(["$" + (+x.price).toFixed(2), "price"]);
   if (ocOf(x) != null) cells.push([pct(ocOf(x)), "Overline"]);
@@ -5748,11 +5748,11 @@ var HELP = {
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
   "elite.today": () => ({title:"Elite picks", body:[
     "Today's picks, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
-    "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written (tested on its closing lines for 178 games: the grades held as well as on DraftKings'). Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
-    "In the NBA and WNBA a pick goes by our chance and its price together. Every over on points, rebounds, assists, threes and their combos that's priced both ways is looked at, for anyone on 20 minutes a game or more. Elite is a 58% chance or better and Great is 55%, and either way the price has to pay at least a cent in the dollar more than break even. The defence, his form, his minutes, who's out, his side's chance and the other bookies' lines are all in that chance, and the words under a pick say what's behind it. Steals and blocks overs have landed less often than priced all season, so they read Avoid.",
-    "Overline's chance is one number everywhere: on these cards, on a player's own card and on your picks. It starts from the bookies' prices with their cut taken out (or his own games when nobody has a line on him), then moves with the matchup, his form and minutes, who's out and the game itself. Open a player and it moves as you move the line.",
-    "Elsewhere a pick is a matchup. Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only. NHL Great needs the over at 55% or better and a price of $1.40 or more.",
-    "Checked on this season's closing prices, each day by the games before it: NBA Elite landed about 2 in 3 at $1.68 on average, NBA Great about half at $1.82, and NHL Great 2 in 3 at $1.56. Every pick made since is in Record."]}),
+    "Each player's best spot in a game counts once. NBA picks are judged on Sportsbet's own line and price wherever it prices the stat both ways, so a pick is a bet you can place as written. Everything else is judged on DraftKings' line where it has a price, and shown at Sportsbet's price for the same bet where it has one.",
+    "In basketball a pick goes by our chance and its price together. Overs and unders on points, rebounds, assists, threes and their combos are looked at on the bookie's line, and so are Sportsbet's X+ lines, for anyone on 20 minutes a game or more. Elite is a 62% chance or better and Great is 58%, and either way the price has to pay at least a cent in the dollar more than break even (3 cents in the NBL). The defence, his form, his minutes, who's out, his side's chance and every bookie's line we have are in that chance, and the words under a pick say what's behind it. Steals and blocks are unders only, two a game at most, and need 65% at a price that pays 3 cents: their overs have landed less often than priced all season.",
+    "Overline's chance is one number everywhere: on these cards, on a player's own card and on your picks. It starts from the bookies' prices with their cut taken out, up to ten of them together in the NBA, NHL and NFL (or his own games when nobody has a line on him), then moves with the matchup, his form and minutes, who's out and the game itself. Open a player and it moves as you move the line.",
+    "In the NHL a pick is a Great matchup from $1.40 whose price at least breaks even by our chance, and it's Elite when that chance is 66% or better. Elsewhere a pick is a matchup alone: Elite needs one of the softest defences, a top player, his season average over the line and the over at 45% or better. The NFL shows Elite only.",
+    "Checked on this season's closing prices, each day by the games before it: NBA Elite landed 70% at $1.54 on average and NBA Great 60% at $1.72, NHL Elite 70% at $1.50 and NHL Great 61% at $1.64. Every pick made since is in Record."]}),
   "elite.board": () => {
     const R = S.mu || {};
     const body = ["Every graded spot in the next day and a half, or the day you pick: Elite (the best spots, on a bookie's line), then Great, Good, Even and Avoid. Tap a league to see just its spots, filter by position and stat, or see every team. Tap a spot to pick a line."];
@@ -6414,8 +6414,8 @@ function muMiss(x){
   if (x.miss === "pos") return "Great matchup, but " + (x.sport === "football" ? (x.bucket === "QB" ? "quarterbacks" : "tight ends") : "guards") + " need an elite one to be picked";
   // 7.6.7: NBA points and pts + reb need an elite matchup (their great ones landed 44% this season)
   if (x.miss === "pts") return "Great matchup, but points lines are priced sharper, so points and pts + reb need an elite one to be picked";
-  // 8.6.23: basketball's Elite and Great picks need a 55% chance or better, as the NHL's do
-  if (x.miss === "low") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but we make it only a " + pct(x.p_low) + " chance, and it takes 55% to be picked";
+  // 8.6.23: basketball's Elite and Great picks need a chance of their own, as the NHL's do (8.6.30: 58% for Great, 62% for Elite)
+  if (x.miss === "low") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but we make it only a " + pct(x.p_low) + " chance, and it takes 58% to be picked";
   // 8.6.29: an NBA pick's price has to pay for its chance, and an NHL Great can't be shorter than $1.40
   if (x.miss === "short") return x.p_low != null ? (x.mt === "elite" ? "Elite" : "Great") + " matchup, but " + money(x.price) + " is too short for a " + pct(x.p_low) + " chance"
     : "Great matchup, but too short at " + money(x.price) + ": they have to be $1.40 or more to be picked";
@@ -6602,6 +6602,9 @@ function muTeams(x){
   const swap = x.home_abbr && x.home_abbr === G.away.abbr && x.away_abbr === G.home.abbr;
   return swap ? {h:G.away, a:G.home} : {h:G.home, a:G.away};
 }
+// 8.6.30 (Al, 23 Dec 2026: "Unders can be elite if they fit. All nba bets"): a pick can be an under. A day's row and a spot say so.
+const isUn = x => !!x && (x.side === "less" || x.under === true);
+const ouOf = x => isUn(x) ? "under" : "over", OuOf = x => isUn(x) ? "Under" : "Over";
 function muPick(x){
   const T = muTeams(x);
   return {athlete_id:x.athlete_id, name:x.name, team:x.team, league:x.league, sport:x.sport,
@@ -6614,13 +6617,13 @@ function muRow(x, i, attr, inGame, lg){
   const once = x.chance != null, conf = (x.tier === "elite" || x.tier === "great") && ocOf(x) != null;
   let sub;
   // elite and great: Overline's chance, and the bookie's line it's on with where he projects
-  if (conf) sub = '<span class="pl">' + OURS + '</span>' + (x.line != null ? '<span class="pl ' + (x.proj > x.line ? "up" : x.proj < x.line ? "down" : "") + '">line ' + fmt(x.line) +
+  if (conf) sub = '<span class="pl">' + OURS + '</span>' + (x.line != null ? '<span class="pl ' + ((isUn(x) ? x.proj < x.line : x.proj > x.line) ? "up" : x.proj === x.line ? "" : "down") + '">line ' + fmt(x.line) +
     (x.proj != null ? ' · proj ' + pjf(x.proj) : '') + '</span>' : '');
   else if (once) sub = '<span class="pl">chance of 1+</span>';
   else if (x.line != null){ const gap = +(x.proj - x.line).toFixed(1); sub = '<span class="pl ' + (gap > 0 ? "up" : gap < 0 ? "down" : "") + '">line ' + fmt(x.line) + '</span>'; }
   else sub = '<span class="pl">' + (x.no_book ? "no bookie line" : "no line yet") + '</span>';
   return '<div class="tip mu-' + esc(x.tier) + (x.landed != null ? (x.landed ? " rwon" : " rlost") : "") + '" data-' + (attr || "mu") + '="' + i + '">' + avatarHtml(muPick(x)) + '<div class="grow">' +
-    '<div class="tk">' + esc(x.stat_name) + '</div>' +
+    '<div class="tk">' + esc((isUn(x) ? "Under " + (x.line != null ? fmt(x.line) + " " : "") : "") + x.stat_name) + '</div>' +
     '<div class="t1">' + esc(x.name) + ' <span class="muted small">' + esc([x.bucket, x.team].filter(Boolean).join(" · ")) + '</span>' + injBadge(x.injury) + '</div>' +
     (inGame ? '' : '<div class="t3">' + esc((x.home ? "v " : "@ ") + x.opp + " · " + startText(x.start) + (lg && x.league_short ? " · " + x.league_short : "")) + '</div>') +
     // (8.6.29: an NBA pick says what's behind it; its matchup may be only part of that)
@@ -6724,7 +6727,7 @@ function muDayRow0(x, i){
   const st = DAY_STATUS[x.status] ? x.status : "upcoming", S0 = DAY_STATUS[st];
   const done = st === "won" || st === "lost" || st === "void", going = st === "live";
   const sub = (team ? "" : (x.team || "") + " ") + (x.home ? "v " : "@ ") + x.opp + (x.league_short ? " · " + x.league_short : "");
-  const bet = mb ? '<b>' + esc(x.bet) + '</b>' : team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>Over ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
+  const bet = mb ? '<b>' + esc(x.bet) + '</b>' : team ? '<b>' + esc(x.name + " to win") + '</b>' : x.yes ? '<b>' + esc(x.stat_name) + '</b>' : '<b>' + OuOf(x) + ' ' + esc(fmt(x.mark)) + '</b> <span>' + esc(String(x.stat_name || "").toLowerCase()) + '</span>';
   const crn = mb && x.stat === "CORNERS";
   // the number on the right: what he has over the line once it's on, the chance before
   const stack = !team && !x.yes && x.mark != null && (done || going);
@@ -6754,8 +6757,10 @@ function muDayRow0(x, i){
   let prog = "";
   if (going && !team && x.mark != null){
     const v = +x.value || 0, line = x.yes ? 0.5 : +x.mark, need = x.yes ? 1 : Math.floor(+x.mark) + 1, max = Math.max(line * 1.25, v * 1.05, 1);
-    prog = '<div class="pk-live"><div class="track pk-prog" role="img" aria-label="' + esc(fmt(v) + " of " + need) + '"><i style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><b style="left:' + Math.min(100, line / max * 100).toFixed(1) + '%"></b></div>' +
-      '<span class="chip live">Needs ' + esc(fmt(Math.max(0, need - v))) + '</span></div>';
+    // (an under says how many more he can have and still stay under)
+    const room = Math.max(0, Math.ceil(line) - 1 - v), un = isUn(x);
+    prog = '<div class="pk-live' + (un ? " un" : "") + '"><div class="track pk-prog" role="img" aria-label="' + esc(fmt(v) + (un ? " with " + fmt(room) + " to spare" : " of " + need)) + '"><i style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><b style="left:' + Math.min(100, line / max * 100).toFixed(1) + '%"></b></div>' +
+      '<span class="chip live">' + (un ? (room ? esc(fmt(room)) + ' to spare' : 'None to spare') : 'Needs ' + esc(fmt(Math.max(0, need - v)))) + '</span></div>';
   }
   const when = st === "upcoming" ? '<span class="dchip up">' + esc(startText(x.start)) + '</span>'
     : going ? '<span class="dchip live">' + esc(!team && x.detail ? "Live · " + x.detail : "Live") + '</span>'
@@ -6906,7 +6911,7 @@ function renderMuToday(el){
       const ls = R.rows.filter(x => x.status === k);
       if (!ls.length) return "";
       return '<div class="recg"><div class="small muted" style="margin:10px 0 2px">' + esc(title) + '</div>' + ls.map(x => '<div class="murr"><span class="res ' + esc(k === "upcoming" || k === "live" ? "" : k) + '">' + esc(k === "won" ? "Hit" : k === "lost" ? "Miss" : k === "void" ? "Void" : "Open") + '</span>' +
-        '<span class="grow" style="min-width:0">' + (x.athlete_id !== "match" && x.tier === "great" ? '<i class="rtag great">' + tierGem("great") + 'Great</i>' : '<i class="rtag elite">' + tierGem("elite") + 'Elite</i>') + esc((x.short || x.name) + " " + (x.yes ? String(x.stat_name).toLowerCase() : "over " + fmt(x.mark) + " " + String(x.stat_name).toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
+        '<span class="grow" style="min-width:0">' + (x.athlete_id !== "match" && x.tier === "great" ? '<i class="rtag great">' + tierGem("great") + 'Great</i>' : '<i class="rtag elite">' + tierGem("elite") + 'Elite</i>') + esc((x.short || x.name) + " " + (x.yes ? String(x.stat_name).toLowerCase() : ouOf(x) + " " + fmt(x.mark) + " " + String(x.stat_name).toLowerCase())) + ' <span class="muted small">' + esc((x.home ? "v " : "@ ") + x.opp + ", " + x.league_short) + '</span></span>' +
         '<span class="v">' + (x.score ? esc(x.score) : x.value == null ? "-" : fmt(x.value)) + '</span></div>').join("") + '</div>';
     };
     // 8.6.0: the picks themselves fold away under the ring
@@ -7010,7 +7015,7 @@ function renderMuRecord(el){
   if ((M.line && M.line.n) || (M.avg && M.avg.n) || (M.team && M.team.n)) h += '<h2>By mark</h2><div class="card">' + recRows([Object.assign({name:"Bookie's line"}, M.line || {n:0, won:0}), Object.assign({name:"His average"}, M.avg || {n:0, won:0}), Object.assign({name:"Head to head"}, M.team || {n:0, won:0})].filter(x => x.n), "name") + '</div>';
   const rec = H.recent || [];
   if (rec.length) h += '<h2>Latest</h2><div class="card">' + rec.map(x => '<div class="murr"><span class="res ' + esc(x.result) + '">' + (x.result === "won" ? "Hit" : x.result === "lost" ? "Miss" : "Void") + '</span>' +
-    '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name : "over " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc(TIER_NAME[x.tier] + ", " + x.game) + '</span></span>' +
+    '<span class="grow" style="min-width:0">' + esc((x.short || x.name) + " " + (x.yes ? x.stat_name : ouOf(x) + " " + fmt(x.mark) + " " + x.stat_name.toLowerCase())) + ' <span class="muted small">' + esc(TIER_NAME[x.tier] + ", " + x.game) + '</span></span>' +
     '<span class="v">' + (x.score ? esc(x.score) : x.v == null ? "-" : fmt(x.v)) + '</span></div>').join("") + '</div>';
   el.innerHTML = h;
   bindMu(el);
@@ -7488,7 +7493,7 @@ function morningSettings(s){
     // 8.6.7 (Al, 20 Dec: "back to the 70% landing"): only bets the model gives 58% or better, 6+ lines after the 8.5+ ones
     kind("nba", "NBA bets", "Up to 3 NBA bets on the bookie's line, overs or unders. Each has a 58% chance or better (64% for assists) at a price that pays for it, from $1.50, and the likeliest go first" + (s.morning_multi && +s.nba_multi_legs >= 2 ? ", and a " + (+s.nba_multi_legs >= 3 ? 3 : 2) + " leg multi of the best of them" : "") + ". If it goes up short, it adds bets that qualify later, up to the first game, and a day with none is skipped. Tracked in units in Discord. Starters only (24+ minutes a game, or a sub whose last 5 games averaged that), with a little extra for overs and for bigger lines (6 or more, then 8.5 or more).", s.morning_on, "mtime", s.morning_time || "05:00") +
     // 8.6.15 (Al, 21 Dec: "Do number 3"): the day's NHL Great picks, their own post
-    '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 of the day's NHL Great matchup overs on the bookie's line, the likeliest first, each from $1.50 to $2.00, from different games where the day allows" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ".", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 of the day's NHL picks, Elite and Great, the likeliest first, each from $1.50 to $2.00, from different games where the day allows" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ".", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("best", "Best bets, all sports", "The best of our own picks for the 24 hours to the next one, one a game and the likeliest first: the NBA's and NHL's Elite and Great from $1.50, then the likeliest bets in every other sport where there aren't three" + (s.morning_multi ? ", and a 2 leg multi of the two likeliest" : "") + ". Kept as a reference.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
     '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every elite matchup and head to head for the 24 hours to the next one, most confident first, up to 8" + (s.morning_multi ? ", and a 3 leg multi of the three with the most value at their price" : "") + ". NBA players' picks go from $1.50 to $2.50.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
@@ -8763,7 +8768,7 @@ function renderGame(keepSearch){
       const fi = faceInner(g.demo ? "demo" : g.league, g.sport, p.id, p.name, 96, tc, tennis ? initials(p.name) : p.jersey || initials(p.name));
       const flag = tennis ? [g.home, g.away].find(x => String(x.id) === String(p.id)) : null;
       const mb = muBest[p.id], pks = gbBy[p.id] || [];
-      const chip = pks.length ? pks.slice(0, 2).map(x => '<span class="muchip ' + x.tier + '" data-mustat="' + esc(x.stat) + '" title="' + esc(TIER_NAME[x.tier] + (x.picked ? " pick" : " matchup")) + '">' + tierGem(x.tier) + esc(statShortOf(x)) + '</span>').join("")
+      const chip = pks.length ? pks.slice(0, 2).map(x => '<span class="muchip ' + x.tier + '" data-mustat="' + esc(x.stat) + '" title="' + esc(TIER_NAME[x.tier] + (x.picked ? " pick" : " matchup")) + '">' + tierGem(x.tier) + esc(statShortOf(x) + (isUn(x) ? " under" : "")) + '</span>').join("")
         : mb && (mb.tier === "elite" || mb.tier === "great") ? '<span class="muchip ' + mb.tier + '" data-mustat="' + esc(mb.stat) + '" title="' + esc(TIER_NAME[mb.tier] + " matchup") + '">' + esc(mb.short) + '</span>' : '';
       h += '<div class="player' + (p.dnp ? " dnp" : "") + (pks.length ? " pkrow " + (pks.some(x => x.tier === "elite") ? "e" : "g") : "") + '" data-p="' + esc(p.id) + '"><div class="num"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</div><div class="grow"><div class="nm">' + (p.on ? '<span class="ondot" title="' + (g.sport === "basketball" ? "On court" : "On the pitch") + '"></span>' : '') + esc(p.name) +
         (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + (seen && seen(p) ? '<span class="juston">Just on</span>' : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') +
@@ -9352,7 +9357,7 @@ function bestSpots(g){
   return '<div class="bshead"><span>Best spots in this game</span><small>' + esc([n ? n + " elite" : "", list.length - n ? (list.length - n) + " great" : ""].filter(Boolean).join(", ")) + '</small></div>' +
     '<div class="bspots' + (enter ? ' enter' : '') + '">' + list.map((x, i) => {
       const team = x.athlete_id === "match";
-      const bet = team ? "To win" : x.yes ? String(x.stat_name || "") : x.line != null ? "Over " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
+      const bet = team ? "To win" : x.yes ? String(x.stat_name || "") : x.line != null ? OuOf(x) + " " + fmt(x.line) + " " + String(x.stat_name || "").toLowerCase() : x.chance != null ? String(x.stat_name || "") : String(x.stat_name || "") + ", no line yet";
       const num = ocOf(x) != null ? [pct(ocOf(x)), OURS] : x.p_mkt != null ? [pct(x.p_mkt), "bookies' chance"] : x.chance != null ? [pct(x.chance), x.yes || team ? "chance" : "chance of 1+"] : [pjf(x.proj), "projects"];
       // a pick that's on, or done, says so
       const st = x.status === "won" ? ["won", "Hit"] : x.status === "lost" ? ["lost", "Miss"] : x.status === "live" ? ["live", "Live"] : null;
@@ -10019,13 +10024,13 @@ function pickedSpot(x, live){
   return Object.assign({}, s, {athlete_id:x.athlete_id, game_id:x.game_id, name:team ? (x.short || x.name) + " to win" : s.name || x.name, team:s.team || (team ? "" : x.team),
     stat:x.stat, stat_name:team ? "Head to head" : s.stat_name || x.stat_name, bucket:s.bucket || "",
     def_text:s.def_text || x.why || "", me_text:s.def_text ? s.me_text || "" : "", team_text:s.def_text ? s.team_text : "", miss:null,
-    pk:(x.league === "nba" || x.league === "wnba") && !team && !!x.why, short_text:x.why || "",
+    pk:["nba", "wnba", "nbl"].includes(x.league) && !team && !!x.why, short_text:x.why || "",
     tier:x.tier, conf:x.conf != null ? x.conf : s.conf, chance:x.chance != null ? x.chance : s.chance, p_mkt:x.p_mkt != null ? x.p_mkt : s.p_mkt, oc:x.oc, ob:x.ob,
     line:x.mark, mark:x.mark, mark_src:x.mark != null ? "line" : s.mark_src, proj:s.proj != null ? s.proj : x.proj,
     price:x.price || s.price || null, book:x.price ? x.book : s.book,
     landed:x.status === "won" ? true : x.status === "lost" ? false : null, actual:x.value,
     league:x.league, sport:x.sport, home_abbr:x.home_abbr, away_abbr:x.away_abbr, home_logo:x.home_logo || s.home_logo, away_logo:x.away_logo || s.away_logo,
-    picked:true, status:x.status});
+    picked:true, status:x.status, side:x.side, under:isUn(x)});
 }
 async function trackTip(t, btn){
   if (!t || legTracked(t)) return null;
@@ -10389,8 +10394,8 @@ function propGrid(g, p){
   // where the bookies have lines up, only the players they've priced get the boxes (a deep bench of zeros is noise)
   if (L && L.players && Object.keys(L.players).length && !keys.some(k => lineOf(pm[k]))) return "";
   // 8.6.17: a stat he's picked on (elite or great) is ringed, and its box always shows
-  const hi = {};
-  ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]) hi[x.stat] = x.tier; });
+  const hi = {}, hu = {};
+  ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]){ hi[x.stat] = x.tier; hu[x.stat] = isUn(x); } });
   // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out; once the
   // game's on, a player who has boxes also gets the one-or-more stat he already has one of (a touchdown, a goal),
   // whatever was projected (8.6.19). A player with no boxes still has none.
@@ -10417,9 +10422,10 @@ function propGrid(g, p){
     const at = ln ? +ln.at : null, val = now != null ? now : (v != null ? +v : null);
     const scale = Math.max(at != null ? at * 2 : 0, (v != null ? +v : 0) * 1.2, (now || 0) * 1.1, 1);
     const pos = x => Math.max(0, Math.min(100, x / scale * 100)).toFixed(1);
-    const state = now != null ? (at != null && now > at ? "hit" : "go") : cls;
+    // (8.6.30: one he's picked to stay under turns red once he's over it)
+    const state = now != null ? (at != null && now > at ? (hu[k] ? "dn" : "hit") : "go") : cls;
     const big = now != null ? esc(fmt(now)) : esc(shown);
-    const cap = now != null ? (at != null && now > at ? "Landed" : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
+    const cap = now != null ? (at != null && now > at ? (hu[k] ? "Gone over" : "Landed") : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
     return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h"><span>' + esc(pr ? pr.short : k) + '</span></div>' +
       '<div class="pg-v' + (ln && /\+$/.test(ln.lab) && (big + ln.lab).length > 6 ? " tt" : "") + '"><i class="' + (now != null ? "" : cls) + '">' + big + '</i>' + (ln ? '<b>' + esc(ln.lab) + '</b>' : '') + '</div>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
@@ -11462,7 +11468,7 @@ function odWhy(x, pr, o, c, from, more, last, line){
   // shut, it says the two that moved it most
   const NM = {matchup:"Matchup", form:"Form", minutes:"Minutes", out:"Who's out", game:"The game", rest:more ? "Overs" : "Unders"}, sg = v => '<u class="' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" + v : "\u2212" + -v) + '</u>';
   const top = keys.map(k => [k, n[k]]).concat([["rest", left]]).filter(v => v[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2);
-  let h = '<details class="od-w"' + (LS.get("odwhy", false) ? " open" : "") + '><summary>What\'s in it<span>' + top.map(v => '<i>' + NM[v[0]] + '</i>' + sg(v[1])).join("") + '</span></summary><div class="st"><b>' + (o.by === 2 ? "Bookies" : "His games") + '</b><span>' + (o.by === 2 ? "Their price, less their cut" : "His last " + Math.max(3, Math.min(15, (base.games || []).filter(z => z.v && z.v[key] != null).length)) + " on their own, no line on him yet") + '</span><u>' + odPct(from) + '</u></div>' + bits.map(b => row(b[0], b[1], b[2])).join("");
+  let h = '<details class="od-w"' + (LS.get("odwhy", false) ? " open" : "") + '><summary>What\'s in it<span>' + top.map(v => '<i>' + NM[v[0]] + '</i>' + sg(v[1])).join("") + '</span></summary><div class="st"><b>' + (o.by === 2 ? "Bookies" : "His games") + '</b><span>' + (o.by === 2 ? (o.nb > 2 ? o.nb + " of them together, less their cut" : "Their price, less their cut") : "His last " + Math.max(3, Math.min(15, (base.games || []).filter(z => z.v && z.v[key] != null).length)) + " on their own, no line on him yet") + '</span><u>' + odPct(from) + '</u></div>' + bits.map(b => row(b[0], b[1], b[2])).join("");
   if (left){ n.rest = left; h += row("rest", more ? "Overs" : "Unders", left < 0 === more ? "Overs land a bit less than they're priced" : more ? "These overs land a bit more than they're priced" : "Overs land a bit more than they're priced"); }
   return h + '<div class="tot"><b>Overline</b><span></span><u>' + odPct(c) + '</u></div></details>';
 }
@@ -11736,9 +11742,9 @@ function matchupInner(x, pr){
   if (!D.ready) return D.building ? '<div class="small muted">Reading the league\'s box scores for the matchup grade...</div>' : "";
   const m = D.props && D.props[pr.key];
   if (!m) return base.matchup && base.matchup[pr.key] ? '<div class="small muted">' + esc(base.matchup[pr.key].text) + '</div>' : "";
-  const tier = x.side === "less" ? m.tier_less : m.tier, d = m.d || {}, me = m.m || {}, pos = String(D.pos_name || "players").toLowerCase();
+  const less = x.side === "less", tier = less ? m.tier_less : m.tier, pick = less ? m.pk_less : m.pk, why = less ? m.why_less : m.why, d = m.d || {}, me = m.m || {}, pos = String(D.pos_name || "players").toLowerCase();
   const bar = (rank, of) => of ? Math.max(4, Math.round((of - rank + 1) / of * 100)) : 0;
-  let h = '<div class="mgrade t-' + esc(tier || "even") + '"><b>' + esc(GRADE[tier] || "C") + '</b><div><div class="t">' + esc((TIER_NAME[tier] || "Even") + (m.pk && x.side !== "less" ? " pick" : " matchup") + (x.side === "less" ? " for the under" : "")) + '</div><div class="small muted">' + esc(m.pk && x.side !== "less" && m.why || m.text) + '.</div></div></div>';
+  let h = '<div class="mgrade t-' + esc(tier || "even") + '"><b>' + esc(GRADE[tier] || "C") + '</b><div><div class="t">' + esc((TIER_NAME[tier] || "Even") + (pick ? " pick" : " matchup") + (less ? " for the under" : "")) + '</div><div class="small muted">' + esc(pick && why || m.text) + '.</div></div></div>';
   if (d.rank && d.of) h += '<div class="mrow"><div class="ml"><b>' + esc(d.team || base.opp || "") + '</b> give up ' + esc(fmt(d.allowed)) + ' ' + esc(pr.short || "") + ' to ' + esc(pos) + '</div><div class="mbar"><i style="width:' + bar(d.rank, d.of) + '%"></i></div><div class="mr">' + esc(ordn(d.rank <= (d.of + 1) / 2 ? d.rank : d.of - d.rank + 1)) + (d.rank <= (d.of + 1) / 2 ? " most" : " fewest") + '<small>of ' + esc(d.of) + ' · avg ' + esc(fmt(d.avg)) + '</small></div></div>';
   if (me.rank && me.of) h += '<div class="mrow"><div class="ml"><b>' + esc(shortName(x.p)) + '</b> averages ' + esc(fmt(me.avg)) + '</div><div class="mbar me"><i style="width:' + bar(me.rank, me.of) + '%"></i></div><div class="mr">#' + esc(me.rank) + '<small>of ' + esc(me.of) + ' ' + esc(pos) + '</small></div></div>';
   if ((d.rank && d.of) || (me.rank && me.of)) h += '<div class="small muted" style="margin-top:6px">' + esc(muWindow(D)) + '</div>';
@@ -11858,16 +11864,16 @@ function dvpBox(base, x, pr){
   if (!D.ready) return D.building ? '<div class="small muted" style="margin-top:10px">Reading the league\'s box scores for the matchup grade...</div>' : "";
   const m = D.props && D.props[pr.key];
   if (!m) return "";
-  const tier = x.side === "less" ? m.tier_less : m.tier;
+  const less = x.side === "less", tier = less ? m.tier_less : m.tier, pick = less ? m.pk_less : m.pk, why = less ? m.why_less : m.why;
   const pj = muProj(m, x.line);
-  return '<div class="mubox ' + esc(tier) + '"><span class="t">' + esc((TIER_NAME[tier] || "Even") + (m.pk && x.side !== "less" ? " pick" : " matchup") + (x.side === "less" ? " for the under" : "")) + '.</span> ' + esc(m.pk && x.side !== "less" && m.why || m.text) + '. ' + esc(m.me) + '.' +
+  return '<div class="mubox ' + esc(tier) + '"><span class="t">' + esc((TIER_NAME[tier] || "Even") + (pick ? " pick" : " matchup") + (less ? " for the under" : "")) + '.</span> ' + esc(pick && why || m.text) + '. ' + esc(m.me) + '.' +
     (pj ? '<div class="pj">' + esc(pj) + '.</div>' : '') + '</div>';
 }
 
 /* ---------- pick sheet ---------- */
 // 8.5.3: a pick is graded on DraftKings' line, which isn't always the line the sheet would open on (Sportsbet's main
 // one), so a sheet opened from a pick starts on the pick's own line, at the pick's price when the lines here haven't one.
-function pickAt(x){ return x && x.mark != null && x.mark_src !== "avg" && x.athlete_id !== "match" ? {line:+x.mark, price:x.price || null} : null; }
+function pickAt(x){ return x && x.mark != null && x.mark_src !== "avg" && x.athlete_id !== "match" ? {line:+x.mark, price:x.price || null, side:isUn(x) ? "less" : "more"} : null; }
 function openSheet(p, g, stat, at){
   const sport = g.sport || "basketball";
   const list = (p.isMatch ? S.game.props.match : S.game.props.player) || [];
@@ -11911,10 +11917,19 @@ function setStat(k){
 function pickTierOf(x, key){
   const id = x.p.isMatch ? "match" : String(x.p.id);
   const pk = gameBest(x.g).find(y => y.picked && String(y.athlete_id) === id && y.stat === key);
-  return pk ? pk.tier : "";
+  // (8.6.30: over or under. On the tab he's looking at, only while he's on the pick's side of it)
+  return pk && (key !== x.stat || isUn(pk) === (x.side === "less")) ? pk.tier : "";
+}
+// a tab with a pick on it opens on the pick's own side and line
+function pickTab(x, key){
+  setStat(key);
+  const id = x.p.isMatch ? "match" : String(x.p.id), pk = gameBest(x.g).find(y => y.picked && String(y.athlete_id) === id && y.stat === key), at = pickAt(pk), y = S.sheet;
+  if (!at || !y || y.stat !== key || isUn(pk) === (y.side === "less") && String(at.line) === y.line) return;
+  y.line = String(at.line); y.side = at.side;
+  y.odds = (y.market ? priceAt(y.market, at.line, at.side) : null) || at.price || null;
 }
 function stabTier(x, key){
-  const pk = x.side !== "less" ? pickTierOf(x, key) : "";
+  const pk = pickTierOf(x, key);
   if (pk) return pk;
   if (x.p.isMatch) return "";
   const base = sheetForm(x), D = base && base.dvp && base.dvp.ready ? base.dvp : null, m = D && D.props ? D.props[key] : null;
@@ -11923,7 +11938,7 @@ function stabTier(x, key){
 }
 function stabHtml(x, q, live){
   // a pick's tab is filled in its colour, a grade's is outlined
-  const t = stabTier(x, q.key), pk = !!t && x.side !== "less" && pickTierOf(x, q.key) === t;
+  const t = stabTier(x, q.key), pk = !!t && pickTierOf(x, q.key) === t;
   return '<button role="tab" aria-selected="' + (x.stat === q.key) + '" data-stat="' + esc(q.key) + '" class="' + [x.stat === q.key ? "on" : "", t ? "t-" + t : "", pk ? "pk" : ""].filter(Boolean).join(" ") + '"' + (t ? ' title="' + esc(TIER_NAME[t] + (pk ? " pick" : " matchup")) + '"' : '') + '>' +
     (t ? tierGem(t) : "") + esc(q.short) + '<small>' + (live ? "now " + fmt(curVal(x.p, q)) : statHint(x.p, q)) + '</small></button>';
 }
@@ -11931,7 +11946,7 @@ function stabHtml(x, q, live){
 function paintStabs(){
   const x = S.sheet; if (!x) return;
   document.querySelectorAll("#sheet .stabs [data-stat]").forEach(b => {
-    const t = stabTier(x, b.dataset.stat), had = b.querySelector(".tgem"), pk = !!t && x.side !== "less" && pickTierOf(x, b.dataset.stat) === t;
+    const t = stabTier(x, b.dataset.stat), had = b.querySelector(".tgem"), pk = !!t && pickTierOf(x, b.dataset.stat) === t;
     ["elite", "great", "good", "tough"].forEach(k => b.classList.toggle("t-" + k, t === k));
     b.classList.toggle("pk", pk);
     if (had && (!t || (had.querySelector("use") || {getAttribute(){ return ""; }}).getAttribute("href") !== "#t-" + t)) had.remove();
@@ -12044,7 +12059,7 @@ function renderSheet(){
     $("lminus").onclick = () => step(-1); $("lplus").onclick = () => step(1);
   }
   $("sheetin").querySelectorAll("[data-lc]").forEach(b => b.onclick = () => { const c = x.chips[+b.dataset.lc]; x.line = String(c.line); x.side = c.side; x.odds = c.price; renderSheet(); });
-  $("sheetin").querySelectorAll(".stabs [data-stat]").forEach(b => b.onclick = () => { setStat(b.dataset.stat); renderSheet(); });
+  $("sheetin").querySelectorAll(".stabs [data-stat]").forEach(b => b.onclick = () => { pickTab(S.sheet, b.dataset.stat); renderSheet(); });
   $("sheetin").querySelectorAll("[data-side]").forEach(b => b.onclick = () => { x.side = b.dataset.side; x.odds = x.market ? priceAt(x.market, pr.yesno ? 0.5 : parseFloat(x.line), x.side) : null; renderSheet(); });
   $("sheetin").querySelectorAll("[data-al]").forEach(b => b.onclick = () => { x.alerts = b.dataset.al; renderSheet(); });
   const ss = $("ssub"); if (ss) ss.onclick = () => { x.subs = !x.subs; renderSheet(); };
@@ -12080,6 +12095,15 @@ S.smQ = {sport: LS.get("smQ", {}).sport || "all", min: LS.get("smQ", {}).min || 
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.30", "23 Dec 2026", "Unders, ten bookies' lines and a sharper model", [
+    "NBA unders can be Elite and Great now, on every stat. They go by the same rule as the overs: how likely it is, and a price that pays for it",
+    "Steals and blocks unders are in too, two a game at most, and an NBA over can be one of the X+ lines, like 20+ points, when that's the one worth taking",
+    "Overline's chance goes by up to ten bookies' lines now, where it had gone by two. A pick says where they sit, like 7 of the 10 bookies we read have his line higher",
+    "NHL: the likeliest picks are Elite now, and every Great has to be at a price that pays for its chance",
+    "Elite starts higher. It takes 62% in the NBA and 66% in the NHL. Over this season NBA Elites by the new rule landed 7 in 10",
+    "NBL picks go by our chance and what the price pays, like the NBA's. Expect plenty of unders, as the overs have lost all season",
+    "The chance reads a price better in every sport. Long shots had been a little too high and favourites a little too low",
+    "A head to head priced well short of the other bookies isn't Elite any more, and Elite alerts only come for picks you can bet on"]],
   ["8.6.29", "23 Dec 2026", "NBA picks are back, and every model checked", [
     "NBA picks are back on Elite. A pick now goes by Overline's chance and what its price pays, with everything we know in it: the matchup, his form and minutes, who's out and the other bookies' lines. It had gone by the matchup alone, and hardly any got through",
     "Each NBA pick says what's behind it, like his last 10, who's out beside him, or another bookie having his line higher",
@@ -12774,7 +12798,7 @@ const GUIDES = {
     ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. NBA Elite and Great picks are graded on Sportsbet's own line where it prices the stat both ways; other picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked, shows the one that's going on your lock screen, and alerts you any time. The website follows them while it's open, and alerts you when notifications are on. The app is quicker on the big reads."],
-    ["q", "What does Elite mean?"], ["p", "It's the top matchup grade. In the NBA it's how far the numbers move an over past the bookie's price: how much the defence gives up at his position, his team's chance of winning and the stat, and he needs a 55% chance or better. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
+    ["q", "What does Elite mean?"], ["p", "It's the top grade, for the picks we like most. In the NBA it's a bet we give a 62% chance or better, over or under, at a price that pays for it. In the NHL it's a Great matchup with a 66% chance or better. In the other sports his average is near the top for his position and the defence gives up near the most to it. Great is a step down."],
     ["q", "How good are the picks?"], ["p", "Every pick is saved before its game and marked after it, so you can check: Elite, Record, and Elite, Daily bets. The chances are estimates, not locks."],
     ["q", "How do I get a new version?"], ["p", "A note shows at the top when one's out. On the website, tap Refresh. In the app, tap Download and install it over the old one: your picks stay. The update log on Home lists what changed in each one."],
     ["q", "Something looks wrong"], ["p", "Tap the pill at the top: it says whether the live feed has a problem, and checks again. A stat that looks off is usually ESPN catching up. The app reads every game again an hour after it ends and puts right any bet a correction changes."],
@@ -13269,7 +13293,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.29";
+    s.src = "engine.js?v=8.6.30";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

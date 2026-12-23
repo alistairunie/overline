@@ -30,6 +30,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.30** (23 Dec 2026): Unders, ten bookies' lines and a sharper model
 - **8.6.29** (23 Dec 2026): NBA picks are back, and every model checked
 - **8.6.28** (23 Dec 2026): Overline's chance
 - **8.6.27** (23 Dec 2026): Rugby union, the NRLW and more leagues
@@ -41,7 +42,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.21** (22 Dec 2026): Soccer goals, team ratings and graded match bets
 - **8.6.20** (21 Dec 2026): NRL tries, AFL and NRL matchups, positions put right
 - **8.6.19** (21 Dec 2026): Elite's Player and H2H tabs, a record for everyone, faster Plays
-- **8.6.18** (21 Dec 2026): A player's stats show their grade
 
 ## How to use it
 
