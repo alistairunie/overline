@@ -3756,8 +3756,12 @@ function faceUrl(league, id, w){
 }
 // If an image fails: try the fallback in data-alt once, then show the monogram underneath.
 const NOIMG = 'onerror="var a=this.getAttribute(\'data-alt\');if(a){this.removeAttribute(\'data-alt\');this.src=a}else{var p=this.parentNode;p.classList.remove(\'pic\',\'flag\',\'img\');this.remove()}"';
-// ESPN keeps a version of each crest drawn for dark backgrounds (a white Juventus J and so on).
-function darkLogo(url){ return /\/i\/teamlogos\/(?!countries\/)[a-z0-9_.-]+\/500\//i.test(url || "") ? url.replace("/500/", "/500-dark/") : ""; }
+// ESPN keeps a version of each crest drawn for dark backgrounds (a white Juventus J and so on). In cricket only the West Indies and Scotland have one, so
+// nobody else's is asked for (every badge on a cricket page was asked for twice).
+function darkLogo(url){
+  if (/\/teamlogos\/cricket\/500\/(?!(4|20)\.)/i.test(url || "")) return "";
+  return /\/i\/teamlogos\/(?!countries\/)[a-z0-9_.-]+\/500\//i.test(url || "") ? url.replace("/500/", "/500-dark/") : "";
+}
 /* ---------- photos for every player ---------- */
 // ESPN has headshots for the NBA, WNBA, NFL, NHL, tennis and some soccer players. For everyone else the engine finds
 // the photo on the player's Wikipedia page, once, and it's kept here. No photo to be had: his team's jersey and number.
@@ -4232,7 +4236,7 @@ function renderGames(){
   const up = gs.filter(g => g.state === "pre" && !g.demo);
   // the finished ones on the list, and the last days' once Results has been opened
   const inFilter = g => S.filter === "all" || (S.filter === "soccer" || S.filter === "tennis" ? g.sport === S.filter : S.filter === "intl" ? TOURS[g.league] : S.filter === "fav" ? favGame(g) : g.league === S.filter), had = {};
-  const done = gs.filter(g => g.state === "post" && !g.demo).reverse().concat(((S.done && S.done.games) || []).filter(inFilter)).filter(g => !had[g.id] && (had[g.id] = 1)).sort((a, b) => String(b.start).localeCompare(String(a.start)));
+  const done = gs.filter(g => g.state === "post" && !g.demo).reverse().concat(((S.done && S.done.games) || []).filter(inFilter)).filter(g => !had[g.id] && (had[g.id] = 1)).sort((a, b) => String(b.ended || b.start).localeCompare(String(a.ended || a.start)));
   const seg = S.search ? "" : gseg(live.length);
   if (!S.search) h += segs(GSEGS.map(([k, l]) => [k, l + (k === "live" && live.length ? " " + live.length : "")]), seg, "gsg");
   if (S.gamesErr) h += '<div class="card err">' + esc(S.gamesErr) + '</div>';
@@ -4250,7 +4254,8 @@ function renderGames(){
     if (S.filter !== "all" && byLeague(list).length === 1) return inner(k, l);
     return '<button class="lgh' + (open ? " open" : "") + '" data-lgt="' + esc(id) + '" data-open="' + (open ? 1 : 0) + '" aria-expanded="' + open + '"><span class="sp">' + sportIcon(spOf(k, l[0].sport)) + '</span><b>' + esc(leagueName(k)) + '</b><small>' + (open ? l.length : l.length + (l.length === 1 ? " game" : " games") + (seg === "up" ? ", from " + timeText(l[0].start) : "")) + (on1 && seg !== "live" ? " · " + on1 + " live" : "") + '</small><span class="chev" aria-hidden="true">&#8250;</span></button>' + (open ? inner(k, l) : '');
   }).join("");
-  const days = list => { const o = [], by = {}; list.forEach(g => { const d = dayLabel(g.start); if (!by[d]){ by[d] = []; o.push(d); } by[d].push(g); }); return o.map(d => [d, by[d]]); };
+  // (a Test that's over goes by the day it finished)
+  const days = list => { const o = [], by = {}; list.forEach(g => { const d = dayLabel(g.ended || g.start); if (!by[d]){ by[d] = []; o.push(d); } by[d].push(g); }); return o.map(d => [d, by[d]]); };
   // 8.5.13: your favourites' games first, in each list
   const starred = list => { if (S.filter !== "all" || S.search || !hasFavs()) return ""; const f = list.filter(favGame).slice(0, 6); return f.length ? '<h2 class="favh">' + STAR(true) + 'Your favourites</h2>' + block(f) : ""; };
   // 8.6.23: a major that's coming up, at the head of the Tennis list until its own matches are in it
@@ -4267,7 +4272,7 @@ function renderGames(){
   } else {
     loadDone();
     h += starred(done);
-    days(done).forEach(([d, l]) => { h += '<h2>' + esc(Date.parse(l[0].start) >= midnight(1) && Date.parse(l[0].start) < midnight(0) ? "Yesterday" : d) + '<small>' + l.length + (l.length === 1 ? " game" : " games") + '</small></h2>' + leagues(l, d); });
+    days(done).forEach(([d, l]) => { h += '<h2>' + esc(Date.parse(l[0].ended || l[0].start) >= midnight(1) && Date.parse(l[0].ended || l[0].start) < midnight(0) ? "Yesterday" : d) + '<small>' + l.length + (l.length === 1 ? " game" : " games") + '</small></h2>' + leagues(l, d); });
     if (S.doneLoading) h += '<div class="small muted" style="margin:12px 4px">Reading the results.</div>' + (done.length ? '' : skelGames(3));
     else if (S.doneErr) h += '<div class="card err">' + esc(S.doneErr) + '</div>';
     else if ((S.doneBack || 1) < 7) h += '<button class="btn block" id="gearlier" style="margin-top:12px">Show ' + esc(new Date(midnight((S.doneBack || 1) + 1)).toLocaleDateString("en-AU", {weekday:"long"})) + '\'s</button>';
@@ -13792,6 +13797,10 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.39", "25 Dec 2026", "The Boxing Day Test, and a week of cricket results", [
+    "The Boxing Day Test wasn't in the app. A match is listed under the day it is at the ground, and we were asking for it by its start in another time zone, so Tests at the MCG and SCG, morning starts in New Zealand and the West Indies' night games never came up. They're all in now",
+    "Results goes back a week for the cricket internationals, the same as everything else, and a Test is under the day it finished, not the day it started",
+    "Cricket pages load a little quicker. Every team badge was being asked for twice"]],
   ["8.6.38", "25 Dec 2026", "Maps on every game, and shot maps for soccer, the NBL and cricket", [
     "Every game has Maps, beside Box score. Before the start it's where one side gets its shots and where the other gives them up, the spot that suits them best, and a map for each player with how much the other side gives up from where he shoots",
     "Once it's on, the map fills in as it happens, everyone's or one player's. It stays there after the game, with the season a tap away",
@@ -15237,7 +15246,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.38";
+    s.src = "engine.js?v=8.6.39";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
