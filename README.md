@@ -10,15 +10,18 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 - **Tracks props live.** Pick a player, a stat and your line, then watch it count up as the game goes, with how far off he is, the pace he's on and his chance of getting there.
 - **Follows your slips.** Group your legs into the slip you placed. It ticks each leg off, settles the slip when the games finish and keeps your profit and hit rate.
-- **Sends alerts.** You get a notification when a pick lands or busts, or when a multi is one leg away, with quiet hours for the overnight games. Signed in, alerts can come through with Overline closed. The Android app also shows the bet that's going on your lock screen.
+- **Sends alerts.** You get a notification when a pick lands or busts, or when a multi is one leg away, with quiet hours for the overnight games. Signed in, alerts can come through with Overline closed. The website sends every alert the app does. The bet that's going sits on your lock screen with every leg on it, in the Android app and, with an account and alerts on, from the website (an iPhone gets it with each leg that lands and at the breaks).
 - **Adds bets from a screenshot.** Screenshot your bet slip and Overline reads the legs and their prices.
+- **Your own slip.** Put any pick, tip or line on it with one tap, and see its price and the chance of the lot as you go.
 - **Keeps your prices.** Prices on picks and on each leg of a slip, void legs, bonus bets, and what an open slip is worth right now.
 - **Shows the best picks first.** The Elite tab has the day's best picks across every sport, each with why it's there and how it's going once the game starts.
 - **Finds plays.** Tips, a multi from the best bet in every game at the price you type, the likeliest same game multi at any price, a bet checker, a ladder helper and a screener.
 - **Reads every game.** A predicted score, each side's chance, the main markets, the matchups and the likely team lists before the start.
+- **How it went.** After a game, the score we had for it beside the real one, each pick marked, and who went furthest over and under. Your bets have a line showing how the chance moved through the game.
 - **Box scores.** Every player's numbers in one table you slide across, live, in every sport, with a full scorecard for the cricket. The bets you're tracking have a box round them.
-- **Player cards.** A player's projection against your line, his matchup, his last 10 as a graph and how often he clears the line.
+- **Player cards.** Overline's chance of any line on a player, the price and whether it's a good one, his last 10 as a graph, and what's pushing the chance up or down.
 - **Overline's chance.** How likely a bet is to land, on every pick and for any line on a player, from the bookies' prices, the matchup, his form and minutes and who's out. It moves as you move the line, and every one is checked against what he did.
+- **Shot maps.** Where a player shoots from and where the other side gives them up, in the NBA, WNBA and NHL, and where the ball goes in the NFL.
 - **Team news.** A heads up when a player in your picks is ruled out, questionable or on the bench.
 - **Posts to Discord.** Add a webhook and the app can post its daily bets and tick them off as they finish.
 - **Keeps your picks in your account.** Sign in with your email (no password, just a code we email you) and your picks, slips, results and most settings are on every phone and browser you sign in on. See [Accounts and privacy](https://overlinestats.com/privacy.html).
@@ -30,6 +33,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.35** (24 Dec 2026): A new player's card, shot maps, your own slip and every leg on your lock screen
 - **8.6.34** (24 Dec 2026): Elite is 70% or better now, in every sport
 - **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
 - **8.6.32** (23 Dec 2026): Mark a player out, and the rest are worked out again
@@ -41,7 +45,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.26** (23 Dec 2026): Every team, all the time, and tidier player lists
 - **8.6.25** (22 Dec 2026): Overline on X, and a few things tidied up
 - **8.6.24** (22 Dec 2026): A box score for every game, and a bar for each stat on double doubles
-- **8.6.23** (22 Dec 2026): Live chances put right, the same picks for everyone, Tests and the Australian Open
 
 ## How to use it
 
@@ -55,7 +58,7 @@ The latest versions. The Update log in the app has every one.
 
 A few more things to try:
 
-- **Placed a multi?** On **My picks** tap **Make a slip**, tick the legs, then put in your stake and price.
+- **Placed a multi?** Tap the plus on each bet, then the bar at the bottom of the screen, and put in your stake and price. Or on **My picks** tap **Make a slip** and tick the legs.
 - **Got a screenshot of your slip?** Tap **Add from screenshot** and choose it. Check the legs it found, then add them.
 - **Want the best picks?** Open **Elite**. Gold is elite, green is great.
 - **Not sure about a bet?** Go to **My picks**, then **Check**, and upload the slip before you place it. You can also tap **Check** on any slip you're tracking.

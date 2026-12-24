@@ -1,6 +1,7 @@
 # How close Overline's projections land, a day at a time (accuracy.json, for the app's accuracy page). run.js starts the site's
 # own engine and asks it for each finished day: every player's projection from the games before it, beside what he did. It
-# reads ESPN's public feeds, and keeps the games it has read between runs so a day is only read once.
+# reads ESPN's public feeds, and keeps the games it has read between runs so a day is only read once. The matchup copies
+# (dvp/) come out of the same games, so they're put up with it.
 name: Projection accuracy
 on:
   schedule:
@@ -32,7 +33,7 @@ jobs:
       - name: Commit it if it changed
         if: always()
         run: |
-          git add accuracy.json
+          git add accuracy.json dvp
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           python3 -I -c "import json; d = json.load(open('accuracy.json')); assert d['v'] == 1 and len(d['lg']) > 5"
           git config user.name "github-actions[bot]"

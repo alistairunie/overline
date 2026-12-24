@@ -135,12 +135,29 @@ window.__bridgeDone = (id, json) => { const p = pending.get(id); if (p) { pendin
 window.__ptAlert = () => {};
 const ask = (p) => Promise.race([new Promise((r) => { const id = 'c' + n++; pending.set(id, r); window.__engineCall(id, 'GET', p, null); }), wait(180000).then(() => null)]);
 
+// The matchup copies (dvp/LEAGUE.json, what a first visit and a new phone start from) are the same thing as the engine's saved games, so they're kept up from
+// here: they were only made again with a release, and everybody read the days since for themselves, eight box scores of 430 KB for each NBA night. Only a
+// copy with a newer game in it replaces the site's.
+function copies(mine) {
+  const newest = (d) => (d.games || []).reduce((m, g) => (String(g.d || '') > m ? String(g.d) : m), '');
+  for (const [k, v] of Object.entries(mine)) {
+    const lg = (k.match(/\.dvp\.([a-z0-9.]+?)(\.json)?$/) || [])[1], f = path.join(SITE, 'dvp', lg + '.json');
+    if (!lg || !fs.existsSync(f)) continue;
+    let now, was;
+    try { now = JSON.parse(v); was = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { continue; }
+    if (now.v !== was.v || now.cols !== was.cols || !(now.games || []).length || newest(now) <= newest(was) || now.games.length < was.games.length * 0.6) continue;
+    fs.writeFileSync(f, v);
+    console.log('dvp/' + lg + '.json: ' + was.games.length + ' games to ' + newest(was) + ', now ' + now.games.length + ' to ' + newest(now));
+  }
+}
+
 function finish(code) {
   save(FILE, F);
   // (only the games the matchups go by: nothing else the engine keeps is wanted here)
   const mine = {};
   for (const [k, v] of store) if (k.includes('.dvp.')) mine[k] = v;
   fs.writeFileSync(kept, JSON.stringify(mine));
+  copies(mine);
   console.log(asked + ' read from ESPN, ' + failed + ' failed. ' + FILE + ' ' + fs.statSync(FILE).size + ' bytes, to ' + F.to);
   process.exit(code);
 }

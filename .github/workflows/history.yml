@@ -3,7 +3,8 @@
 # the NRL and the union internationals (ESPN), the NRLW and the league internationals (Champion Data's match files), and the
 # Super League's and the AFLW's fixtures and results (TheSportsDB and Fixture Download). They're what the Teams tab, the
 # players' last games and the predicted scores in those leagues read. Each file is on its own: one source being down doesn't
-# stop the others.
+# stop the others. shots.py adds the NBA's, the NHL's, the NFL's and the WNBA's games to the shot maps (shots/) and to every
+# player's games (form/), from the same read of each finished game on ESPN.
 name: Team history
 on:
   schedule:
@@ -27,14 +28,17 @@ jobs:
       - name: Rugby and the AFLW
         if: always()
         run: python3 -I .github/history/rugby.py hist --update
+      - name: Shot maps and every player's games
+        if: always()
+        run: python3 -I .github/history/shots.py . --update
       - name: Commit them if they changed
         if: always()
         run: |
-          git add hist
+          git add hist shots form
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#.json##' | tr '\n' ' ')"
+          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#^shots/.*#shots#; s#^form/.*#form#; s#.json##' | sort -u | tr '\n' ' ')"
           git pull --rebase
           git push
           # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
