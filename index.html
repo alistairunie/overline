@@ -940,6 +940,8 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .spin:after{content:"";position:absolute;left:72%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--bg)}
 @keyframes olrun{0%{width:0;opacity:1}72%{width:100%;opacity:1}100%{width:100%;opacity:0}}
 /* empty screens carry the mark */
+.card.muqg{padding:2px 14px;margin-bottom:18px}.muqg button{display:flex;align-items:center;gap:8px;width:100%;padding:12px 0;text-align:left}.muqg button + button{border-top:1px solid var(--line)}.muqg b{display:block;font-size:14.5px;font-weight:650}.muqg small{color:var(--muted);font-size:12.5px}.muqg .chev{font-style:normal;font-size:22px;line-height:1;color:var(--faint)}
+.empty.muq{padding-bottom:14px}.muqn em{font-style:normal;color:var(--mu-elite)}.muqn .ic{display:flex;justify-content:center;width:56px}
 .empty b:before{content:"";display:block;width:24px;height:38px;margin:0 auto 14px;background:var(--faint);opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 63%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z%22/%3E%3Cpath d=%22M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z%22/%3E%3Cpath d=%22M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 63%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M17,19H23A13,13 0 0 1 36,32V50A13,13 0 0 1 23,63H17A13,13 0 0 1 4,50V32A13,13 0 0 1 17,19ZM20,28A6,6 0 0 0 14,34V48A6,6 0 0 0 20,54H20A6,6 0 0 0 26,48V34A6,6 0 0 0 20,28Z%22/%3E%3Cpath d=%22M5,4H28.1V14H5A5,5 0 0 1 5,4ZM35.9,4H35A5,5 0 0 1 35,14H35.9Z%22/%3E%3Cpath d=%22M32,0H32A1.7,1.7 0 0 1 33.7,1.7V16.3A1.7,1.7 0 0 1 32,18H32A1.7,1.7 0 0 1 30.3,16.3V1.7A1.7,1.7 0 0 1 32,0Z%22/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* every player gets a picture: a photo where there is one, his team's jersey where there isn't */
@@ -2128,6 +2130,9 @@ body.hasms .panel.show~.msbar{bottom:calc(env(safe-area-inset-bottom) + 14px);z-
 .shw{margin-top:11px;font-size:13px;line-height:1.45}.shc{margin-top:9px;font-size:12px}
 /* 8.6.35 (number 36): how a bet went, a line through its game */
 .pathw{margin:12px 0 2px;padding-top:11px;border-top:1px solid var(--line)}
+/* 8.6.37: folded away until the card's tapped */
+.card.hasgr{cursor:pointer}.linkbtn.grb{display:inline-flex;align-items:center;gap:3px}.grb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}.grb[aria-expanded=true] svg{transform:rotate(180deg)}
+.pick .foot .grb + .linkbtn{margin-left:4px}.grrow{display:flex;align-items:center;gap:10px;margin-top:8px}.grrow .tally{flex:1}.grrow .grb{margin-left:auto;padding:4px 0}
 .pathc{display:block;width:100%;height:auto;overflow:visible}
 .pathc .ax{fill:none;stroke:rgba(150,172,212,.2);stroke-width:1}.pathc .ax.h{stroke-dasharray:3 5}
 .pathc .ln{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
@@ -4429,7 +4434,8 @@ function pickCard0(p){
   const mv = FEAT().pace ? moveHtml(p) : "";
   if (mv) foot.push(mv);
   if (p.alerts === "key") foot.push('<span>Result alerts only</span>');
-  if (!S.selecting) foot.push('<button class="linkbtn" data-pshare="' + esc(p.id) + '">Share</button>');
+  const line = S.selecting || p.status === "waiting" ? null : pickLine(p);
+  if (!S.selecting) foot.push(graphBtn(p.id, line) + '<button class="linkbtn" data-pshare="' + esc(p.id) + '">Share</button>');
   if (!p.final && !S.selecting) foot.push('<button class="linkbtn" data-pprice="' + esc(p.id) + '">' + (p.odds ? "Change price" : "Add price") + '</button>');
   if (p.sub_on != null && !p.sub && !p.final && !S.selecting) foot.push('<button class="linkbtn' + (p.sub_on ? " subon" : "") + '" data-psub="' + esc(p.id) + '">' + (p.sub_on ? "&#10003; Sub on, play on" : "No sub cover") + '</button>');
   if (p.sub && p.sub_split && p.sub_split[1] != null) foot.push('<span>' + esc(shortName(p)) + ' ' + fmt(p.sub_split[0]) + ' + ' + esc(p.sub.short) + ' ' + fmt(p.sub_split[1]) + '</span>');
@@ -4451,8 +4457,8 @@ function pickCard0(p){
     (bars ? '<span class="bt-chip">' + pickChip(p) + '</span>' : '') + '</div>' +
     (bars ? '<div class="numrow pmeter bt"><div class="pm-r">' + bars + '</div></div>' :
     '<div class="numrow pmeter"><div class="stk"><span class="val' + bump + '"' + (bump && !isWin(p) && !isCap(p) ? ' data-from="' + esc(prev) + '" data-to="' + esc(p.value) + '"' : '') + '>' + ((isWin(p) || isCap(p)) && +p.value > 0 ? "+" : "") + fmt(p.value) + '</span>' + of + '</div>' +
-    '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>') + paceHtml(p) + (S.selecting || p.status === "waiting" ? "" : pathHtml(pickLine(p))) +
-    '<div class="foot">' + foot.join("") + '</div></div>';
+    '<div class="pm-r">' + pickChip(p) + trackHtml(p, !!landed) + '</div></div>') + paceHtml(p) +
+    '<div class="foot">' + foot.join("") + '</div>' + pathFold(p.id, line) + '</div>';
 }
 // 8.6.12: My picks' banner: how many have landed, are going, are still to start and have missed, a bar a pick, and
 // the teams' crests
@@ -4590,6 +4596,7 @@ function renderPicks(){
     const p = (S.state.picks || []).find(x => x.id === b.dataset.pshare);
     if (p) openShare(sharePick(p));
   });
+  bindPaths(el, id => { const p = (S.state.picks || []).find(x => x.id === id); return p ? pickLine(p) : null; });
   updateSlipBar();
   el.querySelectorAll("[data-del]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
@@ -5884,7 +5891,8 @@ function slipCard(s){
         : '<div><small>Lost</small><b' + (bon ? '' : ' class="neg"') + '>' + money(bon ? 0 : s.stake) + '</b></div>') + '</div>';
   if (s.price_was && (open || paid)) h += '<div class="was">Placed at ' + (+s.price_was).toFixed(2) + ', now ' + (+s.price).toFixed(2) + ' with the void leg out.</div>';
   if (open && s.price_check) h += '<div class="reprice"><div class="grow">' + (held ? "It landed with a leg void. Type in the price your slip paid at and it settles." : "A leg went void. Check the new price on your bookie\'s slip and type it in.") + '</div><button class="btn small primary" data-sprice="' + esc(s.id) + '">Type it in</button></div>';
-  if (tally) h += '<div class="tally" style="margin-top:8px">' + esc(tally[0].toUpperCase() + tally.slice(1)) + '</div>';
+  const line = slipLine(s), said = tally ? '<div class="tally">' + esc(tally[0].toUpperCase() + tally.slice(1)) + '</div>' : "";
+  if (said || line) h += '<div class="grrow">' + said + graphBtn(s.id, line) + '</div>' + pathFold(s.id, line);
   // 7.9.1: a game ESPN still has as not started well after its start can't track, so say so and offer a way through
   if (open && s.stuck && s.stuck.length){
     const one = s.stuck.length === 1, names = s.stuck.map(g => g.game + " (" + startText(g.start) + ")");
@@ -5896,7 +5904,7 @@ function slipCard(s){
     h += '<div class="live"><div class="big"><b>' + (c > 0 && c < 0.01 ? "Under 1%" : pct(c)) + '</b> to land, worth about <b>' + money(s.worth) + '</b> now</div>' +
       (c > 0.02 && c < 0.98 ? '<div class="small muted" style="margin-top:3px">A cash out above ' + money(s.worth) + ' beats holding on, going by our numbers' + (s.chance_rough ? '. Rough until every game starts' : '') + '.</div>' : '') + '</div>';
   }
-  h += pathHtml(slipLine(s)) + '<div class="tear"></div>';
+  h += '<div class="tear"></div>';
   s.legs.forEach(l => {
     const st = l.state || l.result || "", off = st === "void" || st === "push";
     h += '<div class="legrow' + (off ? " voided" : "") + '">' + legMark(st, open && !st && l.status === "live") + '<div class="grow"><div><span class="who" data-gopen="' + esc(l.game_id || "") + '" data-aid="' + esc(l.athlete_id || "") + '">' + esc((l.short || l.name) + " " + l.label) + '</span>' + (l.odds ? ' <span class="muted small">@ ' + (+l.odds).toFixed(2) + '</span>' : '') + (off ? '<span class="vtag">' + (st === "push" ? "Push" : "Void") + '</span>' : '') + '</div>' +
@@ -5937,6 +5945,7 @@ function renderSlips(el, top){
   el.querySelectorAll("[data-schk]").forEach(b => b.onclick = () => checkSlip(b.dataset.schk));
   el.querySelectorAll("[data-sshare]").forEach(b => b.onclick = () => { const s = find(b.dataset.sshare); if (s) openShare(shareSlip(s)); });
   loadPaths();
+  bindPaths(el, id => { const s = find(id); return s ? slipLine(s) : null; });
   el.querySelectorAll("[data-sedit]").forEach(b => b.onclick = () => openSlipSheet(null, find(b.dataset.sedit)));
   el.querySelectorAll("[data-sprice]").forEach(b => b.onclick = () => openSlipSheet(null, find(b.dataset.sprice), "price"));
   el.querySelectorAll("[data-sset]").forEach(b => b.onclick = () => openSettleSheet(find(b.dataset.sset)));
@@ -6168,10 +6177,41 @@ function pathSvg(L){
   // the chance at each break, or where each leg landed
   L.brk.forEach(q => { const [side, up] = pathLab(L, q); h += '<circle class="bk" cx="' + f(X(q.x)) + '" cy="' + f(Y(q.c)) + '" r="3" stroke="' + col + '"/><text class="v" x="' + f(X(q.x) + side * 6) + '" y="' + f(Y(q.c) + (up ? -7 : 15)) + '"' + (side ? ' style="text-anchor:' + (side < 0 ? "end" : "start") + '"' : '') + '>' + pct(q.c) + '</text>'; });
   let last = -99;
-  (L.marks || []).forEach(m => { const x = X(m.x), y = Y(m.c); h += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="4" fill="' + (m.won ? "#2fe08a" : "#ff5c75") + '" stroke="#0e1627" stroke-width="1.5"/>'; if (x - last > 46 && x < X(1) - 6){ h += '<text class="v' + (x < 24 ? " s" : "") + '" x="' + f(Math.max(l, x)) + '" y="' + f(y > t + 14 ? y - 8 : y + 15) + '">' + esc(m.name) + '</text>'; last = x; } });
+  (L.marks || []).forEach(m => { const x = X(m.x), y = Y(m.c); h += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="4" fill="' + (m.won ? "#2fe08a" : "#ff5c75") + '" stroke="#0e1627" stroke-width="1.5"/>'; if (x - last > 46 && x < X(1) - 6){
+    // (one that lands right at the end has its name to the left, clear of the chance that's written there)
+    const by = X(e.x) - x < 42 && Math.abs(y - Y(e.c)) < 22;
+    h += by ? '<text class="v" style="text-anchor:end" x="' + f(x - 8) + '" y="' + f(y + 4) + '">' + esc(m.name) + '</text>' : '<text class="v' + (x < 24 ? " s" : "") + '" x="' + f(Math.max(l, x)) + '" y="' + f(y > t + 14 ? y - 8 : y + 15) + '">' + esc(m.name) + '</text>'; last = x; } });
   return h + '<circle cx="' + f(X(e.x)) + '" cy="' + f(Y(e.c)) + '" r="4.5" fill="' + col + '"/><text class="e" x="' + f(X(e.x) + 9) + '" y="' + f(Math.max(t + 5, Math.min(Y(0) - 1, Y(e.c) + 5))) + '" fill="' + col + '">' + esc(pathWord(L)) + '</text></svg>';
 }
 function pathHtml(L){ return L ? '<div class="pathw">' + pathSvg(L) + '</div>' : ""; }
+// 8.6.37 (Al, 24 Dec 2026, 9:58pm, with two bets' graphs filling the screen: "Graphs apear when yiu click"): the line's folded away until the card is tapped, or Graph at
+// the foot of it. It opens under the button, so that stays where the finger is, and it's still open when the cards are drawn again. line: his bet's own, by its id
+S.pathOpen = {};
+function graphBtn(id, L){ return L ? '<button class="linkbtn grb" data-path="' + esc(id) + '" aria-expanded="' + !!S.pathOpen[id] + '">Graph<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : ""; }
+const pathFold = (id, L) => L && S.pathOpen[id] ? pathHtml(L) : "";
+function bindPaths(el, line){
+  el.querySelectorAll("[data-path]").forEach(b => {
+    const card = b.closest(".card"); card.classList.add("hasgr");
+    card.addEventListener("click", e => { if (e.target.closest("[data-path]") || !e.target.closest("button,a,input,[data-gopen],.legrow,.reprice,.pathw")) flipPath(card, b, line); });
+  });
+}
+function flipPath(card, b, line){
+  const id = b.dataset.path, on = !S.pathOpen[id], was = card.querySelector(".pathw"), still = matchMedia("(prefers-reduced-motion: reduce)").matches || !card.animate;
+  if (on) S.pathOpen[id] = 1; else delete S.pathOpen[id];
+  b.setAttribute("aria-expanded", on);
+  const move = (w, open, done) => {
+    if (still) return done();
+    const shut = {height: "0px", opacity: 0, marginTop: "0px", marginBottom: "0px", paddingTop: "0px"}, full = {height: w.offsetHeight + "px", opacity: 1, marginTop: "12px", marginBottom: "2px", paddingTop: "11px"};
+    w.style.overflow = "hidden"; w.style.boxSizing = "border-box";
+    const a = w.animate(open ? [shut, full] : [full, shut], {duration: open ? 240 : 170, easing: "cubic-bezier(.2,.8,.3,1)"});
+    a.onfinish = a.oncancel = () => { w.style.overflow = w.style.boxSizing = ""; done(); };
+  };
+  if (!on) { if (was) move(was, false, () => was.remove()); return; }
+  const L = was ? null : line(id); if (!L) return;
+  (b.closest(".foot,.grrow") || b).insertAdjacentHTML("afterend", pathHtml(L));
+  const w = card.querySelector(".pathw"), ln = w.querySelector(".ln"); move(w, true, () => {});
+  if (!still && ln.getTotalLength) { const n = ln.getTotalLength(); ln.animate([{strokeDasharray: n, strokeDashoffset: n}, {strokeDasharray: n, strokeDashoffset: 0}], {duration: 700, easing: "cubic-bezier(.3,.6,.3,1)"}); }
+}
 // the same line on a share picture
 function scPath(c, L, x, y, w, h, NUM, UI){
   const top = pathTop(L), col = PATH_COL(L), X = v => x + v * (w - 170), Y = v => y + (1 - v / top) * h, line = () => { c.beginPath(); L.pts.forEach((q, i) => i ? c.lineTo(X(q.x), Y(q.c)) : c.moveTo(X(q.x), Y(q.c))); };
@@ -7718,6 +7758,25 @@ function dayTally(T){
   if (T.void) bits.push(T.void + " void");
   return bits.join(", ");
 }
+// 8.6.37 (Al, 24 Dec 2026, 9:45pm, on an empty Elite with Christmas Day to come: "Why no lines or sports"): a day with no picks says what's on it, and when there's more
+const GRADED = "nba wnba nbl nfl nhl eng.1 aus.1 esp.1 ita.1 ger.1 fra.1 afl nrl".split(" ");
+function muQuiet(day, nextDay){
+  const t0 = +new Date((day || "") + "T00:00:00"); if (isNaN(t0) || !S.games) return "";
+  const at = x => Date.parse(x.start || "") || 0, dayOf = t => { const d = new Date(t); return +new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const G = S.games.filter(g => GRADED.includes(g.league) && g.state === "pre").sort((a, b) => at(a) - at(b)), on = G.filter(g => dayOf(at(g)) === t0), then = G.find(g => dayOf(at(g)) > t0);
+  if (!on.length && !then) return "";
+  const n = on.length, word = nextDay ? "tomorrow" : "today", few = n > 0 && n <= 4;
+  let h = '<div class="empty muq"><b>' + (n ? few ? "Only " + n + (n === 1 ? " game" : " games") + " to pick from " + word : "No elite spots " + word + " yet" : "No games to pick from " + word) + '</b>' +
+    (n ? (n === 1 ? "Nothing in it" : few ? "Nothing in them" : "Nothing in the " + n + " games") + " is likely enough at a price that pays, so far. Most player lines go up on game day, so that can change." : "") + '</div>';
+  const row = [];
+  if (few) on.forEach(g => row.push( '<button data-muqg="' + esc(g.id) + '">' + logoHtml(g.away.logo, g.away.color, g.away.abbr) + logoHtml(g.home.logo, g.home.color, g.home.abbr) + '<span class="grow"><b>' + esc((g.away.name || g.away.abbr) + " at " + (g.home.name || g.home.abbr)) + '</b><small>' + esc((g.league_short || "") + ", " + timeText(g.start)) + '</small></span><i class="chev">&#8250;</i></button>'));
+  if (then){
+    const d = dayOf(at(then)), all = G.filter(g => dayOf(at(g)) === d).length, up = ((S.mu && !S.muQ.day && S.mu.spots) || []).filter(x => x.tier === "elite" && dayOf(at(x)) === d).length;
+    row.push('<button class="muqn" data-muqd="' + isoDay(new Date(d)) + '"><span class="ic">' + tierGem("elite") + '</span><span class="grow"><b>' + esc(new Date(d).toLocaleDateString("en-AU", {weekday: "long"}) + " has " + all + (all === 1 ? " game" : " games")) + '</b><small>From ' + esc(timeText(then.start)) +
+      (up ? '. <em>' + up + (up === 1 ? " Elite is" : " Elites are") + ' up already</em>' : '') + '</small></span><i class="chev">&#8250;</i></button>');
+  }
+  return h + (row.length ? '<div class="card muqg">' + row.join("") + '</div>' : "");
+}
 function renderMuToday(el){
   const D = S.muDay;
   if (!S.muDayLoading && (!D || Date.now() - (S.muDayAt || 0) > 60e3)) loadMuDay();
@@ -7757,7 +7816,7 @@ function renderMuToday(el){
     const main = el.filter(x => !thinStat(x)), thin = el.filter(thinStat);
     b += pkSection("Elite", "elite", main, add(main), kind === "h2h" && rs.length ? "Short favourites that land often. They pay best as the legs of a multi." : "") +
       pkSection("Elite steals and blocks", "elite", thin, add(thin), "", nextDay ? "thin2" : "thin") + pkSection("Great", "great", gr, add(gr));
-    if (!rs.length && !rd.length) b += '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
+    if (!rs.length && !rd.length) b += muQuiet(DD.day, nextDay) || '<div class="empty"><b>' + esc(emptyB) + '</b>' + esc(emptyT) + '</div>';
     // the ones still waiting on a line are player spots
     return b + (kind === "player" || !rs.length ? muWaitHtml(W, add(W)) : "");
   };
@@ -7804,6 +7863,10 @@ function renderMuToday(el){
   el.querySelectorAll("[data-ek]").forEach(b => b.onclick = () => setEliteKind(b.dataset.ek));
   bindEliteBell();
   bindMu(el);
+  // (a day with nothing on it)
+  el.querySelectorAll("[data-muqg]").forEach(b => b.onclick = () => openGame(b.dataset.muqg));
+  el.querySelectorAll("[data-muqd]").forEach(b => b.onclick = () => { Object.assign(S.muQ, {league: "", prop: "", pos: "", day: b.dataset.muqd}); S.mu = null; LS.set("muQ", S.muQ); setMuView("board"); loadMatchups(); });
+  if (el.querySelector(".muqn") && !S.mu && !S.muLoading && !S.muErr && !S.muQ.day) loadMatchups().then(() => { if (muHere("today") && !busyTyping()) renderMu(); });
   bindBlTrack(el);
   el.querySelectorAll("[data-mud]").forEach(r => r.onclick = e => { if (e.target.closest("[data-mushare]")) return; const x = (S.muDayList || [])[+r.dataset.mud]; if (x) x.athlete_id === "match" ? openGame(x.game_id) : openMatchup(x); });
   el.querySelectorAll("[data-mushare]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = (S.muDayList || [])[+b.dataset.mushare]; if (x) openShare(shareElite(x)); });
@@ -13396,6 +13459,9 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.37", "25 Dec 2026", "Graphs when you tap, and an empty day that says why", [
+    "The graphs on My picks are folded away now. Tap a bet, or Graph at the bottom of it, and it opens to show how the chance moved through the game. Tap again and it's gone. Slips are the same",
+    "When Elite has nothing for tomorrow it tells you why: the games there are to pick from, each a tap away, and when the next lot are, with any Elites already up for them"]],
   ["8.6.36", "25 Dec 2026", "Lines and tips for all the cricket, lines for tennis and the Championship", [
     "The Big Bash has its lines: runs, fours, sixes and wickets for each player, and who wins. The feed they come from keeps all its cricket under one name and we were asking for the Big Bash by its own, so every look came back empty",
     "Tests, one-dayers and T20 internationals have theirs too, and a Tips view of their own: who wins, with a Test's draw in it, the runs, each side's last 10, our calls and the best bets. They're in the SGM and the Multi as well",
@@ -14829,7 +14895,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.36";
+    s.src = "engine.js?v=8.6.37";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
