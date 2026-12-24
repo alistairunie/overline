@@ -50,162 +50,79 @@ self.addEventListener("notificationclick", e => {
   }));
 });
 
-/* ---------- the bet as a card ---------- */
-// The same card the app draws for its own note (Notifications.drawCard): a change to one goes in both. A bar for each leg that goes from red
-// to orange to gold to green as it fills, and over the line when it lands. Sizes are in points of a card 312 wide.
-// Android leaves a picture 188 of those down before it cuts the bottom off.
-const CDN = "https://a.espncdn.com/combiner/i?img=/i/";
-function legPic(r){ const f = r.f || ""; return !f || f.startsWith("https://") ? f : r.g ? CDN + "teamlogos/" + f + "&w=96&h=96" : CDN + "headshots/" + f.replace("/", "/players/full/") + ".png&w=160&h=116"; }
-let fontsIn = null;   // (not called fonts: a worker has its own by that name)
-function cardFonts(){
-  if (!fontsIn) fontsIn = Promise.all([["Big Shoulders", "fonts/big-shoulders-display-latin-800-normal.woff2", "800"], ["Figtree", "fonts/figtree-latin-wght-normal.woff2", "300 900"]].map(async ([n, u, w]) => {
-    const f = new FontFace(n, "url(" + u + ")", {weight: w}); self.fonts.add(await f.load());
-  })).catch(() => {});
-  return fontsIn;
-}
+/* ---------- the bet's legs, drawn ---------- */
+// An alert from a website can hold words and one picture, so on Android this is the picture: what the app's own note has on it (Notifications.open and one, android/res/layout/note_*.xml),
+// the same way round and in the same plain style. A leg to a line: the ones going have a thin bar that goes from orange to gold to green as it fills, the landed ones a tick.
+// A change to one goes in both. Sizes are in points of a picture 312 wide, and Android leaves 188 of those down before it cuts the bottom off.
 async function picture(d){
   if (typeof OffscreenCanvas === "undefined") return "";
-  const soon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]), pics = {};
-  await soon(Promise.all([cardFonts()].concat(d.rows.slice(0, 12).map(async (r, i) => {
-    const u = legPic(r); if (!u) return;
-    try{ const g = await fetch(u, {mode: "cors"}); if (g.ok) pics[i] = await createImageBitmap(await g.blob()); }catch(e){}
-  }))), 5000);
-  const cv = new OffscreenCanvas(1, 1); drawCard(cv, d, {w: 312, most: 188, k: 3, head: false, pics});
-  let b = await cv.convertToBlob({type: "image/webp", quality: .92}); if (b.type !== "image/webp") b = await cv.convertToBlob({type: "image/png"});
+  const cv = new OffscreenCanvas(1, 1); drawLegs(cv, d, 312, 188, 3);
+  let b = await cv.convertToBlob({type: "image/webp", quality: .95}); if (b.type !== "image/webp") b = await cv.convertToBlob({type: "image/png"});
   const a = new Uint8Array(await b.arrayBuffer()); let s = ""; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
   return "data:" + b.type + ";base64," + btoa(s);
 }
-const CARD = {
-  NUM: '"Big Shoulders","Roboto Condensed","Arial Narrow",sans-serif', UI: 'Figtree,Roboto,system-ui,sans-serif',
-  SHIRT: "M14 6 9 8 3.5 14 8 19 11 16.8V35h18V16.8L32 19 36.5 14 31 8 26 6c-1 2.6-3.2 4-6 4s-5-1.4-6-4Z", SINGLET: "M13.5 5H16c.6 3.4 2 5 4 5s3.4-1.6 4-5h2.5c.2 4.5 1.8 7.5 4.5 9v21.5H9V14c2.7-1.5 4.3-4.5 4.5-9Z",
-  // red, orange, gold, lime, green: how far along a leg is
-  STOPS: [[0, 255, 68, 72], [.3, 255, 106, 32], [.55, 255, 146, 30], [.78, 255, 200, 48], [.93, 176, 224, 66], [1, 47, 224, 138]]
-};
+// the phone's own type, white and a fainter white
+const UI = "system-ui,Roboto,sans-serif", INK = "rgba(255,255,255,.93)", FAINT = "rgba(255,255,255,.62)", BACK = "#161b24", TRACK = "rgba(135,146,168,.26)", GREEN = "rgb(54,179,126)";
+// orange, gold, green: how far along a leg is
+const HUES = [[0, 232, 98, 58], [.45, 240, 146, 58], [.8, 232, 182, 80], [1, 54, 179, 126]];
 function hue(v){
-  const s = CARD.STOPS; v = Math.max(0, Math.min(1, v));
-  for (let i = 1; i < s.length; i++) if (v <= s[i][0]) { const a = s[i - 1], b = s[i], t = (v - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(k => Math.round(a[k] + (b[k] - a[k]) * t)); }
-  return s[s.length - 1].slice(1);
+  v = Math.max(0, Math.min(1, v));
+  for (let i = 1; i < HUES.length; i++) if (v <= HUES[i][0]) { const a = HUES[i - 1], b = HUES[i], t = (v - a[0]) / (b[0] - a[0]); return "rgb(" + [1, 2, 3].map(k => Math.round(a[k] + (b[k] - a[k]) * t)).join(",") + ")"; }
+  return GREEN;
 }
-const ink = (c, a) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (a == null ? 1 : a) + ")";
-const DONE = [47, 224, 138];
-function pill(x, X, Y, w, h, r){ r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function pill(x, X, Y, w, h){ const r = Math.min(h, w) / 2; x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); x.fill(); }
+function bar(x, X, Y, w, h, at){ x.fillStyle = TRACK; pill(x, X, Y, w, h); if (at > 0) { x.fillStyle = hue(at); pill(x, X, Y, Math.max(h, w * Math.min(1, at)), h); } }
+function tick(x, X, Y, s){ x.beginPath(); x.moveTo(X + .2 * s, Y + .54 * s); x.lineTo(X + .41 * s, Y + .74 * s); x.lineTo(X + .81 * s, Y + .29 * s); x.strokeStyle = GREEN; x.lineWidth = .12 * s; x.lineCap = x.lineJoin = "round"; x.stroke(); }
 function fitTo(x, t, w){ t = String(t || ""); if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + "\u2026").width > w) t = t.slice(0, -1); return t.trimEnd() + "\u2026"; }
-function kitOf(hex){
-  if (!/^[0-9a-f]{6}$/i.test(hex || "")) return {fill: "#3a4d78", ink: "#fff"};
-  const c = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16)), lum = (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255, lift = lum < .12 ? .3 : 0;
-  return {fill: "rgb(" + c.map(v => Math.round(v + (255 - v) * lift)).join(",") + ")", ink: lum > .62 ? "#0b1220" : "#fff"};
+// a leg in as few words as say it (Notifications.brief and few): "Tatum 3/10 reb", "Harper 12+ reb"; count: with what he has so far
+function few(r, count){
+  const c = count ? r.c || "" : "", b = r.b || "", v = (r.v || "").toLowerCase(), i = b.indexOf("+ ");
+  return !v ? "" : c.includes("/") ? c + " " + v : i > 0 && i < 6 ? b.slice(0, i + 1) + " " + v : /^under \S/.test(b) ? "under " + b.split(" ")[1] + " " + v : b;
 }
-function backing(x, W, H, r){
-  pill(x, 0, 0, W, H, r); x.save(); x.clip();
-  let g = x.createLinearGradient(0, 0, W * .6, H); g.addColorStop(0, "#1a2749"); g.addColorStop(.6, "#10192e"); g.addColorStop(1, "#0a111e"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  // the line over the top, which is the name
-  x.shadowColor = "rgba(255,122,26,.9)"; x.shadowBlur = 16 * x.k; x.fillStyle = "#ff7a1a"; pill(x, 14, -2.2, W * .3, 4.4, 2.2); x.fill(); x.shadowBlur = 0;
-  x.restore();
-  pill(x, .5, .5, W - 1, H - 1, r - .5); x.strokeStyle = "rgba(148,170,210,.2)"; x.lineWidth = 1; x.stroke();
-  x.save(); pill(x, 0, 0, W, H, r); x.clip(); g = x.createLinearGradient(14, 0, 14 + W * .3, 0); g.addColorStop(0, "#ff7a1a"); g.addColorStop(1, "#ffb067"); x.fillStyle = g; pill(x, 14, -2.2, W * .3, 4.4, 2.2); x.fill(); x.restore();
-}
-// it fills to the line (the white mark) and goes over it when the leg lands
-function legBar(x, X, Y, w, h, row){
-  const live = row.s === "live", won = row.s === "won", at = live ? Math.max(row.a > 0 ? .045 : 0, Math.min(.985, row.a / 100)) : won ? 1 : 0, L = w * .9;
-  pill(x, X, Y, w, h, h / 2); x.fillStyle = "rgba(148,170,210,.17)"; x.fill();
-  if (at > 0){
-    const c = won ? DONE : hue(at), len = won ? w : Math.max(h, L * at), from = won ? [22, 163, 98] : hue(Math.max(0, at - .42)), g = x.createLinearGradient(X, 0, X + len, 0);
-    g.addColorStop(0, ink(from, .95)); g.addColorStop(1, ink(c));
-    x.save(); x.shadowColor = ink(c, .75); x.shadowBlur = 7 * x.k; pill(x, X, Y, len, h, h / 2); x.fillStyle = g; x.fill(); x.restore();
-    pill(x, X + 1.5, Y + 1, Math.max(1, len - 3), Math.max(1, h * .3), h * .15); x.fillStyle = "rgba(255,255,255,.28)"; x.fill();
+const brief = r => ((r.w || r.n || "") + " " + few(r, r.s === "live")).trim();
+// the bet beside his name: all of it where there's room, or "35+ pra"
+const beside = (x, r, w) => { const f = few(r, false); return fitTo(x, f && x.measureText(r.b || "").width > w ? f : r.b, w); };
+function drawLegs(cv, d, W, most, k){
+  const x = cv.getContext("2d"), P = 14, w = W - 2 * P, R = W - P, type = (px, weight) => { x.font = weight + " " + px + "px " + UI; }, all = d.rows;
+  const say = (t, X, Y, colour, end) => { x.fillStyle = colour; x.textAlign = end ? "right" : "left"; x.fillText(t, X, Y); };
+  const start = H => { cv.width = Math.round(W * k); cv.height = Math.round(H * k); x.scale(k, k); x.fillStyle = BACK; x.fillRect(0, 0, W, H); };
+  if (all.length === 1) {
+    const r = all[0], won = r.s === "won", pc = r.p != null ? r.p + "%" : "", big = won ? "" : r.c || r.t || pc;
+    const to = won ? "Landed" : r.c && pc ? pc + " to land" : "", foot = to || r.d ? 22 : 0;
+    start(85 + foot + (d.m ? 21 : 0)); type(r.c ? 25 : 16, 600); const side = won ? 30 : big ? x.measureText(big).width + 12 : 0;
+    if (won) tick(x, R - 24, P + 4, 24); else if (big) say(big, R, P + (r.c ? 28 : 25), INK, true);
+    type(16, 600); say(fitTo(x, r.n, w - side), P, P + 15, INK); type(13, 400); say(fitTo(x, r.b, w - side), P, P + 34, FAINT);
+    bar(x, P, P + 47, w, 4, won ? 1 : (r.a || 0) / 100);
+    type(13, 600); say(to, P, P + 71, INK); const tw = to ? x.measureText(to).width + 12 : 0;
+    type(13, 400); if (r.d) say(fitTo(x, r.d, w - tw), to ? R : P, P + 71, FAINT, !!to);
+    if (d.m) { type(12.5, 400); say(fitTo(x, d.m, w), P, P + 71 + foot, FAINT); }
+    return;
   }
-  pill(x, X + L - 1, Y - 2.5, 2, h + 5, 1); x.fillStyle = won ? "#fff" : "rgba(238,243,250,.8)"; x.fill();
-}
-function legFace(x, cx, cy, r, row, pic){
-  const c = row.s === "won" ? DONE : row.s === "live" ? hue(row.a / 100) : [110, 126, 158], k = kitOf(row.k);
-  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.closePath();
-  const g = x.createRadialGradient(cx, cy - r * .5, 0, cx, cy, r * 1.3); g.addColorStop(0, "#2a3a63"); g.addColorStop(1, "#131d36"); x.fillStyle = g; x.fill(); x.clip();
-  if (pic) { const w = pic.width, h = pic.height, s = row.g ? 1.5 * r / Math.max(w, h) : Math.max(2 * r / w, 2 * r / h); x.drawImage(pic, cx - w * s / 2, row.g ? cy - h * s / 2 : cy + r - h * s, w * s, h * s); }
-  else {
-    const s = 2 * r / 40; x.translate(cx - r, cy - r + s); x.scale(s, s);
-    const p = new Path2D(/basket|aussie/.test(row.sp || "") ? CARD.SINGLET : CARD.SHIRT); x.fillStyle = k.fill; x.fill(p); x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 1; x.stroke(p);
-    x.fillStyle = k.ink; x.font = "800 " + (String(row.m || "").length > 2 ? 10.5 : 14) + "px " + CARD.NUM; x.textAlign = "center"; x.fillText(row.m || "", 20, 27.5); x.textAlign = "left";
+  // too many for a line each: the landed ones share one, then the ones to come, then what else is going isn't said, and only then do some of the ones going share one too
+  const live = all.filter(r => r.s === "live"), won = all.filter(r => r.s === "won"), wait = all.filter(r => r.s === "wait"), GOING = 35, LINE = 25, ROW = 15;
+  const lines = t => { type(12.5, 400); const out = []; let l = ""; for (const p of t.split(/(?<=,) /)) { const n = l ? l + " " + p : p; if (l && x.measureText(n).width > w) { out.push(l); l = p; } else l = n; } out.push(l); return out.length > 2 ? [out[0], fitTo(x, out.slice(1).join(" "), w)] : out; };
+  const share = (what, rows) => rows.length ? lines(what + rows.map(brief).join(", ")) : [], tall = l => l.length ? 10 + ROW * l.length : 0;
+  let up = live.length, wonIn = false, waitIn = false, more = d.m || "", parts, H;
+  for (;;) {
+    parts = [share("Also going: ", live.slice(up)), waitIn ? share("To come: ", wait) : [], wonIn ? share("Landed: ", won) : [], more ? lines(more).slice(0, 1) : []];
+    H = 2 * P - 11 + up * GOING + (wonIn ? 0 : won.length * LINE) + (waitIn ? 0 : wait.length * LINE) + parts.reduce((n, l) => n + tall(l), 0);
+    if (H <= most) break;
+    if (!wonIn && won.length > 1) wonIn = true; else if (!waitIn && wait.length > 1) waitIn = true; else if (more) more = ""; else if (up > 1) up--; else break;
   }
-  x.restore();
-  x.beginPath(); x.arc(cx, cy, r + .4, 0, 7); x.strokeStyle = ink(c, row.s === "wait" ? .5 : 1); x.lineWidth = r > 20 ? 2.2 : 1.6; x.stroke();
-}
-function ticked(x, cx, cy, r){
-  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = "#2fe08a"; x.fill();
-  x.beginPath(); x.moveTo(cx - r * .45, cy + r * .02); x.lineTo(cx - r * .1, cy + r * .38); x.lineTo(cx + r * .48, cy - r * .34); x.strokeStyle = "#062415"; x.lineWidth = r * .3; x.lineCap = "round"; x.lineJoin = "round"; x.stroke(); x.lineCap = "butt";
-}
-// how much room what they have takes at the right: the same for each leg, so the lines sit one under another
-function sideWidth(x, rows, small){
-  let w = small ? 21 : 34;
-  for (const r of rows){
-    x.font = "800 " + (small ? 14.5 : 19) + "px " + CARD.NUM; if (r.s === "live") w = Math.max(w, x.measureText(r.c || r.p + "%").width);
-    x.font = "800 " + (small ? 12.5 : 14.5) + "px " + CARD.NUM; if (r.s === "wait") w = Math.max(w, x.measureText(r.t || "").width);
+  start(H); let y = P - 11;
+  for (const r of all) {
+    const i = live.indexOf(r), going = i >= 0; if (going ? i >= up : r.s === "won" ? wonIn : waitIn) continue;
+    const ty = y + 22, pc = r.p != null ? r.p + "%" : ""; let end = R;
+    if (r.s === "won") { tick(x, R - 15, y + 9, 16); end = R - 24; }
+    else if (going) {
+      type(13.5, 600); const c = r.c || pc; say(c, R, ty, INK, true); end = R - Math.max(44, x.measureText(c).width) - 6;
+      if (r.c && pc) { type(12.5, 400); say(pc, end, ty, FAINT, true); end -= x.measureText(pc).width + 8; }
+    } else if (r.t) { type(12.5, 400); say(r.t, R, ty, FAINT, true); end = R - x.measureText(r.t).width - 8; }
+    type(13.5, going ? 600 : 500); const n = fitTo(x, r.n, end - P), nw = x.measureText(n).width + 6; say(n, P, ty, going ? INK : "rgba(255,255,255,.7)");
+    type(12.5, 400); if (r.b && end - P - nw > 14) say(beside(x, r, end - P - nw), P + nw, ty, FAINT);
+    if (going) bar(x, P, y + 29, w, 3, (r.a || 0) / 100);
+    y += going ? GOING : LINE;
   }
-  return w + (small ? 7 : 9);
-}
-function legRow(x, X, Y, W, H, row, pic, small, side){
-  const r = small ? Math.min(12, H / 2 - 3) : Math.min(15, H / 2 - 3.5), cy = Y + H / 2, tx = X + 2 * r + (small ? 8 : 10), right = X + W, won = row.s === "won", wait = row.s === "wait", mid = right - side / 2 + (small ? 3 : 4);
-  legFace(x, X + r + 1, cy, r, row, pic);
-  const pc = row.p != null ? row.p + "%" : "", UIB = "700 " + (small ? 9.5 : 10.5) + "px " + CARD.UI;
-  x.textAlign = "right";
-  if (won) ticked(x, small ? mid : right - 8.5, cy, small ? 7.5 : 8.5);
-  else if (wait) { x.font = "800 " + (small ? 12.5 : 14.5) + "px " + CARD.NUM; x.fillStyle = "#9aa7c0"; x.fillText(row.t || "", right, cy + (small ? 10.5 : 5)); }
-  else {
-    // (two across: his chance is up beside his name, so the name has the room)
-    x.font = "800 " + (small ? 14.5 : 19) + "px " + CARD.NUM;
-    if (row.c) { x.fillStyle = "#fff"; x.fillText(row.c, right, cy + (small ? 12 : pc ? 1 : 6)); }
-    if (pc) { if (row.c || small) x.font = UIB; x.fillStyle = ink(hue(row.p / 100)); x.fillText(pc, right, cy + (small ? -3 : row.c ? 13.5 : 6.5)); }
-  }
-  x.textAlign = "left";
-  const bw = right - side - tx, ty = cy - 3, nf = "700 " + (small ? 11 : 13) + "px " + CARD.UI, bf = "500 " + (small ? 9.5 : 11.5) + "px " + CARD.UI, bet = small ? row.v || "" : row.b || "";
-  x.font = UIB; const nameW = !small ? bw : won ? bw : right - tx - (pc ? x.measureText(pc).width + 5 : 0);
-  x.font = bf; const need = bet ? Math.min(nameW * .55, x.measureText(bet).width) + (small ? 3 : 4) : 0;
-  x.font = nf; x.fillStyle = wait ? "#c3cde0" : "#fff"; const n = fitTo(x, small && row.w || row.n || "", nameW - need); x.fillText(n, tx, ty); const nw = x.measureText(n).width + (small ? 3 : 4);
-  if (bet && nameW - nw > 12) { x.font = bf; x.fillStyle = "#9aa7c0"; x.fillText(fitTo(x, bet, nameW - nw), tx + nw, ty); }
-  legBar(x, tx, cy + (small ? 4 : 5.5), bw, small ? 6 : 7.5, row);
-}
-// one bet on its own gets the whole card
-function oneLeg(x, X, Y, W, row, pic){
-  const r = 23, tx = X + 2 * r + 13, right = X + W; legFace(x, X + r + 1, Y + r + 2, r, row, pic);
-  x.textAlign = "right"; let side = 0;
-  if (row.s === "won") { ticked(x, right - 14, Y + 19, 14); side = 34; }
-  else if (row.c) { x.font = "800 34px " + CARD.NUM; x.fillStyle = "#fff"; x.fillText(row.c, right, Y + 32); side = x.measureText(row.c).width + 10; }
-  else if (row.t) { x.font = "800 20px " + CARD.NUM; x.fillStyle = "#9aa7c0"; x.fillText(row.t, right, Y + 28); side = x.measureText(row.t).width + 10; }
-  else if (row.p != null) { x.font = "800 34px " + CARD.NUM; x.fillStyle = ink(hue(row.p / 100)); x.fillText(row.p + "%", right, Y + 32); side = x.measureText(row.p + "%").width + 10; }
-  x.textAlign = "left"; x.font = "700 17px " + CARD.UI; x.fillStyle = "#fff"; x.fillText(fitTo(x, row.n, right - side - tx), tx, Y + 18);
-  x.font = "500 12.5px " + CARD.UI; x.fillStyle = "#9aa7c0"; x.fillText(fitTo(x, row.b, right - side - tx), tx, Y + 35);
-  legBar(x, X, Y + 58, W, 11, row);
-  if (row.s === "live" && row.c && row.p != null) { x.font = "700 12.5px " + CARD.UI; x.fillStyle = ink(hue(row.p / 100)); x.fillText(row.p + "% to land", X + 1, Y + 89); }
-  if (row.d) { x.textAlign = "right"; x.font = "500 12px " + CARD.UI; x.fillStyle = "#9aa7c0"; x.fillText(fitTo(x, row.d, W * .62), right, Y + 89); x.textAlign = "left"; }
-  return 97;
-}
-// a piece for each leg, the landed ones first
-function legPieces(x, X, Y, w, h, rows){
-  const n = rows.length, gap = n > 8 ? 2.5 : 4, pw = (w - gap * (n - 1)) / n, at = {won: 0, live: 1, wait: 2};
-  rows.slice().sort((a, b) => at[a.s] - at[b.s] || b.a - a.a).forEach((r, i) => {
-    const px = X + i * (pw + gap), v = r.s === "won" ? 1 : r.s === "live" ? Math.max(.06, r.a / 100) : 0;
-    pill(x, px, Y, pw, h, h / 2); x.fillStyle = "rgba(148,170,210,.2)"; x.fill();
-    if (v) { const c = r.s === "won" ? DONE : hue(v); x.save(); x.shadowColor = ink(c, .7); x.shadowBlur = 5 * x.k; pill(x, px, Y, Math.max(h, pw * v), h, h / 2); x.fillStyle = ink(c); x.fill(); x.restore(); }
-  });
-}
-function cardHead(x, X, Y, W, d, s){
-  x.font = "800 " + s + "px " + CARD.NUM; x.textAlign = "right"; let rw = 0;
-  if (d.r) { x.fillStyle = "#ffb067"; x.fillText(d.r, X + W, Y + s * .78); rw = x.measureText(d.r).width + 10; }
-  x.textAlign = "left"; x.fillStyle = "#fff"; x.fillText(fitTo(x, d.t, W - rw), X, Y + s * .78);
-}
-// d: the card's words and rows; o: {w: its width, most: the tallest it can be, head: false for just the legs, k: pixels to a point, pics: photos by leg}
-function drawCard(cv, d, o){
-  const W = o.w || 312, k = o.k || 3.5, most = o.most || 246, pad = 11, all = d.rows, one = all.length === 1, bare = o.head === false;
-  const top = one ? 14 : bare ? 7 : d.s ? 56 : 43, foot = d.m ? 17 : 6;
-  // one under another while there's 34 points for each, or two across
-  const two = !one && (most - top - foot) / all.length < 34, lines = two ? Math.ceil(all.length / 2) : all.length;
-  const fit = two ? Math.max(1, Math.min(lines, Math.floor((most - top - foot) / 30))) : lines, rh = Math.min(two ? 34 : 40, (most - top - foot) / fit);
-  const rows = all.slice(0, two ? fit * 2 : fit), H = one ? top + 97 : top + fit * rh + foot;
-  cv.width = Math.round(W * k); cv.height = Math.round(H * k); const x = cv.getContext("2d"); x.k = k; x.scale(k, k);
-  backing(x, W, H, 16);
-  if (one) { oneLeg(x, pad + 2, top, W - 2 * pad - 4, all[0], (o.pics || {})[0]); return H; }
-  if (!bare){ cardHead(x, pad + 1, 9, W - 2 * pad - 2, d, 23); if (d.s) { x.font = "500 11px " + CARD.UI; x.fillStyle = "#9aa7c0"; x.fillText(fitTo(x, d.s, W - 2 * pad), pad + 1, 39.5); } legPieces(x, pad, d.s ? 46 : 33.5, W - 2 * pad, 5, all); }
-  const cw = two ? (W - 2 * pad - 12) / 2 : W - 2 * pad, side = sideWidth(x, rows, two);
-  rows.forEach((r, i) => legRow(x, pad + (two ? i % 2 : 0) * (cw + 12), top + (two ? Math.floor(i / 2) : i) * rh, cw, rh, r, (o.pics || {})[i], two, side));
-  if (d.m) { x.font = "600 10.5px " + CARD.UI; x.fillStyle = "#8d9ab2"; x.fillText(fitTo(x, d.m, W - 2 * pad), pad + 1, H - 7.5); }
-  return H;
+  type(12.5, 400);
+  for (const l of parts) if (l.length) { l.forEach((t, i) => say(t, P, y + 20 + i * ROW, FAINT)); y += tall(l); }
 }

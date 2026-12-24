@@ -33,6 +33,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.36** (25 Dec 2026): Lines and tips for all the cricket, lines for tennis and the Championship
 - **8.6.35** (24 Dec 2026): A new player's card, shot maps, your own slip and every leg on your lock screen
 - **8.6.34** (24 Dec 2026): Elite is 70% or better now, in every sport
 - **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
@@ -44,7 +45,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.27** (23 Dec 2026): Rugby union, the NRLW and more leagues
 - **8.6.26** (23 Dec 2026): Every team, all the time, and tidier player lists
 - **8.6.25** (22 Dec 2026): Overline on X, and a few things tidied up
-- **8.6.24** (22 Dec 2026): A box score for every game, and a bar for each stat on double doubles
 
 ## How to use it
 

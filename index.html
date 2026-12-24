@@ -3583,7 +3583,6 @@ async function loadState(){
       }
     }
     if (WEB && !S.saidHi && st.account && st.account.signed_in){ S.saidHi = true; setTimeout(pushHello, 4000); }
-    if (st.picks.some(p => !p.final)) setTimeout(pickPhotos, 5000);
     if (S.tab === "alerts") { S.lastAlertSeen = st.last_alert_id; LS.set("seen", S.lastAlertSeen); }
     S.unseen = st.alerts.filter(a => a.id > (S.lastAlertSeen || 0)).length;
     // 7.7: the app opens on Home, or straight on My picks when one of them is being played right now
@@ -4934,7 +4933,7 @@ function pushCard(){
 }
 function webBar(){ return !S.state || (S.state.settings || {}).live_web !== false; }
 function webBarSay(){
-  return APPLE_WEB ? "Every leg of it with a coloured bar: with each alert for a leg that lands, and at the breaks in the game. An iPhone won't let a website keep one up and change it."
+  return APPLE_WEB ? "Every leg of it, with what he has and his chance: on each alert for one that lands, and at the breaks in the game. An iPhone won't let a website keep one up and change it."
     : "While a bet is going: every leg of it, with a bar that changes colour as it gets there and its chance. It changes by itself, with no sound.";
 }
 // 8.6.35 (Al, 24 Dec 2026: "Anyone using website also get notifications and lock screen"): with a bet on and alerts off, My picks says how
@@ -4980,18 +4979,6 @@ function bindEliteBell(){
       toast({kind: "info", title: "You'll get each Elite pick as it drops", body: "And the rest of the app's alerts. The switches are in Settings, Alerts."}); renderElite();
     }catch(e){ const p = $("bellsay"); if (p) { p.textContent = e.message || String(e); p.className = "err"; } go.disabled = false; go.textContent = "Switch on"; }
   };
-}
-// The lock screen's card wants a photo of him, and ESPN hasn't one outside the NBA, WNBA, NFL, NHL and tennis: what the page has found goes
-// on the pick, once
-const phSent = {};
-function pickPhotos(){
-  const out = {}; let n = 0;
-  ((S.state && S.state.picks) || []).forEach(p => {
-    const v = PHOTOS[p.league + ":" + p.athlete_id];
-    if (p.final || !p.id || FACES[p.league] || !v || !v.u || phSent[p.id] === v.u) return;
-    phSent[p.id] = v.u; out[p.id] = v.u; n++;
-  });
-  if (n) api("/api/picks/photos", out).catch(() => {});
 }
 function bindPush(){
   const go = $("pushgo"), off = $("pushoff");
@@ -8342,7 +8329,7 @@ function pricesSettings(s){
   const P = S.state.prices || {};
   const left = (v, what) => v !== "" && v != null && !isNaN(+v) ? " " + Math.round(+v) + " " + what + "." : "";
   const A = S.state.account || {}, signed = !!A.signed_in;
-  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">Overline reads Sportsbet\'s lines for everyone, no key needed: the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues. Each bet shows Sportsbet\'s price, or DraftKings\' or Bet365\'s (through ESPN) where Sportsbet hasn\'t got it. Your own free keys add more bookies for bets none of those has, and for Check a bet.</div>' +
+  return '<h2 id="pricesh">Prices</h2><div class="card"><div class="small muted" style="margin-bottom:12px">Overline reads Sportsbet\'s lines for everyone, no key needed: the NBA, NFL, NHL, NBL, AFL, NRL, cricket, tennis and the big soccer leagues. Each bet shows Sportsbet\'s price, or DraftKings\' or Bet365\'s (through ESPN) where Sportsbet hasn\'t got it. Your own free keys add more bookies for bets none of those has, and for Check a bet.</div>' +
     '<div class="label" style="margin-top:0">Arbifold key</div><input class="inp" id="karb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="' + esc(s.arbifold_key || "") + '">' +
     '<div class="small muted" style="margin-top:6px">Adds Sportsbet, TAB, Ladbrokes, Bet365, PointsBet, Betr and the other Aussie bookies: head to head, line and total, and player bets where they\'re up, the NBL, AFL and NRL included. Free at arbifold.com: 500 credits a month, and the app spreads them over the month. Free plan prices are about 5 minutes behind.' + (P.arbifold_error ? "" : left(P.arbifold_left, "credits left")) + '</div>' +
     (P.arbifold_error ? '<div class="err" style="margin-top:4px">' + esc(P.arbifold_error) + '</div>' : '') +
@@ -8979,8 +8966,8 @@ function extraSettings(s){
     '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) +
     // 8.6.23: the bet that's going, on the lock screen (Notifications.bar). The website's has its own switch, with its alerts (pushCard)
     (APP ? '<div style="height:12px"></div>' + tog("lvb", "Your bet on the lock screen", "While a bet is going: pull it down for every leg, with a bar that changes colour as it gets there and its chance.", s.live_bar !== false) +
-      // the card's a picture, and Android 16's own pinned note can only have words (Notifications.tracking)
-      (s.live_bar !== false && /Android (1[6-9]|[2-9]\d)/.test(navigator.userAgent) ? '<div style="height:12px"></div>' + tog("lvp", "Pin it at the top instead", "Android 16 and up can hold one at the very top of the lock screen, with a count in the status bar. It can only have words in it, so no photos, and coloured squares for the bars. A Samsung puts it in the Now Bar with Live notifications for all apps switched on, in the phone's Developer options.", !!s.live_pin) : "") : "") + '</div>';
+      // Android 16's own pinned note can only have words (Notifications.tracking)
+      (s.live_bar !== false && /Android (1[6-9]|[2-9]\d)/.test(navigator.userAgent) ? '<div style="height:12px"></div>' + tog("lvp", "Pin it at the top instead", "Android 16 and up can hold one at the very top of the lock screen, with a count in the status bar. It can only have words in it, so there are no bars. A Samsung puts it in the Now Bar with Live notifications for all apps switched on, in the phone's Developer options.", !!s.live_pin) : "") : "") + '</div>';
   if (FEAT().quiet){
     h += '<h2>Quiet hours</h2><div class="card">' + tog("qon", "Only results overnight", "Between these times you're only notified when a game finishes or a slip settles. Everything else still shows on the Alerts tab.", s.quiet_on);
     if (s.quiet_on) h += '<div class="rule" style="margin-top:8px"><span>From</span><input id="qfrom" type="time" value="' + esc(s.quiet_from || "23:00") + '"></div>' +
@@ -9984,8 +9971,8 @@ function bindGameTop(g){
   const mm = $("mpmore"); if (mm) mm.onclick = () => { S.mpAll = S.mpAll || {}; S.mpAll[g.id] = !S.mpAll[g.id]; renderGame(true); };
 }
 /* ---------- tips: the calls, the best bets and a same game multi for one game ---------- */
-// (8.6.23: no tips on the internationals: there's nothing behind them yet)
-function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo && !TOURS[g.league]); }
+// (8.6.23 to 8.6.35 the cricket internationals had none: there was nothing behind them. They've the bookies' lines now)
+function tipsOn(g){ return !!(FEAT().tips && g && g.state === "pre" && !g.demo); }
 async function loadTips(id, force){
   const c = S.tips[id];
   if (!force && c && (c.loading || (c.data && Date.now() - c.at < 150000))) return;
@@ -10130,8 +10117,18 @@ function predictCard(d, g){
   return h + '</div>';
 }
 function distOver(arr, off, line){ let s = 0; (arr || []).forEach((v, i) => { if (i - off > line) s += v; }); return s; }
-function distUnder(arr, off, line){ let s = 0; (arr || []).forEach((v, i) => { if (i - off < line) s += v; }); return s; }
-// Tennis has no prices, so let people put in their bookie's line and see the chance.
+// 8.6.36: a tennis match has a bookie's line now, and a bet has one chance wherever it's shown. Our spread of scores is slid along until it has that line at the
+// bookie's own chance, and the lines either side are read from there.
+function distAt(arr, off, x){ const lo = Math.floor(x - 0.5) + 0.5, f = x - lo; return distOver(arr, off, lo) * (1 - f) + distOver(arr, off, lo + 1) * f; }
+function slideTo(arr, off, line, p){ let a = -30, b = 30; for (let i = 0; i < 30; i++){ const m = (a + b) / 2; if (distAt(arr, off, line - m) < p) a = m; else b = m; } return (a + b) / 2; }
+function tnChance(d, what, line){
+  const ds = d.dist, home = (+d.predict.win.home || 0) >= 0.5, tot = what === "t";
+  const arr = tot ? ds.total : home ? ds.margin : (ds.margin || []).slice().reverse(), off = tot ? 0 : home ? ds.offset : (ds.margin || []).length - 1 - ds.offset;
+  const m = ((gameLines() || {}).match || {})[tot ? "TOTAL" : home ? "HCAP" : "ACAP"];
+  if (!m || m.line == null || !(m.over > 1) || !(m.under > 1)) return distOver(arr, off, line);
+  return distAt(arr, off, line - slideTo(arr, off, +m.line, m.under / (m.over + m.under)));
+}
+// A tennis match's own line checker: put in your bookie's line and see the chance.
 function checkerCard(d, g){
   const ds = d.dist; if (!ds) return "";
   const c = S.tchk[g.id] || (S.tchk[g.id] = {t:null, h:null});
@@ -10139,8 +10136,7 @@ function checkerCard(d, g){
   const call = k => (d.calls || []).find(x => x.title === k);
   if (c.t == null){ const t = call("Total games"); c.t = t ? +t.line : 21.5; }
   if (c.h == null){ const t = call("Games handicap"); c.h = t ? +t.line : 2.5; }
-  const po = distOver(ds.total, 0, c.t), pu = 1 - po;
-  const pc = favHome ? distOver(ds.margin, ds.offset, c.h) : distUnder(ds.margin, ds.offset, -c.h), pd = 1 - pc;
+  const po = tnChance(d, "t", c.t), pu = 1 - po, pc = tnChance(d, "h", c.h), pd = 1 - pc;
   const fair = p => p > 0.01 ? money(1 / p) : "-";
   const out = (k, label, p) => '<button data-chk="' + k + '" class="' + (p >= 0.6 ? "hi" : "") + '"><b>' + esc(label) + '</b><span class="v">' + pct(p) + '</span> fair ' + fair(p) + '</button>';
   const fn = esc(fav.short || fav.name), dn = esc(dog.short || dog.name);
@@ -10152,11 +10148,11 @@ function checkerCard(d, g){
     '<div class="small muted" style="margin-top:6px">Tap one to track it at that line.</div></div>';
 }
 function checkerTip(k, d, g){
-  const c = S.tchk[g.id], favHome = (+d.predict.win.home || 0) >= 0.5, ds = d.dist;
+  const c = S.tchk[g.id], favHome = (+d.predict.win.home || 0) >= 0.5;
   const base = {game_id:g.id, athlete_id:"match", name:"", team:"", price:null};
-  if (k === "to" || k === "tu"){ const p = distOver(ds.total, 0, c.t); return Object.assign(base, {stat:"TOTAL", line:c.t, side:k === "to" ? "more" : "less", p:k === "to" ? p : 1 - p, label:(k === "to" ? "Over " : "Under ") + fmt(c.t) + " total games"}); }
+  if (k === "to" || k === "tu"){ const p = tnChance(d, "t", c.t); return Object.assign(base, {stat:"TOTAL", line:c.t, side:k === "to" ? "more" : "less", p:k === "to" ? p : 1 - p, label:(k === "to" ? "Over " : "Under ") + fmt(c.t) + " total games"}); }
   const fav = favHome ? g.home : g.away, dog = favHome ? g.away : g.home;
-  const p = favHome ? distOver(ds.margin, ds.offset, c.h) : distUnder(ds.margin, ds.offset, -c.h);
+  const p = tnChance(d, "h", c.h);
   return Object.assign(base, {stat:favHome ? "HCAP" : "ACAP", line:c.h, side:k === "hf" ? "more" : "less", p:k === "hf" ? p : 1 - p,
     label:k === "hf" ? (fav.short || fav.name) + " -" + fmt(c.h) + " games" : (dog.short || dog.name) + " +" + fmt(c.h) + " games"});
 }
@@ -10189,6 +10185,8 @@ function evenRow(t, d){
   const at = tot || team ? fmt(top) : lab;
   let ours = "", gap = 0;
   if (sc.unit === "points" && tot && sc.total != null){ gap = Math.abs(sc.total - top); ours = "We have about " + fmt(Math.round(sc.total)); }
+  // (8.6.36: tennis and cricket have a bookie's total now too)
+  if (tot && (sc.exp_games != null || sc.unit === "runs" && sc.total != null)){ const n = sc.exp_games != null ? sc.exp_games : sc.total; gap = Math.abs(n - top); ours = "We have about " + fmt(Math.round(n)); }
   if (sc.unit === "points" && side && sc.margin != null && g){
     const by = Math.abs(sc.margin), lead = sc.margin >= 0 ? g.home : g.away;
     gap = Math.abs((t.stat === "HCAP" ? 1 : -1) * sc.margin - top); ours = by < 0.5 ? "We have it even" : "We have " + (lead.short || lead.name) + " by " + fmt(by);
@@ -13398,6 +13396,15 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.36", "25 Dec 2026", "Lines and tips for all the cricket, lines for tennis and the Championship", [
+    "The Big Bash has its lines: runs, fours, sixes and wickets for each player, and who wins. The feed they come from keeps all its cricket under one name and we were asking for the Big Bash by its own, so every look came back empty",
+    "Tests, one-dayers and T20 internationals have theirs too, and a Tips view of their own: who wins, with a Test's draw in it, the runs, each side's last 10, our calls and the best bets. They're in the SGM and the Multi as well",
+    "The English Championship was being looked for in with the Champions League. It's read properly now, and so are League One, League Two and the 2. Bundesliga",
+    "Tennis has prices for the new season: who wins, total games and the games handicap, on the Games list, at the top of the match and in Tips. Move the total or the handicap and the chance moves from the bookie's line",
+    "The Screener and the 100% list have the NBL, the Big Bash and the cricket internationals. They only had the leagues ESPN has prices for",
+    "On the website, our calls were missing from any game without a price to win on it yet, the NBL's among them. They're back",
+    "With a price key of your own in the app, only the first price in each player market was read. They all are now",
+    "Your bet on the lock screen is cleaner: the phone's own look, a line for each leg with what he has and his chance, and a thin bar that goes from orange to green. The website's alerts match"]],
   ["8.6.35", "24 Dec 2026", "A new player's card, shot maps, your own slip and every leg on your lock screen", [
     "A player's card is new. It opens on Overline's chance of his bet, the price, and whether that's a good one. One plus and minus moves the line and the number moves with it",
     "Shot maps on his card. In the NBA, WNBA and NHL it's where he shoots from, beside where the other side gives them up. In the NFL it's where the ball goes, short or deep and which side. His season, last 10 or last 5",
@@ -14229,7 +14236,7 @@ const GUIDES = {
   faq: {title: "FAQ", body: [
     ["q", "Is Overline free?"], ["p", "Yes. It's free and has no ads, on the website and the Android app."],
     ["q", "Where do the stats come from?"], ["p", "ESPN's public live feeds, the same ones behind its scores. The NRLW's and the league internationals' are Champion Data's, the Super League's results are from TheSportsDB and the AFLW's from Fixture Download. Cricketers' form and the grounds come from Cricsheet, weather forecasts from Open-Meteo and most player photos from Wikimedia Commons."],
-    ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, BBL and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. NBA Elite and Great picks are graded on Sportsbet's own line where it prices the stat both ways; other picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
+    ["q", "Where do the prices come from?"], ["p", "Sportsbet, for everyone. Overline reads Sportsbet's lines for the NBA, NFL, NHL, NBL, AFL, NRL, cricket, tennis and the big soccer leagues from the day before each game, with a last look in the 20 minutes before the start. DraftKings (most US leagues) and Bet365 (soccer) still come through ESPN for free. Each bet shows one price: Sportsbet's, or DraftKings' or Bet365's where Sportsbet hasn't got it, and says whose it is. NBA Elite and Great picks are graded on Sportsbet's own line where it prices the stat both ways; other picks are graded on DraftKings' line and show Sportsbet's price for that same bet. For more Aussie bookies, add a free key from Arbifold or The Odds API under Settings, Prices. Sign in and your keys work on every device."],
     ["q", "Why is there no line on some bets?"], ["p", "The free prices come through ESPN, which has none for the NBL and only some for other leagues. Add a free key (see above) for the Aussie bookies, or type in your bookie's line when you add the pick."],
     ["q", "App or website?"], ["p", "They do the same things. The app keeps following your bets with your phone locked, and alerts you any time. The website follows them while it's open, and with alerts on and an account it lets you know with it shut too. The app is quicker on the big reads."],
     ["q", "How do I get my bet on the lock screen?"], ["p", "In the Android app it's there by itself while a bet is going: pull it down for every leg. (A Samsung keeps it in the Now Bar too once Live notifications for all apps is on, in the phone's Developer options.) On the website, sign in, then switch on Alerts with Overline closed in Settings, Alerts. On an Android phone or a computer it stays up and changes by itself. An iPhone only lets apps from the App Store do that, so there you get every leg with each alert for one that lands, and at the breaks in the game. An iPhone also needs Overline on the home screen first: Share, then Add to Home Screen."],
@@ -14669,12 +14676,12 @@ function drawSgm(){
   w.querySelectorAll("[data-sgtrack]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.sgtrack]; if (s) trackLegs(s.legs, b); });
 }
 // the sports the SGM does (Sgm.ALL_SPORTS)
-const sgmIn = g => g.sport === "soccer" ? !/friendly/.test(g.league) : ["nba", "nbl", "wnba", "nfl", "nhl", "afl", "nrl", "nrlw", "rlint", "rugby", "bbl"].includes(g.league);
+const sgmIn = g => g.sport === "soccer" ? !/friendly/.test(g.league) : ["nba", "nbl", "wnba", "nfl", "nhl", "afl", "nrl", "nrlw", "rlint", "rugby"].includes(g.league) || isCric(g.league);
 // a game's page sends you here with that game picked
 function openSgmFor(g){
   if (!g) return;
   if (S.gameId) closeGame();
-  Object.assign(S.sgQ, {sport:g.sport === "soccer" ? "soccer" : g.league, game:g.id, lock:[], drop:[]});
+  Object.assign(S.sgQ, {sport:g.sport === "soccer" ? "soccer" : TOURS[g.league] ? "tours" : g.league, game:g.id, lock:[], drop:[]});
   LS.set("sgQ", S.sgQ);
   S.playsSeg = "sgm"; LS.set("playsSeg", "sgm");
   S.sgFor = ""; S.sgAt = 0;
@@ -14822,7 +14829,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.35";
+    s.src = "engine.js?v=8.6.36";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
