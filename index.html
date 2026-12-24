@@ -2128,6 +2128,31 @@ body.hasms .panel.show~.msbar{bottom:calc(env(safe-area-inset-bottom) + 14px);z-
 .shf b{display:block;font:800 23px/1 var(--num);font-variant-numeric:tabular-nums}.shf b i{font-style:normal;font-size:15px;opacity:.7}.shf span{display:block;margin-top:5px;font-size:11px;line-height:1.25;color:rgba(230,238,255,.82)}
 .shf small{font-size:11.5px;color:var(--muted);padding-right:3px}.shf em{font-style:normal;font-size:11.5px;color:var(--muted);text-align:center}
 .shw{margin-top:11px;font-size:13px;line-height:1.45}.shc{margin-top:9px;font-size:12px}
+/* 8.6.38: the pitch, the ground, the runs, and the Maps tab */
+.gseg.g6{overflow-x:auto;scrollbar-width:none}.gseg.g6::-webkit-scrollbar{display:none}
+#shwrap{scroll-margin-top:16px}.shcard .mkseg + .mkseg{margin-top:-4px}
+.shr.five{grid-template-columns:1.35fr .55fr .8fr .6fr .95fr}.shr.five.own{grid-template-columns:1.4fr .7fr .9fr .7fr}.shr.four{grid-template-columns:1.5fr .7fr .9fr .7fr}
+.shd .on{fill:none;stroke:var(--green);stroke-width:.34}
+.pit .shl path{stroke-width:.2}.pit .shl .net{stroke:rgba(214,226,250,.55)}.pit .shl .dot{fill:rgba(214,226,250,.4);stroke:none}.pit .shd .no{stroke-width:.24}.pit .shd .in{stroke:#0e1627;stroke-width:.2}
+.wh{max-width:340px;background:none}.wh .shl circle{stroke:rgba(214,226,250,.34);stroke-width:.45}.wh .shl .sp{stroke:rgba(214,226,250,.1);stroke-width:.3}.wh .pitch{fill:rgba(224,204,160,.34)}.wh .crease{stroke:rgba(255,255,255,.55);stroke-width:.35;fill:none}
+.shm.run .yl path{stroke:rgba(214,226,250,.1);stroke-width:.25}.shm.run .yl text{fill:rgba(214,226,250,.42);font:600 2.9px var(--ui);text-anchor:end}.shm.run .los{stroke:rgba(214,226,250,.5);stroke-width:.4}
+.shm.run text{text-anchor:middle}.shm.run .v{fill:#fff;font:800 5.6px var(--num)}.shm.run .n{fill:rgba(230,238,255,.9);font:700 3.9px var(--num)}.shm.run rect.td{fill:var(--green)}.shm.run text.td{fill:#06231a;font:800 3.1px var(--ui)}.shm.run .w{fill:rgba(214,226,250,.55);font:600 3.1px var(--ui)}
+.shk{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:12px;color:var(--muted)}.shk span{display:inline-flex;align-items:center;gap:6px}
+.shk i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(190,205,235,.5)}.shk .g{background:var(--green);box-shadow:none}.shk .o{box-shadow:inset 0 0 0 1.5px var(--green)}
+.shk .hot,.shk .cold{border-radius:3px;box-shadow:none;background:rgba(255,122,26,.69)}.shk .cold{background:rgba(84,140,235,.49)}
+.pc-map{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:6px 10px 6px 8px;border-radius:999px;background:rgba(255,255,255,.1);font:750 12px/1 var(--ui);color:#fff}.pc-map + .pc-tier,.flame.lg + .pc-map{margin-left:0}
+.mp>.segs{margin-bottom:10px}.mptop{display:flex;gap:8px;margin-bottom:12px}.mptop .mkseg{flex:1;margin:0}
+.mphd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:1px 2px 10px}.mphd b{font-size:15px;line-height:1.3}.mphd span{flex:none;font-size:12.5px;color:var(--muted);text-align:right}
+.mpmen{display:flex;gap:7px;overflow-x:auto;margin:0 -2px 11px;padding:2px;scrollbar-width:none}.mpmen::-webkit-scrollbar{display:none}
+.mpmen button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap}.mpmen b{font:800 14px/1 var(--num);color:var(--text)}
+.mpmen .on{background:#eef2fb;color:#111827}.mpmen .on b{color:#111827}
+.mpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (min-width:760px){.mpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mpt{display:flex;flex-direction:column;gap:9px;min-width:0;padding:11px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:left}
+.mpt .who{display:flex;align-items:center;gap:9px;min-width:0}.mpt .who>span:last-child{min-width:0}.mpt .who b{display:block;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpt .who small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.2}
+.mpt .shm{border-radius:10px;max-width:none}.mpt .shm.wh{width:82%;margin:0 auto}
+.mpt .fit{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.3}.mpt .fit b{font-weight:750;color:var(--text)}.mpt .fit.hi b{color:var(--accent)}.mpt .fit.lo b{color:#8fb4f5}
+.mpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.mpm.run{grid-template-columns:repeat(7,minmax(0,1fr))}.mpm i{display:flex;align-items:center;justify-content:center;height:31px;border-radius:6px;font:750 13px/1 var(--num);color:#fff;box-shadow:inset 0 0 0 1px var(--line)}.mpm.run i{height:64px;font-size:11.5px}
+.mpmoreb{display:block;margin:12px auto 0}.mpgo{display:block;margin:12px auto 2px}.mp .shc{margin:10px 2px 0}
 /* 8.6.35 (number 36): how a bet went, a line through its game */
 .pathw{margin:12px 0 2px;padding-top:11px;border-top:1px solid var(--line)}
 /* 8.6.37: folded away until the card's tapped */
@@ -6613,6 +6638,7 @@ var HELP = {
     "Every team in the leagues the app follows, playing today or not. Pick the sport, then the league, and tap a team. The search finds any team or player.",
     "Tennis has the world rankings, and each player's last 20 matches with the sets, on every surface or one of them. Tests, one-dayers and T20s have the twelve main sides by the share they've won over the last two years, with their results and their players. International rugby, union and league, goes by the last two years' Tests. The Super League and the AFLW have their ladders and results, with no player numbers.",
     "A team has its last 20 results with the scores, home and away, and its players' numbers this season. Tap a heading to sort the players by it, or a player to open his page.",
+    "Map has where a side shoots from (or throws, runs or scores), and where it gives them up, against the rest of its league.",
     "A player has his season average, his last 5, 10 and 20 games, and each of those games. Tap a stat to chart it, or put a line in to see how often he's been over it. When he hasn't played 20 this season it goes back into last season.",
     "It's what has happened and nothing else: no projections, lines or grades."]}),
   "game": () => ({title:"This game", body:[
@@ -6621,7 +6647,8 @@ var HELP = {
     "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
     "Each player's boxes are his main stats: our projection in big numbers with the bookie's line beside it, green when it's over the line and red when it's under. Live, each box also says where he's at. Projections come from the matchup grades where the league has them, else his recent form. In the NFL they're the middle of Overline's chance, the number he's as likely to pass as not, wherever the bookies have a line on him. Once a soccer side's line-up is out, the men on its bench are projected as subs.",
     "Tap a player for Overline's chance of any line: move the line and the number moves with it, with what's pushing it up or down underneath. The line over the players is how often those chances have landed. Tap it for every sport, and for how close the projections get.",
-    "An NBA, WNBA or NHL player's card has where he shoots from this season, and where the other side gives them up. An NFL player's has where the ball goes: short or deep, left, middle or right.",
+    "Maps shows where one side gets its shots (its throws or runs in the NFL, its runs in cricket) and where the other gives them up. Orange is more than most sides give up, blue is less. Under it is a map for each player, and how much more or less the other side gives up from his spots. Once the game's on it has the game's own as it goes, everyone's or one player's. The NRL and union have the Try map under Tries, and there's nothing to go on in the AFL or tennis.",
+    "His own is on his card as well: tap Map at the top of it. In the NFL it's where he runs or where the ball goes to him, whichever the bet's about.",
     "A game that's over opens on How it went: the score we had for it beside the real one, our picks with a Hit or a Miss, and who finished furthest from what we had him at.",
     "Box score has every player's numbers in one table, a team at a time (an innings at a time in cricket), at nought until the game starts. Slide it across for the rest, tap a heading to sort by it, or a player to open his card. A number goes green once it reaches our projection for him, and a bet you're tracking has a box round it: orange while it's on, green once it's landed.",
     "Once the game's on, a player who hasn't come on yet is in the drop-down at the foot of his side, and he moves up when he does. Before the start it has the ones who aren't likely to play. Anyone you're tracking stays up.",
@@ -9590,6 +9617,7 @@ function renderGame(keepSearch){
   const w = $("gamewrap");
   // 8.6.24: a box score under a finger, or still sliding, isn't redrawn until it stops
   if (S.game && S.gview === "box" && boxBusy() && w.querySelector(".bx")){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 350); return; }
+  if (S.game && S.gview === "maps" && keepSearch && Date.now() - (S.mpAt || 0) < 400){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 420); return; }
   // 8.6.0: the game page's own ?, for its explanations (the top bar is behind it)
   let h = '<div class="gtop"><button class="back" id="gback">&#8249; Back</button>' + (S.game ? '<button class="bell helpq" id="ghelp" aria-label="How this page works">?</button>' : '') + '</div>';
   if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = closeGame; return; }
@@ -9655,7 +9683,7 @@ function renderGame(keepSearch){
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
   // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
   const showWent = wentOn(g);
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox) && !(scoreOnly(g) && !showTips) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox) && !(scoreOnly(g) && !showTips) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(mapOn(g) ? [["maps", "Maps"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : showWent ? "went" : "players";
   if (views.length > 1) h += '<div class="segs gseg' + (views.length > 4 ? " g" + Math.min(6, views.length) : "") + '">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showWent && gv === "went"){
@@ -9673,6 +9701,14 @@ function renderGame(keepSearch){
     bindBestSpots(w, g);
     bindWithout(w, g);
     bindBox(w, g);
+    return;
+  }
+  if (gv === "maps"){
+    h += mapsHtml(g);
+    w.innerHTML = herHtml(g.league, h);
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindMaps(w, g);
     return;
   }
   if (showOut && gv === "out"){
@@ -12112,8 +12148,8 @@ function tmTeamHtml(){
   const t = Object.assign({}, D.team, row ? {n:row.n, l:row.l || D.team.l, a:row.a} : {}), G = D.games || [];
   h += tmHero(t, row, D, l, G);
   if (ALONE[lg]) return h + tmResultsHtml(D, G);
-  h += '<div class="segs">' + [["results", "Results"], ["players", "Players"]].map(([s, w]) => '<button data-tseg="' + s + '" class="' + (m.seg === s ? "on" : "") + '">' + w + '</button>').join("") + '</div>';
-  return h + (m.seg === "players" ? tmSquadHtml(lg) : tmResultsHtml(D, G));
+  h += '<div class="segs">' + [["results", "Results"], ["players", "Players"]].concat(shKind(lg) ? [["map", "Map"]] : []).map(([s, w]) => '<button data-tseg="' + s + '" class="' + (m.seg === s ? "on" : "") + '">' + w + '</button>').join("") + '</div>';
+  return h + (m.seg === "players" ? tmSquadHtml(lg) : m.seg === "map" && shKind(lg) ? tmMapHtml(lg) : tmResultsHtml(D, G));
 }
 const tmRec = r => { const a = [r.w, r.x].concat(+r.d > 0 ? [r.d] : []).concat(r.ot != null && +r.ot >= 0 && r.pts != null ? [r.ot] : []); return a.every(x => x != null && x !== "") ? a.join("-") : ""; };
 function tmHero(t, row, D, l, G){
@@ -12496,7 +12532,7 @@ function cardInner(x, pr){
         : jerseySvg(tc, p.jersey || initials(p.name), g.sport, "pc-jsy")) + '</div>' +
     (ph.u && ph.kind === "pic" ? (ph.page ? '<a class="pc-cred" href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + photoCredit(ph.u) + '</a>' : '<span class="pc-cred">' + photoCredit(ph.u) + '</span>')
       : '<svg class="pc-mark" viewBox="0 0 40 63" aria-hidden="true"><use href="#i-mark"/></svg>') +
-    '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") +
+    '<div class="pc-top">' + (posTag ? '<span class="pc-pos">' + esc(posTag) + '</span>' : '') + '<span class="pc-team">' + esc([p.team, p.jersey ? "#" + p.jersey : ""].filter(Boolean).join(" · ")) + '</span>' + flameHtml(streak, "lg") + shPill(x) +
       (m && TIER_BADGE[tier] ? '<span class="pc-tier ' + esc(tier) + '">' + tierGem(tier) + '<b>' + TIER_BADGE[tier] + '</b></span>' : '') + '</div>' +
     '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
     (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
@@ -12957,31 +12993,60 @@ function updateFormBox(){
   set("l5box", l5); set("mubox2", mu); set("qbox", qs);
   // 8.5.15: chances and on/off (NBA, WNBA)
   if (chancesOn(x)){ const ch = chancesInner(x); set("chbox", ch); const chw = $("chwrap"); if (chw) chw.hidden = !ch; }
-  const shw = $("shwrap"); if (shw){ const sm = herHtml(x.g.league, shotsInner(x)); set("shbox", sm); shw.hidden = !sm; }
+  const shw = $("shwrap"); if (shw){
+    const sm = herHtml(x.g.league, shotsInner(x)), e = (S.shots || {})[x.g.league + "|" + x.p.id]; set("shbox", sm); shw.hidden = !sm; set("shhd", herHtml(x.g.league, ">" + shTitle(x.g.league, e && e.r, x) + "<").slice(1, -1));
+    // (his tile on the Maps tab was tapped: down to it once it's here, unless he's been on the card a while)
+    if (sm && x.goMap){ if (Date.now() - x.goMap < 6000) setTimeout(shGo, 60); x.goMap = 0; }
+  }
   const l5w = $("l5wrap"), muw = $("muwrap"), qw = $("qwrap");
   if (l5w) l5w.hidden = !l5;
   if (muw) muw.hidden = !mu;
   if (qw) qw.hidden = !qs;
   paintStabs();
+  shStay();
 }
 
 /* ---------- 8.6.35 (the third review, number 35): shot maps ----------
-   Where he shoots from and what he makes there, beside where the other side gives them up. The NBA, the WNBA and the NHL have the place of every shot
-   in ESPN's play by play, and the NFL says how deep a throw was and which side. The site's job puts each night's games in (tools/data/shots_seed.py): a
-   shot is two letters, and zone and place here have to say what they say there. */
-const SH_LG = ["nba", "wnba", "nhl", "nfl"], SH_BALL = lg => lg === "nba" || lg === "wnba";
-const SH_ROWS = {
-  ball: [["At the rim", [0]], ["In the paint", [1]], ["Mid-range", [2, 3, 4]], ["Corner threes", [5, 6]], ["Other threes", [7, 8, 9]]],
-  nhl: [["Net front", [0]], ["The slot", [1]], ["The circles", [2, 3]], ["The points", [4, 5]]],
-  nfl: [["short left", [0]], ["short middle", [1]], ["short right", [2]], ["deep left", [3]], ["deep middle", [4]], ["deep right", [5]]]
+   Where he shoots from and what he makes there, beside where the other side gives them up.
+   8.6.38 (Al, 24 Dec 2026: "Where are the shot maps etc for all sports"): every sport ESPN says where things happen in, and a Maps tab on each game.
+   The NBA, the WNBA, the NBL, the NHL and soccer have the place of every shot in ESPN's play by play. The NFL says how deep a throw was and which side,
+   and which gap a run went at. Cricket's scorecards have the eight parts of the ground a batter's runs went to. The AFL and tennis have nothing, and the NRL
+   and union have the Tries view. The site's job puts each night's games in (tools/data/shots_seed.py): a shot is two or three letters, and what they stand
+   for and the zones here have to say what they say there. The game that's open comes in the same letters with its page (Espn.readMap). */
+const SH_KIND = {nba:"ball", wnba:"ball", nbl:"ball", nhl:"ice", nfl:"nfl", bbl:"cric", test:"cric", odi:"cric", t20i:"cric"};
+// the soccer competitions there's a map of (Form.MAPS), and the ones between countries, where a man's own is his club's
+const SH_SOC = ("eng.1 eng.2 esp.1 ita.1 ger.1 fra.1 aus.1 ned.1 por.1 mex.1 usa.1 usa.nwsl bra.1 arg.1 chn.1 uefa.champions uefa.europa uefa.europa.conf eng.fa eng.league_cup esp.copa_del_rey " +
+  "ita.coppa_italia conmebol.libertadores concacaf.champions uefa.nations fifa.worldq.uefa fifa.friendly").split(" ");
+const shKind = lg => SH_KIND[lg] || (SH_SOC.includes(lg) ? "soc" : "");
+/* A kind of map: its zones, which of the other side's numbers they're put in order by (1 is attempts), how many of his it takes to be worth drawing, the rows
+   under it, and where each zone's tag goes (x, y, and how big). */
+const SH = {
+  ball: {z:10, per:1, min:12, rows:[["At the rim", [0]], ["In the paint", [1]], ["Mid-range", [2, 3, 4]], ["Corner threes", [5, 6]], ["Other threes", [7, 8, 9]]], sz:1.62,
+    at:[[25, 33.6], [25, 25.6], [9.5, 29.5], [25, 16.6], [40.5, 29.5], [4.4, 38.6], [45.6, 38.6], [7, 11.5], [25, 6], [43, 11.5]]},
+  ice: {z:6, per:1, min:12, rows:[["Net front", [0]], ["The slot", [1]], ["The circles", [2, 3]], ["The points", [4, 5]]], sz:2.7, at:[[42.5, 58.5], [42.5, 40], [68.5, 45], [16.5, 45], [63, 14], [22, 14]]},
+  soc: {z:8, per:1, min:5, rows:[["Six-yard box", [0]], ["Middle of the box", [1]], ["Sides of the box", [2, 3]], ["Outside the box", [4, 5, 6]], ["Penalties", [7]]], sz:2.15,
+    at:[[34, 6.1], [34, 14.6], [19.3, 11.2], [48.7, 11.2], [34, 30.5], [9, 27], [59, 27]]},
+  nfl: {z:6, per:3, min:8, rows:[["short left", [0]], ["short middle", [1]], ["short right", [2]], ["deep left", [3]], ["deep middle", [4]], ["deep right", [5]]]},
+  run: {z:7, per:2, min:8, rows:[["round the left end", [0]], ["off left tackle", [1]], ["off left guard", [2]], ["up the middle", [3]], ["off right guard", [4]], ["off right tackle", [5]], ["round the right end", [6]]]},
+  cric: {z:8, per:2, min:12, rows:[["Straight", [3, 4]], ["Leg side", [1, 2]], ["Off side", [5, 6]], ["Behind the bat", [0, 7]]], sz:3,
+    at:[0, 1, 2, 3, 4, 5, 6, 7].map(z => { const a = (z * 45 + 22.5) * Math.PI / 180; return [50 + 33.5 * Math.sin(a), 50 - 33.5 * Math.cos(a), 3]; })}
 };
-const shIs3 = (x, y, lg) => y <= 9 ? Math.abs(x - 25) >= 21.5 : Math.hypot(x - 25, y - 0.6) >= (lg === "wnba" ? 22 : 23.5);
-function shotZone(lg, x, y){
-  if (SH_BALL(lg)){
+// the ground, from a batter's fine leg round to his third man
+const SH_GROUND = ["Fine leg", "Square leg", "Midwicket", "Long on", "Long off", "Cover", "Point", "Third man"], SH_LANE = ["End", "Tackle", "Guard", "Middle", "Guard", "Tackle", "End"];
+const shFiba = lg => lg === "nbl" || lg === "wnba";
+const shIs3 = (x, y, lg) => y <= 9 ? Math.abs(x - 25) >= 21.5 : Math.hypot(x - 25, y - (lg === "nbl" ? 1 : 0.6)) >= (lg === "wnba" ? 22 : lg === "nbl" ? 22.2 : 23.5);
+function shotZone(k, lg, x, y, pen){
+  if (k === "ball"){
     if (shIs3(x, y, lg)) return y <= 9 ? (x < 25 ? 5 : 6) : x < 16 ? 7 : x > 34 ? 9 : 8;
-    if (Math.hypot(x - 25, y - 0.6) <= 5) return 0;
+    if (Math.hypot(x - 25, y - (lg === "nbl" ? 1 : 0.6)) <= 5) return 0;
     if (Math.abs(x - 25) <= 8 && y <= 14) return 1;
     return x < 17 ? 2 : x > 33 ? 4 : 3;
+  }
+  if (k === "soc"){
+    const w = Math.abs(y - 50);
+    if (pen) return 7;
+    if (x >= 83.5 && w <= 29.5) return w <= 13 ? (x >= 94.3 ? 0 : 1) : y > 50 ? 2 : 3;
+    return w <= 18 ? 4 : y > 50 ? 5 : 6;
   }
   if (x < 25) return 6;
   if (x >= 79 && Math.abs(y) <= 9) return 0;
@@ -12989,47 +13054,69 @@ function shotZone(lg, x, y){
   if (x < 79 && Math.abs(y) <= 14) return 1;
   return y > 0 ? 2 : 3;
 }
-// his shots, a list for each game he played, oldest first
-function shotsOf(lg, str){
+// his shots, a list for each game he played, oldest first (in cricket, each innings)
+function shotsOf(k, lg, str){
+  const step = k === "soc" ? 3 : k === "cric" ? 1 : 2;
   return String(str || "").split("!").slice(1).map(g => {
     const out = [];
-    for (let i = 0; i + 1 < g.length; i += 2){
+    for (let i = 0; i + step <= g.length; i += step){
       const a = g.charCodeAt(i) - 35, b = g.charCodeAt(i + 1) - 35;
-      if (lg === "nfl") out.push({z: Math.floor(a / 4), in: a % 4 === 1 || a % 4 === 2, td: a % 4 === 2, yd: b - 10});
-      else if (lg === "nhl"){ const x = a / 0.9, y = b % 45 * 2 - 42; out.push({x, y, in: b >= 45, z: shotZone(lg, x, y)}); }
-      else { const y = b % 46 - 5; out.push({x: a, y, in: b >= 46, z: shotZone(lg, a, y)}); }
+      if (k === "nfl") out.push({z: Math.floor(a / 4), in: a % 4 === 1 || a % 4 === 2, td: a % 4 === 2, yd: b - 10});
+      else if (k === "run") out.push({z: Math.floor(a / 2), in: true, td: a % 2 === 1, yd: b - 10});
+      else if (k === "cric") out.push({z: Math.floor(a / 8), in: true, r: a % 8});
+      else if (k === "soc"){ const x = a / 1.8 + 50, y = b / 0.9, c = g.charCodeAt(i + 2) - 35, how = c % 7; out.push({x, y, how, in: how === 3 || how === 5, on: how === 2 || how === 3 || how > 4, pen: how > 3, head: c > 6, z: shotZone(k, lg, x, y, how > 3)}); }
+      else if (k === "ice"){ const x = a / 0.9, y = b % 45 * 2 - 42; out.push({x, y, in: b >= 45, z: shotZone(k, lg, x, y)}); }
+      else { const y = b % 46 - 5; out.push({x: a, y, in: b >= 46, z: shotZone(k, lg, a, y)}); }
     }
     return out;
   });
 }
+// what they come to: all of them, and in each zone how many (n), how many went in (m), on target (o), yards or runs (y), touchdowns or sixes (t), and fours (f)
+function shSum(k, all){
+  const Z = SH[k].z, a = () => Array(Z).fill(0), T = {n:a(), m:a(), o:a(), y:a(), t:a(), f:a(), all:all.length};
+  all.forEach(s => {
+    if (!(s.z < Z)) return;
+    T.n[s.z]++; if (s.in) T.m[s.z]++; if (s.on) T.o[s.z]++;
+    T.y[s.z] += k === "cric" ? s.r : s.yd || 0; if (s.td || s.r === 6) T.t[s.z]++; if (s.r === 4) T.f[s.z]++;
+  });
+  return T;
+}
+const shAdd = (a, zs) => zs.reduce((t, z) => t + (a[z] || 0), 0);
+/* What there is to draw of him: [which, kind, his letters]. In the NFL a man can have up to three, and the one the bet's about comes first: a back's runs on his
+   rushing yards, his catches on his receiving. */
+function shSets(lg, r, stat){
+  const k = shKind(lg); if (k !== "nfl") return k ? [["s", k, r.s || ""]] : [];
+  const long = q => String(q[2] || "").replace(/!/g, "").length, L = [["c", "nfl", r.c], ["u", "run", r.u], ["s", "nfl", r.s]].filter(q => long(q) >= 16).sort((a, b) => long(b) - long(a));
+  const want = /RUSH/.test(stat || "") ? "u" : /REC|TGT/.test(stat || "") ? "s" : /PASS|CMP|INT/.test(stat || "") ? "c" : "";
+  return L.filter(q => q[0] === want).concat(L.filter(q => q[0] !== want));
+}
 async function loadShots(x){
-  const g = x.g, side = tmSide(g, x.p); if (!SH_LG.includes(g.league) || !side || x.p.isMatch) return;
-  const k = g.league + "|" + x.p.id, had = (S.shots = S.shots || {})[k];
-  if (had && (had.busy || Date.now() - had.at < 6 * 3600e3)) return;
-  S.shots[k] = {busy: true, at: Date.now()};
-  let r = null; try { r = await api("/api/shots?league=" + g.league + "&team=" + encodeURIComponent(side) + "&id=" + encodeURIComponent(x.p.id)); } catch (e) {}
-  S.shots[k] = r && r.ok ? {r, at: Date.now()} : {at: Date.now() - 6 * 3600e3 + 120e3};
+  const g = x.g, side = tmSide(g, x.p); if (!shKind(g.league) || !side || x.p.isMatch) return;
+  const k = g.league + "|" + x.p.id, had = (S.shots = S.shots || {})[k], op = String(side === String(g.home.id) ? g.away.id : g.home.id);
+  if (had && had.op === op && (had.busy || Date.now() - had.at < 6 * 3600e3)) return;
+  S.shots[k] = {busy: true, at: Date.now(), op};
+  let r = null; try { r = await api("/api/shots?league=" + g.league + "&team=" + encodeURIComponent(side) + "&id=" + encodeURIComponent(x.p.id) + "&op=" + encodeURIComponent(op)); } catch (e) {}
+  S.shots[k] = r && r.ok ? {r, at: Date.now(), op} : {at: Date.now() - 6 * 3600e3 + 120e3, op};
   if (S.sheet === x) updateFormBox();
 }
-// a side's place among all of them for what it gives up in some zones: [place, a game, what's made of them]
-function shRank(r, team, zs, per){
-  const all = Object.keys(r.t).filter(t => r.t[t][0] > 0), v = t => zs.reduce((a, z) => a + (r.t[t][per][z] || 0), 0) / r.t[t][0];
-  if (!r.t[team]) return null;
-  const mine = v(team), a = zs.reduce((q, z) => q + r.t[team][1][z], 0), m = zs.reduce((q, z) => q + r.t[team][2][z], 0);
+// a side's place among all of them in some zones: [place, a game, what's made of them]. T: what each gives up (or gets), games first
+function shRank(T, team, zs, per){
+  if (!T || !T[team] || !(T[team][0] > 0)) return null;
+  const all = Object.keys(T).filter(t => T[t][0] > 0), v = t => shAdd(T[t][per] || [], zs) / T[t][0], mine = v(team), a = shAdd(T[team][1], zs), m = shAdd(T[team][2] || [], zs);
   return {at: all.filter(t => v(t) > mine + 1e-9).length + 1, of: all.length, per: mine, rate: a ? m / a : null, lg: all.reduce((q, t) => q + v(t), 0) / all.length};
 }
 const shHeat = v => { const d = Math.max(-1, Math.min(1, (v - 1) / 0.3)); return d >= 0 ? "rgba(255,122,26," + (0.07 + d * 0.62).toFixed(2) + ")" : "rgba(84,140,235," + (0.07 - d * 0.42).toFixed(2) + ")"; };
-const SH_AT = {ball: [[25, 33.6], [25, 25.6], [9.5, 29.5], [25, 16.6], [40.5, 29.5], [4.4, 38.6], [45.6, 38.6], [7, 11.5], [25, 6], [43, 11.5]], nhl: [[42.5, 58.5], [42.5, 40], [68.5, 45], [16.5, 45], [63, 14], [22, 14]]};
+const shHot = k => k && k.at <= k.of * 0.27 ? "hi" : k && k.at > k.of * 0.73 ? "lo" : "";
 function shTag(at, big, small){
   const w = Math.max(big.length * 1, small.length * 0.62) * at[2] + at[2] * 1.1, h = at[2] * (small ? 3.1 : 1.9);
   return '<g class="sht"><rect x="' + (at[0] - w / 2).toFixed(1) + '" y="' + (at[1] - h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + (at[2] * 0.55).toFixed(2) + '"/><text x="' + at[0] + '" y="' + (at[1] + (small ? -at[2] * 0.08 : at[2] * 0.62)).toFixed(2) + '" font-size="' + (at[2] * 1.75).toFixed(2) + '">' + esc(big) + '</text>' + (small ? '<text class="s" x="' + at[0] + '" y="' + (at[1] + at[2] * 1.12).toFixed(2) + '" font-size="' + (at[2] * 1.02).toFixed(2) + '">' + esc(small) + '</text>' : '') + '</g>';
 }
 // the floor or the ice, with its lines. zs: a colour for each zone, or null
 function shFloor(lg, zs, inner){
-  if (SH_BALL(lg)){
-    const arc = "M3 41.5V27.5A23.7 23.7 0 0 1 47 27.5V41.5", f = (d, z) => '<path d="' + d + '" fill="' + zs[z] + '"/>';
+  if (shKind(lg) === "ball"){
+    const arc = shFiba(lg) ? "M3.3 41.5V31.2A22.2 22.2 0 0 1 46.7 31.2V41.5" : "M3 41.5V27.5A23.7 23.7 0 0 1 47 27.5V41.5", f = (d, z) => '<path d="' + d + '" fill="' + zs[z] + '"/>';
     return '<svg class="shm" viewBox="0 0 50 41.8" role="img" aria-label="Shot map"><defs><clipPath id="sharc"><path d="' + arc + 'Z"/></clipPath><mask id="shout"><rect width="50" height="42" fill="#fff"/><path d="' + arc + 'Z" fill="#000"/></mask></defs>' +
-      (zs ? '<g mask="url(#shout)">' + f("M0 0H16V27.5H0Z", 7) + f("M16 0H34V27.5H16Z", 8) + f("M34 0H50V27.5H34Z", 9) + f("M0 27.5H3V41.5H0Z", 5) + f("M47 27.5H50V41.5H47Z", 6) + '</g><g clip-path="url(#sharc)">' + f("M0 0H17V42H0Z", 2) + f("M17 0H33V22.5H17Z", 3) + f("M33 0H50V42H33Z", 4) + f("M17 22.5H33V41.5H17Z", 1) + '<circle cx="25" cy="35.9" r="5" fill="#0e1627"/><circle cx="25" cy="35.9" r="5" fill="' + zs[0] + '"/></g>' : '') +
+      (zs ? '<g mask="url(#shout)">' + f("M0 0H16V27.5H0Z", 7) + f("M16 0H34V27.5H16Z", 8) + f("M34 0H50V27.5H34Z", 9) + f("M0 27.5H6V41.5H0Z", 5) + f("M44 27.5H50V41.5H44Z", 6) + '</g><g clip-path="url(#sharc)">' + f("M0 0H17V42H0Z", 2) + f("M17 0H33V22.5H17Z", 3) + f("M33 0H50V42H33Z", 4) + f("M17 22.5H33V41.5H17Z", 1) + '<circle cx="25" cy="35.9" r="5" fill="#0e1627"/><circle cx="25" cy="35.9" r="5" fill="' + zs[0] + '"/></g>' : '') +
       '<g class="shl"><path d="M0 41.5H50M' + arc.slice(1) + 'M17 41.5V22.5H33V41.5M19 22.5A6 6 0 0 1 31 22.5M21 35.9A4 4 0 0 1 29 35.9M22 37.2H28"/><circle cx="25" cy="35.9" r=".8"/></g>' + inner + '</svg>';
   }
   const f = (d, z) => '<path d="' + d + '" fill="' + zs[z] + '"/>', rink = "M.5 0V47A28 28 0 0 0 28.5 75H56.5A28 28 0 0 0 84.5 47V0";
@@ -13037,64 +13124,309 @@ function shFloor(lg, zs, inner){
     (zs ? '<g clip-path="url(#shrink)">' + f("M42.5 0H85V29H42.5Z", 4) + f("M0 0H42.5V29H0Z", 5) + f("M56.5 29H85V76H51.5V54H56.5Z", 2) + f("M0 29H28.5V54H33.5V76H0Z", 3) + f("M28.5 29H56.5V54H28.5Z", 1) + f("M33.5 54H51.5V64H33.5Z", 0) + '</g>' : '') +
     '<g class="shl"><path d="' + rink + '"/><path class="bl" d="M0 .6H85"/><path class="rd" d="M8 64H77"/><circle cx="20.5" cy="44" r="15"/><circle cx="64.5" cy="44" r="15"/><path d="M36.5 64A6 6 0 0 1 48.5 64"/><path d="M39.5 64V67H45.5V64"/><circle class="dot" cx="20.5" cy="44" r=".9"/><circle class="dot" cx="64.5" cy="44" r=".9"/></g>' + inner + '</svg>';
 }
+// soccer: the end he's shooting at is the top, and his left is on the left
+const shPX = y => (100 - y) * 0.68, shPY = x => 2.4 + (100 - x) * 1.05;
+function shPitch(zs, inner){
+  const f = (d, z) => '<path d="' + d + '" fill="' + zs[z] + '"/>';
+  return '<svg class="shm pit" viewBox="0 0 68 42.6" role="img" aria-label="Shot map">' +
+    (zs ? f("M24.84 2.4H43.16V7.9H24.84Z", 0) + f("M24.84 7.9H43.16V18.9H24.84Z", 1) + f("M13.84 2.4H24.84V18.9H13.84Z", 2) + f("M43.16 2.4H54.16V18.9H43.16Z", 3) + f("M21.7 18.9H46.3V42.6H21.7Z", 4) + f("M0 2.4H13.84V18.9H21.7V42.6H0Z", 5) + f("M68 2.4H54.16V18.9H46.3V42.6H68Z", 6) : '') +
+    '<g class="shl"><path d="M0 2.4H68M13.84 2.4V18.9H54.16V2.4M24.84 2.4V7.9H43.16V2.4M26.69 18.9A9.15 9.15 0 0 0 41.31 18.9"/><path class="net" d="M30.34 2.4V.5H37.66V2.4"/><circle class="dot" cx="34" cy="13.4" r=".32"/></g>' + inner + '</svg>';
+}
+// cricket: the batter's at the top end facing down, so a right-hander's leg side is on the right. A left-hander's is the other way round.
+function shWheel(zs, hand, inner){
+  const p = (a, r) => { const q = a * Math.PI / 180; return (50 + r * Math.sin(q)).toFixed(2) + " " + (50 - r * Math.cos(q)).toFixed(2); }, at = z => hand === "L" ? 315 - z * 45 : z * 45;
+  return '<svg class="shm wh" viewBox="0 0 100 100" role="img" aria-label="Where the runs go"><circle cx="50" cy="50" r="47.5" fill="#101b2f"/>' +
+    zs.map((c, z) => '<path d="M50 50L' + p(at(z), 47.5) + 'A47.5 47.5 0 0 1 ' + p(at(z) + 45, 47.5) + 'Z" fill="' + c + '"/>').join("") +
+    '<g class="shl">' + [0, 45, 90, 135].map(a => '<path class="sp" d="M' + p(a, 47.5) + 'L' + p(a + 180, 47.5) + '"/>').join("") + '<circle cx="50" cy="50" r="47.5"/></g><rect class="pitch" x="47.4" y="40" width="5.2" height="20" rx=".8"/><path class="crease" d="M48 42.4H52M48 57.6H52"/>' + inner + '</svg>';
+}
+const shWheelAt = (hand, z) => { const c = SH.cric.at[z]; return hand === "L" ? [100 - c[0], c[1], c[2]] : c; };
+// the NFL's throws, short and deep to each side: a cell is [its colour, the corner, what's big, what's small]
+function shField(cells){
+  const c = z => { const q = cells[z]; return '<div style="background:' + q[0] + '">' + (q[1] ? '<u>' + q[1] + '</u>' : '') + '<b>' + q[2] + '</b><span>' + q[3] + '</span></div>'; };
+  return '<div class="shf"><small>Deep</small>' + [3, 4, 5].map(c).join("") + '<small>Short</small>' + [0, 1, 2].map(c).join("") + '<small></small><em>Left</em><em>Middle</em><em>Right</em></div>';
+}
+// and its runs: a lane for each gap, as tall as the yards a carry through it. A lane is [yards a carry, its colour, over it, under it]
+function shLanes(lanes){
+  const Y = 45.5, up = v => Math.max(0.8, Math.min(8.2, v) * 4.5), X = i => 6.6 + i * 13;
+  return '<svg class="shm run" viewBox="0 -3.5 100 63.5" role="img" aria-label="Yards a carry through each gap"><g class="yl"><path d="M0 ' + (Y - 11.25) + 'H100M0 ' + (Y - 22.5) + 'H100M0 ' + (Y - 33.75) + 'H100"/><text x="99.2" y="' + (Y - 23.3) + '">5 yards</text></g>' +
+    lanes.map((l, i) => {
+      const h = up(l[0]), x = X(i), t = Y - h, at = (dx, y) => (x + dx).toFixed(1) + " " + y.toFixed(2);
+      return '<g><path d="M' + at(-4.9, Y) + 'L' + at(-4.9, Math.min(Y, t + 1.6)) + 'Q' + at(-4.9, t) + ' ' + at(-3.3, t) + 'L' + at(3.3, t) + 'Q' + at(4.9, t) + ' ' + at(4.9, Math.min(Y, t + 1.6)) + 'L' + at(4.9, Y) + 'Z" fill="' + l[1] + '"/><text class="v" x="' + x.toFixed(1) + '" y="' + (t - 1.6).toFixed(2) + '">' + l[2] + '</text>' +
+        (l[4] ? '<rect class="td" x="' + (x - (l[4] > 1 ? 4.6 : 3.4)).toFixed(1) + '" y="' + (t - 11.3).toFixed(2) + '" width="' + (l[4] > 1 ? 9.2 : 6.8) + '" height="4.2" rx="1.3"/><text class="td" x="' + x.toFixed(1) + '" y="' + (t - 8.1).toFixed(2) + '">' + (l[4] > 1 ? l[4] + " TD" : "TD") + '</text>' : '') +
+        '<text class="n" x="' + x.toFixed(1) + '" y="51.6">' + l[3] + '</text><text class="w" x="' + x.toFixed(1) + '" y="57.4">' + SH_LANE[i] + '</text></g>'; }).join("") +
+    '<path class="los" d="M0 ' + Y + 'H100"/></svg>';
+}
+// the shots themselves, the ones that went in on top
+function shDots(k, all, big){
+  const m = big || 1, r = q => (q * m).toFixed(2), D = all.map(s =>
+    k === "ball" ? [s.in ? 1 : 0, '<circle class="' + (s.in ? "in" : "no") + '" cx="' + s.x + '" cy="' + (36.5 - s.y) + '" r="' + r(s.in ? 0.55 : 0.48) + '"/>'] :
+    k === "ice" ? (s.x < 25 ? null : [s.in ? 1 : 0, '<circle class="' + (s.in ? "in" : "no") + '" cx="' + (s.y + 42.5).toFixed(1) + '" cy="' + (s.x - 25).toFixed(1) + '" r="' + r(s.in ? 1.35 : 0.85) + '"/>']) :
+    s.pen || shPY(s.x) > 42 ? null : [s.in ? 2 : s.on ? 1 : 0, '<circle class="' + (s.in ? "in" : s.on ? "on" : "no") + '" cx="' + shPX(s.y).toFixed(1) + '" cy="' + shPY(s.x).toFixed(1) + '" r="' + r(s.in ? 1.05 : 0.8) + '"/>']).filter(Boolean);
+  const pens = k === "soc" ? all.filter(s => s.pen) : [], got = pens.filter(s => s.in).length;
+  return '<g class="shd">' + D.sort((a, b) => a[0] - b[0]).map(q => q[1]).join("") + (pens.length ? '<circle class="' + (got ? "in" : "no") + '" cx="34" cy="13.4" r="' + r(1.05) + '"/>' : '') + '</g>' + (pens.length && !big ? shTag([34, 16.9, 1.7], got + "/" + pens.length + (pens.length > 1 ? " pens" : " pen"), "") : '');
+}
+const SH_SHARE = v => "rgba(255,122,26," + Math.min(0.72, 0.04 + v).toFixed(2) + ")";
+const shN = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
+/* One lot of shots on their map. T: what they come to. tags: nothing, or what goes on each zone. */
+function shDraw(k, lg, all, T, hand, o){
+  o = o || {}; const n = T.all || 1;
+  if (k === "nfl") return shField(T.n.map((a, z) => [SH_SHARE(a / n * 1.9), T.t[z] ? T.t[z] + " TD" : "", a ? T.m[z] + '<i>/' + a + '</i>' : "&ndash;", a ? (T.y[z] / a).toFixed(1) + " yards each" : "none"]));
+  if (k === "run") return shLanes(T.n.map((a, z) => [a ? T.y[z] / a : 0, SH_SHARE(0.16 + a / n * 1.7), a ? (T.y[z] / a).toFixed(1) : "", String(a), T.t[z]]));
+  if (k === "cric"){
+    const runs = T.y.reduce((a, v) => a + v, 0) || 1, top = Math.max(...T.y) / runs || 1;
+    return shWheel(T.y.map(v => "rgba(255,122,26," + (v ? 0.08 + 0.62 * v / runs / top : 0.02).toFixed(2) + ")"), hand, o.bare ? '' : T.y.map((v, z) => { const c = shWheelAt(hand, z); return shTag([c[0], c[1], 3.5], o.runs ? String(v) : pct(v / runs), SH_GROUND[z]); }).join(""));
+  }
+  const inner = shDots(k, all, o.big), ball = k === "ball";
+  // (a soccer player has too few to need a number on each part of the pitch, and one game's are in the table under it: the tags would sit on them)
+  const tags = k === "soc" || o.bare || o.plain ? "" : SH[k].at.map((at, z) => T.n[z] >= 3 && !(ball && T.n[z] / n < 0.03) ? shTag([at[0], at[1], SH[k].sz], ball ? Math.round(T.m[z] / T.n[z] * 100) + "%" : String(T.n[z]), ball ? T.m[z] + "/" + T.n[z] : T.m[z] ? shN(T.m[z], "goal") : "") : "").join("");
+  const map = k === "soc" ? shPitch(null, inner + tags) : shFloor(lg, null, inner + tags);
+  if (o.bare) return map.replace(/viewBox="[^"]*"/, 'viewBox="' + {ball:"0 7.6 50 34.2", ice:"0 14 85 61.6", soc:"4 0 60 34"}[k] + '"');   // (a tile has the busy part of it)
+  return map + (k === "soc" && !o.bare ? '<div class="shk"><span><i class="g"></i>Goal</span><span><i class="o"></i>On target</span><span><i></i>Wide or blocked</span></div>' : '');
+}
+/* What a side gives up, zone by zone, against the rest of its league: orange where it's more than most. says(z, k): what each zone's tag says. */
+function shGive(k, lg, R, hand, says){
+  const c = z => { const q = R([z]); return shHeat(q ? q.per / (q.lg || 1) : 1); }, Z = [...Array(SH[k].z).keys()];
+  if (k === "nfl") return shField(Z.map(z => { const q = R([z]), s = says(z, q); return [c(z), "", s[0], s[1]]; }));
+  if (k === "run") return shLanes(Z.map(z => { const q = R([z]), s = says(z, q); return [q && q.rate ? q.rate : 0, c(z), s[0], s[1]]; }));
+  if (k === "cric") return shWheel(Z.map(c), hand, Z.map(z => { const w = shWheelAt(hand, z), s = says(z, R([z])); return shTag([w[0], w[1], 3.5], s[0], SH_GROUND[z]); }).join(""));
+  const inner = SH[k].at.map((at, z) => { const q = R([z]); if (!q) return ""; const s = says(z, q); return shTag([at[0], at[1], SH[k].sz], s[0], k === "ball" && (z === 5 || z === 6) ? "" : s[1]); }).join("");
+  return k === "soc" ? shPitch(Z.map(c), inner) : shFloor(lg, Z.map(c), inner);
+}
+const shTopYards = k => k.at === 1 ? "most yards" : ordn(k.at) + " most yards";
 function shotsInner(x){
   const g = x.g, e = (S.shots || {})[g.league + "|" + x.p.id];
   if (!e || !e.r) return "";
   const home = tmSide(g, x.p) === String(g.home.id);
   return shotsBody(g.league, e.r, String(home ? g.away.id : g.home.id), home ? g.away.abbr : g.home.abbr, x);
 }
+// his in the game that's on (or that he's just played), by which of his maps it is
+function shToday(x, which){
+  const L = x.g && x.p && mapLive(x.g), m = L && [].concat(L.home || [], L.away || []).find(q => q[0] === String(x.p.id)), s = m ? String(m[{s:1, c:2, u:3}[which]] || "") : "";
+  return s ? (shKind(x.g.league) === "cric" ? s : "!" + s) : "";
+}
+// which map of his is open: the one he's picked on this bet, or the one the bet's about
+function shOpen(lg, r, x){ const L = shSets(lg, r, x.stat); return L.find(q => x.shk && x.shk.stat === x.stat && x.shk.k === q[0]) || L[0]; }
 // op: the side he's up against, or "" on his page in Teams, which has his own map alone. x: what's been picked on it
 function shotsBody(lg, r, op, opA, x){
-  const thr = lg === "nfl" && r.c.length > r.s.length, games = shotsOf(lg, thr ? r.c : r.s), vs = !!(op && r.t[op]);
-  const n = x.shn || 0, use = n ? games.slice(-n) : games, all = [].concat(...use), view = x.shv === "opp" && vs ? "opp" : "his", rows = SH_ROWS[SH_BALL(lg) ? "ball" : lg];
-  if (all.length < (lg === "nfl" ? 8 : 12) && !n) return "";
-  const Z = rows.reduce((a, q) => Math.max(a, ...q[1]), 0) + 1, att = Array(Z).fill(0), md = Array(Z).fill(0), yd = Array(Z).fill(0), tds = Array(Z).fill(0);
-  all.forEach(s => { if (s.z < Z){ att[s.z]++; if (s.in) md[s.z]++; yd[s.z] += s.yd || 0; if (s.td) tds[s.z]++; } });
-  const tot = att.reduce((a, v) => a + v, 0) || 1, R = zs => shRank(r, op, zs, lg === "nfl" ? 3 : 1);
-  const segs = !vs ? "" : mkSeg("shv", [["his", thr ? "His throws" : lg === "nfl" ? "His targets" : "His shots"], ["opp", opA + (lg === "nfl" ? " give up" : " give up")]], view, "Whose map"), spans = view === "his" ? '<div class="shn">' + [[0, "Season"], [10, "Last 10"], [5, "Last 5"]].map(q => '<button data-shn="' + q[0] + '" class="' + (n === q[0] ? "on" : "") + '">' + q[1] + '</button>').join("") + '</div>' : '';
-  let map = "", foot = "";
-  if (lg === "nfl"){
-    const cell = z => {
-      const k = R([z]), d = k ? k.per / (k.lg || 1) : 1, sh = att[z] / tot;
-      return view === "opp" ? '<div style="background:' + shHeat(d) + '"><b>' + (k ? ordn(k.at) : "-") + '</b><span>' + (k ? k.per.toFixed(0) + " yards a game" : "") + '</span></div>'
-        : '<div style="background:rgba(255,122,26,' + Math.min(0.72, 0.04 + sh * 1.9).toFixed(2) + ')">' + (tds[z] ? '<u>' + tds[z] + ' TD</u>' : '') + '<b>' + md[z] + '<i>/' + att[z] + '</i></b><span>' + (att[z] ? (yd[z] / att[z]).toFixed(1) + " yards each" : "none") + '</span></div>';
-    };
-    map = '<div class="shf"><small>Deep</small>' + [3, 4, 5].map(cell).join("") + '<small>Short</small>' + [0, 1, 2].map(cell).join("") + '<small></small><em>Left</em><em>Middle</em><em>Right</em></div>';
-    const top = rows.map((q, z) => [z, att[z]]).sort((a, b) => b[1] - a[1])[0], k = R([top[0]]), best = rows.map((q, z) => [z, (R([z]) || {}).at || 99]).filter(q => att[q[0]] / tot >= 0.08).sort((a, b) => a[1] - b[1])[0];
-    foot = '<div class="shw">' + esc(pct(top[1] / tot) + (thr ? " of his throws go " : " of his targets go ") + rows[top[0]][0] + (k ? ", where " + opA + " give up the " + (k.at === 1 ? "most yards" : ordn(k.at) + " most yards") : "") + "." + (best && best[0] !== top[0] && best[1] <= 8 ? " They give up the " + (best[1] === 1 ? "most" : ordn(best[1]) + " most") + " " + rows[best[0]][0] + ", where " + pct(att[best[0]] / tot) + " of his go." : "")) + ' Deep is 15 yards or more in the air.</div>';
+  const sets = shSets(lg, r, x.stat), it = shOpen(lg, r, x); if (!it) return "";
+  const k = it[1], run = k === "run", G = run ? r.rt : r.t, games = shotsOf(k, lg, it[2]), vs = !!(op && G && G[op] && G[op][0] > 0), hand = r.h === "L" ? "L" : "R";
+  const today = op ? shToday(x, it[0]) : "", n = x.shn < 0 && !today ? 0 : x.shn || 0, use = n < 0 ? shotsOf(k, lg, today) : n ? games.slice(-n) : games, all = [].concat(...use), view = x.shv === "opp" && vs ? "opp" : "his", rows = SH[k].rows;
+  if ([].concat(...games).length < SH[k].min) return "";
+  const T = shSum(k, all), tot = all.length || 1, R = zs => shRank(G, op, zs, SH[k].per), his = it[0] === "c" ? "His throws" : run ? "His runs" : k === "nfl" ? "His catches" : k === "cric" ? "His runs" : "His shots";
+  const which = sets.length > 1 ? mkSeg("shk", sets.map(q => [q[0], {c:"Throws", u:"Runs", s:"Catches"}[q[0]]]), it[0], "Which of his plays") : "";
+  const segs = !vs ? "" : mkSeg("shv", [["his", his], ["opp", opA + " give up"]], view, "Whose map"), unit = k === "cric" ? " inns" : "";
+  const spans = view === "his" ? '<div class="shn">' + (today ? [[-1, "This game"]] : []).concat([[0, k === "cric" ? "All" : "Season"], [10, "Last 10"], [5, "Last 5"]]).map(q => '<button data-shn="' + q[0] + '" class="' + (n === q[0] ? "on" : "") + '">' + q[1] + '</button>').join("") + '</div>' : '';
+  const map = view === "his" ? shDraw(k, lg, all, T, hand, n < 0 ? {plain:true, runs:true, big:1.35} : null) : shGive(k, lg, R, hand, (z, q) => k === "nfl" ? [q ? ordn(q.at) : "-", q ? q.per.toFixed(0) + " yards a game" : ""] : run ? [q ? ordn(q.at) : "-", q && q.rate ? q.rate.toFixed(1) : "-"] : [ordn(q.at), q.per.toFixed(1)]);
+  let foot = "";
+  if (k === "nfl" || run){
+    const top = rows.map((q, z) => [z, T.n[z]]).sort((a, b) => b[1] - a[1])[0], g = R([top[0]]), best = rows.map((q, z) => [z, (R([z]) || {}).at || 99]).filter(q => T.n[q[0]] / tot >= 0.08).sort((a, b) => a[1] - b[1])[0], sh = pct(top[1] / tot);
+    foot = '<div class="shw">' + esc((run ? sh + " of his runs go " : sh + (it[0] === "c" ? " of his throws go " : " of the throws to him go ")) + rows[top[0]][0] + (run && top[1] ? " at " + (T.y[top[0]] / top[1]).toFixed(1) + " yards each" : "") + (g ? ", where " + opA + " give up the " + shTopYards(g) : "") + "." +
+      (best && best[0] !== top[0] && best[1] <= 8 ? " They give up the " + (best[1] === 1 ? "most" : ordn(best[1]) + " most") + " " + rows[best[0]][0] + ", where " + pct(T.n[best[0]] / tot) + " of his go." : "")) + '</div>';
   } else {
-    const zones = SH_AT[SH_BALL(lg) ? "ball" : "nhl"], sz = SH_BALL(lg) ? 1.62 : 2.7;
-    if (view === "opp"){
-      const zs = zones.map((_, z) => { const k = R([z]); return shHeat(k ? k.per / (k.lg || 1) : 1); });
-      map = shFloor(lg, zs, zones.map((at, z) => { const k = R([z]); return k ? shTag([at[0], at[1], sz], ordn(k.at), SH_BALL(lg) && (z === 5 || z === 6) ? "" : k.per.toFixed(1)) : ""; }).join(""));
-    } else {
-      const dots = all.map(s => SH_BALL(lg) ? '<circle class="' + (s.in ? "in" : "no") + '" cx="' + s.x + '" cy="' + (36.5 - s.y) + '" r="' + (s.in ? 0.55 : 0.48) + '"/>' : s.x < 25 ? '' : '<circle class="' + (s.in ? "in" : "no") + '" cx="' + (s.y + 42.5).toFixed(1) + '" cy="' + (s.x - 25).toFixed(1) + '" r="' + (s.in ? 1.35 : 0.85) + '"/>');
-      // (the ones that went in on top)
-      const sorted = all.map((s, i) => [s.in ? 1 : 0, dots[i]]).sort((a, b) => a[0] - b[0]).map(q => q[1]).join("");
-      map = shFloor(lg, null, '<g class="shd">' + sorted + '</g>' + zones.map((at, z) => att[z] >= 3 && !(SH_BALL(lg) && att[z] / tot < 0.03) ? shTag([at[0], at[1], sz], SH_BALL(lg) ? Math.round(md[z] / att[z] * 100) + "%" : String(att[z]), SH_BALL(lg) ? md[z] + "/" + att[z] : md[z] ? md[z] + (md[z] === 1 ? " goal" : " goals") : "") : "").join(""));
-    }
-    const ice = lg === "nhl";
-    foot = '<div class="shr hd' + (vs ? '' : ' own') + '"><span></span><b>Of his shots</b><b>' + (ice ? "Go in" : "He makes") + '</b>' + (vs ? '<b>' + esc(opA) + ' give up</b>' : '') + '</div>' + rows.map(q => {
-      const a = q[1].reduce((t, z) => t + att[z], 0), m = q[1].reduce((t, z) => t + md[z], 0), k = R(q[1]);
-      return '<div class="shr' + (vs ? '' : ' own') + '"><span>' + q[0] + '</span><b>' + pct(a / tot) + '</b><b>' + (a ? pct(m / a) : "-") + '</b>' + (vs ? '<b class="' + (k && k.at <= k.of * 0.27 ? "hi" : k && k.at > k.of * 0.73 ? "lo" : "") + '">' + (k ? ordn(k.at) + '<small> most</small>' : "-") + '</b>' : '') + '</div>';
+    const heads = {ball:["Of his shots", "He makes"], ice:["Of his shots", "Go in"], soc:["Shots", "On target", "Goals"], cric:["Of his runs", "4s and 6s"]}[k], runs = T.y.reduce((a, v) => a + v, 0) || 1;
+    const cls = vs ? "" : " own", c5 = k === "soc" ? " five" : "", pens = k === "soc" && !T.n[7];
+    foot = '<div class="shr hd' + cls + c5 + '"><span></span>' + heads.map(q => '<b>' + q + '</b>').join("") + (vs ? '<b>' + esc(opA) + ' give up</b>' : '') + '</div>' + rows.map(q => {
+      if (pens && q[1][0] === 7) return "";
+      const a = shAdd(T.n, q[1]), m = shAdd(T.m, q[1]), g = R(q[1]);
+      const cells = k === "soc" ? [a, shAdd(T.o, q[1]), m] : k === "cric" ? [pct(shAdd(T.y, q[1]) / runs), shAdd(T.f, q[1]) + '<small> &middot; </small>' + shAdd(T.t, q[1])] : [pct(a / tot), a ? pct(m / a) : "-"];
+      return '<div class="shr' + cls + c5 + '"><span>' + q[0] + '</span>' + cells.map(v => '<b>' + v + '</b>').join("") + (vs ? '<b class="' + shHot(g) + '">' + (g ? ordn(g.at) + '<small> most</small>' : "-") + '</b>' : '') + '</div>';
     }).join("");
+    const nh = all.filter(s => s.head).length;
+    if (k === "soc" && nh) foot += '<div class="shw">' + esc(nh === all.length ? "All of them headers." : nh + " of his " + all.length + (nh === 1 ? " was a header." : " were headers.")) + '</div>';
   }
-  return segs + map + spans + foot + '<div class="small muted shc">' + (n ? "His last " + use.length : use.length) + (n ? " games" : use.length === 1 ? " game" : " games") + (lg === "nhl" ? ", shots on goal only" : "") + ", to " + histDay(r.to) + ". From ESPN's play by play.</div>";
+  const from = r.in && r.in !== lg && vs ? " " + opA + "'s are in the " + leagueName(r.in) + "." : "";
+  return which + segs + map + spans + foot + '<div class="small muted shc">' + (n < 0 ? "This game" : (n ? "His last " + use.length : use.length) + (k === "cric" ? " innings" : use.length === 1 && !n ? " game" : " games")) + (k === "ice" ? ", shots on goal only" : k === "cric" ? (n < 0 ? "" : {both:" in the BBL and T20Is", t20i:" in T20Is", bbl:" in the BBL"}[r.from] || "") + (hand === "L" ? ", drawn for a left-hander" : ", drawn for a right-hander") : k === "soc" && n >= 0 ? ", all competitions" : "") + (n < 0 ? "" : ", to " + histDay(r.to)) + "." + esc(from) + " From ESPN's " + (k === "cric" ? "scorecards" : "play by play") + ".</div>";
 }
 const histDay = d => { const t = new Date(d + "T12:00:00Z"); return isNaN(t) ? d : t.toLocaleDateString([], {day: "numeric", month: "short"}); };
 document.addEventListener("click", e => {
-  const b = e.target && e.target.closest ? e.target.closest("[data-shv],[data-shn]") : null; if (!b) return;
+  const b = e.target && e.target.closest ? e.target.closest("[data-shv],[data-shn],[data-shk],[data-shgo]") : null; if (!b) return;
+  if (b.dataset.shgo != null) return shGo();
   const x = S.sheet && S.sheet.p ? S.sheet : S.tab === "teams" ? (S.tmSh = S.tmSh || {}) : null; if (!x) return;
-  if (b.dataset.shv) x.shv = b.dataset.shv; else x.shn = +b.dataset.shn;
+  if (b.dataset.shv) x.shv = b.dataset.shv; else if (b.dataset.shk) x.shk = {k:b.dataset.shk, stat:x.stat}; else x.shn = +b.dataset.shn;
   if (S.sheet && S.sheet.p) updateFormBox(); else renderTeams();
 });
 // his page in Teams has it too: his own shots, with nobody to play
 function tmShotsHtml(lg, team, pid){
-  if (!SH_LG.includes(lg) || !team) return "";
-  const k = tmGet("/api/shots?league=" + lg + "&team=" + encodeURIComponent(team) + "&id=" + encodeURIComponent(pid)), r = k.d && k.d.ok ? k.d : null, h = r ? shotsBody(lg, r, "", "", S.tmSh || {}) : "";
-  return h ? '<h3 class="tm-h3">' + shTitle(lg) + '</h3><div class="card shcard">' + h + '</div>' : "";
+  if (!shKind(lg) || !team) return "";
+  const k = tmGet("/api/shots?league=" + lg + "&team=" + encodeURIComponent(team) + "&id=" + encodeURIComponent(pid)), r = k.d && k.d.ok ? k.d : null, x = S.tmSh || {}, h = r ? shotsBody(lg, r, "", "", x) : "";
+  return h ? '<h3 class="tm-h3">' + shTitle(lg, r, x) + '</h3><div class="card shcard">' + h + '</div>' : "";
 }
-const shTitle = lg => lg === "nfl" ? "Where the ball goes" : "Shot map";
+function shTitle(lg, r, x){ const it = r && x ? shOpen(lg, r, x) : null, k = it ? it[1] : shKind(lg); return k === "run" ? "Where he runs" : k === "nfl" ? "Where the ball goes" : k === "cric" ? "Where he scores" : "Shot map"; }
+// the Map button at the top of his card, once there's one to go to (it's a long way down)
+const SH_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.500a7 7 0 0 1 14 0c0 5.200-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.300"/></svg>';
+const shPill = x => shotsInner(x) ? '<button class="pc-map" data-shgo aria-label="Go to his map">' + SH_PIN + 'Map</button>' : '';
+function shGo(again){
+  const w = $("shwrap"); if (!w || w.hidden) return;
+  if (again !== true) S.shAt = Date.now();
+  w.scrollIntoView({block:"start", behavior: again === true || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+// (his games and chances can still be coming in above it, which pushes it down: it's gone back to, till he's moved the card himself)
+function shStay(){ if (Date.now() - (S.shAt || 0) < 4000 && Date.now() - S.shAt > 350) shGo(true); }
+["touchstart", "wheel", "pointerdown"].forEach(ev => $("sheet").addEventListener(ev, () => { S.shAt = 0; }, {passive:true, capture:true}));
+
+/* ---------- 8.6.38: a game's Maps tab ----------
+   Before the start, where one side gets its shots (or throws, or runs) beside where the other gives them up, and each man's own. Once it's on, the game's own as
+   it goes, all of them or one man's, with the season a tap away. The season comes from /api/map (Form.gameMap) and the game's own with its page (S.game.map). */
+const mapLive = g => { const m = S.game && S.game.map; return m && m.id === g.id && ((m.home || []).length || (m.away || []).length) ? m : null; };
+function mapOn(g){ return !!(g && !g.demo && !g.off && shKind(g.league) && !scoreOnly(g) && (!["uefa.nations", "fifa.worldq.uefa", "fifa.friendly"].includes(g.league) || mapLive(g))); }
+async function loadMap(g){
+  S.mpd = S.mpd || {};
+  const had = S.mpd[g.id]; if (had && (had.busy || Date.now() - had.at < (had.r ? 6 * 3600e3 : 45e3))) return;
+  S.mpd[g.id] = {busy:true, at:Date.now(), r:had && had.r};
+  let r = null; try { r = await api("/api/map?id=" + encodeURIComponent(g.id)); } catch (e) {}
+  S.mpd[g.id] = {at:Date.now(), r: r && r.ok ? r : had && had.r, none: !(r && r.ok)};
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "maps") renderGame(true);
+}
+// what's picked on it: the side (at), the game's own or the season (v), throws or runs (k), and one man (man)
+function mapPicked(g){
+  if (S.mpq && S.mpq.id === g.id) return S.mpq;
+  // it opens on the side your picks are on when they're all on one, or whoever's batting
+  const n = {home:0, away:0}, L = mapLive(g);
+  ((S.state && S.state.picks) || []).forEach(p => { if (p.game_id === g.id) S.game.teams.forEach(t => { if (t.players.some(q => q.id === p.athlete_id)) n[t.side]++; }); });
+  const bat = L && g.sport === "cricket" && S.game.box && (S.game.box.inns || []).find(x => x.now);
+  return S.mpq = {id:g.id, at: bat ? bat.side : n.away && !n.home ? "away" : "home", v:"", k:"nfl", man:"", all:false};
+}
+const mapWord = {ball:["shots", "shot"], ice:["shots on goal", "shot on goal"], soc:["shots", "shot"], nfl:["throws", "throw"], run:["runs", "run"], cric:["runs", "run"]};
+function mapsHtml(g){
+  const q = mapPicked(g), L = mapLive(g), base = shKind(g.league), k = base === "nfl" ? q.k : base, D = (S.mpd || {})[g.id], r = D && D.r, v = L && q.v !== "season" ? "now" : "season", A = g[q.at], O = g[q.at === "home" ? "away" : "home"];
+  if (!r && !(D && D.busy) && !(D && D.none && Date.now() - D.at < 45e3)) setTimeout(() => loadMap(g), 0);
+  const crest = t => logoHtml(t.logo, t.color, t.abbr);
+  let h = '<div class="mp"><div class="segs bxt">' + ["home", "away"].map(s => '<button data-mps="' + s + '" class="' + (q.at === s ? "on" : "") + '">' + crest(g[s]) + '<span>' + esc(g[s].abbr || g[s].name) + '</span></button>').join("") + '</div>';
+  const two = [];
+  if (L) two.push(mkSeg("mpv", [["now", g.state === "post" ? "This game" : "Live"], ["season", "Season"]], v, "This game or the season"));
+  if (base === "nfl") two.push(mkSeg("mpk", [["nfl", "Throws"], ["run", "Runs"]], k, "Throws or runs"));
+  if (two.length) h += '<div class="mptop">' + two.join("") + '</div>';
+  return h + (v === "now" ? mapNow(g, L, k, q, A, O) : mapSeason(g, r, D, k, q, A, O)) + '</div>';
+}
+// this game: everyone's, or one man's
+function mapNow(g, L, k, q, A, O){
+  const at = {ball:1, ice:1, soc:1, cric:1, nfl:2, run:3}[k], cric = k === "cric", who = {}, men = [];
+  S.game.teams.forEach(t => t.players.forEach(p => { who[p.id] = p; }));
+  (L[q.at] || []).forEach(m => {
+    const s = String(m[at] || ""), all = s ? [].concat(...shotsOf(k, g.league, cric ? s : "!" + s)) : [];
+    if (s) men.push({id:m[0], all, T:shSum(k, all), hand: cric && m[2] === "L" ? "L" : "R", p:who[m[0]], catches:false});
+  });
+  // the men a throw was to are there as well, under their catches
+  const to = k === "nfl" ? (L[q.at] || []).filter(m => m[1]).map(m => { const all = [].concat(...shotsOf(k, g.league, "!" + m[1])); return {id:m[0], all, T:shSum(k, all), hand:"R", p:who[m[0]], catches:true}; }) : [];
+  if (!men.length) return '<div class="empty"><b>Nothing from ' + esc(A.abbr || A.name) + ' yet</b>Their ' + mapWord[k][0] + ' go on here as they happen.</div>';
+  const list = men.concat(to).filter(m => m.id).sort((a, b) => cric ? b.T.y.reduce((t, x) => t + x, 0) - a.T.y.reduce((t, x) => t + x, 0) : (a.catches - b.catches) || b.all.length - a.all.length), key = m => (m.catches ? "to" : "") + m.id;
+  // in cricket the wheel is one batter's at a time, or the side's with everybody the same way round
+  const one = list.find(m => key(m) === q.man), all = one ? one.all : [].concat(...men.map(m => m.all)), T = shSum(k, all), sum = a => a.reduce((t, x) => t + x, 0);
+  const says = m => k === "ball" ? sum(m.T.m) + "/" + m.all.length : k === "ice" || k === "soc" ? (sum(m.T.m) ? sum(m.T.m) + "/" : "") + m.all.length : k === "cric" ? String(sum(m.T.y)) : k === "run" ? m.all.length + " for " + sum(m.T.y) : sum(m.T.m) + "/" + m.all.length;
+  let h = '<div class="mpmen">' + '<button data-mpm="" class="' + (one ? "" : "on") + '">Everyone</button>' + list.map(m => '<button data-mpm="' + esc(key(m)) + '" class="' + (one === m ? "on" : "") + '">' + esc(m.p ? bxName(m.p.name) : "No name") + '<b>' + says(m) + '</b></button>').join("") + '</div>';
+  const n = all.length, goals = sum(T.m), line = k === "ball" ? goals + " of " + n + " (" + pct(goals / (n || 1)) + ")" : k === "ice" ? shN(n, "shot") + " on goal, " + shN(goals, "goal") : k === "soc" ? shN(n, "shot") + ", " + sum(T.o) + " on target, " + shN(goals, "goal") : k === "cric" ? sum(T.y) + " runs, " + shN(sum(T.f), "four") + ", " + shN(sum(T.t), "six", "sixes")
+    : k === "run" ? shN(n, "run") + " for " + sum(T.y) + " yards" : sum(T.m) + " of " + n + " for " + sum(T.y) + " yards";
+  h += '<div class="card shcard"><div class="mphd"><b>' + esc(one ? (one.p ? one.p.name : "No name") : A.short || A.name) + '</b><span>' + esc(line) + '</span></div>' + shDraw(k, g.league, all, T, one ? one.hand : "R", {runs:true, plain:true, big: k === "soc" ? 0 : n < 45 ? 1.35 : 1.15});
+  if (k !== "nfl" && k !== "run"){
+    const heads = {ball:["Shots", "In", "Hit"], ice:["Shots", "Goals"], soc:["Shots", "On target", "Goals"], cric:["Runs", "Fours", "Sixes"]}[k], cls = heads.length === 3 ? " four" : " own";
+    h += '<div class="shr hd' + cls + '"><span></span>' + heads.map(x => '<b>' + x + '</b>').join("") + '</div>' + SH[k].rows.map(w => {
+      const a = shAdd(T.n, w[1]), m = shAdd(T.m, w[1]); if (k === "soc" && w[1][0] === 7 && !a) return "";
+      return '<div class="shr' + cls + '"><span>' + w[0] + '</span>' + (k === "ball" ? [a, m, a ? pct(m / a) : "-"] : k === "ice" ? [a, m] : k === "soc" ? [a, shAdd(T.o, w[1]), m] : [shAdd(T.y, w[1]), shAdd(T.f, w[1]), shAdd(T.t, w[1])]).map(x => '<b>' + x + '</b>').join("") + '</div>';
+    }).join("");
+  }
+  if (one && one.p) h += '<button class="btn small mpgo" data-mpp="' + esc(one.id) + '">Open his card</button>';
+  const note = {ball:"Green went in.", ice:"Green is a goal. Shots on goal only.", soc:"", nfl:"Caught out of thrown, and yards each.", run:"Yards each through each gap, with how many went there under it.",
+    cric: one ? "Drawn for a " + (one.hand === "L" ? "left" : "right") + "-hander, the batter at the top." : "Everybody's as if they were right-handed, the batter at the top."}[k];
+  return h + '<div class="small muted shc">' + note + (note ? " " : "") + 'From ESPN\'s ' + (k === "cric" ? "scorecard" : "play by play") + (g.state === "in" ? ', as it comes.' : '.') + '</div></div>';
+}
+// the season: where this side gets its shots, and where the other one gives them up
+function mapSeason(g, r, D, k, q, A, O){
+  if (!r) return D && D.none ? '<div class="empty"><b>No maps for this one yet</b>There aren\'t enough games with places in them for these two sides.</div>' : '<div class="card"><div class="cload"><div class="spin"></div>Getting both sides\' season</div></div>';
+  const a = r[q.at], o = r[q.at === "home" ? "away" : "home"], run = k === "run", ho = o && r.heads[o.in], ha = a && r.heads[a.in], give = ho && (run ? ho.rt : ho.t), get = ha && (run ? ha.rf : ha.f), nA = A.abbr || A.name, nO = O.abbr || O.name;
+  if (!give || !get || !give[o.id] || !get[a.id]) return '<div class="empty"><b>No map of ' + esc(!give || !give[o.id] ? nO : nA) + ' yet</b>ESPN hasn\'t said where anything went in their games this season.</div>' + mapMen(g, r, k, q, A, O);
+  const per = SH[k].per, G = zs => shRank(give, o.id, zs, per), F = zs => shRank(get, a.id, zs, per), mine = get[a.id], Z = [...Array(SH[k].z).keys()], tot = shAdd(mine[per] || [], Z) || 1, share = zs => shAdd(mine[per] || [], zs) / tot;
+  const what = {ball:"shoot", ice:"shoot", soc:"shoot", nfl:"throw", run:"run", cric:"score"}[k], theirs = {ball:"their shots", ice:"their shots", soc:"their shots", nfl:"their passing yards", run:"their rushing yards", cric:"their runs"}[k];
+  let h = '<div class="card shcard"><div class="mphd"><b>Where ' + esc(nA) + ' ' + what + ', and what ' + esc(nO) + ' give up</b></div>' +
+    shGive(k, g.league, G, "R", (z, w) => k === "run" ? [pct(share([z])), w ? ordn(w.at) : "-"] : [pct(share([z])), w ? (k === "nfl" ? nO + " " + ordn(w.at) + " most" : ordn(w.at)) : ""]) +
+    '<div class="shk mpk"><span><i class="hot"></i>' + esc(nO) + ' give up more than most</span><span><i class="cold"></i>Less</span></div>';
+  // the part of it that suits them best: they're there more than most, and it's given up more than most
+  const parts = SH[k].rows.filter(w => !(k === "soc" && w[1][0] === 7)), fit = parts.map(w => { const f = F(w[1]), v = G(w[1]); return f && v ? {w, f, v, s:(f.per / (f.lg || 1)) * (v.per / (v.lg || 1)), sh:share(w[1])} : null; }).filter(x => x && x.sh >= 0.08).sort((x, y) => y.s - x.s), b = fit[0], low = fit[fit.length - 1];
+  const place = x => x.w[0].toLowerCase(), rk = x => x.at === 1 ? "the most" : "the " + ordn(x.at) + " most";
+  if (b && b.s > 1.05) h += '<div class="shw"><b>Best fit: ' + esc(place(b)) + '.</b> ' + esc(pct(b.sh) + " of " + theirs + (k === "nfl" || run ? "" : " come from there") + ", " + rk(b.f) + " of the " + b.f.of + ", and " + nO + " give up " + rk(b.v) + ".") + '</div>';
+  if (low && low !== b && low.s < 0.92) h += '<div class="shw"><b>Hardest: ' + esc(place(low)) + '.</b> ' + esc(nO + " give up " + (low.v.at === low.v.of ? "the fewest" : "the " + ordn(low.v.of - low.v.at + 1) + " fewest") + " there.") + '</div>';
+  if (k !== "nfl" && !run){
+    const h2 = {ball:["Of their shots", "They make"], ice:["Of their shots", "Go in"], soc:["Shots a game", "Go in"], cric:["Of their runs", "4s and 6s"]}[k];
+    h += '<div class="shr hd"><span></span><b>' + h2[0] + '</b><b>' + h2[1] + '</b><b>' + esc(nO) + ' give up</b></div>' + parts.map(w => {
+      const v = G(w[1]), n = shAdd(mine[1], w[1]), m = shAdd(mine[k === "soc" ? 3 : 2] || [], w[1]);
+      return '<div class="shr"><span>' + w[0] + '</span><b>' + (k === "soc" ? (n / mine[0]).toFixed(1) : pct(share(w[1]))) + '</b><b>' + (k === "cric" ? shAdd(mine[3] || [], w[1]) + '<small> &middot; </small>' + shAdd(mine[4] || [], w[1]) : n ? pct(m / n) : "-") + '</b><b class="' + shHot(v) + '">' + (v ? ordn(v.at) + '<small> most</small>' : "-") + '</b></div>';
+    }).join("");
+  }
+  const says = {ball:"The number is how much of " + nA + "'s shooting is from there, with where " + nO + " sit for giving it up under it.", nfl:"The number is how much of " + nA + "'s passing yards go there.", run:"The number is how much of " + nA + "'s rushing yards go through each gap, with where " + nO + " sit for giving it up. A lane's height is the yards a carry " + nO + " give up there.",
+    cric:"The number is how much of " + nA + "'s runs go there, drawn for a right-hander with the batter at the top."};
+  h += '<div class="small muted shc">' + esc((says[k] || says.ball) + " " + (o.in === a.in ? ho.name + " games" : ha.name + " and " + ho.name + " games") + (k === "cric" ? ", this season and last" : " this season") + ", to " + histDay(r.to) + ". From ESPN's " + (k === "cric" ? "scorecards." : "play by play.")) + '</div></div>';
+  return h + mapMen(g, r, k, q, A, O);
+}
+/* Each man's own, a tile each, busiest first: his last ten, and what the other side gives up from his spots against what the league does. */
+function mapMen(g, r, k, q, A, O){
+  const a = r[q.at], o = r[q.at === "home" ? "away" : "home"]; if (!a) return "";
+  const run = k === "run", cric = k === "cric", ho = o && r.heads[o.in], give = ho && (run ? ho.rt : ho.t), team = S.game.teams.find(t => t.side === q.at), who = {}, Z = [...Array(SH[k].z).keys()], per = SH[k].per;
+  ((team && team.players) || []).forEach(p => { who[p.id] = p; });
+  const any = Object.keys(who).length > 0, away = p => /^(out|not in|rest of)/i.test(p.group || "") || /^(out|injured|suspend)/i.test(p.inj || "");
+  // which of his letters (Form.gameMap has [player, name, shots or catches, throws, runs], and in cricket the hand he bats with): the thrower first, then who he throws to
+  const rows = at => (a.men || []).map(m => {
+    const p = who[m[0]]; if (any && (!p || away(p))) return null;
+    const games = shotsOf(k, g.league, m[at]).slice(-10), all = [].concat(...games); if (!games.length) return null;
+    const T = shSum(k, all);
+    return {id:m[0], name:p ? p.name : m[1], games:games.length, all, hand: cric && m[3] === "L" ? "L" : "R", T, thr:k === "nfl" && at === 3, n:(cric ? shAdd(T.y, Z) : all.length) / games.length};
+  }).filter(m => m && m.all.length >= (k === "soc" ? 3 : k === "nfl" || run ? 5 : 8)).sort((x, y) => y.n - x.n);
+  const L = k === "nfl" ? rows(3).slice(0, 1).concat(rows(2)) : rows(run ? 4 : 2);
+  if (!L.length) return "";
+  const show = q.all ? L : L.slice(0, 6), unit = {ball:"shots a game", ice:"shots a game", soc:"shots a game", run:"runs a game", cric:"runs an innings"}[k];
+  return '<h3>' + (k === "nfl" ? "Who throws and catches where" : run ? "Who runs where" : cric ? "Each batter" : "Each player") + '</h3><div class="mpg">' + show.map(m => {
+    // what the other side gives up from his spots: each zone's against the league's, weighed by how much of his is there
+    const w = cric ? m.T.y : m.T.n; let f = null;
+    if (give && o && give[o.id]){ let s = 0, t = 0; Z.forEach(z => { const v = shRank(give, o.id, [z], per); if (w[z] && v && v.lg > 0){ s += w[z] * v.per / v.lg; t += w[z]; } }); if (t) f = Math.round((s / t - 1) * 100); }
+    return '<button class="mpt" data-mpp="' + esc(m.id) + '" data-mps2="' + (m.thr ? "PASS_YDS" : k === "nfl" ? "REC_YDS" : run ? "RUSH_YDS" : "") + '"><span class="who">' + avatarHtml(tipPick({athlete_id:m.id, name:m.name, team:A.abbr})) + '<span><b>' + esc(bxName(m.name)) + '</b><small>' + m.n.toFixed(1) + " " + (unit || (m.thr ? "throws a game" : "thrown to him a game")) + '</small></span></span>' + mapMini(k, g.league, m) +
+      (f == null ? '' : '<span class="fit ' + (f >= 4 ? "hi" : f <= -4 ? "lo" : "") + '">' + esc(O.abbr || O.name) + (Math.abs(f) < 2 ? " about average here" : ' give up <b>' + Math.abs(f) + '% ' + (f > 0 ? "more" : "less") + '</b> here') + '</span>') + '</button>';
+  }).join("") + '</div>' + (L.length > 6 ? '<button class="btn small mpmoreb" id="mpall">' + (q.all ? "Show fewer" : "Show all " + L.length) + '</button>' : '') +
+    '<div class="small muted shc">' + (cric ? "Last ten innings" : "Last ten games") + '. More or less is ' + esc(O.abbr || O.name) + ' against the average side, from the spots he uses. It isn\'t in our projections. Tap one for his card.</div>';
+}
+function mapMini(k, lg, m){
+  if (k === "nfl" || k === "run"){
+    const n = m.all.length || 1, c = z => '<i style="background:' + SH_SHARE(m.T.n[z] / n * (k === "run" ? 2.6 : 1.9)) + '">' + (m.T.n[z] ? Math.round(m.T.n[z] / n * 100) : "") + '</i>';
+    return '<span class="mpm ' + (k === "run" ? "run" : "") + '">' + (k === "run" ? [0, 1, 2, 3, 4, 5, 6] : [3, 4, 5, 0, 1, 2]).map(c).join("") + '</span>';
+  }
+  return shDraw(k, lg, m.all, m.T, m.hand, {bare:true, big:1.35});
+}
+function bindMaps(w, g){
+  const q = mapPicked(g), again = () => renderGame(true);
+  w.querySelectorAll("[data-mps]").forEach(b => b.onclick = () => { if (q.at !== b.dataset.mps){ q.at = b.dataset.mps; q.man = ""; q.all = false; } again(); });
+  w.querySelectorAll("[data-mpv]").forEach(b => b.onclick = () => { q.v = b.dataset.mpv; again(); });
+  w.querySelectorAll("[data-mpk]").forEach(b => b.onclick = () => { q.k = b.dataset.mpk; q.man = ""; again(); });
+  w.querySelectorAll("[data-mpm]").forEach(b => b.onclick = () => { q.man = b.dataset.mpm; again(); });
+  const m = $("mpall"); if (m) m.onclick = () => { q.all = !q.all; again(); };
+  // the row of names stays where it was slid to
+  const s = w.querySelector(".mpmen"); if (s){ if (S.mpX && S.mpX[0] === g.id + q.at) s.scrollLeft = S.mpX[1]; s.addEventListener("scroll", () => { S.mpX = [g.id + q.at, s.scrollLeft]; S.mpAt = Date.now(); }, {passive:true}); }
+  // a tile opens his card on the bet its map's about, and goes down to the map
+  w.querySelectorAll("[data-mpp]").forEach(b => b.onclick = () => {
+    const want = b.dataset.mps2 || (g.league === "nfl" ? (q.k === "run" ? "RUSH_YDS" : /^to/.test(q.man) ? "REC_YDS" : "PASS_YDS") : {basketball:"PTS", hockey:"SOG", soccer:"SH", cricket:"R"}[g.sport]);
+    for (const t of S.game.teams){ const p = t.players.find(x => String(x.id) === b.dataset.mpp); if (p){ openSheet(p, g, ((S.game.props && S.game.props.player) || []).some(x => x.key === want) ? want : undefined); S.sheet.goMap = Date.now(); break; } }
+  });
+}
+
+/* A side's page in Teams: where it gets its own and where it gives them up, against the rest of its league. What's happened and nothing else, as the tab is. */
+function tmMapHtml(lg){
+  const base = shKind(lg), q = S.tmMp = S.tmMp || {v:"f", k:"nfl"}, e = tmGet("/api/map?league=" + lg + "&team=" + encodeURIComponent(S.tm.id)), r = e.d, k = base === "nfl" ? q.k : base, run = k === "run", own = q.v === "f";
+  if (!r) return e.err && !e.busy ? '<div class="empty"><b>No map of them yet</b>ESPN hasn\'t said where anything went in their games this season.</div>' : tmWait("Getting their season");
+  const H = r.heads[r.in], T = own ? (run ? H.rf : H.f) : (run ? H.rt : H.t), per = SH[k].per, R = zs => shRank(T, S.tm.id, zs, per), Z = [...Array(SH[k].z).keys()], mine = (T || {})[S.tm.id];
+  const word = {ball:["Where they shoot", "Of their shots", "They make"], ice:["Where they shoot", "Of their shots", "Go in"], soc:["Where they shoot", "Shots a game", "Go in"], nfl:["Where they throw"], run:["Where they run"], cric:["Where they score", "Of their runs", "4s and 6s"]}[k];
+  let h = '<div class="mptop">' + mkSeg("tmv", [["f", word[0]], ["t", "What they give up"]], q.v, "Theirs or what they give up") + '</div>' + (base === "nfl" ? '<div class="mptop">' + mkSeg("tmk", [["nfl", "Throws"], ["run", "Runs"]], k, "Throws or runs") + '</div>' : '');
+  if (!mine) return h + '<div class="empty"><b>Nothing here yet</b>It\'ll fill in as they play.</div>';
+  const tot = shAdd(mine[per] || [], Z) || 1, share = zs => shAdd(mine[per] || [], zs) / tot;
+  h += '<div class="card shcard">' + shGive(k, lg, R, "R", (z, w) => k === "run" ? [pct(share([z])), w ? ordn(w.at) : "-"] : [pct(share([z])), w ? (k === "nfl" ? ordn(w.at) + " most" : ordn(w.at)) : ""]) +
+    '<div class="shk mpk"><span><i class="hot"></i>' + (own ? "More than most sides" : "Give up more than most") + '</span><span><i class="cold"></i>Less</span></div>';
+  if (word[1]) h += '<div class="shr hd"><span></span><b>' + (own ? word[1] : {ball:"Of the shots", ice:"Of the shots", soc:"Shots a game", cric:"Of the runs"}[k]) + '</b><b>' + (own ? word[2] : k === "cric" ? word[2] : "Go in") + '</b><b>Of the ' + (R([0]) || {}).of + '</b></div>' + SH[k].rows.map(w => {
+    const v = R(w[1]), n = shAdd(mine[1], w[1]), g = shAdd(mine[k === "soc" ? 3 : 2] || [], w[1]);
+    return '<div class="shr"><span>' + w[0] + '</span><b>' + (k === "soc" ? (n / mine[0]).toFixed(1) : pct(share(w[1]))) + '</b><b>' + (k === "cric" ? shAdd(mine[3] || [], w[1]) + '<small> &middot; </small>' + shAdd(mine[4] || [], w[1]) : n ? pct(g / n) : "-") + '</b><b class="' + shHot(v) + '">' + (v ? ordn(v.at) + '<small> most</small>' : "-") + '</b></div>';
+  }).join("");
+  const what = {nfl:"The number is how much of the passing yards " + (own ? "go" : "they give up go") + " there.", run:"The number is how much of the rushing yards " + (own ? "go" : "they give up go") + " through each gap, and a lane's height is the yards a carry there.", cric:"Drawn for a right-hander with the batter at the top."}[k] || "The number is how much of the shooting is from there, with where they sit in the league under it.";
+  return h + '<div class="small muted shc">' + esc(what + " " + (k === "cric" ? "This season and last" : mine[0] + " " + H.name + " games") + ", to " + histDay(r.to) + ". From ESPN's " + (k === "cric" ? "scorecards." : "play by play.")) + '</div></div>';
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-tmv],[data-tmk]") : null; if (!b || !S.tmMp) return;
+  if (b.dataset.tmv) S.tmMp.v = b.dataset.tmv; else S.tmMp.k = b.dataset.tmk;
+  renderTeams();
+});
 
 /* ---------- this game, quarter by quarter (or half by half) ---------- */
 // From the play-by-play, for a game that's on or finished. Shots in basketball drift a little, so the
@@ -13226,6 +13558,7 @@ function openSheet(p, g, stat, at){
   // NBA and NFL games before the start: the tips carry the first basket and touchdown chances for the card
   if (!p.isMatch && g.state === "pre" && (g.league === "nba" || g.league === "nfl")) loadTips(g.id);
   if (!p.isMatch && FEAT().form && !g.demo && sport !== "tennis"){ loadForm(p, g); loadShots(S.sheet); }
+  $("sheet").scrollTop = 0;
   $("sheetbg").classList.add("show"); $("sheet").classList.add("show");
 }
 function setStat(k){
@@ -13359,7 +13692,7 @@ function renderSheet(){
     h += '<div id="l5wrap"' + (l5 ? '' : ' hidden') + '><h4 class="sh">Last five</h4><div id="l5box">' + l5 + '</div></div>';
     // 8.6.35 (number 35): where he shoots from, and where the other side gives them up
     const sm = shotsInner(x);
-    h += '<div id="shwrap"' + (sm ? '' : ' hidden') + '><h4 class="sh">' + shTitle(g.league) + '</h4><div id="shbox" class="card shcard">' + sm + '</div></div>';
+    h += '<div id="shwrap"' + (sm ? '' : ' hidden') + '><h4 class="sh" id="shhd">' + shTitle(g.league, ((S.shots || {})[g.league + "|" + p.id] || {}).r, x) + '</h4><div id="shbox" class="card shcard">' + sm + '</div></div>';
     const ch = chancesOn(x) ? chancesInner(x) : "";
     h += '<div id="chwrap"' + (ch ? '' : ' hidden') + '><h4 class="sh">Chances</h4><div id="chbox" class="card chcard">' + ch + '</div></div>';
     h += '<div id="muwrap"' + (mu ? '' : ' hidden') + '><h4 class="sh">Matchup</h4><div id="mubox2" class="card mcard">' + mu + '</div></div>';
@@ -13459,6 +13792,15 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.38", "25 Dec 2026", "Maps on every game, and shot maps for soccer, the NBL and cricket", [
+    "Every game has Maps, beside Box score. Before the start it's where one side gets its shots and where the other gives them up, the spot that suits them best, and a map for each player with how much the other side gives up from where he shoots",
+    "Once it's on, the map fills in as it happens, everyone's or one player's. It stays there after the game, with the season a tap away",
+    "Soccer and the NBL have shot maps now, with the NBA, WNBA and NHL. Soccer's has his goals, his shots on target and the rest, from every competition he's played in this season",
+    "The NFL has runs as well as throws: which gap a back goes through, and the yards he gets there. The map on a player's card follows the bet you're looking at",
+    "Cricket shows where a batter gets his runs round the ground, in the Big Bash and the internationals",
+    "A player's map was a long way down his card. Tap Map at the top of the card and it goes straight there. Once he's played, it has the game he's in as well",
+    "In Teams, each side has a Map: where they shoot from, and what they give up",
+    "The AFL and tennis can't have one, as nobody says where anything happened. The NRL and union have the Try map under Tries"]],
   ["8.6.37", "25 Dec 2026", "Graphs when you tap, and an empty day that says why", [
     "The graphs on My picks are folded away now. Tap a bet, or Graph at the bottom of it, and it opens to show how the chance moved through the game. Tap again and it's gone. Slips are the same",
     "When Elite has nothing for tomorrow it tells you why: the games there are to pick from, each a tap away, and when the next lot are, with any Elites already up for them"]],
@@ -14895,7 +15237,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.37";
+    s.src = "engine.js?v=8.6.38";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

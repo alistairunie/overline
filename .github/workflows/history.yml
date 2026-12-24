@@ -3,8 +3,9 @@
 # the NRL and the union internationals (ESPN), the NRLW and the league internationals (Champion Data's match files), and the
 # Super League's and the AFLW's fixtures and results (TheSportsDB and Fixture Download). They're what the Teams tab, the
 # players' last games and the predicted scores in those leagues read. Each file is on its own: one source being down doesn't
-# stop the others. shots.py adds the NBA's, the NHL's, the NFL's and the WNBA's games to the shot maps (shots/) and to every
-# player's games (form/), from the same read of each finished game on ESPN.
+# stop the others. shots.py adds each night's games to the maps (shots/): the NBA, the WNBA, the NBL, the NHL, the NFL, soccer, the
+# Big Bash and the cricket internationals. The first two and the NHL and the NFL go in every player's games (form/) as well, from the
+# same read of each finished game on ESPN.
 name: Team history
 on:
   schedule:
