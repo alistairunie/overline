@@ -27,12 +27,18 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Keeps your picks in your account.** Sign in with your email (no password, just a code we email you) and your picks, slips, results and most settings are on every phone and browser you sign in on. See [Accounts and privacy](https://overlinestats.com/privacy.html).
 - **Tennis tournaments.** Each one has a page with the draw and every player's chance of winning it, from ratings on each surface.
 - **Every team, all the time.** The Teams tab has each league's ladder, a team's last 20 results and its players' numbers, and any player's last 5, 10 and 20 games.
-- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
+- **Ask Overline.** Say what you want in your own words: "a 4 leg NBA multi", "who has 10+ rebounds in 8 of their last 10", then "swap Curry" or "make it $10". It answers with the same chances and prices as the rest of the app.
+- **Who's out.** Every game on one page, the biggest loss first, and who goes up without them.
+- **Tell me when.** Put in the price or the line you'd take on any bet, and you're told when it's there.
+- **Two players side by side.** Every number over the last 5, 10 or 20 games or the season, with the line, the price and the chance on each.
+- **Share a slip.** A picture of your legs with Overline's chance on each and on the lot.
+- **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, Super Rugby Pacific, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.40** (27 Dec 2026): Ask Overline anything, see who's out, and get told when your price is there
 - **8.6.39** (25 Dec 2026): The Boxing Day Test, and a week of cricket results
 - **8.6.38** (25 Dec 2026): Maps on every game, and shot maps for soccer, the NBL and cricket
 - **8.6.37** (25 Dec 2026): Graphs when you tap, and an empty day that says why
@@ -44,7 +50,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.31** (23 Dec 2026): NFL picks rebuilt, and every Aussie bookie on the NBL
 - **8.6.30** (23 Dec 2026): Unders, ten bookies' lines and a sharper model
 - **8.6.29** (23 Dec 2026): NBA picks are back, and every model checked
-- **8.6.28** (23 Dec 2026): Overline's chance
 
 ## How to use it
 

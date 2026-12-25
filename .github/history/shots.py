@@ -832,11 +832,11 @@ MEMBERS = set("1 2 3 4 5 6 7 8 9 25 29 40".split())
 
 def update_cricket(books, days):
     """The Big Bash's season is one page. The internationals are on a page a day, under whichever day it is where they're played."""
-    want, today = [], utc().date()
+    want, today = {}, utc().date()   # each match, and how many days ago it was last on (a Test is listed for every day of it)
     try:
         for e in get(SITE + "cricket/8044/scoreboard?limit=300&dates=%d" % today.year).get("events", []) + (get(SITE + "cricket/8044/scoreboard?limit=300&dates=%d" % (today.year - 1)).get("events", []) if today.month < 3 else []):
             if e["status"]["type"].get("state") == "post":
-                want.append(("bbl", str(e["id"])))
+                want["bbl", str(e["id"])] = (today - datetime.date.fromisoformat(e["date"][:10])).days
     except Exception as x:
         print("  no Big Bash list", str(x)[:60])
     for back in range(days, -2, -1):
@@ -850,15 +850,21 @@ def update_cricket(books, days):
                 for e in lg.get("events", []):
                     kind = {"1": "test", "2": "odi", "3": "t20i"}.get(str((e.get("class") or {}).get("internationalClassId")))
                     if kind and e.get("status") == "post" and {str(t.get("id")) for t in e.get("competitors", [])} <= MEMBERS:
-                        want.append((kind, str(e["id"])))
-    for lg, gid in dict.fromkeys(want):
+                        want[kind, str(e["id"])] = back
+    for (lg, gid), ago in want.items():
         if gid in books[lg].done:
             continue
         time.sleep(0.7)
         try:
-            if not books[lg].add(get(SITE + "cricket/8044/summary?event=" + gid)):
-                books[lg].done.add(gid)   # washed out: nobody batted
+            if books[lg].add(get(SITE + "cricket/8044/summary?event=" + gid)):
+                continue
+            # washed out: nobody batted. Not said till it's two days old, as ESPN's page isn't always whole when a match is over: the job got nobody off India v
+            # Sri Lanka's at 7am on 25 December, hours after it finished, and put it down as washed out for good
+            if ago >= 2:
+                books[lg].done.add(gid)
                 books[lg].new += 1
+            else:
+                print("  nobody's batted yet in", lg, gid)
         except Exception as x:
             print("  no", lg, gid, str(x)[:60])
 

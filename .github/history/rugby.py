@@ -1,5 +1,5 @@
 """Builds the site's history files for the rugby leagues and the AFLW (8.6.27): hist/nrl.json, nrlw.json, rlint.json, rugby.json,
-superleague.json and aflw.json.
+superleague.json and aflw.json; and superrugby.json (8.6.40), two seasons of it, with who scored and no player numbers.
 
     python3 tools/data/rugby_fetch.py 2023 2026 ; python3 tools/data/cd_fetch.py nrlw 2022 2026 ; python3 tools/data/cd_fetch.py rlint 2023 2026
     python3 tools/data/rugby_hist.py OUT_DIR [--data /home/claude/bt]        (the NRL's box scores for two seasons are fetched if they aren't saved)
@@ -35,6 +35,9 @@ CLUBS = {"broncos": "BRI", "bulldogs": "CBY", "cowboys": "NQL", "dolphins": "DOL
          "sharks": "CRO", "storm": "MEL", "titans": "GLD", "warriors": "WAR", "tigers": "WST", "bears": "PER", "maroons": "QLD", "blues": "NSW"}
 # union's national sides (Espn.UNION_LOOKS) and league's (Leagues.RL_LOOKS, FLAGS)
 UNION = "1:ENG:e4e8f0|2:SCO:1f4e9e|3:IRE:1a9a50|4:WAL:d30731|5:RSA:1f8a55|6:AUS:e0b400|8:NZL:3a4650|9:FRA:2354c7|10:ARG:5bb5e8|20:ITA:2e86de|14:FIJ:9ccbe0|15:SAM:1f4fb5|16:TGA:c8102e|23:JPN:d8233c|81:GEO:a5182c|27:POR:b5121b|12:ROM:e6b800|29:URU:5aa7de|11:USA:2b4c8c:United States:USA|25:CAN:c8102e|82:NAM:2b5fb0|32:BIL:c8102e:British and Irish Lions:Lions|7:GER:e0b400|33:BRA:2f9a4a|289211:ESP:c60b1e|289243:CHI:c8102e|289267:BEL:e0b400|289268:HKG:c8102e|289324:NED:f36c21"
+# Super Rugby's sides (8.6.40; Espn.UNION_LOOKS has them the same), and its place at ESPN
+UNION += "|25936:CRU:c8102e|25938:HIG:1f4fa8|25932:BLU:2b6fd6|25939:HUR:f2c230|25934:CHI:d6342b|289319:MOA:2aa6b8:Moana Pasifika:Moana|289338:DRU:7fc4ea:Fijian Drua:Drua|25889:BRU:e8b023|227:WAR:5fb0e6:NSW Waratahs:Waratahs|182:RED:9b1b3b:Queensland Reds:Reds|25893:FOR:2f62c9:Western Force:Force"
+SUPER = "rugby/242041"
 UNION = {x.split(":")[0]: x.split(":")[1:] for x in UNION.split("|")}
 FLAGS = dict(x.split(":") for x in "AUS:aus NZL:nzl ENG:eng FRA:fra TON:tga SAM:sam FIJ:fij PNG:png COOK:cok COK:cok JAM:jam WAL:wal SCO:sco IRE:irl GRE:gre ITA:ita SER:ser USA:usa LEB:lbn".split())
 RL = dict(x.split(":") for x in "AUS:e0b400 NZL:2f3a40 ENG:c8102e FRA:2354c7 TON:c8102e SAM:1f4fb5 FIJ:7fb8d6 PNG:c8102e COOK:1f8a4c JAM:1f8a4c WAL:d30731 SCO:1f4e9e IRE:1a9a50 LEB:c8102e GRE:2e86de ITA:2e86de".split())
@@ -134,6 +137,8 @@ def espn_rows(book, d, union):
         # (ESPN doesn't say who starts in the NRL: a man with a spot does, R is the bench and RSV didn't play)
         book.man(pid, a.get("displayName", ""), a.get("shortName", ""), pos, p.get("jersey"), started if union else spot.upper() not in ("", "R", "I", "RSV"), c.get("date") or "")
         if union and not full:
+            # (nine of 2025's Super Rugby games have a score and nobody down for any of it: nobody's nought in those, there's just nothing to go by)
+            if book.lg == "superrugby" and not got and sum(num(t.get("score")) for t in c.get("competitors") or []) > 10: return []
             out.append([pid, home, int(started), g[0], 5 * g[0] + 2 * g[1] + 3 * (g[2] + g[3])]); continue
         if union: pts = max(5 * st.get("TRY", 0) + 2 * st.get("CG", 0) + 3 * (st.get("PG", 0) + st.get("DG", 0)), 0)
         else: pts = 4 * st.get("TRY", 0) + 2 * (st.get("CG", 0) + st.get("PG", 0)) + st.get("DG", 0)
@@ -164,7 +169,7 @@ def espn_game(book, e, comp, rows):
             logo = "countries/500/%s.png" % u[0].lower() if i in "7 27 33 289211 289243 289267 289268 289324".split() else "rugby/teams/500/%s.png" % i
             book.teams[i] = [u[0], u[2] if len(u) > 2 else x["displayName"], u[-1] if len(u) > 2 else x["displayName"], LOGO + logo, u[1]]
     s = e.get("season") or {}
-    round_ = comp or ("Finals" if "final" in s.get("slug", "") else "Round %s" % (e.get("week") or {}).get("number", ""))
+    round_ = "" if book.lg == "superrugby" else comp or ("Finals" if "final" in s.get("slug", "") else "Round %s" % (e.get("week") or {}).get("number", ""))
     book.games.append([e["id"], e["date"], int(e["date"][:4]) if comp else s.get("year") or int(e["date"][:4]), side["home"]["team"]["id"], side["away"]["team"]["id"], num(side["home"].get("score")), num(side["away"].get("score")), round_, rows, 1 if c.get("neutralSite") else 0])
     book.have.add(e["id"])
 
@@ -199,8 +204,23 @@ def espn_add(book, todo, folder=None):
     todo.sort(key=lambda w: w[0]["date"])
     with ThreadPoolExecutor(2) as ex:
         for w, d in zip(todo, ex.map(page, todo)):
-            espn_game(book, w[0], w[1], espn_rows(book, d, book.lg == "rugby") if d and d.get("rosters") else [])
+            espn_game(book, w[0], w[1], espn_rows(book, d, book.lg in ("rugby", "superrugby")) if d and d.get("rosters") else [])
     return len(todo)
+
+
+def rounds(book):
+    """Super Rugby's rounds, which ESPN doesn't number: a new one after a gap of two days and a half. Once a season's over it finishes on a final, and the
+    weekends before it are the finals too, for as long as they have fewer games than the one before"""
+    for year in {g[2] for g in book.games}:
+        weeks, last = [], None
+        for g in sorted((g for g in book.games if g[2] == year), key=lambda g: g[1]):
+            t = datetime.datetime.fromisoformat(g[1].replace("Z", "+00:00"))
+            if last is None or t - last > datetime.timedelta(days=2.5): weeks.append([])
+            weeks[-1].append(g); last = t
+        done = len(weeks) > 12 and len(weeks[-1]) == 1
+        for i, w in enumerate(weeks):
+            left = len(weeks) - 1 - i
+            for g in w: g[7] = ("Final" if left == 0 else "Semi-final" if left == 1 else "Quarter-final") if done and (left < 2 or left == 2 and len(w) <= 4 and len(weeks[-2]) == 2) else "Round %d" % (i + 1)
 
 
 # ---- Champion Data's: the NRLW and the league internationals ----
@@ -428,6 +448,12 @@ def build(data, only):
             comp = os.path.basename(f).split("-")[0]; todo += espn_board(b, "rugby/" + comp, "", COMPS[comp], json.load(gzip.open(f)))
         todo = list({w[0]["id"]: w for w in todo}.values())
         espn_add(b, todo, os.path.join(data, "rugby", "sum")); out.append(b.doc())
+    if "superrugby" in only:
+        b = Book("superrugby"); todo = []
+        for y in (year - 1, year):
+            f = os.path.join(data, "superrugby", "sb", "%d.json.gz" % y)
+            todo += espn_board(b, SUPER, str(y), "", json.load(gzip.open(f)) if os.path.exists(f) else None)
+        espn_add(b, todo, os.path.join(data, "superrugby", "sum")); rounds(b); out.append(b.doc(2))
     return out
 
 
@@ -446,6 +472,10 @@ def refresh(folder, lg, now):
         if len(missed) == len(COMPS): sys.exit("ESPN's rugby results couldn't be read")
         if missed: print("rugby: not read this time: " + ", ".join(missed))
         n = espn_add(b, list({w[0]["id"]: w for w in todo}.values()))
+    elif lg == "superrugby":
+        # (February to June: there's nothing to ask after the rest of the year)
+        if 2 <= now.month <= 7: n = espn_add(b, espn_board(b, SUPER, str(now.year), ""))
+        if n: rounds(b)
     elif lg == "aflw": n = aflw(b, (now.year, now.year + 1))
     elif lg == "superleague":
         for y, r in sl_due(b): n += superleague(b, y, [r])
@@ -455,13 +485,15 @@ def refresh(folder, lg, now):
         if lg == "rlint" and now.month in (10, 11): n += ints(b, now.year)
     print("%s: %d new" % (lg, n))
     # (a fixture that has moved, or a new season's, counts too)
-    return b.doc(2 if lg == "nrl" else None) if n or lg in ALONE and sorted(b.next) != coming else None
+    return b.doc(2 if lg in ("nrl", "superrugby") else None) if n or lg in ALONE and sorted(b.next) != coming else None
 
 
 def update(folder):
     """the site's job: every file, one league at a time, so one source being down doesn't stop the others"""
     out, down, now = [], [], datetime.datetime.now(datetime.timezone.utc).date()
-    for lg in ("nrl", "nrlw", "rlint", "rugby") + ALONE:
+    for lg in ("nrl", "nrlw", "rlint", "rugby", "superrugby") + ALONE:
+        # (a new one's file goes out with the release it's in)
+        if not os.path.exists(os.path.join(folder, lg + ".json")): continue
         try: d = refresh(folder, lg, now)
         except (SystemExit, Exception) as e: print("%s: %s" % (lg, e)); down.append(lg); continue
         if d: out.append(d)
@@ -478,7 +510,7 @@ def save(folder, doc):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--data", default=os.environ.get("DATA", "/home/claude/bt")); ap.add_argument("--update", action="store_true")
-    ap.add_argument("--only", default="nrl,nrlw,rlint,aflw,superleague,rugby", help="the leagues to build"); o = ap.parse_args()
+    ap.add_argument("--only", default="nrl,nrlw,rlint,aflw,superleague,rugby,superrugby", help="the leagues to build"); o = ap.parse_args()
     os.makedirs(o.out, exist_ok=True)
     docs, down = update(o.out) if o.update else (build(o.data, o.only.split(",")), [])
     for doc in docs: save(o.out, doc)

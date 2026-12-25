@@ -19,9 +19,9 @@ const path = require('path');
 const KEEP = 35, GAP = 60;
 // how many days back each league is asked for again (a result can come in late, and Cricsheet's take a few days)
 const LEAGUES = { nba: 2, wnba: 2, nbl: 2, nfl: 2, nhl: 2, 'eng.1': 2, 'esp.1': 2, 'ita.1': 2, 'ger.1': 2, 'fra.1': 2, 'aus.1': 2,
-  afl: 3, nrl: 3, nrlw: 3, rlint: 3, rugby: 3, bbl: 10, test: 12, odi: 10, t20i: 10 };
+  afl: 3, nrl: 3, nrlw: 3, rlint: 3, rugby: 3, superrugby: 3, bbl: 10, test: 12, odi: 10, t20i: 10 };
 // the months a league is off, so its empty days aren't asked for all winter
-const OFF = { wnba: [11, 12, 1, 2, 3, 4], nfl: [3, 4, 5, 6, 7, 8] };
+const OFF = { wnba: [11, 12, 1, 2, 3, 4], nfl: [3, 4, 5, 6, 7, 8], superrugby: [1, 8, 9, 10, 11, 12] };
 const BY_YEAR = ['rugby', 'rlint', 'test', 'odi', 't20i'];
 
 const at = (d) => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
