@@ -5,7 +5,8 @@
 # players' last games and the predicted scores in those leagues read. Each file is on its own: one source being down doesn't
 # stop the others. shots.py adds each night's games to the maps (shots/): the NBA, the WNBA, the NBL, the NHL, the NFL, soccer, the
 # Big Bash and the cricket internationals. The first two and the NHL and the NFL go in every player's games (form/) as well, from the
-# same read of each finished game on ESPN.
+# same read of each finished game on ESPN. h2h.py adds each day's results to the past meetings (h2h/) the H2H tab reads: out of the
+# files above where a league has one, and ESPN's scoreboards for the rest.
 name: Team history
 on:
   schedule:
@@ -32,14 +33,17 @@ jobs:
       - name: Shot maps and every player's games
         if: always()
         run: python3 -I .github/history/shots.py . --update
+      - name: Past meetings
+        if: always()
+        run: python3 -I .github/history/h2h.py . --update
       - name: Commit them if they changed
         if: always()
         run: |
-          git add hist shots form
+          git add hist shots form h2h
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#^shots/.*#shots#; s#^form/.*#form#; s#.json##' | sort -u | tr '\n' ' ')"
+          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#^shots/.*#shots#; s#^form/.*#form#; s#^h2h/.*#h2h#; s#.json##' | sort -u | tr '\n' ' ')"
           git pull --rebase
           git push
           # a push from a workflow may not start the site's own build: ask for one (fine if it can't)

@@ -2499,6 +2499,37 @@ body.hasms .panel.show~.msbar{bottom:calc(env(safe-area-inset-bottom) + 14px);z-
 .bx.more::after{opacity:1}
 .bx.slid .n{box-shadow:7px 0 9px -5px rgba(0,0,0,.6)}
 .bx-note{margin:-3px 3px 10px;line-height:1.45}
+/* 8.6.43: the H2H tab */
+.hh-ctl{margin:0 0 10px;flex-wrap:wrap}.hh-ctl .fchips{flex-wrap:nowrap}
+.hh-rec .wbar .ends{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}.hh-rec .ends .tlogo{flex:none;width:38px;height:38px}
+.hh-rec .end > div:last-child{min-width:0}.hh-rec .wbar .end small{max-width:none;white-space:normal;line-height:1.15;text-wrap:balance}.hh-rec .wbar .dr{padding:0}
+.hh-say{margin-top:12px;text-align:center;font:600 13.5px/1.35 var(--ui);color:#b9c6da}
+.hh-rec .csum b{font-size:21px}.hh-al{margin-top:12px}.hh-al span b{margin:0 0 0 4px}
+.hh-all{margin-top:10px;text-align:center}
+.hh-res{margin-bottom:10px}
+.hh-g .hh-sc{flex:none;display:grid;grid-template-columns:26px minmax(30px,auto) 7px minmax(30px,auto) 26px;align-items:center;justify-items:center;gap:0 5px;font:800 20px/1 var(--num);font-variant-numeric:tabular-nums}
+.hh-g .hh-sc .tlogo{width:26px;height:26px;font-size:9px}.hh-g .hh-sc b{font:inherit;color:var(--faint)}.hh-g .hh-sc b.w{color:var(--text)}.hh-g .hh-sc i{font-style:normal;font-size:15px;color:var(--faint)}
+.hh-g .hh-two{flex:none;display:flex;flex-direction:column;gap:5px;min-width:0;max-width:46%}
+.hh-g .hh-two > span{display:flex;align-items:center;justify-content:flex-end;gap:7px}.hh-g .hh-two .tlogo{order:2;width:20px;height:20px;font-size:8px}
+.hh-g .hh-two b{font:700 15px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--faint);white-space:nowrap}.hh-g .hh-two .w b{color:var(--text)}
+.hh-g .o b{white-space:normal}.hh-g .chev{flex:none;font-size:20px;line-height:1;color:var(--faint);transition:transform .2s var(--ease)}.hh-g.on .chev{transform:rotate(90deg)}.hh-g:disabled{opacity:1}
+.hh-g.on{background:var(--card2)}
+.hh-open{padding:12px 10px 14px;border-top:1px solid var(--line);background:var(--sunk)}
+.hh-open .card.bx{box-shadow:0 0 0 1px var(--line)}.hh-open .segs{margin-bottom:10px}
+.hh-by{width:100%;margin:0 0 12px;border-collapse:collapse;font:650 14px/1 var(--ui);font-variant-numeric:tabular-nums;color:#b9c6da;text-align:center}
+.hh-by th,.hh-by td{padding:7px 4px}.hh-by tr:first-child th{padding:0 4px 4px;font:700 11.5px/1 var(--ui);color:var(--faint)}.hh-by tr + tr th{text-align:left;white-space:nowrap;color:var(--text);font-weight:700}
+.hh-by th span{display:inline-flex;align-items:center;gap:7px}.hh-by .tlogo{width:20px;height:20px;font-size:8px}.hh-by .t{color:var(--text);font:800 17px/1 var(--num)}
+.hh-h{margin:14px 3px 6px;font:750 14px/1.2 var(--ui)}
+.hh-go{display:block;width:100%;margin-top:14px}.hh-no{padding:6px 4px 2px;text-align:center}
+.hh-st{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;gap:6px 8px;padding:9px 2px 10px;text-align:center;border-top:1px solid var(--line)}
+.hh-st:first-child{border-top:0}
+.hh-st b{font:750 16px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);text-align:left}.hh-st b.w{color:var(--text)}.hh-st span + b{text-align:right}
+.hh-st span{font:600 13px/1.2 var(--ui);color:#b9c6da}
+.hh-st .bar{grid-column:1 / -1;display:flex;gap:3px;height:5px;border-radius:99px;overflow:hidden}.hh-st .bar i{display:block;min-width:3px}
+.hh-tst{padding:12px 14px 6px}.hh-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;font:750 14.5px/1 var(--ui)}
+.hh-top span{display:inline-flex;align-items:center;gap:8px}.hh-top .tlogo{width:26px;height:26px;font-size:9px}.hh-top em{font:600 12.5px/1 var(--ui);font-style:normal;color:var(--muted)}
+.bx .hh-m{cursor:pointer}.bx .hh-m:active > *,.bx .hh-m.on > *{background:var(--card2)}
+.bx .hh-l > *{height:31px;border-top:0;background:var(--sunk);font-weight:500;font-size:13.5px;color:var(--muted)}.bx .hh-l .n{padding-left:22px;font:600 12.5px/1 var(--ui);color:var(--muted)}
 .bx-kb{padding:0 3px 8px}
 .bx-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px 16px;margin-top:4px;font-size:13px}
 .bx-key div{display:flex;gap:10px}
@@ -4523,8 +4554,9 @@ function gameHead(g0){
   if (tennis) return lg("home") + '<span>' + esc(g.home_name || g.home) + ' v ' + esc(g.away_name || g.away) + '</span>' + lg("away") +
     (!pre && g.sets && g.sets.length ? '<span class="sc">' + g.sets.map(x => x[0] + "-" + x[1]).join(" ") + '</span>' : '');
   if (g.sport === "cricket" && !pre){
-    const sc = n => esc(String(n || "-").replace(/\s*\(.*\)$/, ""));
-    return lg("home") + '<span>' + esc(g.home) + '</span><span class="sc">' + sc(g.home_note) + ' v ' + sc(g.away_note) + '</span><span>' + esc(g.away) + '</span>' + lg("away");
+    // (a side yet to bat had a dash for a score: "AUS 46/2 v - NZ")
+    const sc = n => esc(String(n || "").replace(/\s*\(.*\)$/, ""));
+    return lg("home") + '<span>' + esc(g.home) + '</span><span class="sc">' + [sc(g.home_note), "v", sc(g.away_note)].filter(Boolean).join(" ") + '</span><span>' + esc(g.away) + '</span>' + lg("away");
   }
   return lg("home") + '<span>' + esc(g.home) + '</span>' + (pre ? '<span class="muted">v</span>' : '<span class="sc">' + g.home_score + "-" + g.away_score + '</span>') + '<span>' + esc(g.away) + '</span>' + lg("away");
 }
@@ -5419,7 +5451,7 @@ window.appBack = function(){
   if (S.sheet){ closeSheet(); return true; }
   if (S.selecting){ S.selecting = false; S.sel = {}; renderPicks(); updateSlipBar(); return true; }
   if (S.tn && !S.tn.wait){ closeTourn(); return true; }
-  if (S.gameId){ closeGame(); return true; }
+  if (S.gameId){ gameBack(); return true; }
   if (S.tab === "teams" && tmBack()) return true;
   if (S.tab === "home" && S.homeView){ if (S.homeView === "cmp") cmpBack(); else { S.homeView = null; renderHome(); window.scrollTo(0, 0); } return true; }
   if (S.tab !== "games" && S.tab !== "picks"){ setTab("picks"); return true; }
@@ -6888,7 +6920,7 @@ var HELP = {
   "home.ask": () => ({title:"Ask Overline", body:[
     "Type it how you'd say it. For a multi, say the sport, how many legs, what it should pay and what you want in it: \"NBA multi, all 100% lines in the last 10 games\", \"soccer multi with the best shots on target players tonight\", \"4 leg same game multi, Lakers v Suns, paying $8\".",
     "Then change it: \"make it 6 legs\", \"no unders\", \"only the Lakers game\", \"swap Curry\", \"add Jokic rebounds\". Swap and the cross do it with a tap, and it all goes on your slip in one go.",
-    "Ask about a player (\"Curry points last 20\", \"Jokic rebounds against Utah\"), who fits (\"who has 10+ rebounds in 8 of their last 10\"), a game (\"who wins Lakers v Suns\"), who's out, the best value, two players side by side, a team's results or the table.",
+    "Ask about a player (\"Curry points last 20\", \"Jokic rebounds against Utah\"), who fits (\"who has 10+ rebounds in 8 of their last 10\"), a game (\"who wins Lakers v Suns\"), how two sides go against each other (\"Lakers v Suns head to head\"), who's out, the best value, two players side by side, a team's results or the table.",
     "Every line has to have a price up, and every chance is the one on his card. 100% means it landed in every one of those games, not that it will again.",
     "It doesn't guess: when it can't tell what you're after it says so, with a few things to try."]}),
   "home.outs": () => ({title:"Who's out", body:[
@@ -6929,6 +6961,7 @@ var HELP = {
     "His own is on his card as well: tap Map at the top of it. In the NFL it's where he runs or where the ball goes to him, whichever the bet's about.",
     "A game that's over opens on How it went: the score we had for it beside the real one, our picks with a Hit or a Miss, and who finished furthest from what we had him at.",
     "Box score has every player's numbers in one table, a team at a time (an innings at a time in cricket), at nought until the game starts. Slide it across for the rest, tap a heading to sort by it, or a player to open his card. A number goes green once it reaches our projection for him, and a bet you're tracking has a box round it: orange while it's on, green once it's landed.",
+     "H2H is the last times these two have met: who's won how many, how many were scored, and each game with its box score when you tap it. Players has what today's players averaged in them, Team stats what each side did. Last 5, 10 or all of them, and at either side's ground.",
     "Once the game's on, a player who hasn't come on yet is in the drop-down at the foot of his side, and he moves up when he does. Before the start it has the ones who aren't likely to play. Anyone you're tracking stays up.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
     "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
@@ -9959,7 +9992,10 @@ function tnDraw(T, D){
   return '<h3>The draw</h3><div class="chips">' + R.map(r => '<button class="chip-btn' + (r === cur ? " on" : "") + '" data-tnr="' + esc(r.name) + '">' + esc(TN_ROUND[r.name] || r.name) + '</button>').join("") + '</div>' +
     '<div class="card tn-l">' + cur.matches.map(m => '<button class="tn-m" data-tnm="' + esc(m.id) + '">' + side(m, "home") + side(m, "away") + '<small>' + (m.state === "in" ? '<span class="lv">Live</span> ' : '') + esc([m.state === "pre" ? startText(m.start) : m.detail, m.court].filter(Boolean).join(" · ")) + '</small></button>').join("") + '</div>';
 }
+// (8.6.43: an old game opened off an H2H tab goes back to that tab)
+function gameBack(){ if (!hhReturn()) closeGame(); }
 function closeGame(){
+  S.hhBack = null;
   // back from a match opened on a tournament's page: that page again
   if (S.tn && S.tn.wait){ S.tn.wait = false; setTimeout(() => { if (S.tn){ showTourn(); renderTourn(); loadTourn(); } }, 0); }
   S.gameId = null; S.game = null;
@@ -9985,11 +10021,11 @@ const followText = sp => sp === "cricket" ? "Each wicket, the innings break and 
 function renderGame(keepSearch){
   const w = $("gamewrap");
   // 8.6.24: a box score under a finger, or still sliding, isn't redrawn until it stops
-  if (S.game && S.gview === "box" && boxBusy() && w.querySelector(".bx")){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 350); return; }
+  if (S.game && (S.gview === "box" || S.gview === "h2h") && boxBusy() && w.querySelector(".bx")){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 350); return; }
   if (S.game && S.gview === "maps" && keepSearch && Date.now() - (S.mpAt || 0) < 400){ clearTimeout(S.boxT); S.boxT = setTimeout(() => { if (S.gameId) renderGame(true); }, 420); return; }
   // 8.6.0: the game page's own ?, for its explanations (the top bar is behind it)
   let h = '<div class="gtop"><button class="back" id="gback">&#8249; Back</button>' + (S.game ? '<button class="bell helpq" id="ghelp" aria-label="How this page works">?</button>' : '') + '</div>';
-  if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = closeGame; return; }
+  if (!S.game){ w.innerHTML = h + (S.gameErr ? '<div class="empty"><b>Couldn\'t load this game</b>' + esc(S.gameErr) + '</div>' : '<div class="spin"></div>'); $("gback").onclick = gameBack; return; }
   // 8.5.9: a game put off before it began (postponed, cancelled) shows "vs" like one to come, not a 0-0
   const g = S.game.game, pre = g.state === "pre" || !!g.off;
   // 8.6.17: the game's picks come from the day's (as its card counts them): read them if they aren't in yet
@@ -10051,8 +10087,8 @@ function renderGame(keepSearch){
   const showTries = triesOn(g), showGoals = goalsOn(g), showBox = boxOn(g);
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
   // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
-  const showWent = wentOn(g);
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox) && !(scoreOnly(g) && !showTips) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(mapOn(g) ? [["maps", "Maps"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const showWent = wentOn(g), showHh = hhOn(g);
+  const views = (showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox || showHh) && !(scoreOnly(g) && !showTips && !showHh) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showHh ? [["h2h", "H2H"]] : []).concat(mapOn(g) ? [["maps", "Maps"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : showWent ? "went" : "players";
   if (views.length > 1) h += '<div class="segs gseg' + (views.length > 4 ? " g" + Math.min(6, views.length) : "") + '">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showWent && gv === "went"){
@@ -10070,6 +10106,15 @@ function renderGame(keepSearch){
     bindBestSpots(w, g);
     bindWithout(w, g);
     bindBox(w, g);
+    return;
+  }
+  // 8.6.43: the two sides' past meetings
+  if (showHh && gv === "h2h"){
+    h += hhHtml(g);
+    w.innerHTML = herHtml(g.league, h);
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindHh(w, g);
     return;
   }
   if (gv === "maps"){
@@ -10417,7 +10462,9 @@ function bindOff(g){
 // The parts of the game screen both views share: back, alerts switch, match bet buttons, the view switch.
 function bindGameTop(g){
   const w = $("gamewrap");
-  $("gback").onclick = closeGame;
+  $("gback").onclick = gameBack;
+  // (8.6.43: with seven tabs they can be wider than a small phone, and the one that's on has to be in sight)
+  const gon = w.querySelector(".gseg .on"), gst = gon && gon.parentNode; if (gst && gst.scrollWidth > gst.clientWidth + 1) gst.scrollLeft = Math.max(0, gon.offsetLeft - gst.offsetLeft - (gst.clientWidth - gon.offsetWidth) / 2);
   const gtn = $("gtourn"); if (gtn) gtn.onclick = () => openTourn(tnId(g), g.league);
   w.querySelectorAll("[data-gteam]").forEach(b => { b.onclick = () => openTeam(g.league, b.dataset.gteam); b.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); b.click(); } }; });
   bindOff(g);
@@ -12227,33 +12274,34 @@ function bxBoxes(cols, picks){
 }
 function boxBusy(){ return Date.now() - (S.boxAt || 0) < 450 || Date.now() - (S.boxTouch || 0) < 8000; }
 function boxHtml(g){
-  const pre = g.state === "pre", box = S.game.box, mine = {}, props = ((S.game.props && S.game.props.player) || []), bets = props.map(x => x.key);
-  const picks = S.state ? S.state.picks.filter(p => p.game_id === g.id && p.athlete_id && p.athlete_id !== "match") : [];
+  // (8.6.43: past is an old game's, on the H2H tab: the numbers alone)
+  const past = !!S.game.past, pre = g.state === "pre", box = S.game.box, mine = {}, props = ((S.game.props && S.game.props.player) || []), bets = props.map(x => x.key);
+  const picks = S.state && !past ? S.state.picks.filter(p => p.game_id === g.id && p.athlete_id && p.athlete_id !== "match") : [];
   // orange while it's on, green once it's landed, red when it's gone
   picks.forEach(p => { (mine[p.athlete_id] = mine[p.athlete_id] || []).push({stat:p.stat, line:p.side === "less" ? null : p.line, st:p.status === "won" || p.status === "hit" ? "kw" : p.status === "lost" || p.status === "bust" ? "kl" : "kg"}); });
   // whose: the side with your picks when they're all on one, else home; in cricket an innings, the one that's on
   const both = g.sport === "tennis", inns = !pre && g.sport === "cricket" ? (box && box.inns) || [] : null, ids = {home:0, away:0};
   picks.forEach(p => S.game.teams.forEach(t => { if (t.players.some(q => q.id === p.athlete_id)) ids[t.side]++; }));
-  const key = g.id + (inns ? "#i" : ""), kept = (S.boxSide || {})[key], side = inns ? (inns.some(x => x.p === kept) ? kept : ((inns.find(x => x.now) || inns[0] || {}).p)) : kept || (ids.away && !ids.home ? "away" : "home");
+  const key = g.id + (inns ? "#i" : ""), kept = (S.boxSide || {})[key], side = inns ? (inns.some(x => x.p === kept) ? kept : ((inns.find(x => x.now) || inns[0] || {}).p)) : kept || (ids.away && !ids.home || S.game.flip ? "away" : "home");
   const crest = t => logoHtml(t.logo, t.color, t.abbr), seg = (k, t, more) => '<button data-bxs="' + k + '" class="' + (String(k) === String(side) ? "on" : "") + '">' + (more ? '' : crest(t)) + '<span>' + esc(t.abbr || t.name) + '</span>' + (more ? '<b>' + esc(more) + '</b>' : '') + '</button>';
   let h = '<div class="bx-w">' + (both ? '' : inns ? (inns.length > 1 ? '<div class="segs bxt n' + inns.length + '">' + inns.map(x => seg(x.p, x.side === "home" ? g.home : g.away, x.runs + (x.down < 10 ? "/" + x.down : "") + (/declared/i.test(x.how || "") ? "d" : ""))).join("") + '</div>' : '')
-    : '<div class="segs bxt">' + seg("home", g.home) + seg("away", g.away) + '</div>');
+    : '<div class="segs bxt">' + (S.game.flip ? seg("away", g.away) + seg("home", g.home) : seg("home", g.home) + seg("away", g.away)) + '</div>');
   // his projection for a column, as the app shows it (what the number has to reach to go green)
-  const pd = (((S.proj || {})[g.id] || {}).d) || {}, pj = pd.p || {}, pm = pd.more || {};
+  const pd = (!past && ((S.proj || {})[g.id] || {}).d) || {}, pj = pd.p || {}, pm = pd.more || {};
   const proj = (i, k) => {
     const one = x => { const a = (pj[i] || {})[x], b = (pm[i] || {})[x]; return a != null ? +a : b != null ? +b : null; }, v = one(k);
     if (v != null) return v;
     const cs = ((props.find(x => x.key === k) || {}).comps || []).map(one);
     return cs.length > 1 && cs.every(x => x != null) ? cs.reduce((a, x) => a + x, 0) : null;
   };
-  if (!pre && PROJ_KEYS[g.sport]) setTimeout(() => loadProj(g), 0);
+  if (!pre && !past && PROJ_KEYS[g.sport]) setTimeout(() => loadProj(g), 0);
   let T = pre || both || box ? bxTables(g, box, side, mine) : [];
   // a column ESPN has nothing in for anyone is left out (the minutes batted in the BBL)
   if (!pre && !both) T = T.map(t => Object.assign(t, {cols:t.cols.filter(c => t.parts.every(P => P.rows.every(r => r.none)) || t.parts.some(P => P.rows.some(r => { const x = r.none ? "" : c[2](r.get); return x != null && x !== "" && x !== "--"; })))})).filter(t => t.cols.length);
   const word = boxWord(g).toLowerCase();
-  if (!T.length) return h + '<div class="empty"><b>' + (pre ? "No team lists yet" : box ? "ESPN has no " + word + " for this one" : "Reading the " + word) + '</b>' + (pre ? "The " + word + " fills in once the game starts." : box ? "The score and the plays are still followed." : "It'll be here in a few seconds.") + '</div></div>';
+  if (!T.length) return h + '<div class="empty"><b>' + (pre ? "No team lists yet" : past ? "No " + word + " for this one" : box ? "ESPN has no " + word + " for this one" : "Reading the " + word) + '</b>' + (pre ? "The " + word + " fills in once the game starts." : past ? "The score's all there is." : box ? "The score and the plays are still followed." : "It'll be here in a few seconds.") + '</div></div>';
   // what's gone up since the last look lights up for a moment
-  const seen = S.boxSeen && S.boxSeen.id === g.id ? S.boxSeen : (S.boxSeen = {id:g.id, v:{}, up:{}}), now = Date.now(), used = {};
+  const seen = past ? {v:{}, up:{}} : S.boxSeen && S.boxSeen.id === g.id ? S.boxSeen : (S.boxSeen = {id:g.id, v:{}, up:{}}), now = Date.now(), used = {};
   let ring = false, green = false;
   T.forEach(t => {
     const so = S.boxSort && S.boxSort.g === g.id && S.boxSort.t === t.k ? S.boxSort.c : "", cx = t.cols.findIndex(c => c[0] === so);
@@ -12264,7 +12312,7 @@ function boxHtml(g){
     const head = name => '<tr class="hd"><th class="n" scope="col">' + esc(name) + '</th>' + t.cols.map(c => '<th scope="col"><button data-bxc="' + esc(t.k + "|" + c[0]) + '"' + (c[0] === so ? ' class="on"' : '') + ' title="' + esc(c[1]) + '">' + esc(c[0]) + '</button></th>').join("") + '</tr>';
     const row = r => {
       const boxes = bxBoxes(t.cols, mine[r.i]);
-      return '<tr' + (r.p ? ' data-bp="' + esc(r.i) + '"' : '') + '><th class="n" scope="row">' + (r.on || (r.p && r.p.on) ? '<span class="ondot"></span>' : '') + '<span' + (r.n.length > 18 ? ' class="xl"' : r.n.length > 14 ? ' class="lg"' : '') + '>' + esc(r.n) + '</span>' + (r.h ? (r.on && r.h === "not out" ? '' : '<small>' + esc(r.h) + '</small>') : r.j && g.sport !== "cricket" && r.n.length < 15 ? '<small>' + esc(r.j) + '</small>' : '') + '</th>' + t.cols.map((c, i) => cell(r, c, boxes[i])).join("") + '</tr>';
+      return '<tr' + (r.p && !past ? ' data-bp="' + esc(r.i) + '"' : '') + '><th class="n" scope="row">' + (r.on || (r.p && r.p.on) ? '<span class="ondot"></span>' : '') + '<span' + (r.n.length > 18 ? ' class="xl"' : r.n.length > 14 ? ' class="lg"' : '') + '>' + esc(r.n) + '</span>' + (r.h ? (r.on && r.h === "not out" ? '' : '<small>' + esc(r.h) + '</small>') : r.j && g.sport !== "cricket" && r.n.length < 15 ? '<small>' + esc(r.j) + '</small>' : '') + '</th>' + t.cols.map((c, i) => cell(r, c, boxes[i])).join("") + '</tr>';
     };
     const cell = (r, c, boxed) => {
       const x = val(r, c), bet = c[3] && r.p && bets.includes(c[3]) ? c[3] : "", cls = [], n = bxNum(x), id = [side, t.k, r.i, c[0]].join("|");
@@ -12287,7 +12335,7 @@ function boxHtml(g){
       (t.tot ? '<tr class="tot"><th class="n" scope="row">Total</th>' + t.cols.map(c => '<td>' + (c[4] === false ? "" : esc(c[2](t.tot) || (pre ? "0" : ""))) + '</td>').join("") + '</tr>' : '') +
       (t.end || []).map((e, i) => '<tr class="tot' + (i ? "" : " ex") + '"><th class="n" scope="row">' + e[0] + '</th><td>' + esc(e[1]) + '</td><td colspan="' + (t.cols.length - 1) + '"></td></tr>').join("") + '</table></div>' + (t.off ? '<button class="tkhead' + (wide ? " on" : "") + '" data-bxo="' + esc(ok) + '" aria-expanded="' + wide + '"><span class="tkt"><b>' + esc(t.off.word) + '</b>' + (wide ? '' : '<small>' + esc(t.off.rows.map(r => r.n).join(", ")) + '</small>') + '</span><i>' + t.off.rows.length + '</i><span class="chev" aria-hidden="true">&rsaquo;</span></button>' : '') + '</div>' + (t.note ? '<div class="small muted bx-note">' + esc(t.note) + '</div>' : '');
   });
-  const says = [pre ? "The " + word + " fills in once the game starts" : "", green ? "Green is at or past our projection" : "", ring ? "The box is a bet you're tracking" : "", "Tap a heading to sort by it, or a player to open their card"].filter(Boolean);
+  const says = [pre ? "The " + word + " fills in once the game starts" : "", green ? "Green is at or past our projection" : "", ring ? "The box is a bet you're tracking" : "", past ? "Tap a heading to sort by it" : "Tap a heading to sort by it, or a player to open their card"].filter(Boolean);
   // (a table headed in words, as the tennis one is, needs no list of what they mean)
   const coded = Object.keys(used).some(k => k.length < 5 && !/^set/i.test(k) && used[k].toLowerCase() !== k.toLowerCase());
   h += '<div class="small muted bx-note">' + esc(says.join(". ")) + '.</div>' + (coded ? '<button class="linkbtn bx-kb" id="bxkey" aria-expanded="' + !!S.boxKey + '">' + (S.boxKey ? "Hide what the letters mean" : "What the letters mean") + '</button>' +
@@ -12320,6 +12368,291 @@ function bindBox(w, g){
     ["touchend", "touchcancel"].forEach(ev => s.addEventListener(ev, () => { S.boxTouch = 0; S.boxAt = Date.now(); }, {passive:true}));
     requestAnimationFrame(() => { s._set = 1; ends(); });
   });
+}
+
+/* ---------- 8.6.43: the H2H tab (Al, 26 Dec 2026: "For all sports we need a way on game page to see previous h2h and their stats and
+   box scores etc. Like a h2h record tab. Like from their matchup page") ----------
+   The two sides' past meetings: the record, each game with its box score a tap away, how today's players went in them and what each side
+   did. What's happened and nothing else, as the Teams tab is: no projection, grade or price. The engine has the list (/api/h2h, Form.meetings)
+   and any one of the games (/api/past); what's added up over them is added up here, off the same tables the Box score tab draws. */
+S.hh = {}; S.hhp = {}; S.hhv = {};
+const hhOn = g => !!(g && !g.demo && g.home && g.away && g.home.id && g.away.id);
+const hhV = id => S.hhv[id] || (S.hhv[id] = {n:10, at:"all", seg:"games", open:"", side:"", man:"", sort:""});
+const hhHere = g => !!(S.game && S.game.game && S.game.game.id === g.id && S.gview === "h2h");
+// (ten box scores can land inside a second: one drawing does for the ones that come together)
+function hhDraw(g){ if (!S.hhT) S.hhT = setTimeout(() => { S.hhT = 0; if (hhHere(g) && !S.sheet && !busyTyping()) renderGame(true); }, 120); }
+// a club's seasons come a couple at a time, so they're asked for together and shown together
+async function loadHh(g){
+  const c = S.hh[g.id], now = Date.now(); if (c && (c.busy || now - c.at < (c.err ? 2e4 : 18e5))) return;
+  const n = S.hh[g.id] = {busy:true, at:now, games:(c && c.games) || [], since:"", older:null, err:""}, got = [], parts = g.sport === "soccer" ? [0, 1, 2] : [0];
+  await Promise.all(parts.map(p => api("/api/h2h?part=" + p + "&id=" + encodeURIComponent(g.id)).then(r => {
+    if (!r || !r.ok){ n.err = (r && r.why) || "Couldn't read their past meetings just now."; return; }
+    got.push(...(r.games || [])); n.since = r.since && n.since ? (r.since < n.since ? r.since : n.since) : r.since || n.since; n.older = r.older || n.older;
+  }).catch(e => { n.err = e.message || "Couldn't read their past meetings just now."; })));
+  const seen = {}, key = x => x.id || x.d + x.us + x.th; if (got.length || !n.err) n.games = got.filter(x => !seen[key(x)] && (seen[key(x)] = 1)).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  n.busy = false; n.at = Date.now();
+  hhDraw(g);
+}
+// their old games, three at a time; what's been read stays
+async function readPast(ids, g){
+  // (one that won't come is asked for once more after twenty seconds, then left for ten minutes)
+  const now = Date.now(), want = ids.filter(id => { const p = S.hhp[id]; return !p || p.err && !p.none && now - p.at > (p.n > 1 ? 6e5 : 2e4); }); if (!want.length) return;
+  want.forEach(id => { S.hhp[id] = {busy:true, at:now, n:((S.hhp[id] || {}).n || 0) + 1}; });
+  const kept = Object.keys(S.hhp); if (kept.length > 120) kept.filter(id => !S.hhp[id].busy && !ids.includes(id)).sort((a, b) => S.hhp[a].at - S.hhp[b].at).slice(0, 60).forEach(id => { delete S.hhp[id]; });
+  const next = async () => { while (want.length){
+    const id = want.shift(); let p;
+    try{ const r = await api("/api/past?id=" + encodeURIComponent(id)); p = r && r.ok ? {d:r} : {none:!(r && r.again), err:(r && r.why) || "Couldn't read that game just now."}; }catch(e){ p = {err:e.message || "Couldn't read that game just now."}; }
+    p.at = Date.now(); p.n = (S.hhp[id] || {}).n || 1; S.hhp[id] = p; hhDraw(g);
+  } };
+  await Promise.all([next(), next(), next()]);
+}
+// which of them are up: at one side's ground (or on one surface), and how many
+function hhSet(g){
+  const c = S.hh[g.id] || {}, v = hhV(g.id), all = c.games || [], F = all.filter(x => v.at === "all" || (g.sport === "tennis" ? x.sf === v.at : v.at === "home" ? x.at === "v" : x.at === "@"));
+  return {c, v, all, F, N:v.n ? F.slice(0, v.n) : F};
+}
+const hhDay = d => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"2-digit"}); };
+const hhNum = s => tmRuns(s), hhPts = g => !["cricket", "tennis"].includes(g.sport), hhName = t => t.short || t.name || t.abbr;
+const hhTimes = (n, of) => n + " of " + of;
+
+function hhHtml(g){
+  setTimeout(() => loadHh(g), 0);
+  const {c, v, all, F, N} = hhSet(g), tennis = g.sport === "tennis", solo = tennis || !!ALONE[g.league];
+  if (!all.length){
+    if (c.busy || !c.at) return '<div class="card"><div class="cload"><div class="spin"></div>Reading their past meetings</div></div>';
+    if (c.err) return '<div class="empty"><b>' + esc(c.err) + '</b><button class="btn small" data-hhretry="1">Try again</button></div>';
+    return '<div class="empty"><b>They haven\'t met' + (c.since ? " since " + esc(c.since) : " lately") + '</b>' + (tennis ? "Their first match here goes in once it's played." : "Once they've played, it'll be here with its box score.") + '</div>';
+  }
+  const chip = (k, val, w) => '<button data-hh' + k + '="' + val + '" class="' + (String(v[k]) === String(val) ? "on" : "") + '">' + esc(w) + '</button>';
+  const has = k => all.some(x => tennis ? x.sf === k : k === "home" ? x.at === "v" : x.at === "@"), where = (tennis ? [["hard", "Hard"], ["clay", "Clay"], ["grass", "Grass"]] : [["home", "At " + g.home.abbr], ["away", "At " + g.away.abbr]]).filter(x => has(x[0]));
+  let h = '<div class="tm-ctl hh-ctl">' + (where.length > 1 || v.at !== "all" ? '<div class="fchips">' + chip("at", "all", "All") + where.map(x => chip("at", x[0], x[1])).join("") + '</div>' : '<span></span>') +
+    (F.length > 5 ? '<div class="fchips n">' + chip("n", 5, "Last 5") + (F.length > 10 ? chip("n", 10, "10") : '') + '<button data-hhn="0" class="' + (!v.n || F.length <= v.n && v.n > 5 ? "on" : "") + '">All ' + F.length + '</button></div>' : '') + '</div>';
+  if (!N.length) return h + '<div class="empty"><b>None of them ' + (tennis ? "on this surface" : "there") + '</b></div>';
+  h += hhRecord(g, N, c, v);
+  if (!solo) h += '<div class="segs">' + [["games", "Games"], ["players", "Players"], ["stats", "Team stats"]].map(([k, w]) => '<button data-hhseg="' + k + '" class="' + (v.seg === k ? "on" : "") + '">' + w + '</button>').join("") + '</div>';
+  const seg = solo ? "games" : v.seg;
+  h += seg === "players" ? hhPlayers(g, N, v) : seg === "stats" ? hhTeamStats(g, N) : hhGames(g, N, v);
+  const from = tmFrom(g.league) || (N.some(x => !x.id) ? "Results and box scores from ESPN, the older ones from " + tmLink("github.com/martj42/international_results", "martj42's open list") + "." : tennis ? "Results from ESPN." : hhPts(g) ? "Results and box scores from ESPN." : "");
+  return h + '<div class="small muted tm-note">' + (solo && !tennis ? "Results only: nobody has box scores for this league. " : "") + (from || TM_CRIC) + (c.since ? " Back to " + esc(c.since) + "." : "") + '</div>';
+}
+// the record: who's won how many, what's usually been scored, and what keeps happening
+function hhRecord(g, N, c, v){
+  const w = N.filter(x => x.r === "W").length, l = N.filter(x => x.r === "L").length, d = N.length - w - l, tennis = g.sport === "tennis", cr = g.sport === "cricket", drew = d > 0 || g.sport === "soccer" || g.league === "test";
+  let ch = barColour(g.home.color), ca = barColour(g.away.color);
+  if (ch && ca && Math.hypot(ch[0] - ca[0], ch[1] - ca[1], ch[2] - ca[2]) < 90) ca = null;
+  const css = x => x ? "rgb(" + x.join(",") + ")" : null, colH = css(ch) || "var(--text)", colA = css(ca) || "var(--faint)", pha = teamGlow(g.home.color, 0.22), phb = teamGlow(g.away.color, 0.22);
+  const end = (t, n, fav, right) => '<div class="end' + (right ? " r" : "") + (fav ? " fav" : "") + '">' + teamLogo(t, g.sport) + '<div><b>' + n + '</b><small>' + esc(hhName(t)) + '</small></div></div>', bar = (n, col) => n ? '<i style="flex:' + n + ';background:' + col + '"></i>' : '';
+  let h = '<div class="card predcard hh-rec" style="' + (pha ? "--ha:" + pha + ";" : "") + (phb ? "--hb:" + phb : "") + '"><div class="wbar"><div class="ends">' + end(g.home, w, w >= l) +
+    '<div class="dr"><b>' + (drew ? d : N.length) + '</b>' + (drew ? cr && g.league !== "test" ? "No result" : "Drawn" : N.length === 1 ? "Meeting" : "Meetings") + '</div>' + end(g.away, l, l > w, true) + '</div><div class="bar">' + bar(w, colH) + bar(d, "var(--card2)") + bar(l, colA) + '</div></div>';
+  // who's on a run, or when they last met
+  const first = N[0], run = N.findIndex(x => x.r !== first.r), k = run < 0 ? N.length : run, who = first.r === "W" ? g.home : first.r === "L" ? g.away : null;
+  const says = [k > 1 && who ? hhName(who) + " won the last " + (k === N.length ? k === 2 ? "two" : k : k) : k > 1 ? "The last " + k + " were drawn" : "", "Last met " + hhDay(first.d)].filter(Boolean);
+  h += '<div class="hh-say">' + esc(says.join(". ")) + '.</div>';
+  const chips = [], many = N.length;
+  if (hhPts(g)){
+    const us = N.map(x => hhNum(x.us)), th = N.map(x => hhNum(x.th)), avg = a => a.reduce((x, y) => x + y, 0) / a.length, low = g.sport === "soccer" || g.sport === "hockey", dp = low ? 1 : 0, tot = us.map((x, i) => x + th[i]), unit = low ? "goals" : "points";
+    h += '<div class="csum">' + [[avg(us), g.home.abbr + " " + unit], [avg(th), g.away.abbr + " " + unit], [avg(tot), low ? "Goals a game" : "Total points"], [avg(us.map((x, i) => Math.abs(x - th[i]))), "Margin"]].map(x => '<div><b>' + x[0].toFixed(dp) + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '</div>';
+    const line = ((gameLines() || {}).match || {}).TOTAL, L = line && line.line != null ? +line.line : null, over = n => tot.filter(x => x > n).length;
+    if (g.sport === "soccer"){
+      chips.push(["Over 2.5 goals", over(2.5)]);
+      if (L != null && L !== 2.5) chips.push(["Over " + fmt(L), over(L)]);
+      chips.push(["Both scored", us.filter((x, i) => x > 0 && th[i] > 0).length]);
+    } else if (L != null) chips.push(["Over " + fmt(L), over(L)]);
+    const played = N.filter(x => x.at !== "n");
+    if (v.at === "all" && played.length > 1) chips.push(["Home side won", played.filter(x => (x.at === "v") === (x.r === "W") && x.r !== "D").length, played.length]);
+    if (!low) chips.push(["Within " + ({basketball:5, football:7, aussie:12, league:6}[g.sport] || 5) + " points", us.filter((x, i) => Math.abs(x - th[i]) <= ({basketball:5, football:7, aussie:12, league:6}[g.sport] || 5)).length]);
+    else if (g.sport === "hockey") chips.push(["Overtime or shootout", N.filter(x => /OT|SO/.test(x.x || "")).length]);
+  } else if (tennis){
+    const of = f => N.reduce((a, x) => a + (+x[f] || 0), 0), full = N.filter(x => !/ret|walkover/i.test(x.x || "")), dec = full.filter(x => Math.abs(x.us - x.th) === 1 && +x.us + +x.th >= 3).length;
+    chips.push(["Sets", of("us") + "-" + of("th"), 0]);
+    if (full.length) chips.push(["Went the distance", dec, full.length]);
+  } else if (g.league !== "test"){
+    const S1 = N.filter(x => x.r !== "D" || /tied/i.test(x.x || "")), chase = S1.filter(x => /wicket/.test(x.x || "")).length, top = S1.map(x => Math.max(hhNum(x.us), hhNum(x.th))), avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1), us = S1.map(x => hhNum(x.us)), th = S1.map(x => hhNum(x.th));
+    if (S1.length) h += '<div class="csum">' + [[avg(us), g.home.abbr + " runs"], [avg(th), g.away.abbr + " runs"], [avg(us.map((x, i) => x + th[i])), "Both together"], [Math.max(...top), "Highest"]].map(x => '<div><b>' + x[0].toFixed(0) + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '</div>';
+    if (S1.length > 1) chips.push(["Won batting second", chase, S1.length]);
+  }
+  if (cr && v.at === "all"){ const own = N.filter(x => x.at !== "n" && (x.r !== "D" || g.league === "test")); if (own.length > 1) chips.push(["Home side won", own.filter(x => (x.at === "v") === (x.r === "W") && x.r !== "D").length, own.length]); }
+  if (chips.length) h += '<div class="alsos hh-al">' + chips.map(x => '<span>' + esc(x[0]) + ' <b>' + (x[2] === 0 ? x[1] : hhTimes(x[1], x[2] || many)) + '</b></span>').join("") + '</div>';
+  const o = c.older, A = c.games || [];
+  if (o && v.at === "all" && !v.n) h += '<div class="small muted hh-all">Since ' + esc(c.since) + ': ' + esc(hhName(g.home)) + ' ' + (A.filter(x => x.r === "W").length + o[0]) + ', ' + esc(hhName(g.away)) + ' ' + (A.filter(x => x.r === "L").length + o[1]) + (A.filter(x => x.r === "D").length + o[2] ? ', drawn ' + (A.filter(x => x.r === "D").length + o[2]) : '') + '</div>';
+  return h + '</div>';
+}
+// the games: today's home side on the left all the way down, whoever's ground it was
+function hhGames(g, N, v){
+  const tennis = g.sport === "tennis", cr = g.sport === "cricket", solo = tennis || !!ALONE[g.league], lh = teamLogo(g.home, g.sport), la = teamLogo(g.away, g.sport);
+  return '<div class="card tm-res hh-res">' + N.map(x => {
+    const at = x.at === "v" ? "At " + g.home.abbr : x.at === "@" ? "At " + g.away.abbr : "", on = v.open === x.id, who = x.r === "W" ? g.home : x.r === "L" ? g.away : null;
+    const sub = tennis ? [x.c, ({hard:"Hard", clay:"Clay", grass:"Grass"})[x.sf]] : cr ? [x.c || at] : [at, x.c, x.f ? "Playoffs" : ""];
+    const bits = sub.filter((y, i, a) => y && a.indexOf(y) === i).join(" · "), tag = cr || tennis ? "" : x.x || "";
+    let r;
+    if (cr || tennis){
+      const how = !who ? x.x || "Drawn" : cr ? hhName(who) + (x.x === "super over" ? " in a super over" : x.x ? " by " + x.x : " won") : hhName(who) + (/walkover/i.test(x.x || "") ? ", walkover" : "");
+      r = '<span class="o"><b>' + esc(how) + '</b>' + (tennis && !/walkover/i.test(x.x || "") ? '<small class="hw">' + esc(x.x || "") + '</small>' : '') + '<small>' + esc([hhDay(x.d), bits].filter(Boolean).join(" · ")) + '</small></span>' +
+        '<span class="hh-two">' + [[lh, x.us, x.r === "W"], [la, x.th, x.r === "L"]].map(y => '<span class="' + (y[2] ? "w" : "") + '">' + y[0] + '<b>' + esc(y[1] || "-") + '</b></span>').join("") + '</span>';
+    } else r = '<span class="o"><b>' + esc(hhDay(x.d)) + '</b><small>' + esc(bits) + (tag ? '<u>' + esc(tag) + '</u>' : '') + '</small></span><span class="hh-sc">' + lh + '<b class="' + (x.r === "W" ? "w" : "") + '">' + esc(x.us) + '</b><i>-</i><b class="' + (x.r === "L" ? "w" : "") + '">' + esc(x.th) + '</b>' + la + '</span>';
+    const shut = solo || !x.id;
+    return '<button class="tm-g hh-g' + (on && !shut ? " on" : "") + '"' + (shut ? ' disabled' : ' data-hhg="' + esc(x.id) + '" aria-expanded="' + on + '"') + '>' + r + (solo ? '' : '<span class="chev" aria-hidden="true">' + (shut ? '' : '&rsaquo;') + '</span>') + '</button>' + (on && !shut ? '<div class="hh-open">' + hhOne(g, x) + '</div>' : '');
+  }).join("") + '</div>' + (solo ? '' : '<div class="small muted tm-note">Tap a game for its box score.' + (N.some(x => !x.id) ? " ESPN's go back about two years for countries." : "") + '</div>');
+}
+// one of them, opened up: how it went by the quarter, the box score as the Box score tab has it, and each side's numbers
+function hhOne(g, x){
+  const k = S.hhp[x.id]; setTimeout(() => readPast([x.id], g), 0);
+  if (!k || k.busy) return '<div class="cload"><div class="spin"></div>Reading the box score</div>';
+  if (!k.d) return '<div class="small muted hh-no">' + esc(k.err) + '</div>';
+  const P = k.d, G = P.game, by = hhBy(P, g.sport), st = hhStatRows(g, [x]);
+  let h = "";
+  if (by){
+    h += '<table class="hh-by"><tr><th></th>' + by.w.map(y => '<th>' + y + '</th>').join("") + '<th>T</th></tr>' + (String(G.home.id) === String(g.home.id) ? [[G.home, by.home], [G.away, by.away]] : [[G.away, by.away], [G.home, by.home]]).map(([t, a]) => '<tr><th><span>' + teamLogo(t, g.sport) + esc(t.abbr) + '</span></th>' + a.map(y => '<td>' + esc(y) + '</td>').join("") + '<td class="t">' + esc(t.score) + '</td></tr>').join("") + '</table>';
+  }
+  h += asPast(P, () => boxHtml(G), String(G.home.id) !== String(g.home.id));
+  if (st) h += '<div class="hh-h">Team stats</div>' + st;
+  return h + (x.np ? '' : '<button class="btn small hh-go" data-hhgo="' + esc(x.id) + '">Open this game\'s page</button>');
+}
+// How a game went by the quarter, the half or the period, or nothing where ESPN's don't add up to the score (a Champions League final had minus one in extra time).
+// The rugby codes' come as the score at each break: 6, 23 is 6 and 17. Soccer's two halves of extra time are one here, and left out when nobody scored before a shootout.
+function hhBy(P, sport){
+  const by = P.by, G = P.game; if (!by || !by.home || !by.away || by.home.length !== by.away.length || by.home.length < 2 || by.home.length > 9) return null;
+  const soc = sport === "soccer", add = a => a.reduce((x, y) => x + y, 0), one = (a, all) => {
+    let n = a.map(Number), pens = null; if (n.some(isNaN)) return null;
+    if (soc && n.length > 3){ pens = n.length > 4 ? n[4] : null; n = [n[0], n[1], n[2] + n[3]]; }
+    if (sport === "league" && add(n) !== +all && n[n.length - 1] === +all) n = n.map((x, i) => i ? x - n[i - 1] : x);
+    return add(n) === +all && n.every(x => x >= 0) ? {n, pens} : null;
+  }, H = one(by.home, G.home.score), A = one(by.away, G.away.score); if (!H || !A) return null;
+  const q = H.n.length, w = H.n.map((x, i) => sport === "hockey" ? i < 3 ? "P" + (i + 1) : i === 3 ? "OT" : "SO" : soc || sport === "league" ? ["1st", "2nd", "ET"][i] || "ET" : i < 4 ? q > 3 ? "Q" + (i + 1) : ["1st", "2nd", "ET"][i] : q > 5 ? "OT" + (i - 3) : "OT");
+  if (H.pens != null && A.pens != null){ if (!H.n[2] && !A.n[2]) [w, H.n, A.n].forEach(x => x.splice(2, 1)); w.push("Pens"); H.n.push(H.pens); A.n.push(A.pens); }
+  return {w, home:H.n, away:A.n};
+}
+// the box score's own tables, off an old game
+function asPast(P, f, flip){ const was = S.game; S.game = {game:P.game, teams:P.teams, box:P.box, past:true, flip:!!flip}; try{ return f(); } finally { S.game = was; } }
+
+/* what each side did, a game: [ESPN's name for it, ours, how it's written ("1st" the first of "11-40", "pct" that as a share, "t" a time)] */
+const HH_ST = {
+  basketball:[["fieldGoalPct", "Shots made, %"], ["threePointFieldGoalsMade-threePointFieldGoalsAttempted", "Threes made", "1st"], ["threePointFieldGoalPct", "Threes, %"], ["freeThrowsMade-freeThrowsAttempted", "Free throws made", "1st"], ["totalRebounds", "Rebounds"], ["offensiveRebounds", "Offensive rebounds"], ["assists", "Assists"], ["steals", "Steals"], ["blocks", "Blocks"], ["turnovers", "Turnovers"], ["pointsInPaint", "Points in the paint"], ["fastBreakPoints", "Fast break points"], ["fouls", "Fouls"]],
+  football:[["totalYards", "Total yards"], ["netPassingYards", "Passing yards"], ["rushingYards", "Rushing yards"], ["firstDowns", "First downs"], ["yardsPerPlay", "Yards a play"], ["thirdDownEff", "Third downs made, %", "pct"], ["sacksYardsLost", "Times sacked", "1st"], ["turnovers", "Turnovers"], ["totalPenaltiesYards", "Penalties", "1st"], ["possessionTime", "Time with the ball", "t"]],
+  hockey:[["shotsTotal", "Shots"], ["powerPlayGoals", "Power play goals"], ["powerPlayOpportunities", "Power plays"], ["faceoffPercent", "Faceoffs won, %"], ["hits", "Hits"], ["blockedShots", "Shots blocked"], ["takeaways", "Takeaways"], ["giveaways", "Giveaways"], ["penaltyMinutes", "Penalty minutes"]],
+  soccer:[["possessionPct", "Possession, %"], ["totalShots", "Shots"], ["shotsOnTarget", "On target"], ["wonCorners", "Corners"], ["foulsCommitted", "Fouls"], ["yellowCards", "Yellow cards"], ["redCards", "Red cards"], ["offsides", "Offsides"], ["saves", "Saves"], ["accuratePasses", "Passes completed"]],
+  aussie:[["disposals", "Disposals"], ["kicks", "Kicks"], ["handballs", "Handballs"], ["marks", "Marks"], ["tackles", "Tackles"], ["inside50s", "Inside 50s"], ["totalClearances", "Clearances"], ["contestedPossessions", "Contested possessions"], ["hitouts", "Hitouts"], ["freesFor", "Frees for"], ["goals", "Goals"], ["behinds", "Behinds"]],
+  league:[["tries", "Tries"], ["metres", "Run metres"], ["runs", "Runs"], ["cleanBreaks", "Line breaks"], ["offload", "Offloads"], ["tackles", "Tackles"], ["missedTackles", "Missed tackles"], ["passes", "Passes"], ["penaltiesConceded", "Penalties given away"], ["turnoverKnockOn", "Knock ons"]],
+  cricket:[["~runs", "Runs an innings"], ["~rate", "Runs an over", "2"], ["~fours", "Fours"], ["~sixes", "Sixes"], ["~dots", "Dot balls faced"], ["~extras", "Extras given"], ["~wickets", "Wickets taken"]]
+};
+const hhVal = (x, how) => { const s = String(x == null ? "" : x); if (s === "" || s === "--") return null; if (how === "t"){ const m = /^(\d+):(\d+)$/.exec(s); return m ? +m[1] + m[2] / 60 : null; } const m = /^(-?\d*\.?\d+)(?:[-\/](\d+))?/.exec(s); return !m ? null : how === "pct" ? (+m[2] ? m[1] / m[2] * 100 : null) : +m[1]; };
+// cricket's are added up off the scorecards
+function hhCric(P, side){
+  const o = {n:0, runs:0, ov:0, fours:0, sixes:0, dots:0, extras:0, wickets:0}, add = (rows, i) => rows.reduce((a, r) => a + (+(r.v || [])[i] || 0), 0), ov = x => { const p = String(x || "0").split("."); return +p[0] + (+p[1] || 0) / 6; };
+  (((P.box || {}).inns) || []).forEach(I => {
+    if (I.side === side){ o.n++; o.runs += +I.runs || 0; o.ov += ov(I.ov); o.fours += add(I.bat, 2); o.sixes += add(I.bat, 3); o.dots += add(I.bowl, 5); }
+    else { o.extras += +((I.more || [])[0]) || 0; o.wickets += Math.min(10, +I.down || 0); }
+  });
+  return o.n ? {"~runs":o.runs / o.n, "~rate":o.ov ? o.runs / o.ov : null, "~fours":o.fours, "~sixes":o.sixes, "~dots":o.dots, "~extras":o.extras, "~wickets":o.wickets} : null;
+}
+// and the rugby codes', where there's nothing for the side, off its players (Champion Data's files have the players alone)
+function hhLeague(P, side){ const G = (((P.box || {})[side]) || [])[0], o = {}; if (G) G.c.forEach((l, i) => { const v = bxSum(G.r, i); if (v !== "") o[l] = v; }); return Object.keys(o).length ? o : null; }
+// the rows over some of the games, or nothing when there are none for them
+function hhStatRows(g, N){
+  const W = HH_ST[g.sport] || [], sum = W.map(() => [[], []]);
+  N.forEach(x => {
+    const P = (S.hhp[x.id] || {}).d; if (!P) return;
+    const mine = String(P.game.home.id) === String(g.home.id) ? ["home", "away"] : ["away", "home"], st = mine.map(s => g.sport === "cricket" ? hhCric(P, s) : (P.st || {})[s] || (g.sport === "league" ? hhLeague(P, s) : null));
+    if (!st[0] || !st[1]) return;
+    W.forEach((w, i) => { const a = hhVal(st[0][w[0]], w[2]), b = hhVal(st[1][w[0]], w[2]); if (a != null && b != null){ sum[i][0].push(a); sum[i][1].push(b); } });
+  });
+  let ch = barColour(g.home.color), ca = barColour(g.away.color); if (ch && ca && Math.hypot(ch[0] - ca[0], ch[1] - ca[1], ch[2] - ca[2]) < 90) ca = null;
+  const css = (x, or) => x ? "rgb(" + x.join(",") + ")" : or, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const rows = W.map((w, i) => {
+    const [A, B] = sum[i]; if (!A.length) return "";
+    const a = avg(A), b = avg(B); if (!a && !b) return "";
+    const say = v => w[2] === "t" ? fmtMin(v) : w[2] === "2" ? v.toFixed(2) : A.length === 1 && Number.isInteger(v) || v >= 100 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toFixed(A.length === 1 && w[2] !== "pct" ? Number.isInteger(v) ? 0 : 1 : /%/.test(w[1]) ? 0 : 1), sh = a + b ? Math.max(4, Math.min(96, a / (a + b) * 100)) : 50;
+    return '<div class="hh-st"><b class="' + (a >= b ? "w" : "") + '">' + say(a) + '</b><span>' + esc(w[1]) + '</span><b class="' + (b >= a ? "w" : "") + '">' + say(b) + '</b><div class="bar"><i style="flex:' + sh.toFixed(1) + ';background:' + css(ch, "var(--text)") + '"></i><i style="flex:' + (100 - sh).toFixed(1) + ';background:' + css(ca, "var(--faint)") + '"></i></div></div>';
+  }).join("");
+  return rows ? '<div class="hh-sts">' + rows + '</div>' : "";
+}
+// how far through reading them we are, for the two views that need every one
+function hhReading(g, N){
+  const ids = N.map(x => x.id).filter(Boolean); setTimeout(() => readPast(ids.slice(), g), 0);
+  const left = ids.filter(id => !S.hhp[id] || S.hhp[id].busy).length, got = ids.filter(id => (S.hhp[id] || {}).d).length;
+  return {left, got, bar:left ? '<div class="pgkey"><span class="pgread"><span class="spin sm"></span>Reading the box scores, ' + hhTimes(ids.length - left, ids.length) + '</span></div>' : ''};
+}
+function hhTeamStats(g, N){
+  const R = hhReading(g, N), rows = hhStatRows(g, N);
+  if (!rows) return R.left ? '<div class="card"><div class="cload"><div class="spin"></div>Reading the box scores</div></div>' : '<div class="empty"><b>No team stats for these</b>There\'s the score of each and nothing more.</div>';
+  return '<div class="card hh-tst"><div class="hh-top"><span>' + teamLogo(g.home, g.sport) + esc(g.home.abbr) + '</span><em>' + (R.got === 1 ? "In the one game" : "A game, over " + R.got) + '</em><span>' + esc(g.away.abbr) + teamLogo(g.away, g.sport) + '</span></div>' + rows + '</div>' + R.bar;
+}
+
+/* how today's players went in them: the box score's own tables added up, his average a game in each column, and a tap for each game */
+const HH_COLS = {basketball:["PTS", "REB", "AST", "3PM", "STL", "BLK", "PRA", "TO", "MIN"], passing:["YDS", "TD", "INT", "CMP%"], rushing:["YDS", "CAR", "TD", "LONG"], receiving:["YDS", "REC", "TGT", "TD", "LONG"], defensive:["TKL", "SOLO", "SACK", "TFL", "PD"], kicking:["PTS", "LONG"],
+  skaters:["PTS", "G", "A", "SOG", "HIT", "BLK", "PIM", "TOI"], goalies:["SV", "SA", "GA"], soccer:["G", "A", "SH", "SOT", "FC", "FS", "OFF", "YC", "SV", "MIN"], aussie:["D", "K", "HB", "M", "T", "G", "CL", "HO", "I50"], league:["TRY", "PTS", "MR", "RUN", "TK", "LB", "OFF"], bat:["R", "B", "4s", "6s"], bowl:["W", "R", "O", "0s"]};
+// what they're listed by to begin with: the most of it over the games together
+const HH_BY = {basketball:"PTS", passing:"YDS", rushing:"YDS", receiving:"YDS", defensive:"TKL", kicking:"PTS", skaters:"SOG", goalies:"SV", soccer:"MIN", aussie:"D", league:"MR", bat:"R", bowl:"W"};
+const HH_WORD = {passing:"Passing", rushing:"Rushing", receiving:"Receiving", defensive:"Defence", kicking:"Kicking", skaters:"Skaters", goalies:"Goalies", bat:"Batting", bowl:"Bowling"};
+function hhMen(g, N, side){
+  const me = side === "home" ? g.home : g.away, team = (S.game.teams || []).find(t => t.side === side) || {players:[]}, now = {}, T = [];
+  team.players.forEach(p => { now[p.id] = p; });
+  N.forEach((x, gi) => {
+    const P = (S.hhp[x.id] || {}).d; if (!P) return;
+    const s = String(P.game.home.id) === String(me.id) ? "home" : "away", cr = g.sport === "cricket";
+    const tabs = asPast(P, () => cr ? [].concat(...((P.box || {}).inns || []).map(I => bxTables(P.game, P.box, I.p, {}).filter(t => t.k === (I.side === s ? "bat" : "bowl")))) : bxTables(P.game, P.box || {}, s, {}));
+    tabs.forEach(t => { if (!HH_COLS[t.k]) return;
+      const cols = HH_COLS[t.k].map(k => t.cols.find(c => c[0] === k)).filter(Boolean); let K = T.find(q => q.k === t.k); if (!K) T.push(K = {k:t.k, cols:[], men:{}});
+      cols.forEach(c => { if (!K.cols.some(q => q[0] === c[0])) K.cols.push(c); });
+      t.parts.forEach(p => p.rows.forEach(r => { if (r.none || r.x) return;
+        const v = {}; cols.forEach(c => { const z = c[2](r.get), n = bxNum(z); if (n != null) v[c[0]] = n; });
+        if (!Object.keys(v).length) return;
+        (K.men[r.i] = K.men[r.i] || {i:r.i, n:r.n, last:gi, L:[]}).L.push({x, v});
+      }));
+    });
+  });
+  // the ones here now; with no lists up yet, whoever was in one of the last two
+  const some = Object.keys(now).length > 0;
+  T.forEach(K => { K.cols.sort((a, b) => HH_COLS[K.k].indexOf(a[0]) - HH_COLS[K.k].indexOf(b[0])); K.rows = Object.keys(K.men).map(i => K.men[i]).filter(m => some ? now[m.i] : m.last < 2).map(m => {
+    const sum = {}, avg = {}; K.cols.forEach(c => { const a = m.L.map(q => q.v[c[0]]).filter(q => q != null); if (a.length){ sum[c[0]] = a.reduce((q, w) => q + w, 0); avg[c[0]] = sum[c[0]] / a.length; } });
+    const p = now[m.i]; return Object.assign(m, {sum, avg, gp:new Set(m.L.map(q => q.x.id)).size, n:p ? bxName(p.name) : m.n});
+  }); K.cols = K.cols.filter(c => K.rows.some(m => m.avg[c[0]] > 0)); });
+  return T.filter(K => K.rows.length && K.cols.length);
+}
+function hhPlayers(g, N, v){
+  const R = hhReading(g, N), picks = S.state ? S.state.picks.filter(p => p.game_id === g.id && p.athlete_id !== "match") : [], on = t => ((S.game.teams || []).find(x => x.side === t) || {players:[]}).players.filter(p => picks.some(q => q.athlete_id === p.id)).length;
+  const side = v.side || (on("away") && !on("home") ? "away" : "home"), t = side === "home" ? g.home : g.away, seg = (k, x) => '<button data-hhside="' + k + '" class="' + (k === side ? "on" : "") + '">' + logoHtml(x.logo, x.color, x.abbr) + '<span>' + esc(x.abbr || x.name) + '</span></button>';
+  let h = '<div class="bx-w"><div class="segs bxt">' + seg("home", g.home) + seg("away", g.away) + '</div>';
+  const T = R.got ? hhMen(g, N, side) : [];
+  if (!T.length) return h + (R.left ? '<div class="card"><div class="cload"><div class="spin"></div>Reading the box scores</div></div>' : '<div class="empty"><b>' + (R.got ? "None of today's " + esc(hhName(t)) + " players were in these" : "No box scores for these") + '</b>' + (R.got ? "Try more of their games." : "There's the score of each and nothing more.") + '</div>') + '</div>';
+  const one = (c, n) => n == null ? "" : c[0] === "TOI" ? fmtMin(n) : c[0] === "MIN" || c[0] === "CMP%" ? String(Math.round(n)) : n >= 100 || Number.isInteger(n) ? String(Math.round(n)) : n.toFixed(n < 1 && n > 0 && Math.round(n * 10) / 10 !== Math.round(n * 100) / 100 ? 2 : 1);
+  const used = {};
+  T.forEach(K => {
+    const main = K.cols.some(c => c[0] === HH_BY[K.k]) ? HH_BY[K.k] : K.cols[0][0], so = v.sort && v.sort.k === K.k ? v.sort.c : "", key = m => so === "GP" ? m.gp : so ? (m.avg[so] == null ? -1 : m.avg[so]) : (m.sum[main] || 0);
+    K.cols.forEach(c => { used[c[0]] = c[1]; });
+    K.rows.sort((a, b) => key(b) - key(a) || b.gp - a.gp);
+    const cap = 18, all = (v.all || {})[K.k] || K.rows.length <= cap + 3, rows = all ? K.rows : K.rows.slice(0, cap);
+    h += '<div class="card bx"><div class="bx-s" data-bx="hh' + esc(K.k) + '"><table><tr class="hd"><th class="n" scope="col">' + esc(HH_WORD[K.k] || "Player") + '</th>' + [["GP", "Games he was in"]].concat(K.cols).map(c => '<th scope="col"><button data-hhc="' + esc(K.k + "|" + c[0]) + '"' + (c[0] === so ? ' class="on"' : '') + ' title="' + esc(c[1]) + '">' + esc(c[0]) + '</button></th>').join("") + '</tr>' +
+      rows.map(m => { const id = K.k + "|" + m.i, open = v.man === id;
+        return '<tr class="hh-m' + (open ? " on" : "") + '" data-hhm="' + esc(id) + '"><th class="n" scope="row"><span' + (m.n.length > 18 ? ' class="xl"' : m.n.length > 14 ? ' class="lg"' : '') + '>' + esc(m.n) + '</span></th><td class="z">' + m.gp + '</td>' + K.cols.map(c => { const x = one(c, m.avg[c[0]]); return '<td class="' + (/^[0.]*$/.test(x) ? "z" : "") + '">' + (x || "-") + '</td>'; }).join("") + '</tr>' +
+          (open ? m.L.map(q => '<tr class="hh-l"><th class="n" scope="row">' + esc(hhDay(q.x.d)) + '</th><td></td>' + K.cols.map(c => '<td>' + (q.v[c[0]] == null ? "-" : one(c, q.v[c[0]])) + '</td>').join("") + '</tr>').join("") : ''); }).join("") + '</table></div>' +
+      (all ? '' : '<button class="tkhead" data-hhall="' + esc(K.k) + '"><span class="tkt"><b>' + (K.rows.length - cap) + ' more</b></span><span class="chev" aria-hidden="true">&rsaquo;</span></button>') + '</div>';
+  });
+  return h + R.bar + '<div class="small muted bx-note">What each of today\'s players averaged for ' + esc(hhName(t)) + ' in ' + (R.got === 1 ? "their last meeting" : "these " + R.got + " games") + ', in the ones he played. Tap a player for each game, or a heading to sort by it.</div>' +
+    '<button class="linkbtn bx-kb" id="hhkey" aria-expanded="' + !!S.boxKey + '">' + (S.boxKey ? "Hide what the letters mean" : "What the letters mean") + '</button>' + (S.boxKey ? '<div class="card bx-key"><div><b>GP</b><span>Games he was in</span></div>' + Object.keys(used).map(k => '<div><b>' + esc(k) + '</b><span>' + esc(used[k]) + '</span></div>').join("") + '</div>' : '') + '</div>';
+}
+// an old game's own page, and Back comes to this one again with the tab as it was
+function hhGo(gid, g){ S.hhBack = {of:gid, gid:g.id, y:$("gamepanel").scrollTop}; openGame(gid); S.gview = "box"; }
+function hhReturn(){
+  const b = S.hhBack; if (!b || b.of !== S.gameId) return false;
+  S.hhBack = null; openGame(b.gid); S.gview = "h2h"; S.hhY = b.y; return true;
+}
+function bindHh(w, g){
+  const v = hhV(g.id), again = () => { S.boxAt = 0; S.boxTouch = 0; renderGame(true); }, all = (sel, f) => w.querySelectorAll(sel).forEach(b => { b.onclick = () => f(b.dataset); });
+  all("[data-hhat]", d => { v.at = d.hhat; again(); });
+  all("[data-hhn]", d => { v.n = +d.hhn; again(); });
+  all("[data-hhseg]", d => { v.seg = d.hhseg; again(); });
+  all("[data-hhside]", d => { v.side = d.hhside; v.man = ""; again(); });
+  all("[data-hhretry]", () => { delete S.hh[g.id]; again(); });
+  all("[data-hhg]", d => { v.open = v.open === d.hhg ? "" : d.hhg; again(); });
+  all("[data-hhgo]", d => hhGo(d.hhgo, g));
+  all("[data-hhm]", d => { v.man = v.man === d.hhm ? "" : d.hhm; again(); });
+  all("[data-hhall]", d => { v.all = Object.assign({}, v.all, {[d.hhall]:1}); again(); });
+  w.querySelectorAll("[data-hhc]").forEach(b => { b.onclick = e => { e.stopPropagation(); const [k, c] = b.dataset.hhc.split("|"); v.sort = v.sort && v.sort.k === k && v.sort.c === c ? "" : {k, c}; again(); }; });
+  const k = $("hhkey"); if (k) k.onclick = () => { S.boxKey = !S.boxKey; again(); };
+  // the open game's box score works as it does on its own page
+  const P = (S.hhp[v.open] || {}).d; bindBox(w, P && v.seg === "games" ? P.game : g);
+  if (S.hhY != null){ const y = S.hhY; S.hhY = null; requestAnimationFrame(() => { $("gamepanel").scrollTop = y; }); }
 }
 
 /* ---------- the Teams tab (8.6.26) ---------- */
@@ -14179,6 +14512,15 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.43", "26 Dec 2026", "H2H on every game, and the Test up to the minute", [
+    "H2H is on every game's page, in every sport: who's won how many of their last 5, their last 10 or all of them, how many get scored, and how often they've gone over this one's line. In soccer it's over 2.5 goals and both scored as well. Pick either side's ground to see only the ones there, or the surface in tennis",
+    "Tap any of those games for its box score, how it went by the quarter or the half, and each side's numbers. There's a way through to that game's own page, and Back brings you to where you were. Ask Overline knows them as well: try Lakers v Celtics head to head",
+    "Players in there has what each of today's players averaged against them, with each game a tap away. Team stats puts the two sides next to each other: shots, metres, rebounds, corners, possession and the rest",
+    "Soccer clubs go back to 2021 and countries to 2000. The NFL goes back to 2006, the Big Bash to 2011, the NBA and NHL to 2014, the NRL to 2015, the AFL to 2017, the NBL to 2022, tennis to 2021 and Tests, one-dayers and T20s to 2005. Tennis, the Super League and the AFLW have the results, as nobody has box scores for them",
+    "A Test, one-dayer or T20 international opens on the score as it is now. The first look was as old as the last time somebody opened it (forty minutes, on Boxing Day morning) and then ran behind the play",
+    "Out on a cricket match's page has the players left out of each side, the regulars first. Once play had started it said everybody was in, with Mitchell Starc left out at the MCG",
+    "A batter's called what he is by where he bats. Travis Head is an opener now, not middle order. It goes by today's order once he's been in, and his last ten innings before that",
+    "Cricket scores on the lock screen and in alerts read like cricket: AUS 46/2 v NZ. On the lock screen it had been 46-0, and a finished Test only had the first innings"]],
   ["8.6.41", "26 Dec 2026", "An Ask that listens, numbers that agree, and a way to take a break", [
     "Ask Overline answers what you typed. It knows sides by the names you'd use, takes two questions in one go, keeps the game and the league when you go on from an answer, explains the app and its words, and says so when it can't answer",
     "Take a break: under Settings, Bets and limits. The picks, tips and multis are put away and every alert stops, for a day up to three months, on every phone and browser you're signed in on. Ending it early takes a day",
@@ -15175,7 +15517,7 @@ const ASK_STOP = new Set(("add adding added put onto else another other others d
 const ASK_DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 // 8.6.41 (the panel's list, number 50; Al, 26 Dec 2026: "50 51 52 56"): an ordinary word is never a name. These are nobody's ("explain", "guaranteed", "rim": the search had found
 // a Rimoni for that one). The second lot are somebody's as well (Small, Head, Love): they're a name with a stat or a line beside them, or a capital in the middle of a sentence.
-const ASK_PLAIN = new Set(("ability able above absolutely accept access accident according account accounts accuracy accurate across act action active actual address adult adults advice affect afford afraid after afternoon afternoons again age ages ahead aim aint air alarm alert alerts alive alone along alongside already alright although always am amazing among amongst android angle annoying anyones anything anyway anywhere apart apparently appear apply apps apr april arc arena arent arm arrive article arvo ashamed aside asleep assist assume attack attempt attempts attention aug august australian auto automatic automatically awake award aware awesome awful baby background backing backs backup bad badly balance bank bankroll bar barely base based basic basically basis basket bat bathroom battery batting beater beaters become bed beer before began beginner begins behind believe below bench beside besides betfair betr beyond big bill bit bits blame blend blind blindness block bloke blokes blow blown boat body bonus book booked bookmaker bookmakers bookmakers' books bored boring boss bother bothered bothering bottom bought bowl bowling box boxes boxing boy boyfriend boys brain brand break breaking breaks brief bright brightness brilliant bring brings broke broken brother brought browser browsers buck bucks budget bug buggered bugs building built bunch bus business bust busy button buttons buy calculate calculated call calling calls calm came camera cancel cant cap captain car caravan card cards care careful carefully carnival carry case cash casual catch cause cautious caveat cent centre certain certainly certainty championships chances change changed changes changing charge chased chasing chat cheap cheapest checked checking cheeky children choice choices choose chose christmas chuffed class clay clean clearer clearly clever click clip clips clock close closed closer closes closest closing cloud clubrooms clubs coach coaches coin cold colder colleague collect color colors colour coloured colours column columns come comes comfortable coming comment commit committed common community companies company complete completely complicated computer concerned concussed concussion condition conditions confirm confirmed confuse confused confusing connect connection consider consistent consistently constantly contact contain contradict contradiction contrast control conversation cooked cool cooling copy corner correct correctly cost costs couldnt count counting country counts couple course court cousin crash crashed crazy creator credit crook crowd cry csv custom customer cut cutoff cuts dabble dad daily damage danger dangerous dark darker dash data date dates daughter dead deadline deal dealing dealt debt debts dec december decent decide decided decides decision decisions deep default defence defences defend defending defends defense defenses defensive defensively definitely delay delete deleted delivery depend depends deposit depot describe deserve deserves desperate despite detail detailed details device devices didnt died differ difference differences differently difficult digits dim dinner direct direction directly dirt disagree disappear disappointed disappointing discord discount display doesnt dog dogs dollar dollars donate dont double doubled doubling doubt download downloaded downloading downloads draftkings drain draining draw drawn draws dream drink drive driver drivers drives driving drop dropped dropping drops drunk due dumb dunk dunks dying earlier early earn earning ease easier easiest easily easy eat economy edge edges effect effective effort eight eighty either email emails emergency empty enable end ended ending ends english enjoy enough enter entire entry equal error errors especially espn essentially estimate etc even evening evenings evens event events eventually everybodys everything everywhere evidence ex exact example except excited exciting excuse exist exists expecting expensive experience expert experts explain explain-it explained explaining explains explanation explicit export extended extra extreme eye eyes face fact facts fade fail failed fails fair fairer fairly fake fall falls false familiar family famous fan fancied fancy fanduel fans fantastic far farther fast faster fastest fault fav feature features feb february feed feel feeling feels feet fell fella fellas felt fetch fewest field fifty fight fights figure figures file files fill filled filter filters filthy final finally finals financial finding fine finger finish finished finishes fire fires fitted five fiver fix fixed fixes flag flags flat flatmate floor flow focus fold folder follow followed following follows font fonts food foot footage forecast forever forget forgot format fortune forty forward found four fourth free freebie freeze freezes frequency frequently fresh friday friend friendly friends front frustrating fuck full fully fun funny further future futures gabba gain gained gains gamble gambled gambler gambling gaming gap gave general generally genuine genuinely girl girlfriend girls given gives giving glance glasses glow gonna gotta grab grabbed grabbing grabs grade graded grades grading gradually grams grand grand-final grandad grandma grandpa graph graphs grass grateful ground grounds group groups grow growing grown guarantee guaranteed guarantees guard guards guess guessing guide guides gut gutted habit hadnt hand handed handicap handicaps handle hands hang happen happened happening happens happy hard harder hardest hardly harm harness hasnt hate hats havent having heading heads health healthy heaps hear heard heart heavily heavy heck height held hell help helped helpful helping helps here heres hes hidden hide hiding highlight highlights history hold holding holds hole home honest hook hoop hopeful hopefully hopeless hopes horse horses hospital host hosts hot hotter hour hours housemate housing however hows hubby huge human hundred hundreds hungry hurry husband icon icons id idea ideas identify idiot ignore ignored image images imagine immediately import important importantly impossible impressive improve improved improvement improves improving inactive inch inches included includes incredible indeed independent individual info inform information injure inner innings input inside insight install installed installing instance instant instantly insurance intend interest interested interesting internet invest investing investment involved iphone ipl island isnt issue issues itd item items itll itself jan january job join joined joke judge jul july jump jun june junk keen keep keeps kept key keys kickoffs kid kids kill kilo kilos kind kinda km kms knackered knew know knowing known knows label labels lack lad ladbrokes lads laggy language laptop large larger largest later latest launch law layup layups lazy learn learning least leave leaves leaving left legal legit legs-only letter letters letting level levels lies life lift light lighter liked likeliest likelihood likes limit limited limits link linked links listed listen lite literally little live lives living load loading loads loan loans local lock locked locks log logic login logo logos lonely loose loosing loser losers losing loss losses loud loved lovely loves lowest luck lucky lunch machine mainly maintain major majority makes manage management manager manually map maps mar march margin margins mark marked market marketing markets massive mate mates math maths matter matters maximum mcg mean meaning means meant meanwhile measure measured medicine medium meet member members memory mention menu mere merely mess message messages messed met method methods metre metres middle midnight might migraine migraines mild mile miles million mind mine mini minimum minor minute minute-man minutes minutes-per-game mirror mispriced miss missed misses mission missus mistake mistakes mix mixed mixes mob mobile mode model modelling models modern mom moment moments momentum money moneyline monitor month monthly months mood moral morning mornings mortgage mostly mother motion motorbike mount mouth move moved movement moves moving multiple multiply mum mums music must mute myself naked nan narrow nasty natural nearby nearest nearly neat necessarily necessary neds needed needing needs negative neighbour neither nervous network neutral never nevertheless newbie newer newest nicest nickname nights nine nineteen ninety nobody noise noisy none nonsense nope normal normally note notes nothing notice noticed notification notifications notify nov november nowhere numbers nurse object objective obvious obviously occasional occasionally occur oct october odds-on off-season offence offense offensive offer offered offers office official officially offline offs offseason oh old older oldest once ongoing online open opened opener opening opens operator opinion opinions opponent opponents opposite optimal option optional options order ordered orders ordinary original otherwise ought ourselves outcome outcomes outright outrights outside oval overall overnight overpriced overs overvalued own owner owns pace page pages pain painful paint pair pairs palmerbet panel panic pants paper parent parents park part partially particular particularly partner parts party pass passed passes passing path patience pattern patterns pause paused pay-day payday payment payout payouts peace penalty pending per percentage percentages perfect perfectly perform performance performances performed performing performs perhaps perimeter period permanent permanently permission permissions permit personal personality personally persons perspective phone phones photo photos phrase physical picked picking picture pictures piece pieces pin ping pinned pissed pitch place placed places placing plain plan plane planet planning plans platform playable playoff playoffs pleased plenty plug pocket point pointless pointsbet poker policy polite poll pool poor pop popular popularity popup portion position positions positive possession possible possibly post posted posting posts potential potentially pounds pour powerful practical practically practice pray pre-season precise precisely predicted predicts prefer preferably preferred premiership premium prepaid prepare prepared preseason presence present press pressed pressure pretty prevent prevents previously primary print prior priority privacy private pro probable probably problem problems proceed process processed product products professional profile profit profitable profitably profits program progress proj project projected projects promise promised promo promos promote prompt proof proper properly protect protected protecting protection protector protects proud prove proven provide provided provides public pull pulled pulls punch punished punter punters purchase pure purpose push pushed pushes pushing puts putting qualified quality quarters quest questions quick quicker quickest quickly quid quiet quieter quietly quit quite quote quoted quotes race races racing radio rage rain raining raise ran random randomly range ranged ranges rank ranked ranking rankings ranks rapid rare rarely rated rates rather rating ratings ratio raw reach reached react reaction reactions read readable reader readers reading reads ready realise realised realistic realistically reality realize realm reason reasonable reasonably reasons rebound recap receive received reckons recommend recommendation recommended recorded records recover recovered recovery red redo reduce reduced ref refer referee referees reference refresh refreshed refreshes refs refund regard regarding regardless region register registered regret regular regularly regulars related relationship relax release released relevant reliability reliable relief rely remain remaining remember remind reminded reminder reminders remote remotely removed rent repeat repeated replaced reply report reported reports represent request require required requires research reserve reserves reset resist respect respond response responsible responsibly restart restore resulting retired return returned returning reveal reverse review reviews reward rich rid ride rigged rim ring rip rise risen rises rising risk riskiest risks risky rival robot role roll rolled rolling romance rookie rookies room rooted roots ropeable rotation rough roughie roughies round rounds route routine row rows rubbish rule rules run running rush russian sad safely safety said salary sale sample samples satisfied save saved saves saving savings saw say saying says scale scam scan scare scared scary scg scheduled school science scratch scream screen screener screens screenshot screenshots script scroll search searched searching seat seconds secret section sections secure security seem seemed seems seen select selected selecting selection selections self sell selling semi semis send sending sends sense sensible sent sentence sep separate separately sept september series serious seriously serve served server service session set sets setting settings settle settled settles seven seventeen seventy several severe shake shakiest shape share shared shares sharing sharp sharper sharpest shes shift shifts shit shock shocking shoot shooting shoots shop short shorten shortened shortly shots shots-first shouldnt shout showed showing shown shows sick sign signal signals signed signing signs silence silent silly similar similarly simple simpler simplest simplify simply single singles sister sit site sites situation six sixteen sixty size sizes skill skip sleep sleeping slide slider slight slightly slips slot slots slow slower slowly smallest smarter smile smoke smoko smooth smoothly snap social soft software sold sole solid solution somehow somethin something somethings sometime sometimes somewhat somewhere son song soon sooner sorry sort sorted sorting sound sounds source sources space spare speak special specific specifically speed spell spend spending spent spewing spin split spoke sportsbook sportsbooks spot spots spread spread-betting spreads spreadsheet square stable stack stacked stadium staff stage stake staked stakes staking stand standard standards standing stands started starter starters stated states station statistic statistical statistically statistics status stay stayed staying stays steady steal step stepped steps stick sticking stock stoked stole stone stop stopped stopping stops storage store stored stores stories story straight strategy streak streaks stream streaming street strength stress stressed stretch strict strictly strike strikes string strip strongly struggle struggled struggles struggling stuck student studies study stuff stupid style sub subject submit subs subscribe subscription substitute succeed success successful successfully such suck sucks sudden suddenly suffer suggest suggested suggestion suggestions suggests suit suited sum summary sums super supply support supported supporting supports suppose supposed sure surely surface surprise surprised surprising survive suspect suspended swap swaps sweat sweep swept switch switched symbol sync synced system systems tab tabs tail taking talk talked talking tap tapped tapping taps target targeted tax teach tech technical teenager telling tells telly tempo ten tend tends tenner tense term terms terrible test tested testing text texts thats theme themselves theory therapist therapy there therefore theres theyll theyre thick thin thinking thinks thirty thorough though thought thoughts thousand thousands threat threaten three threshold threw through throughout throw throwing throws thru tick ticked ticket tight till tiny tired title toggle told tone too took tool tools topic torture toss totally tote touch touched tough tougher toughest tour tournament tournaments toward towards trace track tracked tracker tracking tracks trade trading traffic train trained training transfer transition translate trap travel travelling treat treated treatment trend trending trends trial trick tricky tried tries trigger trip trophy trouble truck true truly trust trusted trusting truth try trying tune turn turned turning turns tutorial tv twelve twenty twice twist type types typical typically uber ugly ultimate ultimately umpire umpires unable unavailable unbelievable uncertain uncle unclear underdogs underneath underpriced unders understand understanding understands understood undervalued undo unfair unfortunately uni unibet unique unit unite units university unless unlike unlikely unlimited unlock unlucky unnecessary unpaid unsure until unusual upcoming update updated updates updating upgrade upper upset upside urgent usage useful useless user users usual usually utterly valid valuable value-wise valued variance varies various vary venue version versions vertical veteran veterans vibe vibes vice victory video videos view viewed viewers viewing views visible vision visit visited visual visually visuals vital voice void volume volumes vote voted votes vulnerable waca wage wages wait waited waiting wake wakes waking walk walked walking wall wallet wanna wanted wanting wants war warm warn warned warning warnings warns wasnt waste wasted wasting watch watched watches watching water wave way ways weak weaker weakest wealth wear wearing weather web website websites weekday weekly weeks weigh weight weird welcome well went werent wet weve wheel whenever whereas wheres wherever whether whichever whole whom whos wide wider wife willing wind window winds winning wise wish within witness woman women womens wonder wondering wont word wording words work worked worker workers working workmate workmates works worldwide worried worry worrying worse worst worthless worthwhile wouldnt wow wrap write writes writing written wrong wrote xi xis yard yards yeah years yep yesterday youll younger youre yours yourself yous youtube youve zero zone zoom").split(" "));
+const ASK_PLAIN = new Set(("h2h h2hs meeting meetings ability able above absolutely accept access accident according account accounts accuracy accurate across act action active actual address adult adults advice affect afford afraid after afternoon afternoons again age ages ahead aim aint air alarm alert alerts alive alone along alongside already alright although always am amazing among amongst android angle annoying anyones anything anyway anywhere apart apparently appear apply apps apr april arc arena arent arm arrive article arvo ashamed aside asleep assist assume attack attempt attempts attention aug august australian auto automatic automatically awake award aware awesome awful baby background backing backs backup bad badly balance bank bankroll bar barely base based basic basically basis basket bat bathroom battery batting beater beaters become bed beer before began beginner begins behind believe below bench beside besides betfair betr beyond big bill bit bits blame blend blind blindness block bloke blokes blow blown boat body bonus book booked bookmaker bookmakers bookmakers' books bored boring boss bother bothered bothering bottom bought bowl bowling box boxes boxing boy boyfriend boys brain brand break breaking breaks brief bright brightness brilliant bring brings broke broken brother brought browser browsers buck bucks budget bug buggered bugs building built bunch bus business bust busy button buttons buy calculate calculated call calling calls calm came camera cancel cant cap captain car caravan card cards care careful carefully carnival carry case cash casual catch cause cautious caveat cent centre certain certainly certainty championships chances change changed changes changing charge chased chasing chat cheap cheapest checked checking cheeky children choice choices choose chose christmas chuffed class clay clean clearer clearly clever click clip clips clock close closed closer closes closest closing cloud clubrooms clubs coach coaches coin cold colder colleague collect color colors colour coloured colours column columns come comes comfortable coming comment commit committed common community companies company complete completely complicated computer concerned concussed concussion condition conditions confirm confirmed confuse confused confusing connect connection consider consistent consistently constantly contact contain contradict contradiction contrast control conversation cooked cool cooling copy corner correct correctly cost costs couldnt count counting country counts couple course court cousin crash crashed crazy creator credit crook crowd cry csv custom customer cut cutoff cuts dabble dad daily damage danger dangerous dark darker dash data date dates daughter dead deadline deal dealing dealt debt debts dec december decent decide decided decides decision decisions deep default defence defences defend defending defends defense defenses defensive defensively definitely delay delete deleted delivery depend depends deposit depot describe deserve deserves desperate despite detail detailed details device devices didnt died differ difference differences differently difficult digits dim dinner direct direction directly dirt disagree disappear disappointed disappointing discord discount display doesnt dog dogs dollar dollars donate dont double doubled doubling doubt download downloaded downloading downloads draftkings drain draining draw drawn draws dream drink drive driver drivers drives driving drop dropped dropping drops drunk due dumb dunk dunks dying earlier early earn earning ease easier easiest easily easy eat economy edge edges effect effective effort eight eighty either email emails emergency empty enable end ended ending ends english enjoy enough enter entire entry equal error errors especially espn essentially estimate etc even evening evenings evens event events eventually everybodys everything everywhere evidence ex exact example except excited exciting excuse exist exists expecting expensive experience expert experts explain explain-it explained explaining explains explanation explicit export extended extra extreme eye eyes face fact facts fade fail failed fails fair fairer fairly fake fall falls false familiar family famous fan fancied fancy fanduel fans fantastic far farther fast faster fastest fault fav feature features feb february feed feel feeling feels feet fell fella fellas felt fetch fewest field fifty fight fights figure figures file files fill filled filter filters filthy final finally finals financial finding fine finger finish finished finishes fire fires fitted five fiver fix fixed fixes flag flags flat flatmate floor flow focus fold folder follow followed following follows font fonts food foot footage forecast forever forget forgot format fortune forty forward found four fourth free freebie freeze freezes frequency frequently fresh friday friend friendly friends front frustrating fuck full fully fun funny further future futures gabba gain gained gains gamble gambled gambler gambling gaming gap gave general generally genuine genuinely girl girlfriend girls given gives giving glance glasses glow gonna gotta grab grabbed grabbing grabs grade graded grades grading gradually grams grand grand-final grandad grandma grandpa graph graphs grass grateful ground grounds group groups grow growing grown guarantee guaranteed guarantees guard guards guess guessing guide guides gut gutted habit hadnt hand handed handicap handicaps handle hands hang happen happened happening happens happy hard harder hardest hardly harm harness hasnt hate hats havent having heading heads health healthy heaps hear heard heart heavily heavy heck height held hell help helped helpful helping helps here heres hes hidden hide hiding highlight highlights history hold holding holds hole home honest hook hoop hopeful hopefully hopeless hopes horse horses hospital host hosts hot hotter hour hours housemate housing however hows hubby huge human hundred hundreds hungry hurry husband icon icons id idea ideas identify idiot ignore ignored image images imagine immediately import important importantly impossible impressive improve improved improvement improves improving inactive inch inches included includes incredible indeed independent individual info inform information injure inner innings input inside insight install installed installing instance instant instantly insurance intend interest interested interesting internet invest investing investment involved iphone ipl island isnt issue issues itd item items itll itself jan january job join joined joke judge jul july jump jun june junk keen keep keeps kept key keys kickoffs kid kids kill kilo kilos kind kinda km kms knackered knew know knowing known knows label labels lack lad ladbrokes lads laggy language laptop large larger largest later latest launch law layup layups lazy learn learning least leave leaves leaving left legal legit legs-only letter letters letting level levels lies life lift light lighter liked likeliest likelihood likes limit limited limits link linked links listed listen lite literally little live lives living load loading loads loan loans local lock locked locks log logic login logo logos lonely loose loosing loser losers losing loss losses loud loved lovely loves lowest luck lucky lunch machine mainly maintain major majority makes manage management manager manually map maps mar march margin margins mark marked market marketing markets massive mate mates math maths matter matters maximum mcg mean meaning means meant meanwhile measure measured medicine medium meet member members memory mention menu mere merely mess message messages messed met method methods metre metres middle midnight might migraine migraines mild mile miles million mind mine mini minimum minor minute minute-man minutes minutes-per-game mirror mispriced miss missed misses mission missus mistake mistakes mix mixed mixes mob mobile mode model modelling models modern mom moment moments momentum money moneyline monitor month monthly months mood moral morning mornings mortgage mostly mother motion motorbike mount mouth move moved movement moves moving multiple multiply mum mums music must mute myself naked nan narrow nasty natural nearby nearest nearly neat necessarily necessary neds needed needing needs negative neighbour neither nervous network neutral never nevertheless newbie newer newest nicest nickname nights nine nineteen ninety nobody noise noisy none nonsense nope normal normally note notes nothing notice noticed notification notifications notify nov november nowhere numbers nurse object objective obvious obviously occasional occasionally occur oct october odds-on off-season offence offense offensive offer offered offers office official officially offline offs offseason oh old older oldest once ongoing online open opened opener opening opens operator opinion opinions opponent opponents opposite optimal option optional options order ordered orders ordinary original otherwise ought ourselves outcome outcomes outright outrights outside oval overall overnight overpriced overs overvalued own owner owns pace page pages pain painful paint pair pairs palmerbet panel panic pants paper parent parents park part partially particular particularly partner parts party pass passed passes passing path patience pattern patterns pause paused pay-day payday payment payout payouts peace penalty pending per percentage percentages perfect perfectly perform performance performances performed performing performs perhaps perimeter period permanent permanently permission permissions permit personal personality personally persons perspective phone phones photo photos phrase physical picked picking picture pictures piece pieces pin ping pinned pissed pitch place placed places placing plain plan plane planet planning plans platform playable playoff playoffs pleased plenty plug pocket point pointless pointsbet poker policy polite poll pool poor pop popular popularity popup portion position positions positive possession possible possibly post posted posting posts potential potentially pounds pour powerful practical practically practice pray pre-season precise precisely predicted predicts prefer preferably preferred premiership premium prepaid prepare prepared preseason presence present press pressed pressure pretty prevent prevents previously primary print prior priority privacy private pro probable probably problem problems proceed process processed product products professional profile profit profitable profitably profits program progress proj project projected projects promise promised promo promos promote prompt proof proper properly protect protected protecting protection protector protects proud prove proven provide provided provides public pull pulled pulls punch punished punter punters purchase pure purpose push pushed pushes pushing puts putting qualified quality quarters quest questions quick quicker quickest quickly quid quiet quieter quietly quit quite quote quoted quotes race races racing radio rage rain raining raise ran random randomly range ranged ranges rank ranked ranking rankings ranks rapid rare rarely rated rates rather rating ratings ratio raw reach reached react reaction reactions read readable reader readers reading reads ready realise realised realistic realistically reality realize realm reason reasonable reasonably reasons rebound recap receive received reckons recommend recommendation recommended recorded records recover recovered recovery red redo reduce reduced ref refer referee referees reference refresh refreshed refreshes refs refund regard regarding regardless region register registered regret regular regularly regulars related relationship relax release released relevant reliability reliable relief rely remain remaining remember remind reminded reminder reminders remote remotely removed rent repeat repeated replaced reply report reported reports represent request require required requires research reserve reserves reset resist respect respond response responsible responsibly restart restore resulting retired return returned returning reveal reverse review reviews reward rich rid ride rigged rim ring rip rise risen rises rising risk riskiest risks risky rival robot role roll rolled rolling romance rookie rookies room rooted roots ropeable rotation rough roughie roughies round rounds route routine row rows rubbish rule rules run running rush russian sad safely safety said salary sale sample samples satisfied save saved saves saving savings saw say saying says scale scam scan scare scared scary scg scheduled school science scratch scream screen screener screens screenshot screenshots script scroll search searched searching seat seconds secret section sections secure security seem seemed seems seen select selected selecting selection selections self sell selling semi semis send sending sends sense sensible sent sentence sep separate separately sept september series serious seriously serve served server service session set sets setting settings settle settled settles seven seventeen seventy several severe shake shakiest shape share shared shares sharing sharp sharper sharpest shes shift shifts shit shock shocking shoot shooting shoots shop short shorten shortened shortly shots shots-first shouldnt shout showed showing shown shows sick sign signal signals signed signing signs silence silent silly similar similarly simple simpler simplest simplify simply single singles sister sit site sites situation six sixteen sixty size sizes skill skip sleep sleeping slide slider slight slightly slips slot slots slow slower slowly smallest smarter smile smoke smoko smooth smoothly snap social soft software sold sole solid solution somehow somethin something somethings sometime sometimes somewhat somewhere son song soon sooner sorry sort sorted sorting sound sounds source sources space spare speak special specific specifically speed spell spend spending spent spewing spin split spoke sportsbook sportsbooks spot spots spread spread-betting spreads spreadsheet square stable stack stacked stadium staff stage stake staked stakes staking stand standard standards standing stands started starter starters stated states station statistic statistical statistically statistics status stay stayed staying stays steady steal step stepped steps stick sticking stock stoked stole stone stop stopped stopping stops storage store stored stores stories story straight strategy streak streaks stream streaming street strength stress stressed stretch strict strictly strike strikes string strip strongly struggle struggled struggles struggling stuck student studies study stuff stupid style sub subject submit subs subscribe subscription substitute succeed success successful successfully such suck sucks sudden suddenly suffer suggest suggested suggestion suggestions suggests suit suited sum summary sums super supply support supported supporting supports suppose supposed sure surely surface surprise surprised surprising survive suspect suspended swap swaps sweat sweep swept switch switched symbol sync synced system systems tab tabs tail taking talk talked talking tap tapped tapping taps target targeted tax teach tech technical teenager telling tells telly tempo ten tend tends tenner tense term terms terrible test tested testing text texts thats theme themselves theory therapist therapy there therefore theres theyll theyre thick thin thinking thinks thirty thorough though thought thoughts thousand thousands threat threaten three threshold threw through throughout throw throwing throws thru tick ticked ticket tight till tiny tired title toggle told tone too took tool tools topic torture toss totally tote touch touched tough tougher toughest tour tournament tournaments toward towards trace track tracked tracker tracking tracks trade trading traffic train trained training transfer transition translate trap travel travelling treat treated treatment trend trending trends trial trick tricky tried tries trigger trip trophy trouble truck true truly trust trusted trusting truth try trying tune turn turned turning turns tutorial tv twelve twenty twice twist type types typical typically uber ugly ultimate ultimately umpire umpires unable unavailable unbelievable uncertain uncle unclear underdogs underneath underpriced unders understand understanding understands understood undervalued undo unfair unfortunately uni unibet unique unit unite units university unless unlike unlikely unlimited unlock unlucky unnecessary unpaid unsure until unusual upcoming update updated updates updating upgrade upper upset upside urgent usage useful useless user users usual usually utterly valid valuable value-wise valued variance varies various vary venue version versions vertical veteran veterans vibe vibes vice victory video videos view viewed viewers viewing views visible vision visit visited visual visually visuals vital voice void volume volumes vote voted votes vulnerable waca wage wages wait waited waiting wake wakes waking walk walked walking wall wallet wanna wanted wanting wants war warm warn warned warning warnings warns wasnt waste wasted wasting watch watched watches watching water wave way ways weak weaker weakest wealth wear wearing weather web website websites weekday weekly weeks weigh weight weird welcome well went werent wet weve wheel whenever whereas wheres wherever whether whichever whole whom whos wide wider wife willing wind window winds winning wise wish within witness woman women womens wonder wondering wont word wording words work worked worker workers working workmate workmates works worldwide worried worry worrying worse worst worthless worthwhile wouldnt wow wrap write writes writing written wrong wrote xi xis yard yards yeah years yep yesterday youll younger youre yours yourself yous youtube youve zero zone zoom").split(" "));
 // (and the ordinary ones that are a surname straight after a first name: Matt Short, Isaiah Stone)
 const ASK_SUR = new Set("short field stone sharp little early light court law page park post read rich rush school wall wise case cash poor major minor bright bank march april august hand foot".split(" ")), ASK_FIRST = new Set(("aaron adam alex alexander andre andrew andy anthony austin ben benjamin bill billy blake bobby brad bradley brandon brian bryce caleb cam cameron carl carlos chad charlie chris christian christopher cody cole colin connor cooper corey craig dalton damien dan daniel danny darius darren dave david dean deandre derek derrick devin devon dylan ed edward eli elijah eric ethan evan fred gabe gabriel gary george glenn greg gregory harrison harry henry hugh ian isaac isaiah jack jackson jacob jaden jake jalen jamal james jamie jared jason jay jaylen jayson jeff jeffrey jeremy jerome jesse jim jimmy joe joel john johnny jon jonathan jordan jose joseph josh joshua julian justin keith kelly ken kenneth kenny kevin kyle lachlan lachie larry lewis liam logan luke malik marcus martin marvin mason mat matt matthew max maxwell michael micah miles mike mitch mitchell myles nate nathan nick nicholas noah oliver ollie oscar owen patrick paul pete peter phil quinn reece rhys richard robert roger ron ronald ross russell ryan sam samuel scott sean seth shane shaun simon stephen steve steven stuart ted terry thomas tim timothy toby todd tom tommy tony travis trent trevor trey troy tyler tyrese victor vince walker warren wayne william xavier zac zach zachary zack trae").split(" "));
 const ASK_BOTH = new Set("ball banks bird bridges chase cook fields gold golden green grey head holiday hope hurts king long love rice rivers root small smart strange sweet waters west winners wolf wood young".split(" "));
@@ -15860,6 +16202,17 @@ const askDate = (d, long) => { const t = new Date(/T/.test(d) ? d : d + "T12:00:
 // the major that's coming up, or on
 const askMajor = x => { const M = tnComing(); return M && (!x || /aus/i.test(M.name)) ? M : null; };
 // a side's next game: the one on Games, or off its own page when that's further away: {g} or {next} or neither
+// 8.6.43: the last times two sides with a game on the list met, in a line or two, and the rest of it on the game's H2H tab
+const ASK_MET = /\b(?:h2h|head (?:to|2) heads?|(?:last|past|previous|prior|recent) (?:\d+ )?(?:times?|meetings?|match ?ups?|clash(?:es)?)|(?:last|previously|ever) (?:met|meet|play(?:ed)?|beat(?:en)?|faced?)|histor(?:y|ical)|record (?:against|v|vs|versus)|meetings?)\b/i;
+async function askMet(P, g, say){
+  say("Reading their past meetings"); await loadHh(g);
+  const c = S.hh[g.id] || {}, all = c.games || [], H = askShort(g.home), A = askShort(g.away);
+  if (!all.length) return {kind:"none", quiet:true, say:c.err || H + " and " + A + " haven't met" + (c.since ? " since " + c.since : "") + ".", btns:[["Open the game", () => openGame(g.id)]]};
+  const N = all.slice(0, P.n > 1 ? P.n : 10), n = r => N.filter(x => x.r === r).length, w = n("W"), l = n("L"), d = N.length - w - l, x = N[0], who = x.r === "W" ? H : x.r === "L" ? A : "", cr = g.sport === "cricket", tn = g.sport === "tennis", has = tn ? " has" : " have";
+  const how = !who ? cr ? (x.x || "Drawn").toLowerCase() : x.us + "-" + x.th : who + " won " + (cr ? x.x === "super over" ? "in a super over" : x.x ? "by " + x.x : "" : tn ? x.x || "" : x.r === "W" ? x.us + "-" + x.th : x.th + "-" + x.us), on = new Date(x.d).toLocaleDateString("en-AU", {day:"numeric", month:"long", year:"numeric"});
+  return {kind:"none", quiet:true, say:(N.length === 1 ? "They've met once" + (c.since ? " since " + c.since : "") + "." : H + has + " won " + w + " of their last " + N.length + " and " + A + " " + l + (d ? ", with " + d + (cr && g.league !== "test" ? " that had no result" : " drawn") : "") + ".") + " The last was on " + on + ": " + how.trim() + "." ,
+    btns:[["Every game, with its box score", () => { openGame(g.id); S.gview = "h2h"; }]]};
+}
 async function askClub(t){ const g = askNext(t.lg, t.id); if (g) return {g}; try{ const D = await api("/api/team?lg=" + encodeURIComponent(t.lg) + "&id=" + encodeURIComponent(t.id)); return {D, next:D && D.ok && D.next && Date.parse(D.next.d) > Date.now() ? D.next : null}; }catch(e){ return {}; } }
 const askLater = (t, C) => { const s = ASK_SEASONS[t.lg], n = C.next; if (t.lg === "nrl" && ["289317", "289318"].includes(String(t.id))) return "State of Origin's in the middle of the year, so there's nothing up on it yet. It shows on Games with a try board and prices when it's close."; return n ? t.s + (n.at === "@" ? " are at " : " play ") + (n.o || {}).n + " next, on " + askDate(n.d, true) + " at " + timeText(n.d) + "." + (Date.parse(n.d) - Date.now() > 3 * 864e5 ? " That's too far off for prices." : "")
   : s && Date.parse(s[0]) > Date.now() ? "The " + ((ASK_LG()[t.lg] || {}).short || "") + " starts on " + askDate(s[0], true) + ", with " + s[1] + ". " + askPoss(t.s) + " first game shows here once the draw's in the feed." : t.s + " haven't got a game coming up that I can see."; };
@@ -15982,13 +16335,19 @@ async function askRun2(P, say, old, X){
   if (it === "compare" && men.length > 1 || men.length === 2 && !it) return {kind:"cmp", men:men.slice(0, 2).map(x => x.man), key:askStat(P, askSportOf(men[0].man.lg)) || ""};
   if (men.length && it !== "games" && it !== "results") return askMan(P, men[0], N, say);
   if (teams.length && !P.stats.length && /\b(?:last|this) (?:season|year)\b/i.test(P.q)) return askYear(P, teams[0].team, say);
+  // (two words that each found somebody else, when there's a game on between two sides they fit: "wanderers jets" isn't Bolton and Winnipeg)
+  if (teams.length === 2 && !men.length && teams[0].team.lg !== teams[1].team.lg){
+    const has = (x, t) => askTok(t).every(w => askTok([x.name, x.short, x.abbr].join(" ")).includes(w)), g = (S.games || []).find(g => !g.off && !g.demo && g.home && g.away && g.sport !== "tennis" && (has(g.home, teams[0].t) && has(g.away, teams[1].t) || has(g.home, teams[1].t) && has(g.away, teams[0].t)));
+    if (g) teams.forEach(x => { const q = has(g.home, x.t) ? g.home : g.away; x.team = askSide({lg:g.league, id:q.id, n:q.name}); delete x.two; });
+  }
   const pair = teams.length === 2 && teams[0].team.lg === teams[1].team.lg, meet = pair ? (S.games || []).find(g => !g.off && !g.demo && g.home && g.away && [g.home, g.away].every(q => teams.some(t => String(t.team.id) === String(q.id)))) : null;
+  if (meet && !men.length && !P.stats.length && ASK_MET.test(P.q)) return askMet(P, meet, say);
   if (pair && !meet && !P.stats.length && !men.length && ["", "win", "games", "results", "compare"].includes(it)){ const R = await askResults(Object.assign({}, P, {n:P.n || 10}), teams, [], say); if (R.kind === "res"){ const s = ASK_SEASONS[teams[0].team.lg]; if (s && Date.parse(s[0]) > Date.now()) R.say += " The " + (askLgName({leagues:[teams[0].team.lg], sport:""}) || "season") + " starts on " + askDate(s[0], true) + "."; return R; } }
   if (teams.length && !men.length && P.line != null && !P.hits){ const g = meet || askNext(teams[0].team.lg, teams[0].team.id), big = {football:20, basketball:100, soccer:1.4, hockey:3.4, cricket:90, league:20, aussie:90}; if (g && g.state === "pre" && P.line >= (big[g.sport] || 1e9) && (P.total || !P.stats.length || /\b(?:points?|goals?|runs?)\b/.test(P.stats[0].word))) return askTotal(P, g, say); }
   if (teams.length && /\b(?:first|next|opening) (?:game|match|round)\b/i.test(P.q) && !askNext(teams[0].team.lg, teams[0].team.id)) return askGames(P, [], teams, say);
   if (it === "win" || P.should && teams.length && !P.stats.length) return askWin(P, teams, say);
   // (where a side gives it up from is on the game's maps)
-  if (teams.length && !P.hits && P.line == null && /\b(?:at the rim|in the paint|mid ?range|from (?:deep|the corners?|outside)|defend\w*|gives? up|allows?|concedes?|leaks?)\b/i.test(P.q)){ const t = teams[0].team, g = askNext(t.lg, t.id); if (g && mapOn(g)) return {kind:"none", quiet:true, say:"What each side gives up, spot by spot, is on the game's own page, under Maps: " + askGameName(g) + ", " + askAt(g) + ".", btns:[["Open the game", () => { S.gview = "maps"; openGame(g.id); }]]}; }
+  if (teams.length && !P.hits && P.line == null && /\b(?:at the rim|in the paint|mid ?range|from (?:deep|the corners?|outside)|defend\w*|gives? up|allows?|concedes?|leaks?)\b/i.test(P.q)){ const t = teams[0].team, g = askNext(t.lg, t.id); if (g && mapOn(g)) return {kind:"none", quiet:true, say:"What each side gives up, spot by spot, is on the game's own page, under Maps: " + askGameName(g) + ", " + askAt(g) + ".", btns:[["Open the game", () => { openGame(g.id); S.gview = "maps"; }]]}; }
   if (it === "results" || teams.length && P.n && !P.stats.length) return askResults(P, teams, men, say);
   // the best on a side at something, when it's the season that's asked about or there's no line up to go by
   if (teams.length && P.stats.length && (it === "" || it === "picks") && P.line == null && !P.hits){ const past = /\b(?:last|this) (?:season|year)\b|\bscored the most\b/i.test(P.q) || !teams.some(x => askNext(x.team.lg, x.team.id)); if (past || ["TGT", "RUSH_ATT", "MIN", "TO", "PF"].includes(askStat(P, askSportOf(teams[0].team.lg)))){ const Z = await askLeaders(P, teams, out, say); if (Z) return Z; } }
@@ -16523,7 +16882,7 @@ async function loadOuts(G, each){
 function outPick(g, x, t){ return {athlete_id:String(x.id), name:x.n, team:t.abbr, league:g.league, sport:g.sport, game_id:g.id, home_abbr:g.home.abbr, away_abbr:g.away.abbr, home_logo:g.home.logo, away_logo:g.away.logo, home_color:g.home.color, away_color:g.away.color, home_name:askShort(g.home), away_name:askShort(g.away)}; }
 // (ESPN has some of them twice over: "Concussion Concussion")
 const outSay = w => { const a = String(w).trim().split(/\s+/), t = a.filter((x, i) => !i || norm(x) !== norm(a[i - 1])).join(" ").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
-const outWhy = x => [x.why ? outSay(x.why) : x.by === "you" ? "Marked out by you" : x.by === "all" ? "Marked out" : x.by === "lines" ? "No bookie has a line on him" : x.w === "Not named" ? "Not in the side" : x.w === "Unconfirmed" ? "Listed, but his lines are still up" : x.w === "Not in the XI" ? "Not in the XI" : "", x.miss > 1 ? x.miss + " games now" : ""].filter(Boolean).join(", ");
+const outWhy = x => [x.why === "Not in the XI" ? x.why : x.why ? outSay(x.why) : x.by === "you" ? "Marked out by you" : x.by === "all" ? "Marked out" : x.by === "lines" ? "No bookie has a line on him" : x.w === "Not named" ? "Not in the side" : x.w === "Unconfirmed" ? "Listed, but his lines are still up" : x.w === "Not in the XI" ? "Not in the XI" : "", x.miss > 1 ? x.miss + " games now" : ""].filter(Boolean).join(", ");
 function ouRow(g, x, t){
   return '<div class="ou" data-oup="' + esc(g.id + "|" + x.id) + '" role="button" tabindex="0">' + avatarHtml(muPick(outPick(g, x, t))) + '<div class="grow"><b>' + esc(x.n) + '</b><small>' + esc(outWhy(x) || x.w || "") + '</small></div>' + (x.v != null && x.v > 0 ? '<span class="n"><b>' + fmt(x.v) + '</b><small>' + esc(x.vw) + '</small></span>' : '') + '<em class="' + esc(x.st) + '">' + (OUT_SAY[x.st] || esc(x.w)) + '</em></div>';
 }
@@ -17243,7 +17602,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.41";
+    s.src = "engine.js?v=8.6.43";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

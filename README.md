@@ -33,12 +33,14 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Two players side by side.** Every number over the last 5, 10 or 20 games or the season, with the line, the price and the chance on each.
 - **Share a slip.** A picture of your legs with Overline's chance on each and on the lot.
 - **Take a break.** One switch puts the picks and the alerts away for a day up to three months, on every device you're signed in on.
+- **H2H on every game.** The last times the two sides met: the record, each game's box score, how today's players went in them and what each side did.
 - **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, Super Rugby Pacific, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.43** (26 Dec 2026): H2H on every game, and the Test up to the minute
 - **8.6.41** (26 Dec 2026): An Ask that listens, numbers that agree, and a way to take a break
 - **8.6.40** (27 Dec 2026): Ask Overline anything, see who's out, and get told when your price is there
 - **8.6.39** (25 Dec 2026): The Boxing Day Test, and a week of cricket results
@@ -50,7 +52,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
 - **8.6.32** (23 Dec 2026): Mark a player out, and the rest are worked out again
 - **8.6.31** (23 Dec 2026): NFL picks rebuilt, and every Aussie bookie on the NBL
-- **8.6.30** (23 Dec 2026): Unders, ten bookies' lines and a sharper model
 
 ## How to use it
 
