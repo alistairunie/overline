@@ -11,6 +11,16 @@ async function takeDown(){
   for (const n of await self.registration.getNotifications({tag: LIVE})) n.close();
 }
 
+// 8.6.44: two things the page leaves here for this worker, and one this worker leaves for the page. His quiet hours: an Elite pick that comes in them makes no sound (the
+// alerts function that's out doesn't know about them; the one that does doesn't send it at all). And which "Tell me when" bets he's been told about while the page was shut.
+const kept = async k => { try{ const c = await caches.open("overline-set"), r = await c.match("/" + k); return r ? await r.json() : null; }catch(e){ return null; } };
+const keep = async (k, v) => { try{ const c = await caches.open("overline-set"); await c.put("/" + k, new Response(JSON.stringify(v))); }catch(e){} };
+function inside(q, d){
+  const mins = s => { const x = /^(\d{1,2}):(\d{2})$/.exec(String(s || "")); return x ? +x[1] * 60 + +x[2] : -1; };
+  const a = q && q.on ? mins(q.from || "23:00") : -1, b = q && q.on ? mins(q.to || "06:00") : -1, n = d.getHours() * 60 + d.getMinutes();
+  return a >= 0 && b >= 0 && a !== b && (a < b ? n >= a && n < b : n >= a || n < b);
+}
+
 async function show(m){
   if (m.kind === "liveoff") return takeDown();
   // the live one brings its legs in pieces, for the card, where an alert has its game
@@ -18,6 +28,12 @@ async function show(m){
   // a slip that has landed or lost says so itself, with every leg on it
   if (tag.startsWith("slip|") && (m.kind === "hit" || m.kind === "bust")) await takeDown();
   const o = {body: m.body || "", tag: tag || undefined, renotify: !!tag && !live, icon: "icon-192.png", badge: "badge-96.png", data: {game: card ? null : m.game || null, live}};
+  if (m.kind === "elite" && inside(await kept("quiet"), new Date())) { o.silent = true; o.renotify = false; }
+  if (tag.startsWith("watch|")) {
+    const t = {id: tag.slice(6), at: Date.now(), hp: +((/ is \$(\d+(?:\.\d+)?)$/.exec(m.title || "") || [])[1] || 0) || null};
+    await keep("told", ((await kept("told")) || []).filter(x => x.id !== t.id && t.at - x.at < 6048e5).concat(t));
+    for (const c of await self.clients.matchAll({type: "window", includeUncontrolled: true})) c.postMessage({told: true});
+  }
   if (live) { o.silent = true; o.actions = [{action: "off", title: "Switch off"}]; }
   // On Android an alert can have a picture, so the bet is a card there, as it is in the app. A computer gets the words
   if (live && card && card.rows && card.rows.length && /Android/.test(navigator.userAgent)) {

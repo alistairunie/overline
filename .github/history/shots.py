@@ -180,6 +180,9 @@ def read_ball(d, lg):
             x, y = 25, 1
         if not p.get("shootingPlay") or "Free Throw" in p["type"]["text"] or not who or x is None or abs(x) > 200 or y is None or abs(y) > 200 or p["period"]["number"] < 1:
             continue
+        # (the NBA has a missed heave at the end of a quarter down to the team, not to him, so his box score hasn't got it: Espn.mapFloor)
+        if lg == "nba" and "Heave" in p["type"]["text"] and not p.get("scoringPlay"):
+            continue
         team, pid = str(p["team"]["id"]), str(who[0]["athlete"]["id"])
         x, y = place_ball(x, y, p.get("pointsAttempted") == 3 or "three point" in p["text"], lg)
         out.setdefault(team, []).append((pid, enc_ball(x, y, p.get("scoringPlay")), zone_ball(x, y, lg), [1, 1 if p.get("scoringPlay") else 0]))

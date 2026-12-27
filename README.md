@@ -11,7 +11,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Tracks props live.** Pick a player, a stat and your line, then watch it count up as the game goes, with how far off he is, the pace he's on and his chance of getting there.
 - **Follows your slips.** Group your legs into the slip you placed. It ticks each leg off, settles the slip when the games finish and keeps your profit and hit rate.
 - **Sends alerts.** You get a notification when a pick lands or busts, or when a multi is one leg away, with quiet hours for the overnight games. Signed in, alerts can come through with Overline closed. The website sends every alert the app does. The bet that's going sits on your lock screen with every leg on it, in the Android app and, with an account and alerts on, from the website (an iPhone gets it with each leg that lands and at the breaks).
-- **Adds bets from a screenshot.** Screenshot your bet slip and Overline reads the legs and their prices.
+- **Adds bets from a screenshot.** Screenshot your bet slip, or paste it or type it in, and Overline reads the legs and their prices. A bet it can't follow stays on the slip in its own words, and you say how it went.
 - **Your own slip.** Put any pick, tip or line on it with one tap, and see its price and the chance of the lot as you go.
 - **Keeps your prices.** Prices on picks and on each leg of a slip, void legs, bonus bets, and what an open slip is worth right now.
 - **Shows the best picks first.** The Elite tab has the day's best picks across every sport, each with why it's there and how it's going once the game starts.
@@ -34,12 +34,17 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Share a slip.** A picture of your legs with Overline's chance on each and on the lot.
 - **Take a break.** One switch puts the picks and the alerts away for a day up to three months, on every device you're signed in on.
 - **H2H on every game.** The last times the two sides met: the record, each game's box score, how today's players went in them and what each side did.
+- **Between seasons.** The NRL and AFL have a page of their own till they're back: days to Round 1, the draw, last season's ladder and leaders, and who's changed clubs.
+- **Your players.** Star anybody and he's on Home, with his line, his price and Overline's chance.
+- **Tap a number.** It says what it is in one plain line, and there's what $10 gets back beside a price.
+- **How it looks.** Bigger writing, brighter small print and a calm look with nothing moving, in Settings.
 - **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, Super Rugby Pacific, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.44** (27 Dec 2026): Bets settled right, the footy's draw, and your players on Home
 - **8.6.43** (26 Dec 2026): H2H on every game, and the Test up to the minute
 - **8.6.41** (26 Dec 2026): An Ask that listens, numbers that agree, and a way to take a break
 - **8.6.40** (27 Dec 2026): Ask Overline anything, see who's out, and get told when your price is there
@@ -51,7 +56,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.34** (24 Dec 2026): Elite is 70% or better now, in every sport
 - **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
 - **8.6.32** (23 Dec 2026): Mark a player out, and the rest are worked out again
-- **8.6.31** (23 Dec 2026): NFL picks rebuilt, and every Aussie bookie on the NBL
 
 ## How to use it
 
