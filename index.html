@@ -8381,6 +8381,7 @@ function muMiss(x){
   // 8.6.34: a pick is at Sportsbet's price, and an NBA one has five bookies' lines in its chance
   if (x.miss === "books") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, waiting on more bookies' lines before it can be picked";
   if (x.miss === "sb") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, waiting on Sportsbet's price";
+  if (x.miss === "old") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but Sportsbet's price hasn't been read for hours, so it waits for a new one";
   if (x.miss === "hot"){
     const l10 = Array.isArray(x.l10) ? x.l10 : [], over = x.line == null ? 0 : l10.filter(v => v > x.line).length;
     return (x.struct ? "Elite" : "Great") + " matchup, but he's gone over " + (x.line != null && l10.length ? fmt(x.line) + " in " + over + " of his last " + l10.length : "this line in most of his last 10") +
@@ -15728,6 +15729,11 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.47", "28 Dec 2026", "Prices that keep coming", [
+    "The bookies' prices keep coming on NBL days. One NBL game could stop them in every league for hours, as it did on Sunday the 27th, and nothing new was picked or sent while it was going",
+    "No pick goes up on an old price. If the prices stop for any reason, new picks, alerts and posts wait until they're back, and a matchup that's waiting says so",
+    "Daily bets: Copy for the sheet has every day of the last 31 in it, the ones brought in from the old app too"
+  ]],
   ["8.6.46", "27 Dec 2026", "The live chance put right", [
     "A live chance carries on from what we made it before the start. It used to begin again at the first whistle, so a soccer player's bet would jump about ten points as the match kicked off, and nothing had happened yet",
     "In basketball it goes by who starts, who's on court and the score. It had starters down for more minutes than they get late on, and the bench for fewer",
@@ -19321,7 +19327,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.46";
+    s.src = "engine.js?v=8.6.47";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
