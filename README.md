@@ -39,12 +39,14 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 - **Tap a number.** It says what it is in one plain line, and there's what $10 gets back beside a price.
 - **How it looks.** Bigger writing, brighter small print and a calm look with nothing moving, in Settings.
 - **Card bets on the soccer.** Both teams to receive a card, each side's cards and a red in the match, with Overline's chance of each and a bar a side while it's on.
+- **A live chance on every bet.** It starts from Overline's own and moves with what he's got, the time left, the score and, in basketball, who's on court.
 - **Covers lots of sports.** NBA, WNBA, NBL, NFL, NHL, AFL, NRL, NRLW, Super Rugby Pacific, international rugby union and rugby league, the Big Bash, Tests, one-dayers and T20 internationals, soccer and tennis, with results and ladders for the Super League and the AFLW.
 
 ## What's new
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.46** (27 Dec 2026): The live chance put right
 - **8.6.45** (27 Dec 2026): Card bets on the soccer
 - **8.6.44** (27 Dec 2026): Bets settled right, the footy's draw, and your players on Home
 - **8.6.43** (26 Dec 2026): H2H on every game, and the Test up to the minute
@@ -56,7 +58,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.36** (25 Dec 2026): Lines and tips for all the cricket, lines for tennis and the Championship
 - **8.6.35** (24 Dec 2026): A new player's card, shot maps, your own slip and every leg on your lock screen
 - **8.6.34** (24 Dec 2026): Elite is 70% or better now, in every sport
-- **8.6.33** (24 Dec 2026): A multi from every game, and SGMs at any price
 
 ## How to use it
 
