@@ -4371,6 +4371,7 @@ const EX_SAYS = {
   spot: "{1} {2} {0} {3} a game {4}[5?, {5^} of {6} sides|].",
   rate: (v, r) => "Against an average side they'd [3?let in|score] {0} a game, the " + (r === "1st" ? "" : "{1} ") + "best[2? of {2}|].",
   xg: "On average {1} should get {0} goals out of a game like this one.",
+  cards: "On average {1} should get {0} cards in a match like this one.",
   ref: v => "For {1}, this referee's games run " + (exN(v) ? Math.abs(exN(v)) + (exN(v) > 0 ? " over" : " under") : "about") + " the usual, both sides together.",
   guard: "With this defender on him he's scored {0} points for every 100 times down the floor.",
   par: "The middle first innings here is {0}: half were bigger and half smaller.",
@@ -4406,7 +4407,7 @@ const exSay = raw => { const a = String(raw || "").split("|"), k = a.shift(), sh
 // (on a button, like a heading that sorts, the line comes with whatever it does)
 const tells = (k, ...a) => ' data-ex="' + esc([k, ...a, ""].map(x => x == null ? "" : x).join("|")) + '" role="button" tabindex="0" aria-expanded="false"';
 // a leg's chance, and what $10 gets beside a price (nothing on a break)
-const tellsLeg = l => tells(l.athlete_id === "match" ? "chm" : "ch", pct(l.p), l.price > 1 ? pct(1 / l.price) : ""), tenGets = p => p > 1 && !onBreak() ? '<em class="ten">$10 gets ' + exCash(10 * p) + '</em>' : "";
+const tellsLeg = l => tells(l.athlete_id === "match" && !CARD_BETS[l.stat] ? "chm" : "ch", pct(l.p), l.price > 1 ? pct(1 / l.price) : ""), tenGets = p => p > 1 && !onBreak() ? '<em class="ten">$10 gets ' + exCash(10 * p) + '</em>' : "";
 const exWay = (pr, more, line) => pr.yesno ? more ? "yes" : "no" : (more ? "over " : "under ") + fmt(line);
 // the one that's open. It's found again when the screen's drawn under it, as a live game's is
 let exAt = null;
@@ -5130,15 +5131,16 @@ function sparksHtml(at){
 // end of its bar, the tick at the end is the one goal it needs, and a side yet to score shows its chance to get one in
 // the time left (the engine's pace, Pace.bttsPace). The bars take the pick's colours: orange while it's on, green once
 // it's landed, red if it's gone.
-const isBtts = p => p.stat === "BTTS" && (p.sport || (p.game || {}).sport) === "soccer";
+// 8.6.45: and both teams to receive a card (Al, 27 Dec 2026: "Functions like both teams to score"), on each side's cards. They come on the pick (Pace.keepDoubles)
+const isBtts = p => (p.stat === "BTTS" || p.stat === "BTC") && (p.sport || (p.game || {}).sport) === "soccer";
 function bttsHtml(p, landed){
-  const g = p.game || {}, pre = g.state === "pre" || g.home_score == null, sides = (p.pace && p.pace.sides) || [];
+  const card = p.stat === "BTC", by = p.by || {}, g = p.game || {}, pre = g.state === "pre" || g.home_score == null && !card, sides = (p.pace && p.pace.sides) || [];
   const row = (k, i) => {
-    const n = pre ? 0 : Math.max(0, +g[k + "_score"] || 0), on = n >= 1, ch = sides[i];
-    const note = !on && g.state === "in" && !p.final && ch != null ? '<small>' + Math.max(1, Math.min(99, Math.round(ch * 100))) + '% to score</small>' : '';
+    const n = pre ? 0 : Math.max(0, +(card ? by[i ? "A" : "H"] : g[k + "_score"]) || 0), on = n >= 1, ch = sides[i];
+    const note = !on && g.state === "in" && !p.final && ch != null ? '<small>' + Math.max(1, Math.min(99, Math.round(ch * 100))) + (card ? '% to get one' : '% to score') + '</small>' : '';
     return '<div class="bt-row' + (on ? " on" : "") + '">' + logoHtml(g[k + "_logo"], g[k + "_color"], g[k]) +
       '<div class="bt-mid"><div class="bt-nm"><span>' + esc(g[k + "_name"] || g[k] || (k === "home" ? "Home" : "Away")) + '</span>' + note + '</div>' +
-      '<div class="track" role="img" aria-label="' + esc((g[k + "_name"] || g[k] || "") + (on ? " have scored" : " yet to score")) + '"><i style="width:' + (on ? 100 : 0) + '%"></i><b style="left:100%"></b>' + (landed && on ? sparksHtml(100) : '') + '</div></div>' +
+      '<div class="track" role="img" aria-label="' + esc((g[k + "_name"] || g[k] || "") + (card ? on ? " have " + n + (n === 1 ? " card" : " cards") : " haven't got a card yet" : on ? " have scored" : " yet to score")) + '"><i style="width:' + (on ? 100 : 0) + '%"></i><b style="left:100%"></b>' + (landed && on ? sparksHtml(100) : '') + '</div></div>' +
       '<span class="bt-n">' + n + '</span></div>';
   };
   return '<div class="btts">' + row("home", 0) + row("away", 1) + '</div>';
@@ -6409,7 +6411,7 @@ function msTip(t, g){
 }
 // what's on a player's card, or a bet on the match
 function msCard(x){
-  const pr = x.list.find(q => q.key === x.stat) || {}, g = x.g, line = pr.yesno ? 0.5 : parseFloat(x.line), A = x.p.isMatch ? null : betChance(x, pr);
+  const pr = x.list.find(q => q.key === x.stat) || {}, g = x.g, line = pr.yesno ? 0.5 : parseFloat(x.line), A = x.p.isMatch ? {c:g.state === "pre" ? odAt(cardOdds(pr.key), line, x.side !== "less") : null} : betChance(x, pr);
   if (isNaN(line) || g.demo || g.state === "post") return null;
   const cap = x.stat === "HCAP" || x.stat === "ACAP", gm = {home_name: g.home.short || g.home.name, away_name: g.away.short || g.away.name};
   const what = cap ? capText({stat: x.stat, side: x.side, line, sport: g.sport, game: gm}) : pr.yesno ? (x.p.isMatch ? (x.side === "less" ? "No: " : "") + pr.name : betWhat(x, pr)) : (x.side === "less" ? "Under " : "Over ") + fmt(line) + " " + statWord(pr);
@@ -7434,6 +7436,8 @@ function sharePick(p){
   }
   const dbl = g.state !== "pre" ? dblOf(p) : null;
   if (dbl) cells.push([dbl.rows.slice(0, 3).map(r => fmt(r.n)).join("/"), "pts/reb/ast", p.result === "won" || (!p.final && p.status === "hit") ? "#2fe693" : p.result === "lost" || (!p.final && p.status === "bust") ? "#ff5169" : null]);
+  // (8.6.45: each side's cards, home first, on a bet about both of them)
+  if (g.state !== "pre" && p.by && (p.stat === "BTC" || p.stat === "RED")) cells.push([(+p.by[p.stat === "RED" ? "HR" : "H"] || 0) + "-" + (+p.by[p.stat === "RED" ? "AR" : "A"] || 0), p.stat === "RED" ? "red cards" : "cards", p.result === "won" || (!p.final && p.status === "hit") ? "#2fe693" : p.result === "lost" || (!p.final && p.status === "bust") ? "#ff5169" : null]);
   if (live && p.pace && p.pace.chance != null) cells.push([pct(p.pace.chance), "chance now"]);
   else if (!done && p.pace && p.pace.pre && p.pace.chance != null) cells.push([pct(p.pace.chance), OURS, "#2fe693"]);
   const game = g.away && g.home ? g.away + " @ " + g.home : "", L = g.state === "pre" ? null : pickLine(p);
@@ -12530,6 +12534,7 @@ function matchNow(pr){
   const v = matchVal(pr);
   if ((pr.key === "HWIN" || pr.key === "AWIN") && S.game && S.game.game && S.game.game.sport === "cricket") return v > 0 ? "won" : v < 0 ? "lost" : "to come";
   if (pr.key === "HWIN" || pr.key === "AWIN") return v > 0 ? "up " + fmt(v) : v < 0 ? "down " + fmt(-v) : "level";
+  if (pr.key === "BTC"){ const c = (S.game && S.game.game.match) || {}; return "now " + fmt(+c.H_CARDS || 0) + "-" + fmt(+c.A_CARDS || 0); }
   return "now " + fmt(v);
 }
 
@@ -12546,9 +12551,16 @@ function priceAt(m, line, side){
   const hit = ((side === "more" ? m.alts : m.alts_under) || []).find(a => Math.abs(a[0] - line) < 1e-6);
   return hit ? hit[1] : null;
 }
-function matchPriced(pr){ const m = marketFor("match", pr.key); return !!(m && ((m.yes && m.over) || m.line != null)); }
+function matchPriced(pr){ const m = marketFor("match", pr.key); return !!(m && ((m.yes && m.over) || m.line != null) || cardOdds(pr.key)); }
+// 8.6.45: the bets on a soccer match's cards. Nobody's prices on them come through to us, so each has our own chance of it, for any line, from the engine (Dvp.cardsShown): {p: [one or more, two or more...]}
+const CARD_BETS = {BTC:1, RED:1, HCD:1, ACD:1, MCARDS:1};
+function cardOdds(key){ const c = CARD_BETS[key] && S.game && S.game.cards, p = c && c[key]; return p && p.length ? {p} : null; }
+// the line on one that's nearest to even
+const cardLine = o => o.p.reduce((a, v, i) => Math.abs(v - 0.5) < Math.abs(o.p[a] - 0.5) ? i : a, 0) + 0.5;
 function matchHint(pr){
-  const m = marketFor("match", pr.key);
+  const m = marketFor("match", pr.key), o = m ? null : cardOdds(pr.key);
+  if (o && pr.yesno) return "Yes " + odPct(o.p[0]);
+  if (o){ const l = cardLine(o), v = odAt(o, l, true); return (v >= 0.5 ? "Over " : "Under ") + fmt(l) + " " + odPct(v >= 0.5 ? v : 1 - v); }
   if (!m) return esc(pr.name);
   if (m.yes && m.over) return money(m.over);
   if (m.line != null) return fmt(m.line) + (m.over ? " · " + money(m.over) : "");
@@ -14611,6 +14623,21 @@ function oddsInner(x, pr){
   h += live || mc ? "" : accTrust(g, more ? c : 1 - c, more);
   return h ? '<div class="odds ' + odCls(c) + '">' + h + '</div>' : '';
 }
+// 8.6.45: a bet on the match's cards says our chance of it, what each side should get, and every other line on it
+function cardsInner(x, pr){
+  const g = x.g, o = x.p.isMatch && g.state === "pre" ? cardOdds(pr.key) : null, line = pr.yesno ? 0.5 : parseFloat(x.line), more = x.side !== "less"; if (!o) return "";
+  const c = odAt(o, line, more), C = S.game.cards, e = C.exp || [], n = Math.floor(line) + 1, cells = [], add = (v, l, cls, ...ex) => cells.push('<div' + (cls ? ' class="' + cls + '"' : '') + tells(...ex) + '><b>' + v + '</b><span>' + esc(l) + '</span></div>'), be = x.odds > 1 && !onBreak() ? 1 / x.odds : 0;
+  if (c != null) add(odPct(c), "Overline\'s chance", "", "ch", odPct(c), be ? odPct(be) : "");
+  if (c != null && be){ const g3 = priceGap(c, x.odds); add(odPct(be), "To break even", g3 > 0 ? "up" : g3 < -1 ? "dn" : "", "be", odPct(be), money(x.odds)); }
+  if (pr.key === "BTC") [["HCD", g.home], ["ACD", g.away]].forEach(k => { const q = cardOdds(k[0]); if (q) add(odPct(q.p[0]), k[1].abbr + " to get one", "", "chance", odPct(q.p[0]), hhName(k[1]) + " get a card"); });
+  else if (pr.key !== "RED") (pr.key === "HCD" ? [[g.home, e[0]]] : pr.key === "ACD" ? [[g.away, e[1]]] : [[g.home, e[0]], [g.away, e[1]]]).forEach(k => add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should get", "", "cards", fmt(+(+k[1]).toFixed(1)), hhName(k[0])));
+  let h = '<div class="facts2' + (cells.length === 4 ? " four" : "") + '">' + cells.join("") + '</div>';
+  if (!pr.yesno && c != null){
+    let r = odRungs(o.p); if (n > 0 && !r.includes(n) && n <= o.p.length + 1){ r.push(n); r.sort((a, b) => a - b); }
+    if (r.length > 1) h += '<div class="odds ' + odCls(c) + '"><div class="od-r" style="--n:' + r.length + '">' + r.map(k => { const v = odAt(o, k - 0.5, more); return '<button data-odn="' + k + '" class="' + (k === n ? "on" : "") + '" aria-label="' + esc((more ? k + " or more" : "under " + k) + ", " + odPct(v)) + '"><u>' + odPct(v) + '</u><i style="height:' + Math.round(3 + v * 44) + 'px"></i><small>' + (more ? k + "+" : "&lt;" + k) + '</small></button>'; }).join("") + '</div></div>';
+  }
+  return h + '<div class="small muted" style="margin:0 2px 2px">' + (pr.key === "RED" ? 'A straight red or a second yellow.' : 'Yellows and reds to players count, one card each. A second yellow isn\'t counted, the red is.') + ' No bookie\'s price on these comes through to us, so the chance is our own.</div>';
+}
 // a number tapped is the line just under it
 function odTap(x, n){ x.line = String(n - 0.5); x.odds = cardPrice(x); renderSheet(); }
 // moves the line by d through the card's own line box, so everything under it follows
@@ -14873,6 +14900,7 @@ function updateFormBox(){
   ocSync(x);
   const pr = x.list.find(q => q.key === x.stat) || {};
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
+  set("mcbox", cardsInner(x, pr));
   // the card is swapped around the line box while somebody's typing in it
   const box = $("pcardbox"), typing = box && document.activeElement && document.activeElement.id === "linein" && box.contains(document.activeElement), card = herHtml(x.g.league, cardInner(x, pr));
   if (typing){
@@ -15462,6 +15490,8 @@ function setStat(k){
   if (pr.yesno && x.side !== "less") x.side = "more";
   const m = marketFor(x.p.id, pr.key);
   x.market = m;
+  const own = x.p.isMatch && x.g.state === "pre" ? cardOdds(pr.key) : null;
+  if (own && !m && !pr.yesno) x.line = String(cardLine(own));
   if (m && !pr.yesno){
     if (m.line != null) x.line = String(m.line);
     else if ((m.alts || []).length){
@@ -15599,7 +15629,7 @@ function renderSheet(){
     h += '<div id="chwrap"' + (ch ? '' : ' hidden') + '><h4 class="sh">Chances</h4><div id="chbox" class="card chcard">' + ch + '</div></div>';
     h += '<div id="muwrap"' + (mu ? '' : ' hidden') + '><h4 class="sh">Matchup</h4><div id="mubox2" class="card mcard">' + mu + '</div></div>';
   } else {
-    h += chips + '<div class="label">' + (pr.yesno ? esc(pr.name) : 'Line') + '</div>' + ctl + (!pr.yesno ? '<div class="small muted" style="margin-top:6px">Clear the line to just get alerts with no target.</div>' : '');
+    h += chips + '<div id="mcbox">' + cardsInner(x, pr) + '</div><div class="label">' + (pr.yesno ? esc(pr.name) : 'Line') + '</div>' + ctl + (!pr.yesno ? '<div class="small muted" style="margin-top:6px">Clear the line to just get alerts with no target.</div>' : '');
     // the demo game has no past games for a card, but it does have its quarters
     const qs = periodsInner(x, pr) + minutesInner(x);
     h += '<div id="qwrap" style="margin-top:14px"' + (qs ? '' : ' hidden') + '><h4 class="sh" id="qtitle">' + esc(periodsTitle(x)) + '</h4><div id="qbox">' + qs + '</div></div>';
@@ -15697,6 +15727,13 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.45", "27 Dec 2026", "Card bets on the soccer", [
+    "Both teams to receive a card is a bet now. It works like both teams to score: a bar for each side, filled once they get one, with the chance of it in the time left for a side that hasn't",
+    "Each side's cards, over or under any line, and a red card in the match",
+    "Overline's chance on every one of them, on a match's Tips and under Match bets, in every soccer competition. It goes by each side's cards lately, who they're playing and what's usual there. The match's total cards goes by the same numbers",
+    "Yellows and reds to players are a card each. Two yellows and off is a yellow and a red, and one shown to the bench doesn't count. ESPN's count was a card short now and then, and that's put right",
+    "They read off a picture of your slip, go in a multi with the rest, and Ask Overline knows them: try both teams to get a card tonight"
+  ]],
   ["8.6.44", "27 Dec 2026", "Bets settled right, the footy's draw, and your players on Home", [
     "NRL and AFL have a page between seasons: days to round one, the draw by round or by side, last season's ladder, finals and leaders, what each side let in, and who's changed clubs. The Perth Bears are in. It's under Games and Teams, and goes away by itself when the season starts. The WNBA, NRLW, AFLW, Super League and Super Rugby have it as well",
     "Tap a number and it says what it is, in one plain line where it sits: a chance, a price, a projection, a column in the box score. Beside a price there's what $10 gets back",
@@ -16466,7 +16503,7 @@ function homePickCard(p){
   const g = p.game || {}, on = g.state === "in", c = p.pace && p.pace.chance != null ? +p.pace.chance : null, now = nowSt(p), hit = now === "hit" || now === "won", gone = now === "bust" || now === "lost";
   const what = pickWhat(Object.assign({}, p, {odds: null})), who = p.athlete_id === "match" ? (g.away || "") + " @ " + (g.home || "") : shortName(p);
   const right = hit ? '<span class="hb-c won">&#10003;</span>' : gone ? '<span class="hb-c lost">&#10005;</span>' : c != null ? '<span class="hb-c' + (c >= 0.6 ? " hi" : c < 0.3 ? " lo" : "") + '">' + pct(c) + '</span>' : '';
-  const has = p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<b>' + fmt(p.value) + '</b> of ' + fmt(p.line) : noLead(p) ? "In play" : isWin(p) || isCap(p) ? '<b>' + ((+p.value || 0) > 0 ? "+" : "") + fmt(p.value) + '</b>' : '<b>' + fmt(p.value) + '</b>';
+  const has = p.stat === "BTC" || p.stat === "RED" ? '<b>' + (+(p.by || {})[p.stat === "RED" ? "HR" : "H"] || 0) + '-' + (+(p.by || {})[p.stat === "RED" ? "AR" : "A"] || 0) + '</b> on ' + (p.stat === "RED" ? "reds" : "cards") : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<b>' + fmt(p.value) + '</b> of ' + fmt(p.line) : noLead(p) ? "In play" : isWin(p) || isCap(p) ? '<b>' + ((+p.value || 0) > 0 ? "+" : "") + fmt(p.value) + '</b>' : '<b>' + fmt(p.value) + '</b>';
   const track = isBtts(p) || isDbl(p) ? "" : trackHtml(p), pg = sideGlow(p.team, g, 0.2);
   return '<div class="hbet pick ' + esc(p.status) + '" role="button" tabindex="0" data-hbp="' + esc(p.id) + '"' + (pg ? ' style="--gca:' + pg + '"' : '') + '><div class="hb-t">' + avatarHtml(p) + '<div class="hb-w"><b>' + esc(who) + '</b><small>' + what + '</small></div>' + right + '</div>' +
     (on || p.status !== "waiting" ? track || '<div class="hb-gap"></div>' : '<div class="track"><i style="width:0"></i>' + (p.line != null && !isWin(p) && !isCap(p) ? '<b style="left:80%"></b>' : '') + '</div>') +
@@ -16707,7 +16744,7 @@ const GUIDES = {
     ["h", "Basketball"], ["p", "NBA and NBL (WNBA when it's on). Points, rebounds, assists, threes and their combos, steals, blocks, double doubles, and the NBA's first basket."],
     ["h", "American football"], ["p", "NFL. Passing, rushing and receiving yards, completions, catches and anytime touchdowns, with the weather in the chances."],
     ["h", "Ice hockey"], ["p", "NHL. Goals, assists, points, shots on goal, blocked shots, hits and saves."],
-    ["h", "Soccer"], ["p", "The Premier League, Championship and the English cups, LaLiga, Serie A, the Bundesliga, Ligue 1, the Champions League, Europa League and Conference League, the A-League, MLS and more. Goals, shots, shots on target, assists, cards and saves, plus both teams to score, double chance and corners."],
+    ["h", "Soccer"], ["p", "The Premier League, Championship and the English cups, LaLiga, Serie A, the Bundesliga, Ligue 1, the Champions League, Europa League and Conference League, the A-League, MLS and more. Goals, shots, shots on target, assists, cards and saves, plus both teams to score, both teams to receive a card, each side\'s cards, double chance and corners."],
     ["h", "Aussie rules"], ["p", "AFL. Disposals, goals, marks, tackles, kicks, handballs, hitouts, clearances and goal assists. The AFLW has fixtures, predicted scores, results and its ladder: nobody has an open feed of its players' numbers."],
     ["h", "Rugby league"], ["p", "The NRL, the NRLW and the internationals. Tries, run metres, tackles, points, try assists, line breaks and offloads, with a try board, a try map and the first try for every game. The Super League has fixtures, predicted scores, results and its ladder: nobody has an open feed of its players' numbers."],
     ["h", "Rugby union"], ["p", "Super Rugby Pacific, and the internationals: the Six Nations, Rugby Championship, Nations Championship, World Cup, Lions tours and Tests. Super Rugby has tries, points and match bets: nobody has an open feed of its tackles or metres. The internationals have the same bets and the same try board as rugby league. ESPN has tackles and metres for some of them only: when a Test ends without them, a bet on those is void."],
@@ -16785,7 +16822,7 @@ const ASK_STATS = [
   ["interceptions?|ints?", {football:"INT"}], ["sacks?", {football:"SACKS"}], ["kick(?:ing|ers?) points", {football:"KICK_PTS"}], ["field goals?", {football:"FGM"}],
   ["shots? on (?:target|goal)|sots?|sog", {soccer:"SOT", hockey:"SOG"}],
   ["goals? ?(?:\\+|and|or|plus|&) ?assists?|(?:to )?(?:scor(?:e|es|ing)|goals?) (?:or|and) (?:to )?assist(?:s|ing)?|goal involvements?|g\\+a", {soccer:"GA", hockey:"PTS"}], ["goal assists?", {aussie:"GA", soccer:"A"}], ["try assists?", {league:"TA"}],
-  ["fouls? (?:won|drawn|suffered)|fouled", {soccer:"FS"}], ["fouls?(?: committed)?", {soccer:"FC", basketball:"PF"}], ["(?:yellow |red )?cards?|booked|bookings?|to be carded", {soccer:"CARDS"}],
+  ["fouls? (?:won|drawn|suffered)|fouled", {soccer:"FS"}], ["fouls?(?: committed)?", {soccer:"FC", basketball:"PF"}], ["(?:yellow |red )?cards?|booked|bookings?|(?:to be )?carded", {soccer:"CARDS"}],
   ["offsides?", {soccer:"OFF"}], ["(?:keeper |goalie )?saves?", {soccer:"SV", hockey:"SV"}], ["blocked shots?", {hockey:"BS"}], ["penalty minutes|pims?", {hockey:"PIM"}],
   ["disposals?|dispos|touches|possessions|possies", {aussie:"D"}], ["marks?(?! (?:an?|it|him|her|them|the|that|this|my|out|down|as)\\b)", {aussie:"M"}], ["handballs?", {aussie:"HB"}], ["hit ?outs?", {aussie:"HO"}], ["clearances?", {aussie:"TC"}], ["kicks", {aussie:"K"}],
   ["run(?:ning)? met(?:re|er)s|met(?:re|er)s(?: gained)?", {league:"MR"}], ["line ?breaks?", {league:"LB"}], ["offloads?", {league:"OL"}], ["(?:any ?time )?(?:try|tries)(?: ?scorers?)?", {league:"TRY"}],
@@ -16857,7 +16894,7 @@ const ASK_NONE = [
 const ASK_TERMS = [
   ["hundred", "100 ?% (?:list|lines?)|hundred per ?cent (?:list|lines?)|word 100 ?%|called 100 ?%"], ["sgmchance", "(?:sgm|same[ -]game(?: multi)?s?|multi'?s?).*(?:chances?|percentages?|worked out|multipl\\w+)|(?:chances?|percentages?).*(?:sgm|same[ -]game(?: multi)?)|multipl(?:y|ies) the legs"], ["fair", "fair (?:\\$|prices?|odds)"], ["need", "needs? (?:to land )?\\d{2} ?%|break(?:ing|s)?[ -]?even"], ["short", "too short|price is short"], ["avoid", "avoid|tough matchup"], ["pays", "good price"],
   ["noproj", "no proj\\w*"], ["proj", "projects?|projected|projections?"], ["clv", "clv|closing (?:lines?|prices?|odds)|beat(?:s|ing)? the close"], ["value", "value"], ["units", "units?|roi"], ["void", "void(?:ed|s)?|push(?:es)?"], ["settle", "settle(?:s|d)?"], ["xg", "expected goals?|xg"], ["ev", "expected value|\\bev\\b"],
-  ["abbr", "\\b(?:sot|sh|sog|fs|pra|ga|dvp)\\b(?! players?)|box[ -]?score (?:letters|short forms|columns)"], ["screener", "screener"], ["ladderplay", "(?:the |my )?ladder(?= |$|\\?)"], ["prop", "(?:player )?props?(?: bets?)?"], ["sgm", "sgms?|same[ -]game(?: multis?)?"], ["leg", "legs?"], ["multi", "multis?|parlays?|accas?"], ["elite", "elites?|gold"], ["great", "greats?"], ["handicap", "handicaps?|spreads?|the line"], ["btts", "btts|both teams to score"], ["h2h", "h2hs?|head to heads?|moneylines?"], ["xplus", "x\\+|\\d+\\+ lines?"],
+  ["abbr", "\\b(?:sot|sh|sog|fs|pra|ga|dvp)\\b(?! players?)|box[ -]?score (?:letters|short forms|columns)"], ["screener", "screener"], ["ladderplay", "(?:the |my )?ladder(?= |$|\\?)"], ["prop", "(?:player )?props?(?: bets?)?"], ["sgm", "sgms?|same[ -]game(?: multis?)?"], ["leg", "legs?"], ["multi", "multis?|parlays?|accas?"], ["elite", "elites?|gold"], ["great", "greats?"], ["handicap", "handicaps?|spreads?|the line"], ["btts", "btts|both teams to score"], ["btc", "both (?:teams? |sides? )?(?:to )?(?:receive|get) a card|both carded"], ["h2h", "h2hs?|head to heads?|moneylines?"], ["xplus", "x\\+|\\d+\\+ lines?"],
   ["bookchance", "(?:bookies?'?s?|bookmakers?'?s?) (?:chances?|percentages?|cut|margins?)|implied (?:chance|probability|odds)|the (?:margin|vig|cut)"], ["live", "live (?:chances?|percentages?)"], ["chance", "overlines?'?s? (?:chances?|percentages?|numbers?)|your (?:chances?|percentages?|model)|(?:winning )?percentages?|per ?cent|the model|chances?"], ["words", "words|terms|glossary|jargon"]
 ];
 const ASK_TZ = {sydney:"Australia/Sydney", melbourne:"Australia/Melbourne", canberra:"Australia/Sydney", hobart:"Australia/Hobart", tasmanian:"Australia/Hobart", brisbane:"Australia/Brisbane", queensland:"Australia/Brisbane", perth:"Australia/Perth", awst:"Australia/Perth", adelaide:"Australia/Adelaide", darwin:"Australia/Darwin", aest:"Australia/Brisbane", aedt:"Australia/Sydney", auckland:"Pacific/Auckland", nz:"Pacific/Auckland", london:"Europe/London", uk:"Europe/London", eastern:"America/New_York", "new york":"America/New_York"};
@@ -17244,6 +17281,8 @@ function askParse(text){
   P.all = has("all|every|everyone");
   P.fav = has("favou?rites?|to win|head to heads?|head-to-heads?|h2hs?|winners|moneylines?|money line|outright wins?");
   P.btts = has("btts|both teams to score|both to score|both teams score");
+  // (8.6.45: and both to get a card, which is asked, found and said the same way)
+  P.btc = has("both (?:teams? |sides? )?(?:to )?(?:(?:get|gets|getting|receive|receiving|have|be shown|pick up|be) )?(?:(?:a|one) )?(?:yellow )?(?:cards?|carded|booked)|(?:each|both) (?:of them |teams? |sides? )?(?:to )?(?:gets?|receives?) (?:a|one) card|cards? (?:for|to|on) (?:both|each)(?: teams?| sides?)?"); if (P.btc){ P.btts = true; P.stats = P.stats.filter(x => x.by.soccer !== "CARDS"); }
   P.total = has("totals?|over ?/ ?unders?|total (?:goals|points|runs|games)|(?:game|match) totals?") && !P.names.some(x => !x.vs);
   P.most = has("who|which|top|best|most|leaders?|leading|highest|biggest");
   /* what's left is names. A side after a v is who it's against */
@@ -17619,6 +17658,7 @@ const ASK_SAYS = {
   great: ["Great", "The green ones: a bet we make 66 to 70%, at a price that pays for it. They're a step under Elite, and the record has them on their own."],
   handicap: ["The line, or handicap", "A start given to one side to even the game up. Lakers -4.5 have to win by 5 or more, and the other side +4.5 can lose by 4 and still land it."],
   btts: ["Both teams to score", "Each side gets at least one goal. It doesn't matter who wins, or how many there are after that."],
+  btc: ["Both teams to receive a card", "Each side has a player shown a card, yellow or red. In a side's total, and the match's, each is a card: two yellows and off is a yellow and a red. Cards for the bench don't count."],
   h2h: ["Head to head", "Just who wins. In Elite the H2H tab has every bet on the match itself, goals bets too."],
   xplus: ["10+, 15+ and so on", "He has to get to that number or past it: 10+ rebounds is the same bet as over 9.5. Bookies have a few of them on each player, at different prices."],
   live: ["The live chance", "Our chance while the game's on. It goes by what he's got so far, how much of the game's left and the minutes he's likely to play."],
@@ -17825,13 +17865,14 @@ function askPlain(A){
   const l = A.kind === "picks" ? A.rows[0] && Object.assign({c:ocOf(A.rows[0]), what:A.rows[0].athlete_id === "match" ? (A.rows[0].bet || A.rows[0].name + " to win") : OuOf(A.rows[0]) + " " + fmt(A.rows[0].mark) + " " + String(A.rows[0].stat_name || "").toLowerCase()}, A.rows[0], {name:A.rows[0].name}) : (A.legs || [])[0]; if (!l) return "";
   return "The first one is a bet " + (l.athlete_id === "match" ? "on " + one(l) : "that " + l.name + " goes " + String(l.what || "").replace(/^Over/, "over").replace(/^Under/, "under")) + "." + need(l) + (l.note ? " " + l.note + "." : "");
 }
-// both sides to score, or the corners, for a game or a round of them
+// both sides to score, both to get a card, or the corners, for a game or a round of them
+const askBoth = P => P.btc ? "Both teams to receive a card" : "Both teams to score", low1 = s => s.charAt(0).toLowerCase() + s.slice(1);
 const askCrn = (P, it) => askStat(P, "soccer") === "CORNERS" && P.stats.length === 1 && !P.hits && (!P.n || !!P.names.length) && !["multi", "results", "games", "outs", "win", "compare"].includes(it);
 async function askBtts(P, teams, say){
-  const cor = !P.btts, A = await askMulti(Object.assign({}, P, {intent:"multi", btts:!cor, stats:cor ? P.stats : [], legs:Math.min(8, P.top || 8), price:0}), [], teams.slice(0, 2), [], [], say, []), T = teams.map(x => x.team), what = cor ? "The corners" : "Both teams to score"; if (A.kind !== "multi") return A;
-  const L = T.length ? A.pool.filter(l => { const g = (S.games || []).find(q => q.id === l.game_id); return g && T.some(t => [g.home, g.away].some(q => String(q.id) === t.id)); }) : A.pool; if (!L.length) return {kind:"none", say:"There's nothing up on " + (cor ? "the corners " : "both teams to score ") + (T.length ? "in that one " : "") + "yet."};
+  const cor = !P.btts, A = await askMulti(Object.assign({}, P, {intent:"multi", btts:!cor, stats:cor ? P.stats : [], legs:Math.min(8, P.top || 8), price:0}), [], teams.slice(0, 2), [], [], say, []), T = teams.map(x => x.team), what = cor ? "The corners" : askBoth(P); if (A.kind !== "multi") return A;
+  const L = T.length ? A.pool.filter(l => { const g = (S.games || []).find(q => q.id === l.game_id); return g && T.some(t => [g.home, g.away].some(q => String(q.id) === t.id)); }) : A.pool; if (!L.length) return {kind:"none", say:"There's nothing up on " + (cor ? "the corners " : low1(askBoth(P)) + " ") + (T.length ? "in that one " : "") + "yet."};
   const at = cor && P.line != null && Math.abs(L[0].line - P.line) > .01 ? " The line's " + fmt(L[0].line) + ", so that's the one we've got a chance for." : "";
-  return {kind:"list", P, legs:L.slice(0, P.top || 8), say:T.length ? what + ", " + pct(L[0].c) + " by our own ratings and " + (cor ? "any bookie's price on them." : "the bookies' goals line.") + at + (cor ? " What each side gets and gives up a game is on its page, under Goals." : "") : what + ", likeliest first" + (A.slow ? ", for " + L.length + " of the " + A.slow + " games. The rest were slow to come, so ask again in a minute for the lot." : "."), btns:T.length ? [["Open the game", () => { S.gview = "goals"; openGame(L[0].game_id); }]] : null};
+  return {kind:"list", P, legs:L.slice(0, P.top || 8), say:T.length ? what + ", " + pct(L[0].c) + (P.btc ? " by our own numbers: each side's cards lately, who they're playing and the league." : " by our own ratings and " + (cor ? "any bookie's price on them." : "the bookies' goals line.")) + at + (cor ? " What each side gets and gives up a game is on its page, under Goals." : "") : what + ", likeliest first" + (A.slow ? ", for " + L.length + " of the " + A.slow + " games. The rest were slow to come, so ask again in a minute for the lot." : "."), btns:T.length ? [["Open the game", () => { S.gview = "goals"; openGame(L[0].game_id); }]] : null};
 }
 // a place in the question that can only be looked at, on the game's own page: the weather, the ground
 // the total on one game, at the line that was asked for
@@ -17990,7 +18031,7 @@ async function askMatch(L){
   const out = [];
   for (let i = 0; i < L.length && i < 100; i += 25){
     const cut = L.slice(i, i + 25), r = await api("/api/together", {legs:cut.map(x => ({g:x[0].id, a:"match", s:x[1], l:x[2], d:x[3] ? "more" : "less", p:0, c:0}))});
-    ((r && r.legs) || []).forEach((y, j) => { const x = cut[j]; if (y.price > 1 && y.p > 0 && !y.on && !y.over) out.push(msTip({game_id:x[0].id, athlete_id:"match", name:x[4], stat:x[1], side:x[3] ? "more" : "less", line:x[2], yesno:/WIN$|^DRAW$|^BTTS$/.test(x[1]), price:y.price, p:y.p, label:x[4], book:y.book || ""}, x[0])); });
+    ((r && r.legs) || []).forEach((y, j) => { const x = cut[j]; if (y.price > 1 && y.p > 0 && !y.on && !y.over) out.push(msTip({game_id:x[0].id, athlete_id:"match", name:x[4], stat:x[1], side:x[3] ? "more" : "less", line:x[2], yesno:/WIN$|^DRAW$|^BTTS$|^BTC$|^RED$/.test(x[1]), price:y.price, p:y.p, label:x[4], book:y.book || ""}, x[0])); });
   }
   return out.filter(Boolean);
 }
@@ -18112,18 +18153,18 @@ async function askMulti(P, men, teams, out, lost, say, specs){
   if (P.fav || P.dogs || P.btts || gl || cor || solo){
     say("Reading the prices on the games"); const G = use.slice().sort((a, b) => (LG_WEIGHT[b.league] || 10) - (LG_WEIGHT[a.league] || 10)).slice(0, 40).filter(g => !(gl || cor || P.btts) || g.sport === "soccer" || P.total), more = P.side !== "less", line = P.line != null ? P.line : 9.5;
     const word = g => g.sport === "soccer" ? "goals" : g.sport === "cricket" ? "runs" : g.sport === "hockey" ? "goals" : "points";
-    let C = (await askMatch(P.btts ? G.map(g => [g, "BTTS", 0.5, more, more ? "Both teams to score" : "Both teams to score: no"]) : cor ? G.map(g => [g, "CORNERS", line, more, (more ? "Over " : "Under ") + fmt(line) + " corners"]) : gl ? G.map(g => [g, "TOTAL", line, more, (more ? "Over " : "Under ") + fmt(line) + " " + word(g)]) : askWins(G))).filter(l => !P.dogs || l.price > 2).sort((a, b) => b.c - a.c);
+    let C = (await askMatch(P.btts ? G.map(g => [g, P.btc ? "BTC" : "BTTS", 0.5, more, askBoth(P) + (more ? "" : ": no")]) : cor ? G.map(g => [g, "CORNERS", line, more, (more ? "Over " : "Under ") + fmt(line) + " corners"]) : gl ? G.map(g => [g, "TOTAL", line, more, (more ? "Over " : "Under ") + fmt(line) + " " + word(g)]) : askWins(G))).filter(l => !P.dogs || l.price > 2).sort((a, b) => b.c - a.c);
     // (nobody's price on both to score comes through to us, or often on the corners: our own chance then, off the ratings and what the bookies have on the goals)
     let bare = false, slow = 0; if (!C.length && (P.btts || cor)){
-      const key = cor ? "CRN" : more ? "BTTS" : "NBTTS"; // (each match's own chances with none of its players read, four at a time, and what's come after twenty seconds is the answer: reading ten games' tips one after the other took over a minute on Boxing Day)
+      const key = cor ? "CRN" : P.btc ? "BTC" : more ? "BTTS" : "NBTTS"; // (each match's own chances with none of its players read, four at a time, and what's come after twenty seconds is the answer: reading ten games' tips one after the other took over a minute on Boxing Day)
       const Q = G.filter(x => x.sport === "soccer").slice(0, 10), of = Q.length, t0 = Date.now(), got = []; let done = 0; const tell = () => say("Working out " + (of === 1 ? askGameName(Q[0] || G[0]) : "the chance in " + of + " games" + (done ? ", " + done + " done" : ""))), late = () => done >= Math.min(4, of) && Date.now() - t0 > 2e4; tell();
       const one = async () => { for (let g; !late() && (g = Q.shift());){
-        const r = await askWait("/api/soc?id=" + encodeURIComponent(g.id), null, 20).catch(() => null), b = (((r || {}).soc || {}).bets || []).find(x => x.key === key); if (b && b.chance > 0) got.push(msTip({game_id:g.id, athlete_id:"match", name:b.label, stat:b.stat, side:b.side, line:+b.line, yesno:b.stat === "BTTS", price:b.price || null, p:b.chance, label:b.label, book:b.book || ""}, g)); done++; if (!late()) tell(); } };
+        const r = await askWait("/api/soc?id=" + encodeURIComponent(g.id), null, 20).catch(() => null), b0 = (((r || {}).soc || {}).bets || []).find(x => x.key === key), b = b0 && P.btc && !more ? Object.assign({}, b0, {chance:1 - b0.chance, side:"less", label:b0.label + ": no"}) : b0; if (b && b.chance > 0) got.push(msTip({game_id:g.id, athlete_id:"match", name:b.label, stat:b.stat, side:b.side, line:+b.line, yesno:b.stat === "BTTS" || b.stat === "BTC", price:b.price || null, p:b.chance, label:b.label, book:b.book || ""}, g)); done++; if (!late()) tell(); } };
       await Promise.race([Promise.all([one(), one(), one(), one()]), (async () => { while (!late()) await new Promise(f => setTimeout(f, 400)); })()]); C = got.filter(l => l && cor && P.side && l.side === P.side); if (!C.length) C = got.slice(); if (done < of) A.slow = slow = of;
       C = C.filter(Boolean).sort((a, b) => b.c - a.c); bare = C.length > 0 && !C.some(l => l.price > 1); if (bare) C.forEach(l => { l.est = Math.max(1.01, 1 / (l.c * 1.06)); }); }
     C.forEach(l => { l.note = l.away_name + " at " + l.home_name; }); A.pool = C.filter((x, i, a) => a.findIndex(y => y.game_id === x.game_id) === i); if (P.legMin) A.pool = A.pool.filter(l => (l.price || l.est) >= P.legMin);
-    if (!A.pool.length) return none("Nobody has prices up on " + (P.btts ? "both teams to score" : cor ? "that many corners" : gl ? "that total" : "who wins") + " " + askFor(W) + " yet.");
-    A.legs = askToPrice(A.pool, P); A.say = miss + askNoNight(P, W) + (P.btts ? "Both teams to score" : cor ? "The corners" : gl ? "The total" : P.dogs ? "The underdogs" : "The favourites") + ", likeliest first, from " + (slow > A.pool.length ? A.pool.length + " of the " + slow + " games: the rest were slow to come" : A.pool.length + (A.pool.length === 1 ? " game" : " games")) + (bare ? ". We don't get a bookie's price on it, so that's our own chance, and the price is about what it's worth. Put in your bookie's when you put it on your slip." : " with a price up."); return askPriced(A);
+    if (!A.pool.length) return none(P.btc ? "We haven't got the numbers on cards " + askFor(W) + " yet." : "Nobody has prices up on " + (P.btts ? "both teams to score" : cor ? "that many corners" : gl ? "that total" : "who wins") + " " + askFor(W) + " yet.");
+    A.legs = askToPrice(A.pool, P); A.say = miss + askNoNight(P, W) + (P.btts ? askBoth(P) : cor ? "The corners" : gl ? "The total" : P.dogs ? "The underdogs" : "The favourites") + ", likeliest first, from " + (slow > A.pool.length ? A.pool.length + " of the " + slow + " games: the rest were slow to come" : A.pool.length + (A.pool.length === 1 ? " game" : " games")) + (bare ? ". We don't get a bookie's price on it, so that's our own chance, and the price is about what it's worth. Put in your bookie's when you put it on your slip." : " with a price up."); return askPriced(A);
   }
   // a sport, a price or how many, and nothing else: the Multi page's own, the best bet from each game near a price
   if (plain && !G1){
@@ -19271,7 +19312,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.44";
+    s.src = "engine.js?v=8.6.45";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
