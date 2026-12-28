@@ -26,20 +26,33 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # (each reads somebody else's site, and one that's busy leaves its files as they are till the next run: missed.py)
       - name: The NBL
+        id: nbl
+        continue-on-error: true
         run: python3 -I .github/history/history.py hist --update
       - name: Rugby and the AFLW
-        if: always()
+        id: rugby
+        continue-on-error: true
         run: python3 -I .github/history/rugby.py hist --update
       - name: Shot maps and every player's games
-        if: always()
+        id: shots
+        continue-on-error: true
         run: python3 -I .github/history/shots.py . --update
       - name: Past meetings
-        if: always()
+        id: h2h
+        continue-on-error: true
         run: python3 -I .github/history/h2h.py . --update
       - name: Leagues between seasons
-        if: always() && github.event.schedule != '43 5 * * *'
+        id: season
+        if: github.event.schedule != '43 5 * * *'
+        continue-on-error: true
         run: python3 -I .github/history/season.py . --update
+      - name: What was missed
+        id: missed
+        run: >-
+          python3 -I .github/missed.py hist/missed-history.json "nbl=${{ steps.nbl.outcome }}" "rugby=${{ steps.rugby.outcome }}"
+          "shots=${{ steps.shots.outcome }}" "h2h=${{ steps.h2h.outcome }}" "season=${{ steps.season.outcome }}"
       - name: Commit them if they changed
         if: always()
         run: |
@@ -53,3 +66,8 @@ jobs:
           # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
           curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null || echo "no Pages build asked for"
+      - name: Red only when one has been out for three runs
+        if: steps.missed.outputs.out != ''
+        run: |
+          echo "::error::${{ steps.missed.outputs.out }}"
+          exit 1

@@ -56,6 +56,18 @@ BY_HAND = {"afl": {2027: [["1361", "11", "16"], ["1534", "5", "13"], ["13552", "
                           ["305527", "289200", "289856"], ["296011", "289206", "289204"], ["301379", "289207", "289194"], ["305433", "289205", "289199"]]}}
 
 
+SLOWED = []
+
+
+def slow(e, url):
+    """asked too often (429): wait as long as it says, or a bit over a minute, and go again. Once a run for each of them: a second no is a no"""
+    who, said = url.split("/")[2], (e.headers or {}).get("Retry-After") or ""
+    wait = int(said) + 2 if said.isdigit() else 70
+    if e.code != 429 or who in SLOWED or wait > 300: return False
+    SLOWED.append(who); print("%s says slow down: waiting %d seconds" % (who, wait), flush=True); time.sleep(wait)
+    return True
+
+
 def get(url, ua, tries=3):
     for n in range(tries):
         try:
@@ -63,6 +75,7 @@ def get(url, ua, tries=3):
                 b = r.read()
                 return json.loads(gzip.decompress(b) if r.headers.get("content-encoding") == "gzip" else b)
         except urllib.error.HTTPError as e:
+            if slow(e, url): return get(url, ua, tries)
             if e.code in (403, 429): sys.exit("%s says %d: stopping" % (url.split("/")[2], e.code))
             if e.code in (400, 404): return None
         except Exception: pass
@@ -197,17 +210,31 @@ def draw(lg, cfg, year, read, kept, now):
             for i in (h, a): teams[i] = kept[i]
             rows.append(["%d%03d" % (year, m["MatchNumber"]), iso(when(m["DateUtc"])), m["RoundNumber"], h, a, at_ground(m.get("Location") or ""), 0])
     if cfg.get("tsdb"):
+        # (a request a round, and it says 429 past a few of them: 45 in a go, 28 of those for the season that's over, had it turn the job away on 28 December 2026. What's up is kept, and a
+        # fifth of the rounds are asked about each day, with any in the next three weeks and the first one that isn't up yet)
+        had = cfg.get("was") or {}; had = had if had.get("y") == year else {}; old, page = collections.defaultdict(list), lambda i: 0 if i in cfg.get("have", ()) else 4
+        for g in had.get("g") or []: old[g[2]].append(g)
+        soon = iso(now + datetime.timedelta(days=21))
         for r in range(1, 31):
-            L = (read(TS + "eventsround.php?id=%d&r=%d&s=%d" % (cfg["tsdb"], r, year), OWN) or {}).get("events") or []
+            L = [] if r in old and min(g[1] for g in old[r]) > soon and (r + now.toordinal()) % 5 else (read(TS + "eventsround.php?id=%d&r=%d&s=%d" % (cfg["tsdb"], r, year), OWN) or {}).get("events") or []
+            if not L and r in old:
+                for g in old[r]:
+                    for i in (g[3], g[4]): teams[i] = had["teams"][i]
+                    rows.append(g[:5] + [at_ground(had["grounds"][g[5]]) if g[5] >= 0 else -1, page(g[0])])
+                continue
             if not L and r > 2: break
             for e in L:
                 if e.get("strPostponed") == "yes": continue
                 for side in ("Home", "Away"):
                     i = str(e["id%sTeam" % side]); teams[i] = kept.get(i) or [SL.get(i, [e["str%sTeam" % side][:3].upper()])[0], SL.get(i, ["", e["str%sTeam" % side]])[1], SL.get(i, ["", "", e["str%sTeam" % side]])[2], (e.get("str%sTeamBadge" % side) or "") + "/small", SL.get(i, ["", "", "", ""])[3]]
                 # (the app has a page for the round or two that's in its own file)
-                rows.append([str(e["idEvent"]), iso(when(e["dateEvent"] + "T" + (e.get("strTime") or "19:00")[:5] + "Z")), r, str(e["idHomeTeam"]), str(e["idAwayTeam"]), at_ground(e.get("strVenue") or ""), 0 if str(e["idEvent"]) in cfg.get("have", ()) else 4])
+                rows.append([str(e["idEvent"]), iso(when(e["dateEvent"] + "T" + (e.get("strTime") or "19:00")[:5] + "Z")), r, str(e["idHomeTeam"]), str(e["idAwayTeam"]), at_ground(e.get("strVenue") or ""), page(str(e["idEvent"]))])
     if not rows: return None
     rows.sort(key=lambda r: (r[1] if len(r[1]) > 10 else r[1] + "T00:00Z", r[0]))
+    if cfg.get("tsdb"):
+        # (numbered as they come up in the draw, whichever day each round was read: nothing new makes the same file)
+        order = list(dict.fromkeys(r[5] for r in rows if r[5] >= 0)); grounds = [grounds[k] for k in order]
+        for r in rows: r[5] = order.index(r[5]) if r[5] >= 0 else -1
     return {"g": rows, "teams": teams, "grounds": grounds}
 
 
@@ -410,9 +437,13 @@ def espn_squads(cfg, year, ids, read):
 def make(lg, site, read, now):
     """one league's file, or None: it's on (a game in the last fortnight and another in the next), or there's nothing to say about it"""
     cfg = dict(LEAGUES[lg]); p = os.path.join(site, "hist", lg + ".json"); hist = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
-    if cfg.get("tsdb"): cfg["have"] = {x[0] for x in (hist or {}).get("next", [])}
+    if cfg.get("tsdb"):
+        up = os.path.join(site, "season", lg + ".json")
+        cfg["have"] = {x[0] for x in (hist or {}).get("next", [])}; cfg["was"] = json.load(open(up, encoding="utf-8")) if os.path.exists(up) else None
     kept = dict((hist or {}).get("teams") or {}); kept.update({i: v for i, v in NEW_SIDES.get(lg, {}).items() if i not in kept})
     for y in (now.year, now.year + 1):
+        # (nothing's left of this year's once the next game there is belongs to the one after)
+        if cfg.get("tsdb") and (hist or {}).get("next") and all(x[2] > y for x in hist["next"]): continue
         d = draw(lg, cfg, y, read, kept, now)
         if d and any((when(r[1]) if len(r[1]) > 10 else when(r[1] + "T00:00Z")) > now for r in d["g"]): break
         d = None
@@ -487,7 +518,7 @@ def main():
     ap.add_argument("--saved", default="", help="a folder to keep what's read in, and read it from after"); ap.add_argument("--now", default=""); o = ap.parse_args()
     site = o.site or o.out; now = when(o.now) if o.now else datetime.datetime.now(UTC); read = saved(o.saved) if o.saved else get; bad = 0
     if read is get:
-        def read(url, ua, tries=3): time.sleep(2.2 if "thesportsdb" in url else 1.5 if ua == OWN else .4); return get(url, ua, tries)
+        def read(url, ua, tries=3): time.sleep(3 if "thesportsdb" in url else 1.5 if ua == OWN else .4); return get(url, ua, tries)
     os.makedirs(os.path.join(o.out, "season"), exist_ok=True)
     for lg in (o.only.split(",") if o.only else LEAGUES):
         # (one source being down doesn't stop the others, and a file that's there stays as it was)

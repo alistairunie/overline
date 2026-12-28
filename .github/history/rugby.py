@@ -47,11 +47,24 @@ UNION_POS = "PR HK PR LK LK BF OF N8 SH FH LW IC OC RW FB".split()
 SLOTS = [("Fullback", "FB"), ("Wing", "RW"), ("Centre", "RC"), ("Centre", "LC"), ("Wing", "LW"), ("Five-Eighth", "FE"), ("Halfback", "HB"), ("Prop", "PR"), ("Hooker", "HK"), ("Prop", "PR"), ("Second Row", "SR"), ("Second Row", "SR"), ("Lock", "LK")]
 
 
+SLOWED = []
+
+
+def slow(e, url):
+    """asked too often (429): wait as long as it says, or a bit over a minute, and go again. Once a run for each of them: a second no is a no"""
+    who, said = url.split("/")[2], (e.headers or {}).get("Retry-After") or ""
+    wait = int(said) + 2 if said.isdigit() else 70
+    if e.code != 429 or who in SLOWED or wait > 300: return False
+    SLOWED.append(who); print("%s says slow down: waiting %d seconds" % (who, wait), flush=True); time.sleep(wait)
+    return True
+
+
 def get(url, ua):
     for k in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "application/json"}), timeout=40) as r: return json.load(r)
         except urllib.error.HTTPError as e:
+            if slow(e, url): return get(url, ua)
             if e.code in (403, 429): sys.exit("%s says %d: stopping" % (url.split("/")[2], e.code))
             if e.code in (400, 404): return None
         except Exception: pass
@@ -362,7 +375,7 @@ def fd_season(key):
 
 
 def ts_round(lg, r, season):
-    d = get(TS + "eventsround.php?id=%d&r=%d&s=%s" % (lg, r, season), OWN); time.sleep(2.2)
+    d = get(TS + "eventsround.php?id=%d&r=%d&s=%s" % (lg, r, season), OWN); time.sleep(3)
     return (d or {}).get("events") or []
 
 
