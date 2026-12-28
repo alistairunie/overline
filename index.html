@@ -6970,6 +6970,39 @@ function renderResults(el, top){
   };
 }
 
+// 8.6.49: a finished slip that went in as your own money and was a bonus bet, or the other way round. One that landed asks what it paid, as the stake may or may not have been in it
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-rsbon]") : null; if (!b) return;
+  const s = (((S.results || {}).recent) || []).find(x => String(x.id || "") === b.dataset.rsbon); if (s) wasBonus(s, b);
+});
+async function wasBonus(s, b){
+  const on = !s.bonus;
+  const go = async ret => {
+    await api("/api/slips/update", Object.assign({id:s.id, was_bonus:on}, ret > 0 ? {ret} : {}));
+    if (S.sheet) closeSheet();
+    S.resAt = 0; await loadState(); renderPicks();
+    const up = (s.status === "won" && ret > 0 ? ret : +s.ret || 0) - (on ? 0 : s.stake);
+    toast({kind:"event", tap:false, title:on ? "It's down as a bonus bet" : "It's down as your own money", body:slipName(s) + ": " + (Math.abs(up) < 0.005 ? "it cost you nothing" : up > 0 ? "you're up " + money(up) : "you're down " + money(-up))});
+  };
+  if (s.status !== "won"){
+    b.disabled = true;
+    try{ await go(0); }catch(e){ b.disabled = false; toast({title:"Couldn't change it", body:e.message, kind:"bust", tap:false}); }
+    return;
+  }
+  S.sheet = {price:true};
+  $("sheetin").innerHTML = '<div class="grab"></div><div style="font-weight:700;font-size:18px">' + (on ? "It was a bonus bet" : "It wasn\'t a bonus bet") + '</div><div class="small muted" style="margin-top:2px">' + esc(slipName(s)) + ' · ' + money(s.stake) + ' @ ' + (+s.price).toFixed(2) + '</div>' +
+    '<div class="label">What it paid you</div><div class="linebox"><span class="muted" style="font-size:22px">$</span><input id="bonpaid" type="number" inputmode="decimal" step="0.01" min="0.01" value="' + (s.stake * (s.price - (on ? 1 : 0))).toFixed(2) + '"></div>' +
+    '<div class="small muted" style="margin-top:6px">' + (on ? "The winnings only, as a bonus bet\'s stake doesn\'t come back." : "Your stake and the winnings.") + '</div><div id="sheeterr" class="err" style="margin-top:8px"></div>' +
+    '<div class="row" style="margin-top:14px;gap:8px"><button class="btn" id="boncancel">Cancel</button><button class="btn primary grow" id="bonsave">Save</button></div>';
+  $("boncancel").onclick = closeSheet;
+  $("bonsave").onclick = async () => {
+    const v = parseFloat($("bonpaid").value); if (!(v > 0)){ $("sheeterr").textContent = "Put in what it paid you."; return; }
+    $("bonsave").disabled = true;
+    try{ await go(v); }catch(e){ $("bonsave").disabled = false; $("sheeterr").textContent = e.message; }
+  };
+  openSheetPanel();
+}
+
 /* 8.6.44 (number 62): a finished slip opens where it is, to its legs. Recent slips was a name, a stake and a profit that couldn't be tapped, and it stopped at 20 of
    the 40 the engine hands over. What a leg finished on is its pick's, so it's there as long as the pick is still in My picks. */
 S.rsOpen = {}; S.rsShow = 20;
@@ -6984,19 +7017,22 @@ function legEnd(l){
   }
   return p.value == null || p.line == null || p.yesno || isWin(p) || isCap(p) ? "" : "Finished on " + fmt(p.value);
 }
+const legSt = l => { const st = l.state || l.result || "", p = st ? null : ((S.state && S.state.picks) || []).find(q => q.id === l.pick); return st || (p && p.final ? p.result || "" : ""); };
 function slipLegs(s){
   return '<div class="rs-l">' + (s.legs || []).map(l => {
-    const st = l.state || l.result || "", off = st === "void" || st === "push", end = legEnd(l);
+    const st = legSt(l), off = st === "void" || st === "push", end = legEnd(l);
     return '<div class="legrow' + (off ? " voided" : "") + '">' + legMark(st, false) + '<div class="grow"><div><span class="who">' + esc(((l.short || l.name || "") + " " + (l.label || "")).trim()) + '</span>' + (l.odds > 1 ? ' <span class="muted small">@ ' + (+l.odds).toFixed(2) + '</span>' : '') +
       (off ? '<span class="vtag">' + (st === "push" ? "Push" : "Void") + '</span>' : '') + '</div>' + (end ? '<div class="small muted">' + esc(end) + '</div>' : '') + '</div></div>';
-  }).join("") + '</div>';
+  }).join("") + (["won", "lost", "cashout"].includes(s.status) && !s.ladder ? '<button class="linkbtn small" data-rsbon="' + esc(String(s.id || "")) + '" style="padding:8px 0 2px;display:block">' + (s.bonus ? "This wasn\'t a bonus bet" : "This was a bonus bet") + '</button>' : '') + '</div>';
 }
 function recentSlips(R){
+  // (a bonus bet that's lost is nothing either way, and was "+$0.00" in green)
+  const moved = s => Math.abs(+s.profit || 0) >= 0.005;
   const L = R.recent || [], show = L.slice(0, S.rsShow); if (!L.length) return "";
   return '<h2>Recent slips</h2><div class="card rsl">' + show.map(s => {
-    const id = String(s.id || ""), on = !!S.rsOpen[id], n = (s.legs || []).length, won = (s.legs || []).filter(l => (l.state || l.result) === "won").length, d = new Date(s.settled * 1000);
+    const id = String(s.id || ""), on = !!S.rsOpen[id], n = (s.legs || []).length, won = (s.legs || []).filter(l => legSt(l) === "won").length, d = new Date(s.settled * 1000);
     return '<div class="rs" data-rs="' + esc(id) + '"><button class="rs-h" aria-expanded="' + on + '"><span class="grow"><b>' + esc(slipName(s)) + '</b><small>' + esc((isNaN(d) ? "" : d.toLocaleDateString("en-AU", {day:"numeric", month:"short"}) + " · ") + money(s.stake) + (s.bonus ? " bonus" : "") + " @ " + (+s.price).toFixed(2) + (n > 1 ? " · " + won + " of " + n + " landed" : "")) + '</small></span>' +
-      '<strong class="' + (s.status === "void" ? "muted" : s.profit >= 0 ? "pos" : "neg") + '">' + (s.status === "void" ? "Void" : smoney(s.profit)) + '</strong><i class="chev" aria-hidden="true">&#8250;</i></button>' + (on ? slipLegs(s) : '') + '</div>';
+      '<strong class="' + (s.status === "void" || !moved(s) ? "muted" : s.profit >= 0 ? "pos" : "neg") + '">' + (s.status === "void" ? "Void" : moved(s) ? smoney(s.profit) : money(0)) + '</strong><i class="chev" aria-hidden="true">&#8250;</i></button>' + (on ? slipLegs(s) : '') + '</div>';
   }).join("") + '</div>' + (L.length > show.length ? '<button class="showall" id="rsmore">Show ' + (L.length - show.length) + ' more</button>' : '');
 }
 function bindRecent(el){
@@ -9902,6 +9938,7 @@ async function chkRead(job, res){
   job.legs = res.legs.filter(l => !l.cant).map(l => Object.assign({}, l)); job.hand = handLegs(res); job.kind = res.kind;
   job.price = res.price != null ? res.price : "";
   job.stake = res.stake != null ? res.stake : "";
+  job.bonus = !!res.bonus;
   job.bookie = res.bookie || "";
   if (!job.legs.length){ job.phase = "error"; job.err = allOver(job.hand) ? "The games on this one are over, so there's nothing left to rate." : job.hand.length ? "There's nothing on this one Overline can follow yet: " + job.hand.map(l => l.text).join(", ") : res.note || "Couldn't find any bets in that picture."; renderChk(); return; }
   await runCheck(job);
@@ -10140,7 +10177,7 @@ function renderCheck(el){
     try{
       const stake = slip ? parseFloat(j.stake) : 0, price = parseFloat(j.price);
       const r = await api("/api/scan/add", {legs:legs.map(l => ({game_id:l.game_id, athlete_id:l.athlete_id, name:l.name, team:l.team, stat:l.stat, side:l.side, line:l.line, odds:l.odds})),
-        hand:stake > 0 ? handSend(j.hand || []) : [], kind:j.kind || "", slip:stake > 0, stake:stake > 0 ? stake : 0, price:price >= 1.01 ? price : 0, bookie:j.bookie || "", name:j.bookie ? j.bookie + " slip" : ""});
+        hand:stake > 0 ? handSend(j.hand || []) : [], kind:j.kind || "", slip:stake > 0, stake:stake > 0 ? stake : 0, price:price >= 1.01 ? price : 0, bonus:!!(stake > 0 && j.bonus), bookie:j.bookie || "", name:j.bookie ? j.bookie + " slip" : ""});
       await loadState();
       j.fromSlip = r.slip ? r.slip.id : "picks";
       j.askStake = false;
@@ -10524,6 +10561,7 @@ function scanDone(job, res){
   job.stake = res.stake != null ? res.stake : "";
   job.price = res.price != null ? res.price : (res.kind !== "sgm" && can.length && !H.length && can.every(l => l.odds) ? +can.reduce((a, l) => a * l.odds, 1).toFixed(2) : "");
   job.priceAuto = res.price == null;
+  job.bonus = !!res.bonus;
   job.slip = can.length > 0 && (res.stake != null || job.legs.length > 1);
   job.phase = "review";
   renderScan();
@@ -10611,7 +10649,8 @@ function renderScan(){
       h += '<div class="card" style="margin-top:12px;background:var(--bg)"><div class="toggle"><div><b>Track it as a slip</b><div class="small muted">' + (!down ? "Follows the whole bet and logs the result" : !j.slip ? "Without it, the ones Overline can follow are tracked as picks" : !H.length ? "Follows the whole bet and logs the result, without the " + (down === 1 ? "one" : down) + " you left off" :
         "It isn\'t won till you say how " + (H.length === 1 ? "the leg it can\'t follow" : "the " + H.length + " legs it can\'t follow") + " went. If another leg misses, it\'s lost") + '</div></div><button class="switch' + (j.slip ? " on" : "") + '" id="scanslip"></button></div>';
       if (j.slip) h += '<div class="row" style="gap:10px;margin-top:10px"><div class="grow"><div class="label" style="margin-top:0">Stake</div><div class="linebox"><span class="muted">$</span><input id="scanstake" type="number" inputmode="decimal" step="1" min="0.5" value="' + esc(j.stake) + '" style="font-size:18px;padding:6px"></div></div>' +
-        '<div class="grow"><div class="label" style="margin-top:0">' + (H.length ? "Whole slip\'s price" : "Price") + '</div><div class="linebox"><span class="muted">$</span><input id="scanprice" type="number" inputmode="decimal" step="0.01" min="1.01" value="' + esc(j.price) + '" style="font-size:18px;padding:6px"></div></div></div><div class="small muted" id="scanret" style="margin-top:6px"></div>';
+        '<div class="grow"><div class="label" style="margin-top:0">' + (H.length ? "Whole slip\'s price" : "Price") + '</div><div class="linebox"><span class="muted">$</span><input id="scanprice" type="number" inputmode="decimal" step="0.01" min="1.01" value="' + esc(typeof j.price === "number" ? j.price.toFixed(2) : j.price) + '" style="font-size:18px;padding:6px"></div></div></div><div class="small muted" id="scanret" style="margin-top:6px"></div>' +
+        '<div style="margin-top:12px">' + tog("scanbonus", "Bonus bet", "A win pays the winnings only, and a loss costs you nothing", j.bonus) + '</div>';
       h += '</div>';
     }
     if ((j.more || []).length) h += '<div class="row small" style="margin-top:12px;gap:10px;align-items:center"><span class="muted grow">' + moreBets(j.more) + (could ? ". It's next once this one's in" : "") + '.</span><button class="linkbtn" id="scannext" style="padding:6px 0;flex:none">' + (could ? "Skip to it" : "Read it") + '</button></div>';
@@ -10632,14 +10671,15 @@ function renderScan(){
   on("scanclose", () => { S.scan = null; closeSheet(); });
   on("scanraw", () => { j.raw = !j.raw; renderScan(); });
   on("scanchk", () => {
-    const job = S.chk = Object.assign(chkFresh(), {legs:j.legs.filter(l => !l.cant && (l.on || !l.touched)).map(l => Object.assign({}, l)), hand:scanHand(), kind:j.res.kind, price:j.price, stake:j.stake, scan:j.res, more:j.more || [], bookie:j.res.bookie || "", lines:j.lines});
+    const job = S.chk = Object.assign(chkFresh(), {legs:j.legs.filter(l => !l.cant && (l.on || !l.touched)).map(l => Object.assign({}, l)), hand:scanHand(), kind:j.res.kind, price:j.price, stake:j.stake, bonus:j.bonus, scan:j.res, more:j.more || [], bookie:j.res.bookie || "", lines:j.lines});
     S.scan = null; closeSheet();
     openChecker();
     runCheck(job);
   });
   on("scanslip", () => { j.slip = !j.slip; renderScan(); });
   const ret = () => { const r = $("scanret"); if (!r) return; const s = parseFloat(j.stake), p = parseFloat(j.price); const H = scanHand().length;
-    r.textContent = s > 0 && p > 1 ? "Returns " + money(s * p) + (H ? " if every leg lands, with the " + (H === 1 ? "one" : H) + " Overline can't follow" : " if it lands") : (s > 0 ? "Put in the price on your slip" : ""); };
+    r.textContent = s > 0 && p > 1 ? (j.bonus ? "Pays " + money(s * (p - 1)) : "Returns " + money(s * p)) + (H ? " if every leg lands, with the " + (H === 1 ? "one" : H) + " Overline can't follow" : " if it lands") : (s > 0 ? "Put in the price on your slip" : ""); };
+  on("scanbonus", () => { j.bonus = !j.bonus; $("scanbonus").classList.toggle("on", j.bonus); ret(); });
   const st = $("scanstake"); if (st) st.oninput = () => { j.stake = st.value; ret(); };
   const pr = $("scanprice"); if (pr) pr.oninput = () => { j.price = pr.value; j.priceAuto = !pr.value; ret(); };
   ret();
@@ -10650,7 +10690,7 @@ function renderScan(){
     if (j.priceAuto && j.res.kind !== "sgm"){
       const ready = scanReady();
       j.price = ready.length && !scanHand().length && ready.every(x => x.odds) ? +ready.reduce((a, x) => a * x.odds, 1).toFixed(2) : "";
-      const p2 = $("scanprice"); if (p2) p2.value = j.price;
+      const p2 = $("scanprice"); if (p2) p2.value = typeof j.price === "number" ? j.price.toFixed(2) : j.price;
       ret();
     }
   });
@@ -10693,12 +10733,12 @@ function renderScan(){
     $("scanadd").disabled = true; $("scanadd").textContent = "Adding...";
     try{
       const r = await api("/api/scan/add", {legs:legs.map(l => ({game_id:l.game_id, athlete_id:l.athlete_id, name:l.name, team:l.team, stat:l.stat, side:l.side, line:l.line, odds:l.odds})),
-        hand:handSend(hand), kind:j.res.kind, slip:j.slip, stake:j.slip ? stake : 0, price:price >= 1.01 ? price : 0, bookie:j.res.bookie || "", name:j.res.bookie ? j.res.bookie + " slip" : ""});
+        hand:handSend(hand), kind:j.res.kind, slip:j.slip, stake:j.slip ? stake : 0, price:price >= 1.01 ? price : 0, bonus:!!(j.slip && j.bonus), bookie:j.res.bookie || "", name:j.res.bookie ? j.res.bookie + " slip" : ""});
       const madeSlip = !!r.slip, more = j.more || [];
       S.scan = null; closeSheet();
       await loadState();
       if (madeSlip) setPicksSeg("slips"); else { S.picksSeg = "picks"; LS.set("picksSeg", "picks"); setTab("picks"); }
-      toast({kind:"event", title:"Tracking " + r.picks + (r.picks === 1 ? " pick" : " picks") + (madeSlip ? " on a slip @ " + money(r.slip.price) : ""), body:(r.problems || []).length ? "Skipped: " + r.problems.join("; ") : (madeSlip ? "Returns " + money(r.slip.stake * r.slip.price) + (r.hand ? " if it all lands. Say how the " + (r.hand === 1 ? "leg" : r.hand + " legs") + " it can't follow went on the slip's Settle" : " if it lands") : "You'll get alerts as they move")});
+      toast({kind:"event", title:"Tracking " + r.picks + (r.picks === 1 ? " pick" : " picks") + (madeSlip ? " on a slip @ " + money(r.slip.price) : ""), body:(r.problems || []).length ? "Skipped: " + r.problems.join("; ") : (madeSlip ? (r.slip.bonus ? "Pays " + money(r.slip.stake * (r.slip.price - 1)) : "Returns " + money(r.slip.stake * r.slip.price)) + (r.hand ? " if it all lands. Say how the " + (r.hand === 1 ? "leg" : r.hand + " legs") + " it can't follow went on the slip's Settle" : " if it lands") : "You'll get alerts as they move")});
       if (more.length) scanNext(more);
     }catch(e){ $("sheeterr").textContent = e.message; const b = $("scanadd"); if (b){ b.disabled = false; b.textContent = "Try again"; } }
   });
@@ -15796,6 +15836,14 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.49", "28 Dec 2026", "Bonus bets read off your slip", [
+    "A slip you placed with a bonus bet or Bet Credits goes in as one. It says what your slip says it pays, a win counts the winnings only and a loss costs you nothing. It used to go in as your own money",
+    "There's a Bonus bet switch on the screen before you add it, for a slip that doesn't say",
+    "One that's in Results as your own money can be put right: open it and tap This was a bonus bet",
+    "What a slip pays is what your slip says it pays, to the cent",
+    "With a leg cut off the picture, it asks for the whole slip's price. It used to fill in what the legs it could see came to",
+    "When a slip's lost early, its other legs get their tick or cross in Results as they finish. They stayed blank"
+  ]],
   ["8.6.48", "28 Dec 2026", "Two touchdowns, a hat-trick, five wickets", [
     "Anything a player can do more than once you can bet on more than once: touchdowns, goals, tries, wickets, sixes, threes and the rest. His card has 1+, 2+, 3+ and up, with the price and Overline's chance of each, before the game and while it's on. Touchdowns were only ever yes or no",
     "The touchdown, goal and try lists can be put on 2 or more and 3 or more, the likeliest first",
@@ -19406,7 +19454,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.48";
+    s.src = "engine.js?v=8.6.49";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
