@@ -4349,6 +4349,7 @@ const EX_SAYS = {
   need: "He needs {0} more for this to land.",
   spare: n => +n ? "He can get {0} more and it still lands." : "One more and he's over the line.",
   past: "He's past the line now.",
+  pastyds: "He's past the line now. Yards can come back down on a run for a loss, so it isn't landed until the game's over.",
   proj: v => +v < 3 ? "Over a lot of games like this one, he'd average {0}." : "About where we'd expect him to finish: {0}. It's a middle number, not a promise.",
   had: "What we had him down for before the start: {0}.",
   avg: "[1:He had {0} in his last game|He's averaged {0} over his last {1} games].",
@@ -5069,6 +5070,7 @@ function pickWhat(p){
   if (isWin(p)) return esc(p.stat_name).replace(" to win", p.side === "more" ? " to win" : " not to win") + at;
   if (isCap(p) && p.line != null) return esc(capText(p)) + at;
   if (p.stat === "DRAW") return (p.side === "more" ? "Draw" : "No draw") + at;
+  if (p.stat === "ATD" && p.line > 0.75) return tdWords(+p.line, p.side === "more") + at;
   if (p.yesno) return esc(p.stat_name) + (p.stat === "FB" && p.fb_ft ? " (free throws count)" : "") + ": " + (p.side === "more" ? "Yes" : "No") + at;
   if (p.line == null) return "Tracking " + esc(p.stat_name);
   return (p.side === "more" ? "Over " : "Under ") + fmt(p.line) + " " + esc(p.stat_name) + at;
@@ -6384,7 +6386,7 @@ function updateSlipBar(){
    on this phone until it's tracked, and a leg whose game has been and gone takes itself off. */
 S.ms = LS.get("mslip", null) || {legs: []};
 S.msReg = {};
-const msKey = l => [l.game_id, l.athlete_id, l.stat, l.side === "less" ? "less" : "more", l.yes || l.line == null ? "" : +l.line].join("|");
+const msKey = l => [l.game_id, l.athlete_id, l.stat, l.side === "less" ? "less" : "more", l.yes && l.stat !== "ATD" || l.line == null ? "" : +l.line].join("|");
 const msSig = () => S.ms.legs.map(msKey).join(";");
 const msHas = k => S.ms.legs.some(l => msKey(l) === k);
 function msTidy(){
@@ -6414,7 +6416,7 @@ function msCard(x){
   const pr = x.list.find(q => q.key === x.stat) || {}, g = x.g, line = pr.yesno ? 0.5 : parseFloat(x.line), A = x.p.isMatch ? {c:g.state === "pre" ? odAt(cardOdds(pr.key), line, x.side !== "less") : null} : betChance(x, pr);
   if (isNaN(line) || g.demo || g.state === "post") return null;
   const cap = x.stat === "HCAP" || x.stat === "ACAP", gm = {home_name: g.home.short || g.home.name, away_name: g.away.short || g.away.name};
-  const what = cap ? capText({stat: x.stat, side: x.side, line, sport: g.sport, game: gm}) : pr.yesno ? (x.p.isMatch ? (x.side === "less" ? "No: " : "") + pr.name : betWhat(x, pr)) : (x.side === "less" ? "Under " : "Over ") + fmt(line) + " " + statWord(pr);
+  const what = cap ? capText({stat: x.stat, side: x.side, line, sport: g.sport, game: gm}) : pr.yesno || pr.key === "ATD" ? (x.p.isMatch ? (x.side === "less" ? "No: " : "") + pr.name : betWhat(x, pr)) : (x.side === "less" ? "Under " : "Over ") + fmt(line) + " " + statWord(pr);
   return msTip({game_id: g.id, athlete_id: x.p.isMatch ? "match" : String(x.p.id), name: x.p.isMatch ? what : x.p.name, short: x.p.short, team: x.p.team, stat: x.stat, side: x.side, line, yesno: !!pr.yesno, price: x.odds, p: A && A.c != null ? A.c : null, label: what, book: x.odds && x.market ? x.market.book : ""}, g);
 }
 // the plus: a tick while it's on your slip. One you're already tracking says so and opens My picks
@@ -7454,7 +7456,7 @@ const shareBtn = x => !x.g || x.g.demo || x.g.state === "post" || x.p.isMatch ||
 function shareCard(x){
   const p = x.p, g = x.g, pr = x.list.find(q => q.key === x.stat) || {}, key = pr.key, base = sheetForm(x) || {}, A = betChance(x, pr), more = x.side !== "less", line = pr.yesno ? 0.5 : parseFloat(x.line), has = !isNaN(line), W = t => WOMEN[g.league] ? her(String(t)) : String(t);
   const D = base.dvp && base.dvp.ready ? base.dvp : null, m = D && D.props ? D.props[key] : null, tier = pickTierOf(x, key), inj = base.injury || p.inj || "", out = g.state === "pre" && /^out|suspend|reserve/i.test(inj), live = !!(A && A.live);
-  const bet = pr.yesno ? betWhat(x, pr) : has ? (more ? "Over " : "Under ") + fmt(line) + " " + statWord(pr) : String(pr.name || pr.short || ""), game = g.away.abbr && g.home.abbr ? g.away.abbr + " @ " + g.home.abbr : "", price = !live && !out && x.odds > 1 ? "$" + (+x.odds).toFixed(2) : "";
+  const bet = pr.yesno || key === "ATD" ? betWhat(x, pr) : has ? (more ? "Over " : "Under ") + fmt(line) + " " + statWord(pr) : String(pr.name || pr.short || ""), game = g.away.abbr && g.home.abbr ? g.away.abbr + " @ " + g.home.abbr : "", price = !live && !out && x.odds > 1 ? "$" + (+x.odds).toFixed(2) : "";
   const last = (base.games || []).filter(q => q.v && q.v[key] != null).slice(0, 10), v = last.map(q => +q.v[key]), ok = v.map(n => has ? (more ? n > line : n < line) : null), hits = ok.filter(Boolean).length, c = !out && A && A.c != null ? odPct(A.c) : "";
   // (a matchup's words with nobody's name in them but the two sides')
   const why = [m && m.text, base.matchup && base.matchup[key] && base.matchup[key].text].filter(Boolean).map(t => String(t).split(/(?<=\.)\s+/).filter(q => !BOOKIE.test(q)).join(" ")).find(Boolean) || "";
@@ -8037,19 +8039,23 @@ async function loadTds(force){
     S.tdsTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "tds") loadTds(false); }, D.building ? 3000 : 6000);
   if (S.tab === "ladder" && S.playsSeg === "tds" && !busyTyping()) renderLadder();
 }
+// (8.6.48) two or more off the touchdown model, where no bookie has a price on him
+const tdUp = (r, n) => n < 2 ? {p: r.p, price: r.price, book: r.book} : upOf(r, n) || (n === 2 && r.p_two != null ? {p: r.p_two} : null);
 function tdRow(gm, r){
-  const t = {game_id:gm.game_id, athlete_id:r.id, name:r.name, short:r.short, team:r.team, stat:"ATD", side:"more", line:0.5, price:r.price || null, p:r.p, yesno:true, label:"Anytime touchdown", book:r.book,
+  const N = S.upTo, u = tdUp(r, N);
+  const t = {game_id:gm.game_id, athlete_id:r.id, name:r.name, short:r.short, team:r.team, stat:"ATD", side:"more", line:N - 0.5, price:u.price || null, p:u.p, yesno:N < 2, label:N < 2 ? "Anytime touchdown" : N + "+ touchdowns", book:u.book,
     league:"nfl", league_short:"NFL", sport:"football", start:gm.start, home_abbr:gm.home, away_abbr:gm.away, home_logo:gm.home_logo, away_logo:gm.away_logo, home_color:gm.home_color, away_color:gm.away_color, home_name:gm.home_name, away_name:gm.away_name};
-  const bits = ['2+ ' + pct(r.p_two), 'first TD ' + pct(r.p_first)];
-  if (r.price) bits.push((r.edge >= 0.15 ? '<b class="pos">Value</b> ' : '') + esc(r.book || 'DraftKings') + ' ' + money(r.price));
+  const u3 = tdUp(r, 3), bits = N < 2 ? ['2+ ' + pct(r.p_two), 'first TD ' + pct(r.p_first)] : ['1+ ' + pct(r.p), N === 2 ? (u3 ? '3+ ' + upPct(u3.p) : '') : '2+ ' + pct(r.p_two)].filter(Boolean);
+  if (N > 1) bits.push(u.price ? esc(u.book || "Sportsbet") + ' ' + money(u.price) : u.p > 0.002 ? 'fair price ' + money(1 / u.p) : '');
+  else if (r.price) bits.push((r.edge >= 0.15 ? '<b class="pos">Value</b> ' : '') + esc(r.book || 'DraftKings') + ' ' + money(r.price));
   else if (r.fair) bits.push('fair price ' + money(r.fair));
   return '<div class="pf" data-tdp="' + esc(gm.game_id) + '" data-tdpid="' + esc(r.id) + '">' + faceHtml(r.name, "nfl", r.id, r.home ? gm.home_color : gm.away_color) +
     '<div class="grow"><div class="l1">' + esc(r.name) + ' <span class="muted small">' + esc(r.team) + '</span></div><div class="l3">' + bits.map(b => '<span>' + b + '</span>').join("") + '</div></div>' +
-    '<div class="pr"><span class="price">' + pct(r.p) + '</span>' +
+    '<div class="pr"><span class="price">' + upPct(u.p) + '</span>' +
     plusBtn(msTip(t)) + '</div></div>';
 }
 function tdGameHtml(gm){
-  const ps = gm.players || [], all = !!S.tdsOpen[gm.game_id], show = all ? ps : ps.slice(0, 6), T = gm.teams || {};
+  const N = S.upTo, ps = N < 2 ? gm.players || [] : (gm.players || []).filter(r => tdUp(r, N)).sort((a, b) => tdUp(b, N).p - tdUp(a, N).p), all = !!S.tdsOpen[gm.game_id], show = all ? ps : ps.slice(0, 6), T = gm.teams || {};
   const side = k => esc(gm[k]) + ' ' + fmt(T[k].points) + ' pts, about ' + (Math.round(T[k].tds * 10) / 10).toFixed(1) + ' TDs';
   gm = withLogos(gm, gm.game_id, gm.league);
   let h = '<div class="tdg"><button class="tdgh" data-tdgo="' + esc(gm.game_id) + '">' + logoHtml(gm.home_logo, gm.home_color, gm.home) +
@@ -8079,6 +8085,7 @@ function renderTds(el){
       const done = D.store.total ? Math.round(D.store.done / D.store.total * 100) : 4;
       h += '<div class="card"><div class="small muted">Reading the last six weeks of NFL box scores' + (D.store.total ? ' (' + D.store.done + ' of ' + D.store.total + ')' : '') + '. The chances show here once that\'s done.</div><div class="prog" style="margin-top:10px"><i style="width:' + done + '%"></i></div></div>';
     }
+    if ((D.games || []).length) h += upSegs();
     (D.games || []).forEach(gm => h += tdGameHtml(gm));
     if (D.store.ready && D.waiting > 0 && D.building) h += '<div class="small muted" style="margin:0 2px 12px">Working out ' + D.waiting + ' more ' + (D.waiting === 1 ? 'game' : 'games') + '.</div>' + (D.games.length ? '' : skelPicks(3));
     if ((D.missing || []).length) h += '<div class="small muted" style="margin:0 2px 12px">No numbers yet for ' + D.missing.map(m => esc(m.home + ' v ' + m.away)).join(", ") + ': not enough to go on, usually because there\'s no betting line yet.</div>';
@@ -8088,6 +8095,7 @@ function renderTds(el){
   bindSegs(el, "ps", setPlaysSeg);
   const rt = $("tdsretry"); if (rt) rt.onclick = () => { S.tdsErr = ""; loadTds(false); renderLadder(); };
   const rf = $("tdsref"); if (rf) rf.onclick = () => { loadTds(true); };
+  bindUp(el, renderLadder);
   el.querySelectorAll("[data-tdall]").forEach(b => b.onclick = () => { const k = b.dataset.tdall; S.tdsOpen[k] = !S.tdsOpen[k]; renderLadder(); });
   el.querySelectorAll("[data-tdgo]").forEach(b => b.onclick = () => { S.gview = "tips"; openGame(b.dataset.tdgo); });
   el.querySelectorAll("[data-tdp]").forEach(r => r.onclick = e => {
@@ -8696,7 +8704,8 @@ function bkOf(x){
 }
 const OURS = "Overline\u2019s chance";
 // ours against what a price has to land to break even, in the whole points the cards show: 1 over it, 0 level, -1 up to three short, -2 more
-const priceGap = (c, price) => { const d = Math.round(c * 100) - Math.round(100 / price); return d > 0 ? 1 : d === 0 ? 0 : d >= -3 ? -1 : -2; };
+// (8.6.48: nothing under one chance in ten is called a good price. Four touchdowns at $26 was, on 5% over 4%, and a point is nothing to go by down there)
+const priceGap = (c, price) => { const d = Math.round(c * 100) - Math.round(100 / price); return d > 0 ? (c < 0.1 ? 0 : 1) : d === 0 ? 0 : d >= -3 ? -1 : -2; };
 // likeliest first, by the number each card shows
 // (8.6.44: one on a game that's been called off, "off", goes after the ones that are on)
 const byOurs = l => { const v = x => { const c = ocOf(x); return (x.off ? -1 : 0) + (c != null ? c : +x.p_mkt || 0); }; return l.slice().sort((a, b) => v(b) - v(a)); };
@@ -9868,45 +9877,34 @@ async function checkImages(files){
   renderChk();
   const alive = () => S.chk === job;
   try{
-    OCR.log = m => { if (alive() && m.status === "recognizing text"){ job.pct = m.progress || 0; chkProgress(); } };
-    const w = await ocrWorker();
-    const blobs = [];
-    for (let i = 0; i < files.length; i++){
-      if (!alive()) return;
-      job.done = i; job.pct = 0; chkProgress();
-      const blob = typeof files[i] === "string" ? await (await fetch(files[i])).blob() : files[i];
-      blobs.push(blob);
-      const r = await w.recognize(await prepImage(blob));
-      if (i) job.lines.push("---");
-      r.data.text.split("\n").forEach(l => job.lines.push(l));
-    }
-    if (!alive()) return;
-    job.phase = "matching"; renderChk();
-    let res = await api("/api/scan", {lines:job.lines});
-    if (!res.legs.length && alive()){
-      job.phase = "reading"; job.again = true; renderChk();
-      const more = [];
-      for (let i = 0; i < blobs.length; i++){
-        const r = await w.recognize(await prepImage(blobs[i], true));
-        more.push("---");
-        r.data.text.split("\n").forEach(l => more.push(l));
-      }
-      const res2 = await api("/api/scan", {lines:job.lines.concat(more)});
-      if (res2.legs.length){ res = res2; job.lines = job.lines.concat(more); }
-    }
-    ocrIdle();
-    if (!alive()) return;
-    job.scan = res;
-    job.legs = res.legs.filter(l => !l.cant).map(l => Object.assign({}, l)); job.hand = handLegs(res); job.kind = res.kind;
-    job.price = res.price != null ? res.price : "";
-    job.stake = res.stake != null ? res.stake : "";
-    job.bookie = res.bookie || "";
-    if (!job.legs.length){ job.phase = "error"; job.err = job.hand.length ? "There's nothing on this one Overline can follow yet: " + job.hand.map(l => l.text).join(", ") : res.note || "Couldn't find any bets in that picture."; renderChk(); return; }
-    await runCheck(job);
+    const res = await readSlips(job, files, alive, renderChk, chkProgress);
+    if (!res) return;
+    await chkRead(job, res);
   }catch(e){
     if (!alive()) return;
     job.phase = "error"; job.err = e.message || String(e); renderChk();
   }
+}
+// the next bet on a picture that had more than one
+async function chkNext(more){
+  const job = S.chk = Object.assign(chkFresh(), {phase:"matching", total:1, done:0, pct:1});
+  renderChk();
+  try{
+    const res = await api("/api/scan", {lines:more[0].lines, one:true});
+    if (S.chk !== job) return;
+    res.more = more.slice(1);
+    await chkRead(job, res);
+  }catch(e){ if (S.chk === job){ job.phase = "error"; job.err = e.message || String(e); renderChk(); } }
+}
+// what was read of a slip, and on to rating it
+async function chkRead(job, res){
+  job.scan = res; job.more = res.more || [];
+  job.legs = res.legs.filter(l => !l.cant).map(l => Object.assign({}, l)); job.hand = handLegs(res); job.kind = res.kind;
+  job.price = res.price != null ? res.price : "";
+  job.stake = res.stake != null ? res.stake : "";
+  job.bookie = res.bookie || "";
+  if (!job.legs.length){ job.phase = "error"; job.err = allOver(job.hand) ? "The games on this one are over, so there's nothing left to rate." : job.hand.length ? "There's nothing on this one Overline can follow yet: " + job.hand.map(l => l.text).join(", ") : res.note || "Couldn't find any bets in that picture."; renderChk(); return; }
+  await runCheck(job);
 }
 function chkReady(l){ return l.stat && (l.line != null && l.line !== "" || l.yesno || l.stat === "HWIN" || l.stat === "AWIN" || l.stat === "DRAW"); }
 // 8.6.44: how many of the slip's legs aren't in the check. The ones still to fill in, and one at least where a slip pays a lot more than what was read of it comes to: no bookie pays
@@ -10056,6 +10054,7 @@ function renderCheck(el){
       '<div class="row" style="gap:8px;margin-top:10px"><div class="linebox grow"><span class="muted">$</span><input id="chkstake" type="number" inputmode="decimal" step="1" min="0.5" placeholder="Stake" style="font-size:18px;padding:6px"></div><button class="btn primary" id="chkstakego">Track it</button></div>' +
       '<div class="err" id="chkerr" style="margin-top:6px"></div><button class="linkbtn" id="chkpicksonly" style="margin-top:8px;padding:0">Just track the picks</button></div>';
     h += '<div class="row" style="gap:8px;margin-top:10px">' + (tracked || j.askStake ? '' : '<button class="btn primary grow" id="chktrack">Track this bet</button>') + '<button class="btn grow" id="chknew">Check another</button></div>';
+    if ((j.more || []).length) h += '<div class="row small" style="margin-top:10px;gap:10px;align-items:center"><span class="muted grow">' + moreBets(j.more) + '.</span><button class="linkbtn" id="chknext" style="padding:6px 0;flex:none">Check that one</button></div>';
     h += '<div class="small muted" style="margin:10px 2px 0">Value compares our chance with the price: +10% means you\'d get back $1.10 for every $1 over the long run. Chances are estimates, not promises.</div>';
   }
   el.innerHTML = h;
@@ -10065,6 +10064,7 @@ function renderCheck(el){
   on("chkpick", () => { const f = $("chkfile"); f.value = ""; f.click(); });
   on("chkcancel", () => { S.chk = chkFresh(); renderChk(); });
   on("chknew", () => { S.chk = chkFresh(); renderChk(); });
+  on("chknext", () => chkNext(j.more));
   on("chkagain", () => runCheck(j));
   on("chkall", () => { j.sure = true; runCheck(j); });
   on("chkswap", () => {
@@ -10105,6 +10105,8 @@ function renderCheck(el){
     const l = j.legs[+s.dataset.cst]; l.stat = s.value;
     const p = (((j.scan || {}).props || {})[l.sport] || []).find(x => x.key === l.stat);
     if (p && p.yesno){ l.line = 0.5; l.yesno = true; }
+    // (8.6.48: a scorer's is one of them till somebody types two)
+    else { l.yesno = false; if (SCORES[l.stat] && (l.line == null || l.line === "")){ l.line = 0.5; const li = el.querySelector("[data-cln='" + s.dataset.cst + "']"); if (li) li.value = 0.5; } }
   });
   el.querySelectorAll("[data-csd]").forEach(b => b.onclick = () => { const [i, sd] = b.dataset.csd.split(":"); j.legs[+i].side = sd; renderChk(); });
   el.querySelectorAll("[data-cln]").forEach(inp => inp.oninput = () => { const v = parseFloat(inp.value); j.legs[+inp.dataset.cln].line = isNaN(v) ? null : v; });
@@ -10375,6 +10377,8 @@ function ocrIdle(){
  * Grey, with every dark band flipped to dark-on-light (dark mode, coloured headers, dark cards on a
  * light page), which is what the reader handles best. strong: bigger and black and white, for a
  * second go when the first read found nothing.
+ * 8.6.48: a row's as dark as the middle of what's on it, not the average. A long line of bold white words on a dark card took the average past
+ * the mark, so the strip through the words was left as it was with the rest flipped round it, and the line couldn't be read (Al's slips, 28 Dec 2026).
  */
 async function prepImage(blob, strong){
   const bmp = await createImageBitmap(blob);
@@ -10388,17 +10392,19 @@ async function prepImage(blob, strong){
   x.drawImage(bmp, 0, 0, c.width, c.height);
   if (bmp.close) bmp.close();
   const W = c.width, H = c.height, im = x.getImageData(0, 0, W, H), d = im.data;
-  const rows = new Float64Array(H + 1);
+  const rows = new Uint32Array(H + 1), on = new Uint32Array(256);
   for (let y = 0; y < H; y++){
-    let s = 0;
-    for (let i = y * W * 4, e = i + W * 4; i < e; i += 4){ const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; d[i] = g; s += g; }
-    rows[y + 1] = rows[y] + s / W;
+    on.fill(0);
+    for (let i = y * W * 4, e = i + W * 4; i < e; i += 4){ d[i] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; on[d[i]]++; }
+    let k = 0, n = 0;
+    while (k < 118) n += on[k++];
+    rows[y + 1] = rows[y] + (n * 2 > W ? 1 : 0);
   }
-  // a band is dark when the rows around it are, so a line of light text inside a dark card flips with its card
+  // a band is dark when most of the rows around it are, so a line of light text inside a dark card flips with its card
   const R = Math.max(4, Math.round(H / 250));
   const hist = new Float64Array(256);
   for (let y = 0; y < H; y++){
-    const a = Math.max(0, y - R), b = Math.min(H, y + R + 1), dark = (rows[b] - rows[a]) / (b - a) < 118;
+    const a = Math.max(0, y - R), b = Math.min(H, y + R + 1), dark = (rows[b] - rows[a]) * 2 > b - a;
     for (let i = y * W * 4, e = i + W * 4; i < e; i += 4){ const g = dark ? 255 - d[i] : d[i]; d[i] = d[i + 1] = d[i + 2] = g; hist[g | 0]++; }
   }
   if (strong){
@@ -10435,52 +10441,67 @@ window.appScan = function(urls){
   if (S.state) go();
   else { let n = 0; const t = setInterval(() => { if (S.state || ++n > 75){ clearInterval(t); go(); } }, 200); }
 };
+// 8.6.48: Add bets and Check a bet read a picture the same way. show draws the screen again, tick moves its bar, and alive is false once somebody's moved on
+async function readSlips(job, srcs, alive, show, tick){
+  OCR.log = m => { if (!alive()) return; if (m.status === "recognizing text"){ job.loadingReader = false; job.pct = m.progress || 0; tick(); } };
+  const w = await ocrWorker(), blobs = [];
+  job.loadingReader = false;
+  const read = async strong => {
+    const L = [];
+    for (let i = 0; i < srcs.length; i++){
+      if (!alive()) return null;
+      job.done = i; job.pct = 0; tick();
+      if (!blobs[i]) blobs[i] = typeof srcs[i] === "string" ? await (await fetch(srcs[i])).blob() : srcs[i];
+      const r = await w.recognize(await prepImage(blobs[i], strong));
+      if (i) L.push("---");
+      r.data.text.split("\n").forEach(l => L.push(l));
+    }
+    return alive() ? L : null;
+  };
+  const match = L => { job.phase = "matching"; show(); return api("/api/scan", {lines:L}); };
+  // (how many picks it can see are there and couldn't read, or the slip says are on it)
+  const bad = r => r.legs.length ? r.legs.filter(l => l.cant === "not read").length + (r.says ? Math.max(0, r.says - r.legs.length - (r.unmatched || []).length) : 0) : 99;
+  const one = await read(false);
+  if (!one) return null;
+  job.lines = one;
+  let res = await match(one);
+  if (!alive()) return null;
+  if (bad(res)){
+    // nothing matched, or there's a pick it couldn't read: again, bigger and in black and white, and the better of the two is kept
+    job.phase = "reading"; job.again = true; show();
+    const two = await read(true);
+    if (!two) return null;
+    const L = res.legs.length ? two : one.concat("---", two), again = await match(L);
+    if (!alive()) return null;
+    if (bad(again) < bad(res) && again.legs.length >= res.legs.length){ res = again; job.lines = L; }
+  }
+  ocrIdle();
+  return res;
+}
 async function scanImages(srcs){
   if (!S.sheet || !S.sheet.scan) openScan(true);
   const job = S.scan = {phase:"reading", total:srcs.length, done:0, pct:0, lines:[], loadingReader:!OCR.worker};
   renderScan();
   const alive = () => S.scan === job && S.sheet && S.sheet.scan;
   try{
-    OCR.log = m => { if (!alive()) return; if (m.status === "recognizing text"){ job.loadingReader = false; job.pct = m.progress || 0; scanProgress(); } };
-    const w = await ocrWorker();
-    job.loadingReader = false;
-    const blobs = [];
-    for (let i = 0; i < srcs.length; i++){
-      if (!alive()) return;
-      job.done = i; job.pct = 0; scanProgress();
-      const blob = typeof srcs[i] === "string" ? await (await fetch(srcs[i])).blob() : srcs[i];
-      blobs.push(blob);
-      const r = await w.recognize(await prepImage(blob));
-      if (i) job.lines.push("---");
-      r.data.text.split("\n").forEach(l => job.lines.push(l));
-    }
-    if (!alive()) return;
-    job.phase = "matching"; renderScan();
-    let res = await api("/api/scan", {lines:job.lines});
-    if (!alive()) return;
-    if (!res.legs.length){
-      // nothing matched: read it again bigger and in black and white, and try with both reads
-      job.phase = "reading"; job.again = true; renderScan();
-      const more = [];
-      for (let i = 0; i < blobs.length; i++){
-        if (!alive()) return;
-        job.done = i; job.pct = 0; scanProgress();
-        const r = await w.recognize(await prepImage(blobs[i], true));
-        more.push("---");
-        r.data.text.split("\n").forEach(l => more.push(l));
-      }
-      if (!alive()) return;
-      job.phase = "matching"; renderScan();
-      const res2 = await api("/api/scan", {lines:job.lines.concat(more)});
-      if (!alive()) return;
-      if (res2.legs.length){ res = res2; job.lines = job.lines.concat(more); }
-    }
-    ocrIdle();
-    scanDone(job, res);
+    const res = await readSlips(job, srcs, alive, renderScan, scanProgress);
+    if (res) scanDone(job, res);
   }catch(e){
     if (!alive()) return;
     job.phase = "error"; job.err = e.message || String(e); renderScan();
   }
+}
+// the next bet on a picture that had more than one
+async function scanNext(more){
+  const job = S.scan = {phase:"matching", total:1, done:0, pct:1, lines:more[0].lines};
+  if (!S.sheet || !S.sheet.scan){ S.sheet = {scan:true}; updateSlipBar(); renderScan(); openSheetPanel(); } else renderScan();
+  const alive = () => S.scan === job && S.sheet && S.sheet.scan;
+  try{
+    const res = await api("/api/scan", {lines:more[0].lines, one:true});
+    if (!alive()) return;
+    res.more = more.slice(1);
+    scanDone(job, res);
+  }catch(e){ if (alive()){ job.phase = "error"; job.err = e.message || String(e); renderScan(); } }
 }
 // 8.6.44 (the overnight review, ST3-1): what the reader made of it. A leg Overline can't follow has "cant" on it, and so do the ones nobody's game matches and
 // any the slip says it has that weren't found: they stay on the slip in their own words, and it isn't won till you've said how they went
@@ -10489,11 +10510,14 @@ function handLegs(res){
   if (more > 0) H.push({cant:"not read", text:more === 1 ? "1 more leg that couldn't be read" : more + " more legs that couldn't be read"});
   return H;
 }
-const handWhy = l => l.cant === "no game" ? "No game in the next two days matches this one" : l.cant === "not read" ? "The slip says it has more legs than were found" : "Overline can't follow this one yet" + (l.cant ? " (" + l.cant + ")" : "");
+const handWhy = l => l.cant === "no game" ? "No game in the next two days matches this one" : l.cant === "not read" ? (l.game_id ? "A sharper screenshot might do it" : "The slip says it has more legs than were found") :
+  l.cant === "a game that's finished" ? "That game's finished" : l.cant === "a player it hasn't got in this game" ? "Overline hasn't got this player in that game" : "Overline can't follow this one yet" + (l.cant ? " (" + l.cant + ")" : "");
+const allOver = L => L.length > 0 && L.every(l => l.cant === "a game that's finished");
+const moreBets = m => m.length === 1 ? "There's another bet on this picture" : "There are " + m.length + " more bets on this picture";
 const handSend = L => L.map(l => ({text:l.text, game_id:l.game_id || "", league:l.league || "", sport:l.sport || ""}));
 function scanDone(job, res){
   const H = handLegs(res);
-  job.res = res;
+  job.res = res; job.more = res.more || [];
   // (in the order they're on the slip, with the ones that weren't matched last)
   job.legs = res.legs.map(l => Object.assign({}, l, {on: l.cant ? true : !l.off && !l.tracked && !!l.stat && l.line != null})).concat(H.filter(l => !res.legs.includes(l)).map(l => Object.assign({on:true, issues:[], alts:[]}, l)));
   const can = job.legs.filter(l => !l.cant);
@@ -10580,7 +10604,7 @@ function renderScan(){
     const kind = R.kind === "sgm" ? "Same game multi" : R.kind === "multi" ? "Multi" : "Single";
     h += '<div class="small muted" style="margin-top:2px">' + (n ? (R.bookie ? esc(R.bookie) + ' · ' : '') + kind + ' · ' + n + (n === 1 ? " bet found" : " bets found") : "No bets found") + '</div>';
     if (!n) h += '<div class="card" style="margin-top:10px">' + esc(j.typed ? "Couldn't match any of that to a game in the next two days." : R.note || "Couldn't match anything to a game.") + '</div>';
-    else if (!could) h += '<div class="card" style="margin-top:10px">' + (n === 1 ? "There's nothing here Overline can follow yet." : "Overline can't follow any of these yet.") + '</div>';
+    else if (!could) h += '<div class="card" style="margin-top:10px">' + (allOver(j.legs) ? (n === 1 ? "This game's over, so there's nothing left to follow." : "These games are over, so there's nothing left to follow.") : n === 1 ? "There's nothing here Overline can follow yet." : "Overline can't follow any of these yet.") + '</div>';
     if (n) h += '<div style="margin-top:6px">' + j.legs.map(scanLeg).join("") + '</div>';
     const ready = scanReady().length;
     if (could){
@@ -10590,6 +10614,7 @@ function renderScan(){
         '<div class="grow"><div class="label" style="margin-top:0">' + (H.length ? "Whole slip\'s price" : "Price") + '</div><div class="linebox"><span class="muted">$</span><input id="scanprice" type="number" inputmode="decimal" step="0.01" min="1.01" value="' + esc(j.price) + '" style="font-size:18px;padding:6px"></div></div></div><div class="small muted" id="scanret" style="margin-top:6px"></div>';
       h += '</div>';
     }
+    if ((j.more || []).length) h += '<div class="row small" style="margin-top:12px;gap:10px;align-items:center"><span class="muted grow">' + moreBets(j.more) + (could ? ". It's next once this one's in" : "") + '.</span><button class="linkbtn" id="scannext" style="padding:6px 0;flex:none">' + (could ? "Skip to it" : "Read it") + '</button></div>';
     h += '<div id="sheeterr" class="err" style="margin-top:8px"></div>';
     h += '<div class="row" style="margin-top:12px;gap:8px"><button class="btn" id="scanclose">Cancel</button>' + (could ? '<button class="btn primary grow" id="scanadd"' + (ready ? "" : " disabled") + '>' + (ready ? "Track " + ready + (ready === 1 ? " pick" : " picks") : "Tick a bet to add") + '</button>' : j.typed ? '<button class="btn primary grow" id="scanback">Change the words</button>' : '<button class="btn primary grow" id="scanpick">Try another</button>') + '</div>';
     if (could && FEAT().check) h += '<button class="linkbtn" id="scanchk" style="margin-top:12px;padding:0;display:block">Check this bet first</button>';
@@ -10607,7 +10632,7 @@ function renderScan(){
   on("scanclose", () => { S.scan = null; closeSheet(); });
   on("scanraw", () => { j.raw = !j.raw; renderScan(); });
   on("scanchk", () => {
-    const job = S.chk = Object.assign(chkFresh(), {legs:j.legs.filter(l => !l.cant && (l.on || !l.touched)).map(l => Object.assign({}, l)), hand:scanHand(), kind:j.res.kind, price:j.price, stake:j.stake, scan:j.res, bookie:j.res.bookie || "", lines:j.lines});
+    const job = S.chk = Object.assign(chkFresh(), {legs:j.legs.filter(l => !l.cant && (l.on || !l.touched)).map(l => Object.assign({}, l)), hand:scanHand(), kind:j.res.kind, price:j.price, stake:j.stake, scan:j.res, more:j.more || [], bookie:j.res.bookie || "", lines:j.lines});
     S.scan = null; closeSheet();
     openChecker();
     runCheck(job);
@@ -10633,7 +10658,7 @@ function renderScan(){
   el.querySelectorAll("[data-sst]").forEach(s => s.onchange = () => {
     const l = j.legs[+s.dataset.sst]; l.stat = s.value;
     const p = ((j.res.props || {})[l.sport] || []).find(x => x.key === l.stat);
-    if (p && p.yesno) l.line = 0.5;
+    if (p && p.yesno || SCORES[l.stat] && (l.line == null || l.line === "")) l.line = 0.5;
     l.issues = (l.issues || []).filter(x => x !== "Pick the market");
     renderScan();
   });
@@ -10655,6 +10680,7 @@ function renderScan(){
     l.alts[+s.value] = was;
     renderScan();
   });
+  on("scannext", () => scanNext(j.more));
   on("scanadd", async () => {
     const legs = scanReady(), hand = j.slip ? scanHand() : [];
     if (!legs.length) return;
@@ -10668,11 +10694,12 @@ function renderScan(){
     try{
       const r = await api("/api/scan/add", {legs:legs.map(l => ({game_id:l.game_id, athlete_id:l.athlete_id, name:l.name, team:l.team, stat:l.stat, side:l.side, line:l.line, odds:l.odds})),
         hand:handSend(hand), kind:j.res.kind, slip:j.slip, stake:j.slip ? stake : 0, price:price >= 1.01 ? price : 0, bookie:j.res.bookie || "", name:j.res.bookie ? j.res.bookie + " slip" : ""});
-      const madeSlip = !!r.slip;
+      const madeSlip = !!r.slip, more = j.more || [];
       S.scan = null; closeSheet();
       await loadState();
       if (madeSlip) setPicksSeg("slips"); else { S.picksSeg = "picks"; LS.set("picksSeg", "picks"); setTab("picks"); }
       toast({kind:"event", title:"Tracking " + r.picks + (r.picks === 1 ? " pick" : " picks") + (madeSlip ? " on a slip @ " + money(r.slip.price) : ""), body:(r.problems || []).length ? "Skipped: " + r.problems.join("; ") : (madeSlip ? "Returns " + money(r.slip.stake * r.slip.price) + (r.hand ? " if it all lands. Say how the " + (r.hand === 1 ? "leg" : r.hand + " legs") + " it can't follow went on the slip's Settle" : " if it lands") : "You'll get alerts as they move")});
+      if (more.length) scanNext(more);
     }catch(e){ $("sheeterr").textContent = e.message; const b = $("scanadd"); if (b){ b.disabled = false; b.textContent = "Try again"; } }
   });
 }
@@ -12177,15 +12204,16 @@ function triesBoard(g, T){
   const L = T.live;
   h += L ? '<div class="trnote">' + liveNote(L) + ' Who\'s crossed and when, then each starter\'s chance of a try from here.</div>'
     : '<div class="trnote">Each player\'s chance of a try, from his own tries, his position\'s and ' + (g.league === "nrl" ? "what the other side lets in there" : "how many each side scores and lets in") + '. ' + esc(triesSpan(T)) + FAIR_NOTE;
-  S.trList = list;
-  h += '<div class="card" style="padding:0">' + list.map((x, i) => {
+  const N = S.upTo, rows = upList(list, N);
+  S.trList = rows;
+  h += upSegs() + (rows.length ? '' : upNone(N)) + '<div class="card" style="padding:0"' + (rows.length ? '' : ' hidden') + '>' + rows.map((x, i) => {
     if (side && x.side !== side) return "";
     const opp = x.side === "home" ? g.away.abbr : g.home.abbr, hot = x.let_rank && x.let_rank <= 3;
-    const px = boardPx(x, "TRY");
+    const px = L ? "" : boardPx(x, "TRY");
     return '<div class="trrow' + (x.scored ? " got" : "") + '" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(tryPos(g, x.pos)) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
       '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + (x.let == null ? 'No games yet for ' + esc(opp) + '.' : esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(tryPoses(g, x.pos)) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '')) + '</span></div>' +
-      (L && liveCell(x, "again") || '<div class="trch"><b>' + pct(x.chance) + '</b><small>' + (x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
+      (L && (N < 2 || x.off) && liveCell(x, "again") || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
@@ -12250,7 +12278,8 @@ function bindTries(w, g){
   w.querySelectorAll("[data-tsd]").forEach(b => b.onclick = () => { S.tside = b.dataset.tsd; renderGame(); });
   w.querySelectorAll("[data-tat]").forEach(b => b.onclick = () => { S.tatt = b.dataset.tat; renderGame(); });
   w.querySelectorAll("[data-tlast]").forEach(b => b.onclick = () => { S.tlast = b.dataset.tlast === "1"; renderGame(); });
-  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "TRY"); } };
+  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "TRY", S.upTo > 1 ? {line: S.upTo - 0.5, side: "more"} : undefined); } };
+  bindUp(w, renderGame);
   w.querySelectorAll("[data-tr]").forEach(r => r.onclick = () => { const x = (S.trList || [])[+r.dataset.tr]; if (x) open(x.id); });
   w.querySelectorAll("[data-trf]").forEach(r => r.onclick = () => { const x = (S.trFirst || [])[+r.dataset.trf]; if (x) open(x.id); });
 }
@@ -12302,9 +12331,23 @@ function goalsSpan(T){
   return T.games + " league games, " + m(String(T.from || "")) + " to " + m(String(T.to || ""));
 }
 // 8.6.41 (the panel's number 51: a goal at $2.30 here with nobody's name on it, and $2.10 on his card): the price that's on his card, and whose it is
+/* 8.6.48 (Al, 28 Dec 2026: "They can score more then once"): the lists of who's likely to score, touchdowns, goals and tries, for one or more, two or more or three or more. The one
+   chosen holds for all three lists. up is what the engine says of two and of three: [{p, price, book}, ...] (Pace.moreOf) */
+S.upTo = 1;
+const upSegs = () => '<div class="segs trseg">' + [[1, "To score"], [2, "2 or more"], [3, "3 or more"]].map(k => '<button data-upto="' + k[0] + '" class="' + (S.upTo === k[0] ? "on" : "") + '" aria-pressed="' + (S.upTo === k[0]) + '">' + k[1] + '</button>').join("") + '</div>';
+const upPct = v => v > 0 && v < 0.005 ? "&lt;1%" : pct(v);
+const upOf = (x, n) => n < 2 ? null : (x.up || [])[n - 2] || null;
+// a list's rows for the number that's chosen: the likeliest first, and only the ones there's a chance of it on
+function upList(list, n){
+  if (n < 2) return list;
+  return list.filter(x => upOf(x, n)).map(x => { const u = upOf(x, n); return Object.assign({}, x, {chance: u.p, fair: u.p > 0.002 ? 1 / u.p : null, price: u.price || null, book: u.book || ""}); }).sort((a, b) => b.chance - a.chance);
+}
+const upNone = n => '<div class="card"><div class="small muted">No chances of ' + n + ' or more on this one yet.</div></div>';
+const bindUp = (el, draw) => el.querySelectorAll("[data-upto]").forEach(b => b.onclick = () => { S.upTo = +b.dataset.upto; draw(); });
+// (8.6.48: before the start only. The prices stay on the page once it's on, and one from then beside the chance now read +208% on a second goal for a man with one)
 function boardPx(x, stat){
   if (onBreak()) return "";
-  const m = marketFor(String(x.id), stat), p = m ? priceAt(m, 0.5, "more") || (m.yes ? m.over : null) : null, price = p || x.price, book = p ? m.book || (gameLines() || {}).provider || "" : x.book || ""; if (!(price > 1)) return "";
+  const m = marketFor(String(x.id), stat), p = m ? priceAt(m, S.upTo - 0.5, "more") || (m.yes && S.upTo === 1 ? m.over : null) : null, price = p || x.price, book = p ? m.book || (gameLines() || {}).provider || "" : x.book || ""; if (!(price > 1)) return "";
   const v = x.chance * price - 1; return '<span class="trpx ' + (v >= 0.05 ? "up" : v <= -0.1 ? "dn" : "") + '">' + money(price) + (book ? " " + esc(book) : "") + ' ' + (v >= 0 ? "+" : "") + Math.round(v * 100) + '%</span>';
 }
 function goalsBoard(g, T){
@@ -12317,16 +12360,17 @@ function goalsBoard(g, T){
   h += L ? '<div class="trnote">' + liveNote(L) + ' Who\'s scored and when, then each man on the pitch\'s chance to score from here.</div>'
     : '<div class="trnote">Each starter\'s chance to score, as his card has it: his own goals, what the other side lets in at his position, and the bookies\' price where there is one. The goals each side should get: ' + f2(ex[0]) + ' v ' + f2(ex[1]) + '. ' +
     (T.lineup === "named" ? 'Line-ups as named' : T.lineup === "likely" ? 'These are the likely line-ups: this game\'s aren\'t out yet' : 'Last line-ups: this game\'s aren\'t out yet') + FAIR_NOTE;
-  S.gsList = list;
-  h += '<div class="card" style="padding:0">' + list.map((x, i) => {
+  const N = S.upTo, rows = upList(list, N);
+  S.gsList = rows;
+  h += upSegs() + (rows.length ? '' : upNone(N)) + '<div class="card" style="padding:0"' + (rows.length ? '' : ' hidden') + '>' + rows.map((x, i) => {
     if (side && x.side !== side) return "";
-    const px = boardPx(x, "G");
+    const px = L ? "" : boardPx(x, "G");
     const tag = (x.hot === "hot" ? '<span class="gstag hot">Running hot</span>' : x.hot === "due" ? '<span class="gstag due">Due</span>' : '') + (x.pens ? '<span class="gstag pen">Pens</span>' : '');
     const form = x.starts ? x.goals + (x.goals === 1 ? ' goal' : ' goals') + ' and ' + x.sot + ' on target in ' + x.starts + (x.starts === 1 ? ' start' : ' starts') + (x.hot ? ' (' + f2(x.exp) + ' goals expected on those shots)' : '') : 'No starts in the last few weeks';
     return '<div class="trrow' + (x.scored ? " got" : x.off ? " off" : "") + '" data-gs="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + (x.came_on ? ' &middot; on ' + esc(x.came_on) : '') + (L ? '' : tag) + '</small>' +
       (L ? '' : '<span class="trlet' + (x.hot === "hot" ? " hot" : "") + '">' + esc(form) + '</span>') + '</div>' +
-      (L && liveCell(x, "again") || '<div class="trch"><b>' + pct(x.chance) + '</b><small>' + (x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
+      (L && (N < 2 || x.off) && liveCell(x, "again") || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
@@ -12426,7 +12470,8 @@ function bindGoals(w, g){
   w.querySelectorAll("[data-gsd]").forEach(b => b.onclick = () => { S.gside = b.dataset.gsd; renderGame(); });
   w.querySelectorAll("[data-gat]").forEach(b => b.onclick = () => { S.gatt = b.dataset.gat; renderGame(); });
   w.querySelectorAll("[data-glast]").forEach(b => b.onclick = () => { S.glast = b.dataset.glast === "1"; renderGame(); });
-  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "G"); } };
+  const open = id => { if (!S.game) return; for (const tm of S.game.teams){ const p = tm.players.find(q => String(q.id) === String(id)); if (p) return openSheet(p, g, "G", S.upTo > 1 ? {line: S.upTo - 0.5, side: "more"} : undefined); } };
+  bindUp(w, renderGame);
   w.querySelectorAll("[data-gs]").forEach(r => r.onclick = () => { const x = (S.gsList || [])[+r.dataset.gs]; if (x) open(x.id); });
   w.querySelectorAll("[data-gsf]").forEach(r => r.onclick = () => { const x = (S.gsFirst || [])[+r.dataset.gsf]; if (x) open(x.id); });
   bindTips(w, g);
@@ -12860,7 +12905,7 @@ function propGrid(g, p){
     const big = now != null ? esc(fmt(now)) : esc(shown);
     // 8.6.32: with somebody marked out, how far that's moved it (the engine keeps what it was)
     const had = now == null && v != null && was[k] != null ? projMove(v, was[k], want.length) : "";
-    const cap = now != null ? (at != null && now > at ? (hu[k] ? "Gone over" : "Landed") : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
+    const cap = now != null ? (at != null && now > at ? (YDS_BACK[k] && g.state === "in" ? "Over for now" : hu[k] ? "Gone over" : "Landed") : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
     return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h' + (had ? " mv" : "") + '"><span>' + esc(pr ? pr.short : k) + '</span>' + had + '</div>' +
       '<div class="pg-v' + (ln && (big + ln.lab).length > (/\+$/.test(ln.lab) ? 6 : 7) ? " tt" : "") + '"><i class="' + (now != null ? "" : cls) + '">' + big + '</i>' + (ln ? '<b>' + esc(ln.lab) + '</b>' : '') + '</div>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
@@ -12957,6 +13002,17 @@ function lineSummary(eid, sport){
   });
   return bits.slice(0, 4).join(" · ");
 }
+// what's counted in ones (touchdowns, goals, tries, wickets, sixes, steals...): each number of it is a bet of its own, one or more, two or more and up
+const inOnes = pr => !!pr && !pr.yesno && !(S.game && S.game.props && (S.game.props.match || []).some(q => q.key === pr.key)) && +pr.line <= 2.5 && !/YDS|^LONG|^PIM$|^CARDS$/.test(pr.key);
+/* 8.6.48: his card's row of them. The bookie's are all there at any price (they stopped at $6, so three goals never showed), and a number no bookie has gets a chip with our chance
+   on it, up to five. While the game's on they're the next ones he can get to */
+function countChips(x, pr, chips){
+  if (!inOnes(pr)) return chips;
+  const o = odOf(x, pr.key), p = (o && o.p) || [], live = x.g.state !== "pre", has = live && o && o.has != null ? +o.has : 0, seen = live ? [] : chips.filter(c => c.side === "more").map(c => c.line), out = live ? [] : chips.slice();
+  for (let n = has + 1; n <= has + (live ? 4 : 5) && n <= p.length; n++) if (!seen.includes(n - 0.5) && p[n - 1] >= (n === has + 1 ? 0.001 : 0.01)) out.push({line:n - 0.5, side:"more", price:null, label:n + "+"});
+  // (the main line first, where there's one, then up through the numbers)
+  return out.filter(c => c.main).concat(out.filter(c => !c.main).sort((a, b) => a.line - b.line || (a.side === "more" ? -1 : 1)));
+}
 function lineChips(m, pr){
   const out = [];
   if (!m) return out;
@@ -12968,13 +13024,14 @@ function lineChips(m, pr){
   }
   const twoWay = (m.alts_under || []).length > 0;
   if (m.line != null){
-    if (m.over) out.push({line:m.line, side:"more", price:m.over, label:"Over " + fmt(m.line), main:true});
+    if (m.over) out.push(m.yes ? {line:m.line, side:"more", price:m.over, label:Math.ceil(m.line) + "+"} : {line:m.line, side:"more", price:m.over, label:"Over " + fmt(m.line), main:true});
     if (m.under) out.push({line:m.line, side:"less", price:m.under, label:"Under " + fmt(m.line), main:true});
   }
   const alts = [];
   (m.alts || []).forEach(a => { if (m.line != null && Math.abs(a[0] - m.line) < 1e-6 && m.over) return; alts.push({line:a[0], side:"more", price:a[1], label: twoWay ? "Over " + fmt(a[0]) : Math.ceil(a[0]) + "+"}); });
   (m.alts_under || []).forEach(a => { if (m.line != null && Math.abs(a[0] - m.line) < 1e-6 && m.under) return; alts.push({line:a[0], side:"less", price:a[1], label:"Under " + fmt(a[0])}); });
-  alts.filter(c => c.price >= 1.01 && c.price <= 6).sort((a, b) => a.line - b.line || (a.side === "more" ? -1 : 1)).slice(0, 10).forEach(c => out.push(c));
+  const ones = inOnes(pr);
+  alts.filter(c => c.price >= 1.01 && (c.price <= 6 || ones)).sort((a, b) => a.line - b.line || (a.side === "more" ? -1 : 1)).slice(0, 10).forEach(c => out.push(c));
   return out;
 }
 
@@ -14376,7 +14433,7 @@ function cardInner(x, pr){
   // 8.6.35 (the third review, number 32): the card leads with the answer. His chance, the bet and its price are the big things on it, and the one
   // plus and minus is along the foot of it, under the photo. What he projects to, the matchup's grade and his rank are in the row under the tabs.
   const A = betChance(x, pr), out = g.state === "pre" && base && /^out|suspend|reserve/i.test(base.injury || "");
-  if (pr.yesno || hasLine) bet = pr.yesno ? betWhat(x, pr) : (more ? "Over " : "Under ") + fmt(line) + " " + statWord(pr);
+  if (pr.yesno || hasLine) bet = pr.yesno || key === "ATD" ? betWhat(x, pr) : (more ? "Over " : "Under ") + fmt(line) + " " + statWord(pr);
   // 8.6.32: a man who's out isn't projected for anything (why is under his name)
   if (out){
     big = "Out"; lab = "No projection"; statIn = true; bet = "";
@@ -14443,8 +14500,12 @@ function olBar(x, A){
 // the stat as a bet says it
 const exTeam = (g, a) => hhName([g.home, g.away].find(t => t.abbr === a) || {name:a});
 const statWord = pr => String(pr.name || pr.short || "").toLowerCase();
+// 8.6.48 (Al, 28 Dec 2026: "Need to be able set multiple touchdowns, or multiple goals, or multiple trys etc for all sports", "All things that can be done More then once"):
+// touchdowns are counted, as goals and tries always were. One or more is still "Touchdown"
+const tdWords = (line, more) => line < 1 ? (more ? "Touchdown" : "No touchdown") : more ? Math.floor(line) + 1 + "+ touchdowns" : "Under " + fmt(line) + " touchdowns";
 function betWhat(x, pr){
   const more = x.side !== "less", key = pr.key, line = pr.yesno ? 0.5 : parseFloat(x.line), n = Math.floor(line) + 1, low = Math.ceil(line) - 1, name = statWord(pr);
+  if (key === "ATD") return tdWords(isNaN(line) ? 0.5 : line, more);
   const t = pr.yesno ? (more ? "" : "No ") + (key === "DD" ? "double double" : key === "TD" ? "triple double" : key === "ATD" ? "touchdown" : key === "FB" ? "first basket" : name) : more ? n + " or more " + name : low <= 0 ? "No " + name : low + " or fewer " + name;
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -14461,6 +14522,8 @@ function cardCtl(x, pr, A){
   return '<div class="pc-ctl">' + (pr.yesno ? '' : '<div class="pc-step"><button data-ods="-' + by + '" aria-label="Line down">&minus;</button><input id="linein" type="number" inputmode="decimal" step="0.5" min="0" placeholder="No line" aria-label="Line" value="' + esc(x.line) + '"><button data-ods="' + by + '" aria-label="Line up">+</button></div>') +
     '<div class="pc-side"><button' + on("more") + '>' + (pr.yesno ? "Yes" : "Over") + '</button><button' + on("less") + '>' + (pr.yesno ? "No" : "Under") + '</button></div></div>';
 }
+/* an NFL player's yards can come back down (a run for a loss), so past the line isn't landed till it's over: the five the engine has as not "mono" (Leagues) */
+const YDS_BACK = {PASS_YDS:1, RUSH_YDS:1, REC_YDS:1, RR_YDS:1, PR_YDS:1};
 /* the row under the tabs: the bookies' own chance, what the price needs, his last ten, what he projects to (or averages, on steals and blocks), and
    where the other side sits for giving it up, and his rank. While it's on: what he has and what he still needs. */
 function factsInner(x, pr){
@@ -14470,7 +14533,7 @@ function factsInner(x, pr){
   const last = (base.games || []).filter(gm => gm.v && gm.v[key] != null).slice(0, 10).map(gm => +gm.v[key]), avg = last.length ? last.reduce((a, v) => a + v, 0) / last.length : null, cells = [], who = String(D && D.pos_name || "players").toLowerCase(), word = pr.key === "ATD" ? "touchdowns" : statWord(pr), add = (v, l, cls, ...ex) => cells.push('<div' + (cls ? ' class="' + cls + '"' : '') + tells(...ex) + '><b>' + v + '</b><span>' + esc(l) + '</span></div>');
   if (A && A.live && A.o && A.o.has != null && !pr.yesno){
     add(fmt(A.o.has), "So far", "", "so", fmt(A.o.has));
-    if (hasLine){ const need = Math.floor(line) + 1 - A.o.has; add(need <= 0 ? (more ? "&#10003;" : "&#10005;") : fmt(more ? need : need - 1), need <= 0 ? (more ? "Landed" : "Gone over") : more ? "Still needs" : "To spare", need <= 0 ? (more ? "up" : "dn") : "", need <= 0 ? "past" : more ? "need" : "spare", fmt(more ? need : need - 1)); }
+    if (hasLine){ const need = Math.floor(line) + 1 - A.o.has, back = need <= 0 && YDS_BACK[key]; add(back ? "+" + fmt(+(A.o.has - line).toFixed(1)) : need <= 0 ? (more ? "&#10003;" : "&#10005;") : fmt(more ? need : need - 1), back ? "Over for now" : need <= 0 ? (more ? "Landed" : "Gone over") : more ? "Still needs" : "To spare", need <= 0 ? (more ? "up" : "dn") : "", back ? "pastyds" : need <= 0 ? "past" : more ? "need" : "spare", fmt(more ? need : need - 1)); }
   } else if (A && A.c != null && !A.live){
     const bk = A.mc ? null : odBook(A.o, line, more);
     if (bk != null) add(odPct(bk), "Bookies", "", "bk", odPct(bk));
@@ -15486,6 +15549,8 @@ function openSheet(p, g, stat, at){
   $("sheet").scrollTop = 0;
   $("sheetbg").classList.add("show"); $("sheet").classList.add("show");
 }
+// scoring one is what these are asked about first, so their tab opens on one or more whatever the prices are
+const SCORES = {ATD:1, G:1, TRY:1};
 function setStat(k){
   const x = S.sheet, pr = x.list.find(q => q.key === k) || x.list[0];
   x.stat = pr.key; x.line = String(pr.line); x.alerts = pr.alerts || "all";
@@ -15498,7 +15563,7 @@ function setStat(k){
     if (m.line != null) x.line = String(m.line);
     else if ((m.alts || []).length){
       let best = m.alts[0];
-      m.alts.forEach(a => { if (Math.abs(Math.log(a[1] / 1.9)) < Math.abs(Math.log(best[1] / 1.9))) best = a; });
+      if (!SCORES[pr.key]) m.alts.forEach(a => { if (Math.abs(Math.log(a[1] / 1.9)) < Math.abs(Math.log(best[1] / 1.9))) best = a; });
       x.line = String(best[0]); x.side = "more";
     }
   }
@@ -15702,7 +15767,7 @@ function renderSheet(){
       await api("/api/picks", {game_id:g.id, athlete_id:p.id, name:p.name, short:p.short, team:p.team, stat:x.stat, side:x.side, alerts:x.alerts, line: raw === "" ? null : parseFloat(raw), odds: x.odds || null, sub_on: subOk ? !!x.subs : undefined, streak: streak || undefined});
       LS.set("last-" + (g.sport || "basketball") + (p.isMatch ? "-m" : ""), {stat:x.stat, side:x.side});
       closeSheet(); await loadState(); renderGame();
-      const what = (pr.yesno ? pr.name + ": " + (x.side === "more" ? "Yes" : "No") : (raw === "" ? pr.name : (x.side === "more" ? "Over " : "Under ") + raw + " " + pr.name)) + (x.odds ? " @ " + money(x.odds) : "");
+      const what = (pr.yesno ? pr.name + ": " + (x.side === "more" ? "Yes" : "No") : pr.key === "ATD" ? betWhat(x, pr) : (raw === "" ? pr.name : (x.side === "more" ? "Over " : "Under ") + raw + " " + pr.name)) + (x.odds ? " @ " + money(x.odds) : "");
       toast({kind:"event", title:"Tracking " + (p.isMatch ? "the match" : p.name), body:what});
     }catch(e){ $("sheeterr").textContent = e.message; $("sadd").disabled = false; }
   };
@@ -15710,10 +15775,12 @@ function renderSheet(){
 
 // the bookie's lines on him: the price, and our chance of it
 function chipsHtml(x, pr){
-  if (!x.chips || !x.chips.length || x.g.state !== "pre") return "";
+  // (his chances come after his card's up, so the numbers no bookie has go on as this is drawn)
+  if (!x.g.demo) x.chips = countChips(x, pr, lineChips(x.market, pr));
+  if (!x.chips || !x.chips.length || x.g.state === "post" || x.g.state !== "pre" && !inOnes(pr)) return "";
   const o = odOf(x, pr.key);
   return '<div class="lchips">' + x.chips.map((c, i) => { const v = odAt(o, pr.yesno ? 0.5 : c.line, c.side !== "less"), g3 = v != null && c.price > 1 ? priceGap(v, c.price) : null;
-    return '<button class="lchip' + (Math.abs(c.line - parseFloat(x.line)) < 1e-6 && c.side === x.side || pr.yesno && c.side === x.side ? " on" : "") + '" data-lc="' + i + '">' + esc(c.label) + '<small>' + (onBreak() ? "" : money(c.price)) + (v != null ? ' <i' + (g3 > 0 ? ' class="ok"' : '') + '>' + odPct(v) + '</i>' : '') + '</small></button>'; }).join("") + '</div>';
+    return '<button class="lchip' + (Math.abs(c.line - parseFloat(x.line)) < 1e-6 && c.side === x.side || pr.yesno && c.side === x.side ? " on" : "") + '" data-lc="' + i + '">' + esc(c.label) + '<small>' + (onBreak() || !(c.price > 1) ? "" : money(c.price)) + (v != null ? ' <i' + (g3 > 0 ? ' class="ok"' : '') + '>' + odPct(v) + '</i>' : '') + '</small></button>'; }).join("") + '</div>';
 }
 function addLabel(x){ return "Add pick" + (x && x.odds ? " · " + money(x.odds) : ""); }
 // Keep the line or handicap buttons in step with the line as it's typed.
@@ -15729,6 +15796,16 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.48", "28 Dec 2026", "Two touchdowns, a hat-trick, five wickets", [
+    "Anything a player can do more than once you can bet on more than once: touchdowns, goals, tries, wickets, sixes, threes and the rest. His card has 1+, 2+, 3+ and up, with the price and Overline's chance of each, before the game and while it's on. Touchdowns were only ever yes or no",
+    "The touchdown, goal and try lists can be put on 2 or more and 3 or more, the likeliest first",
+    "Ask Overline takes them (\"who will score 2+ touchdowns\", \"a hat-trick\"), and so do Add bets, Check a bet and your slip. It finds a line you ask for at any price now, where it used to stop at $4",
+    "A card opened once the game's started always has his touchdown chance. Some had none. And the goal and try lists don't put the price from before the start beside the chance now",
+    "Reading a slip is a lot better. The kind with the two teams in rows under the bets used to come out a mess. Now it has every leg, on the right game, with the price and the stake, and it reads several same game multis on one slip or two slips on one picture",
+    "Level at the end of the fourth, a basketball or NFL player's bet counts the overtime to come. It used to say 0% until overtime began",
+    "An NFL player who's past his yards says Over for now till the game's finished, on his card and on your bet, as yards can come back down",
+    "The bookies' prices keep coming when a lot of NFL games kick off together"
+  ]],
   ["8.6.47", "28 Dec 2026", "Prices that keep coming", [
     "The bookies' prices keep coming on NBL days. One NBL game could stop them in every league for hours, as it did on Sunday the 27th, and nothing new was picked or sent while it was going",
     "No pick goes up on an old price. If the prices stop for any reason, new picks, alerts and posts wait until they're back, and a matchup that's waiting says so",
@@ -17140,6 +17217,8 @@ function askParse(text){
     .replace(/\b(?:a )?(?:hundred|100) ?per ?cent\b/g, "100%").replace(/(\d) ?per ?cent\b/g, "$1%").replace(/(\d+(?:\.\d+)?) ?(?:dollars?|bucks|aud)\b/g, "$$$1").replace(/\b([ou])(\d+(?:\.\d+)?)\b/g, (m, a, b) => (a === "o" ? "over " : "under ") + b).replace(/\s+/g, " ");
   s = s.replace(/\b(\d+(?:\.\d+)?) ?(?:yards?|yds?)( or more|\+| plus| or less)? (receiving|rushing|passing)\b/g, "$1$2 $3 yards").replace(/\b(around|about|at|paying|near|roughly) (\d+(?:\.\d+)?)'?s\b/g, "$1 $$$2").replace(/\b(?:from (?:deep|three|3|beyond the arc|downtown|long range)|beyond the arc|outside shots?|3 balls?|3s)\b/g, "threes").replace(/\b(?:max(?:imum)?|top) (?=\$ ?\d)/g, "up to ")
     .replace(/\b(each|every|per) (nba|nfl|nhl|nbl|wnba|epl|afl|nrl|bbl|soccer|cricket|premier league|big bash) (games?|match(?:es)?)\b/g, "$1 $3 $2").replace(/(\b\d{2,3} ?%) (nba|nfl|nhl|nbl|wnba|epl|afl|nrl|bbl|soccer|cricket)(?= (?:lines?|legs?|bets?|props?|overs?|players?))/g, "$2 $1").replace(/\bno (?:more|greater|higher) than\b|\bnot (?:more|over)(?: than)?\b/g, "at most").replace(/\b(?:no|not) (?:less|fewer|lower) than\b/g, "at least")
+    // 8.6.48: more than one of them, the way people say it
+    .replace(/\b(?:to )?(?:(?:score|get|bag|net)(?:s|d|ed|ing)? )?(?:a |an |his |another )?(hat[- ]?tricks?|braces?)\b(?! of (?:assists|wickets))/g, (m, w) => " to score " + (w[0] === "h" ? "3+" : "2+") + " ").replace(/\b(?:multiple|double|more than (?:one|1)|a couple of|several) (touchdowns?|tds?|goals?|tries|try|wickets?)\b/g, "2+ $1").replace(/\s+/g, " ")
     .replace(/\b(the|v|vs|versus|at|against|beat|for the|and) bucks\b(?! (?:i|back))/g, "$1 milwaukee bucks").replace(/(^|\s)bucks(?= (?:v|vs|game|multi|sgm|last|next|win|beat|players?|injur\w*|at|to win|results?|scores?)\b)/g, "$1milwaukee bucks");
   const P = {q:String(text || "").trim(), leagues:[], sport:"", stats:[], names:[], n:0, line:null, side:"", hits:null, legs:0, each:0, price:0, legPrice:0, legMin:0, legMax:0, chance:0, when:"", place:"", sort:"", all:false};
   const eat = (re, f) => { s = s.replace(askRex(re, "g"), (...m) => { const at = typeof m[m.length - 1] === "object" ? m[m.length - 3] : m[m.length - 2], k = f(m, s.slice(0, at)); return k === false ? m[0] : typeof k === "string" ? k : " | "; }); };
@@ -19327,7 +19406,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.47";
+    s.src = "engine.js?v=8.6.48";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
