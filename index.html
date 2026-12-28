@@ -3881,6 +3881,8 @@ const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const fmt = v => { v = +v || 0; return Number.isInteger(v) ? String(v) : String(+v.toFixed(1)); };
 const money = v => "$" + (+v || 0).toFixed(2);
 const pct = v => Math.round((+v || 0) * 100) + "%";
+// (8.6.50: a bet that's still going is never 100% or 0%, whatever it rounds to)
+const pctGo = v => v > 0 && v < 1 ? Math.max(1, Math.min(99, Math.round(v * 100))) + "%" : pct(v);
 // chances that are all of something, as whole numbers that come to 100: 67.5% and 32.5% were 68% and 33% (CT-4). The bigger one has the odd point
 function pcts(all){
   const x = all.map(v => (+v || 0) * 100), n = x.map(Math.floor); if (Math.abs(x.reduce((a, b) => a + b, 0) - 100) > 1.5) return x.map(Math.round);
@@ -4373,6 +4375,7 @@ const EX_SAYS = {
   rate: (v, r) => "Against an average side they'd [3?let in|score] {0} a game, the " + (r === "1st" ? "" : "{1} ") + "best[2? of {2}|].",
   xg: "On average {1} should get {0} goals out of a game like this one.",
   cards: "On average {1} should get {0} cards in a match like this one.",
+  shots: "On average {1} should have {0} [0:shot|shots]{2} in a game like this one.",
   ref: v => "For {1}, this referee's games run " + (exN(v) ? Math.abs(exN(v)) + (exN(v) > 0 ? " over" : " under") : "about") + " the usual, both sides together.",
   guard: "With this defender on him he's scored {0} points for every 100 times down the floor.",
   par: "The middle first innings here is {0}: half were bigger and half smaller.",
@@ -4408,7 +4411,7 @@ const exSay = raw => { const a = String(raw || "").split("|"), k = a.shift(), sh
 // (on a button, like a heading that sorts, the line comes with whatever it does)
 const tells = (k, ...a) => ' data-ex="' + esc([k, ...a, ""].map(x => x == null ? "" : x).join("|")) + '" role="button" tabindex="0" aria-expanded="false"';
 // a leg's chance, and what $10 gets beside a price (nothing on a break)
-const tellsLeg = l => tells(l.athlete_id === "match" && !CARD_BETS[l.stat] ? "chm" : "ch", pct(l.p), l.price > 1 ? pct(1 / l.price) : ""), tenGets = p => p > 1 && !onBreak() ? '<em class="ten">$10 gets ' + exCash(10 * p) + '</em>' : "";
+const tellsLeg = l => tells(l.athlete_id === "match" && !CARD_BETS[l.stat] && !SHOT_BETS[l.stat] ? "chm" : "ch", pct(l.p), l.price > 1 ? pct(1 / l.price) : ""), tenGets = p => p > 1 && !onBreak() ? '<em class="ten">$10 gets ' + exCash(10 * p) + '</em>' : "";
 const exWay = (pr, more, line) => pr.yesno ? more ? "yes" : "no" : (more ? "over " : "under ") + fmt(line);
 // the one that's open. It's found again when the screen's drawn under it, as a live game's is
 let exAt = null;
@@ -5198,6 +5201,8 @@ function pickCard0(p){
   if (p.done_why && !p.final && (p.status === "hit" || p.status === "bust")) foot.push('<span>' + esc(p.done_why.charAt(0).toUpperCase() + p.done_why.slice(1)) + (p.side === "more" ? ", so it can\'t get there" : ", so the under\'s in") + '</span>');
   else if (p.done_why && (p.final ? p.result === "done" : g.state === "post")) foot.push('<span>' + esc(p.done_why.charAt(0).toUpperCase() + p.done_why.slice(1)) + '</span>');
   if (isComboPick(p) && p.by && g.state !== "pre") foot.push('<span>' + (p.group || []).map(m => esc(String(m.short || m.name).split(" ").pop()) + ' ' + fmt(p.by[m.id] || 0)).join(" · ") + '</span>');
+  // (8.6.50: whose the match's shots are)
+  if (SHOT_BETS[p.stat] && p.stat[0] === "M" && p.by && g.state !== "pre") foot.push('<span>' + esc(g.home || "Home") + ' ' + fmt(p.by.H || 0) + ' · ' + esc(g.away || "Away") + ' ' + fmt(p.by.A || 0) + '</span>');
   const sel = S.selecting && !p.final;
   const who = p.athlete_id === "match" ? (String(p.name || "").includes(" v ") ? p.name : "Match") : p.name;
   const prev = S.prevVals[p.id], bump = prev != null && prev !== p.value && p.value > prev && !p.final ? " bump" : "";
@@ -6346,7 +6351,7 @@ function paceHtml(p, gr){
     for (let i = parts.length - 1; i >= 0; i--) if (/min left$/.test(parts[i])) parts.splice(i, 1);
     parts.push("about " + Math.round(pc.mins_more) + " more min");
   }
-  return '<div class="pace ' + cls + '">' + '<span>' + esc(parts.join(" · ")) + '</span>' + (pc.chance != null ? '<span class="pc"' + (gr ? "" : tells(pc.pre ? "ch" : "live", pct(c), pc.pre && p.odds > 1 ? pct(1 / p.odds) : "")) + '>' + (c >= 1 ? 100 : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)))) + '%<small>' + (pc.pre ? OURS : "chance") + '</small></span>' : '') + '</div>';
+  return '<div class="pace ' + cls + '">' + '<span>' + esc(parts.join(" · ")) + '</span>' + (pc.chance != null ? '<span class="pc"' + (gr ? "" : tells(pc.pre ? "ch" : "live", pctGo(c), pc.pre && p.odds > 1 ? pct(1 / p.odds) : "")) + '>' + (c >= 1 ? 100 : c <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(c * 100)))) + '%<small>' + (pc.pre ? OURS : "chance") + '</small></span>' : '') + '</div>';
 }
 function moveHtml(p){
   if (!p.odds || !p.odds_now || p.status !== "waiting") return "";
@@ -6845,7 +6850,7 @@ function slipCard(s){
   const byHand = open ? s.legs.filter(l => l.cant && !(l.state || l.result)).length : 0;
   if (open && s.chance != null && !byHand){
     const c = +s.chance;
-    h += '<div class="live"><div class="big"><b' + tells("live", pctS(c)) + '>' + (c > 0 && c < 0.01 ? "Under 1%" : pct(c)) + '</b> to land, worth about <b' + tells("worth") + '>' + money(s.worth) + '</b> now</div>' +
+    h += '<div class="live"><div class="big"><b' + tells("live", pctS(c)) + '>' + (c > 0 && c < 0.01 ? "Under 1%" : pctGo(c)) + '</b> to land, worth about <b' + tells("worth") + '>' + money(s.worth) + '</b> now</div>' +
       (c > 0.02 && c < 0.98 ? '<div class="small muted" style="margin-top:3px">A cash out above ' + money(s.worth) + ' beats holding on, going by our numbers' + (s.chance_rough ? '. Rough until every game starts' : '') + '.</div>' : '') + '</div>';
   }
   h += '<div class="tear"></div>';
@@ -6853,7 +6858,7 @@ function slipCard(s){
     const st = l.state || l.result || "", off = st === "void" || st === "push";
     h += '<div class="legrow' + (off ? " voided" : "") + '">' + legMark(st, open && !st && l.status === "live") + '<div class="grow"><div><span class="who" data-gopen="' + esc(l.game_id || "") + '" data-aid="' + esc(l.athlete_id || "") + '">' + esc((l.short || l.name) + " " + l.label) + '</span>' + (l.odds ? ' <span class="muted small">@ ' + (+l.odds).toFixed(2) + '</span>' : '') + (off ? '<span class="vtag">' + (st === "push" ? "Push" : "Void") + '</span>' : '') + '</div>' +
       (open && !st && l.cant ? '<div class="small" style="color:var(--amber)">Overline can\'t follow this one. When it\'s over, tap Settle and say how it went.</div>' : open && !st && l.stuck ? '<div class="small" style="color:var(--amber)">Not started on ESPN</div>'
-        : open && !st && l.progress ? '<div class="small muted">' + esc(l.progress + (l.chance != null && l.status === "live" ? " · " + pct(l.chance) : "")) + '</div>' : '') + '</div></div>';
+        : open && !st && l.progress ? '<div class="small muted">' + esc(l.progress + (l.chance != null && l.status === "live" ? " · " + pctGo(l.chance) : "")) + '</div>' : '') + '</div></div>';
   });
   const cantSay = open ? s.legs.filter(l => (l.state || l.result) === "done") : [];
   if (cantSay.length) h += '<div class="small" style="color:var(--amber);margin-top:6px">ESPN can\'t say how ' + esc(cantSay.length > 1 ? cantSay.length + " of the legs" : (cantSay[0].short || cantSay[0].name) + " " + cantSay[0].label) + ' went. Check your bookie, then mark it with Settle.</div>';
@@ -7274,7 +7279,7 @@ async function shareSlip(s){
   const ours = O.all == null ? null : O.now ? [pathWord({now: O.all}), "to land now"] : [pctOne(O.all), OURS, "#2fe693"];
   return {tier: "", now: O.live, label: s.name || one ? slipKind(s) : "My multi", game: s.name || one || slipName(s), small: s.name || one ? "" : [...new Set(gs.map(g => g.league_short).filter(Boolean))].join(", "), legs: s.legs.map((l, i) => { const st = l.state || l.result || ""; return {name: l.short || l.name, bet: l.label, price: l.odds, st, c: O.each[i]}; }), line: L, result: s.status === "won" || s.status === "lost" ? s.status : "",
     cells: [["$" + (+s.price).toFixed(2), "price"], paid ? [money(s.ret), "paid", "#2fe693"] : ours, [s.legs.filter(l => (l.state || l.result) === "won").length + "/" + n, "legs landed"]].filter(Boolean),
-    text: s.legs.map((l, i) => (l.short || l.name) + " " + l.label + (O.each[i] != null ? " (" + pct(O.each[i]) + ")" : "")).join("\n") + "\n" + n + " legs at $" + (+s.price).toFixed(2) + (O.all != null && !O.now ? " · " + pctOne(O.all) + " Overline's chance" : "") + " · via Overline", alt: slipName(s)};
+    text: s.legs.map((l, i) => (l.short || l.name) + " " + l.label + (O.each[i] != null ? " (" + pctGo(O.each[i]) + ")" : "")).join("\n") + "\n" + n + " legs at $" + (+s.price).toFixed(2) + (O.all != null && !O.now ? " · " + pctOne(O.all) + " Overline's chance" : "") + " · via Overline", alt: slipName(s)};
 }
 
 /* ---------- 8.4: share cards, an image of a pick or a same game multi to drop in a chat ---------- */
@@ -7476,7 +7481,8 @@ function sharePick(p){
   if (dbl) cells.push([dbl.rows.slice(0, 3).map(r => fmt(r.n)).join("/"), "pts/reb/ast", p.result === "won" || (!p.final && p.status === "hit") ? "#2fe693" : p.result === "lost" || (!p.final && p.status === "bust") ? "#ff5169" : null]);
   // (8.6.45: each side's cards, home first, on a bet about both of them)
   if (g.state !== "pre" && p.by && (p.stat === "BTC" || p.stat === "RED")) cells.push([(+p.by[p.stat === "RED" ? "HR" : "H"] || 0) + "-" + (+p.by[p.stat === "RED" ? "AR" : "A"] || 0), p.stat === "RED" ? "red cards" : "cards", p.result === "won" || (!p.final && p.status === "hit") ? "#2fe693" : p.result === "lost" || (!p.final && p.status === "bust") ? "#ff5169" : null]);
-  if (live && p.pace && p.pace.chance != null) cells.push([pct(p.pace.chance), "chance now"]);
+  if (g.state !== "pre" && p.by && SHOT_BETS[p.stat] && p.stat[0] === "M") cells.push([(+p.by.H || 0) + "-" + (+p.by.A || 0), p.stat === "MSOT" ? "on target" : p.stat === "MSOG" ? "on goal" : "shots", null]);
+  if (live && p.pace && p.pace.chance != null) cells.push([pctGo(p.pace.chance), "chance now"]);
   else if (!done && p.pace && p.pace.pre && p.pace.chance != null) cells.push([pct(p.pace.chance), OURS, "#2fe693"]);
   const game = g.away && g.home ? g.away + " @ " + g.home : "", L = g.state === "pre" ? null : pickLine(p);
   const team = p.athlete_id === "match";
@@ -12641,7 +12647,13 @@ function priceAt(m, line, side){
 function matchPriced(pr){ const m = marketFor("match", pr.key); return !!(m && ((m.yes && m.over) || m.line != null) || cardOdds(pr.key)); }
 // 8.6.45: the bets on a soccer match's cards. Nobody's prices on them come through to us, so each has our own chance of it, for any line, from the engine (Dvp.cardsShown): {p: [one or more, two or more...]}
 const CARD_BETS = {BTC:1, RED:1, HCD:1, ACD:1, MCARDS:1};
-function cardOdds(key){ const c = CARD_BETS[key] && S.game && S.game.cards, p = c && c[key]; return p && p.length ? {p} : null; }
+// 8.6.50 (Al, 28 Dec 2026: "Total shots (both and each team), Total SOT (Both and each team)"): and on its shots, the NHL's as well (Dvp.shotsShown: the first line it's not sure of, then more than it, more than the next...)
+const SHOT_BETS = {MSOT:1, HSOT:1, ASOT:1, MSHOTS:1, HSHOTS:1, ASHOTS:1, MSOG:1, HSOG:1, ASOG:1};
+function cardOdds(key, G = S.game || {}){
+  const s = SHOT_BETS[key] && G.shots && G.shots[key];
+  if (s && s.length > 1) return {p: Array(Math.max(0, Math.round(s[0] - 0.5))).fill(0.99).concat(s.slice(1))};
+  const c = CARD_BETS[key] && G.cards, p = c && c[key]; return p && p.length ? {p} : null;
+}
 // the line on one that's nearest to even
 const cardLine = o => o.p.reduce((a, v, i) => Math.abs(v - 0.5) < Math.abs(o.p[a] - 0.5) ? i : a, 0) + 0.5;
 function matchHint(pr){
@@ -14680,7 +14692,9 @@ function odWhy(x, pr, o, c, from, more, last, line){
   const bits = [];
   const mt = D && D.text ? D.text : base.matchup && base.matchup[key] ? base.matchup[key].text : "";
   // (a stat with no words for a thing still has its row when it moved the number, or the rows don't add up to the dial)
-  if (mt) bits.push(["matchup", "Matchup", mt + (w.size != null && !n.matchup ? ". It's in the bookies' line already" : "")]);
+  // (8.6.50: a keeper's saves are the other side's shots on target, less the ones that go in)
+  if (o.net) bits.push(["matchup", "Their shots", ((x.p.team === g.home.abbr ? g.away.short || g.away.abbr : g.home.short || g.home.abbr) || "The other side") + " should have " + fmt(o.net[0]) + (g.sport === "hockey" ? " on goal" : " on target") + " and score " + fmt(o.net[1])]);
+  else if (mt) bits.push(["matchup", "Matchup", mt + (w.size != null && !n.matchup ? ". It's in the bookies' line already" : "")]);
   else if (n.matchup) bits.push(["matchup", "Matchup", "What " + ((x.p.team === g.home.abbr ? g.away.abbr : g.home.abbr) || "the other side") + " give up"]);
   if (avg == null && n.form) bits.push(["form", "Form", "Lately, against the longer run"]);
   if (say.mins == null && n.minutes) bits.push(["minutes", "Minutes", "Lately, against the usual"]);
@@ -14699,7 +14713,7 @@ function odWhy(x, pr, o, c, from, more, last, line){
   const why = {matchup:"the matchup", form:"his form", minutes:"his minutes", out:"who's out", game:"the game itself", rest:+w.size ? "how lines like his usually go" : "how overs usually go"};
   const row = (k, lab, txt) => { const v = n[k]; return '<div' + tells("moves", v, why[k]) + '><b>' + lab + '</b><span>' + esc(txt) + '</span><u class="exd ' + (v > 0 ? "up" : v < 0 ? "dn" : "") + '">' + (v > 0 ? "+" + v : v < 0 ? "\u2212" + -v : "0") + '</u></div>'; };
   // shut, it says the two that moved it most
-  const NM = {matchup:"Matchup", form:"Form", minutes:"Minutes", out:"Who's out", game:"The game", rest:+w.size ? "His line" : more ? "Overs" : "Unders"}, sg = v => '<u class="' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" + v : "\u2212" + -v) + '</u>';
+  const NM = {matchup:o.net ? "Their shots" : "Matchup", form:"Form", minutes:"Minutes", out:"Who's out", game:"The game", rest:+w.size ? "His line" : more ? "Overs" : "Unders"}, sg = v => '<u class="' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" + v : "\u2212" + -v) + '</u>';
   const top = keys.map(k => [k, n[k]]).concat([["rest", left]]).filter(v => v[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2);
   let h = '<details class="od-w"' + (LS.get("odwhy", false) ? " open" : "") + '><summary>What\'s in it<span>' + top.map(v => '<i>' + NM[v[0]] + '</i>' + sg(v[1])).join("") + '</span></summary><div class="st"' + tells("from", odPct(from), o.by === 2 ? "" : 1) + '><b>' + (o.by === 2 ? "Bookies" : "His games") + '</b><span>' + (o.by === 2 ? (o.nb > 2 ? o.nb + " of them together, less their cut" : "Their price, less their cut") : "His last " + Math.max(3, Math.min(15, (base.games || []).filter(z => z.v && z.v[key] != null).length)) + " on their own, no line on him yet") + '</span><u class="exd">' + odPct(from) + '</u></div>' + bits.map(b => row(b[0], b[1], b[2])).join("");
   // (8.6.31: in the NFL it's the size of his line at his position, off three seasons of them)
@@ -14731,16 +14745,18 @@ function oddsInner(x, pr){
 // 8.6.45: a bet on the match's cards says our chance of it, what each side should get, and every other line on it
 function cardsInner(x, pr){
   const g = x.g, o = x.p.isMatch && g.state === "pre" ? cardOdds(pr.key) : null, line = pr.yesno ? 0.5 : parseFloat(x.line), more = x.side !== "less"; if (!o) return "";
-  const c = odAt(o, line, more), C = S.game.cards, e = C.exp || [], n = Math.floor(line) + 1, cells = [], add = (v, l, cls, ...ex) => cells.push('<div' + (cls ? ' class="' + cls + '"' : '') + tells(...ex) + '><b>' + v + '</b><span>' + esc(l) + '</span></div>'), be = x.odds > 1 && !onBreak() ? 1 / x.odds : 0;
+  const c = odAt(o, line, more), shot = !!SHOT_BETS[pr.key], C = (shot ? S.game.shots : S.game.cards) || {}, of = pr.key.slice(1), e = shot ? [C["H" + of + "_X"], C["A" + of + "_X"]] : C.exp || [], n = Math.floor(line) + 1, cells = [], add = (v, l, cls, ...ex) => cells.push('<div' + (cls ? ' class="' + cls + '"' : '') + tells(...ex) + '><b>' + v + '</b><span>' + esc(l) + '</span></div>'), be = x.odds > 1 && !onBreak() ? 1 / x.odds : 0;
   if (c != null) add(odPct(c), "Overline\'s chance", "", "ch", odPct(c), be ? odPct(be) : "");
   if (c != null && be){ const g3 = priceGap(c, x.odds); add(odPct(be), "To break even", g3 > 0 ? "up" : g3 < -1 ? "dn" : "", "be", odPct(be), money(x.odds)); }
   if (pr.key === "BTC") [["HCD", g.home], ["ACD", g.away]].forEach(k => { const q = cardOdds(k[0]); if (q) add(odPct(q.p[0]), k[1].abbr + " to get one", "", "chance", odPct(q.p[0]), hhName(k[1]) + " get a card"); });
-  else if (pr.key !== "RED") (pr.key === "HCD" ? [[g.home, e[0]]] : pr.key === "ACD" ? [[g.away, e[1]]] : [[g.home, e[0]], [g.away, e[1]]]).forEach(k => add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should get", "", "cards", fmt(+(+k[1]).toFixed(1)), hhName(k[0])));
+  else if (pr.key !== "RED") (pr.key[0] === "H" ? [[g.home, e[0]]] : pr.key[0] === "A" ? [[g.away, e[1]]] : [[g.home, e[0]], [g.away, e[1]]]).forEach(k => shot ? add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should have", "", "shots", fmt(+(+k[1]).toFixed(1)), hhName(k[0]), of === "SOT" ? " on target" : of === "SOG" ? " on goal" : "")
+    : add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should get", "", "cards", fmt(+(+k[1]).toFixed(1)), hhName(k[0])));
   let h = '<div class="facts2' + (cells.length === 4 ? " four" : "") + '">' + cells.join("") + '</div>';
   if (!pr.yesno && c != null){
     let r = odRungs(o.p); if (n > 0 && !r.includes(n) && n <= o.p.length + 1){ r.push(n); r.sort((a, b) => a - b); }
     if (r.length > 1) h += '<div class="odds ' + odCls(c) + '"><div class="od-r" style="--n:' + r.length + '">' + r.map(k => { const v = odAt(o, k - 0.5, more); return '<button data-odn="' + k + '" class="' + (k === n ? "on" : "") + '" aria-label="' + esc((more ? k + " or more" : "under " + k) + ", " + odPct(v)) + '"><u>' + odPct(v) + '</u><i style="height:' + Math.round(3 + v * 44) + 'px"></i><small>' + (more ? k + "+" : "&lt;" + k) + '</small></button>'; }).join("") + '</div></div>';
   }
+  if (shot) return h + '<div class="small muted" style="margin:0 2px 2px">' + (of === "SOG" ? "Overtime counts, a shootout doesn\'t." : of === "SOT" ? "Goals count as on target. Own goals and shots that hit the post don\'t." : "Every shot counts: on target, off it and blocked.") + (g.sport === "soccer" ? " It\'s for the 90 minutes and stoppage time." : "") + ' No bookie\'s price on these comes through to us, so the chance is our own.</div>';
   return h + '<div class="small muted" style="margin:0 2px 2px">' + (pr.key === "RED" ? 'A straight red or a second yellow.' : 'Yellows and reds to players count, one card each. A second yellow isn\'t counted, the red is.') + ' No bookie\'s price on these comes through to us, so the chance is our own.</div>';
 }
 // a number tapped is the line just under it
@@ -15836,6 +15852,18 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.50", "28 Dec 2026", "Shots and shots on target", [
+    "Total shots and total shots on target are bets now, for the match and for each team, in every soccer competition. The NHL has shots on goal the same way",
+    "They're read off your slip like the rest of it. \"Over 5.5 Shots on Target\" for the match used to be the leg it couldn't follow",
+    "Each has Overline's chance at any line before the start, and it moves with the game: how many they've had, the score and the time left. Soccer's are marked on the 90 minutes and stoppage time",
+    "They're under Match bets on a game's page, with how many each side should have",
+    "Keeper saves go by how many the other team should have on target, less the ones that go in. Over 1,484 keepers that was closer than going by his own last few games, and one with no price on him was showing far too low",
+    "On a slip these count for what they share with the other legs. A keeper's saves are the other team's shots on target, so the two land together more often than they'd seem to",
+    "Ask Overline takes them: \"over 8.5 shots on target in Arsenal v Chelsea\", \"how many shots will Chelsea have\"",
+    "A name that's said another way on your slip, Alexander for Alex, is ticked straight away",
+    "\"8+ Match Shots On Target\" and \"10+ Corners\" are read as bets by themselves. So is \"Arsenal Goalkeeper 3+ Saves\" with no name on it: it goes on whoever's in goal for them",
+    "A bet that's still going is never 100%. One corner short with an hour left said it was"
+  ]],
   ["8.6.49", "28 Dec 2026", "Bonus bets read off your slip", [
     "A slip you placed with a bonus bet or Bet Credits goes in as one. It says what your slip says it pays, a win counts the winnings only and a loss costs you nothing. It used to go in as your own money",
     "There's a Bonus bet switch on the screen before you add it, for a slip that doesn't say",
@@ -16642,7 +16670,7 @@ function homeBets(){
 function homePickCard(p){
   const g = p.game || {}, on = g.state === "in", c = p.pace && p.pace.chance != null ? +p.pace.chance : null, now = nowSt(p), hit = now === "hit" || now === "won", gone = now === "bust" || now === "lost";
   const what = pickWhat(Object.assign({}, p, {odds: null})), who = p.athlete_id === "match" ? (g.away || "") + " @ " + (g.home || "") : shortName(p);
-  const right = hit ? '<span class="hb-c won">&#10003;</span>' : gone ? '<span class="hb-c lost">&#10005;</span>' : c != null ? '<span class="hb-c' + (c >= 0.6 ? " hi" : c < 0.3 ? " lo" : "") + '">' + pct(c) + '</span>' : '';
+  const right = hit ? '<span class="hb-c won">&#10003;</span>' : gone ? '<span class="hb-c lost">&#10005;</span>' : c != null ? '<span class="hb-c' + (c >= 0.6 ? " hi" : c < 0.3 ? " lo" : "") + '">' + pctGo(c) + '</span>' : '';
   const has = p.stat === "BTC" || p.stat === "RED" ? '<b>' + (+(p.by || {})[p.stat === "RED" ? "HR" : "H"] || 0) + '-' + (+(p.by || {})[p.stat === "RED" ? "AR" : "A"] || 0) + '</b> on ' + (p.stat === "RED" ? "reds" : "cards") : p.line != null && !p.yesno && !isWin(p) && !isCap(p) ? '<b>' + fmt(p.value) + '</b> of ' + fmt(p.line) : noLead(p) ? "In play" : isWin(p) || isCap(p) ? '<b>' + ((+p.value || 0) > 0 ? "+" : "") + fmt(p.value) + '</b>' : '<b>' + fmt(p.value) + '</b>';
   const track = isBtts(p) || isDbl(p) ? "" : trackHtml(p), pg = sideGlow(p.team, g, 0.2);
   return '<div class="hbet pick ' + esc(p.status) + '" role="button" tabindex="0" data-hbp="' + esc(p.id) + '"' + (pg ? ' style="--gca:' + pg + '"' : '') + '><div class="hb-t">' + avatarHtml(p) + '<div class="hb-w"><b>' + esc(who) + '</b><small>' + what + '</small></div>' + right + '</div>' +
@@ -16659,7 +16687,7 @@ function homeSlipCard(x){
   const faces = x.legs.filter(y => y.p).slice(0, 5).map(y => avatarHtml(y.p)).join("") + (n > 5 ? '<em>+' + (n - 5) + '</em>' : '');
   const next = x.legs.find(y => !y.l.state && y.l.status === "live") || x.legs.find(y => !y.l.state);
   const say = next ? (next.l.short || next.l.name || "") + (next.l.progress ? ": " + next.l.progress : "") : "";
-  return '<div class="hbet slip" role="button" tabindex="0" data-hbs="' + esc(s.id) + '"><div class="hb-t"><div class="hb-fs">' + faces + '</div>' + (lost ? '<span class="hb-c lost">&#10005;</span>' : c != null ? '<span class="hb-c' + (c >= 0.6 ? " hi" : c < 0.3 ? " lo" : "") + '">' + (c > 0 && c < 0.01 ? "&lt;1%" : pct(c)) + '</span>' : '') + '</div>' +
+  return '<div class="hbet slip" role="button" tabindex="0" data-hbs="' + esc(s.id) + '"><div class="hb-t"><div class="hb-fs">' + faces + '</div>' + (lost ? '<span class="hb-c lost">&#10005;</span>' : c != null ? '<span class="hb-c' + (c >= 0.6 ? " hi" : c < 0.3 ? " lo" : "") + '">' + (c > 0 && c < 0.01 ? "&lt;1%" : pctGo(c)) + '</span>' : '') + '</div>' +
     '<div class="hb-w"><b>' + esc(slipName(s)) + '</b><small>' + esc(money(s.stake) + " at " + (+s.price).toFixed(2) + ", returns " + money(s.returns)) + '</small></div>' +
     '<div class="hb-segs">' + x.legs.map(seg).join("") + '</div><div class="hb-f"><span><b>' + won + '</b> of ' + n + ' landed</span><span class="nx">' + esc(say) + '</span></div></div>';
 }
@@ -18016,6 +18044,24 @@ async function askBtts(P, teams, say){
   const at = cor && P.line != null && Math.abs(L[0].line - P.line) > .01 ? " The line's " + fmt(L[0].line) + ", so that's the one we've got a chance for." : "";
   return {kind:"list", P, legs:L.slice(0, P.top || 8), say:T.length ? what + ", " + pct(L[0].c) + (P.btc ? " by our own numbers: each side's cards lately, who they're playing and the league." : " by our own ratings and " + (cor ? "any bookie's price on them." : "the bookies' goals line.")) + at + (cor ? " What each side gets and gives up a game is on its page, under Goals." : "") : what + ", likeliest first" + (A.slow ? ", for " + L.length + " of the " + A.slow + " games. The rest were slow to come, so ask again in a minute for the lot." : "."), btns:T.length ? [["Open the game", () => { S.gview = "goals"; openGame(L[0].game_id); }]] : null};
 }
+// 8.6.50: a match's shots, or one side's: "over 8.5 shots on target in Sydney v Macarthur", "how many shots will Chelsea have". No man's line is that high
+function askShotK(P, teams, it){
+  if (!teams.length || P.stats.length !== 1 || P.hits || P.players || ["multi", "results", "outs", "win", "compare"].includes(it)) return null;
+  const sp = askSportOf(teams[0].team.lg), s = sp === "hockey" ? askStat(P, sp) === "SOG" ? "SOG" : "" : sp === "soccer" ? {SOT:"SOT", SH:"SHOTS"}[askStat(P, sp)] || "" : "", q = " " + norm(P.q) + " "; if (!s || /\b(?:who|players?|each|best|most)\b/.test(q)) return null;
+  const whole = teams.length > 1 || /\b(?:match|combined|between them|altogether|both (?:teams|sides)|(?:in|for) the .{2,30} game)\b/.test(q) && !/\b(?:will|do|does|to) (?:.{2,30} )?(?:have|get|take)\b/.test(q);
+  return P.line != null ? P.line >= {SOT:4.5, SHOTS:9.5, SOG:15.5}[s] || whole || /\bteam\b/.test(q) ? {s, whole} : null : whole || /\bhow many\b|\btotal\b/.test(q) ? {s, whole} : null;
+}
+async function askShots(P, K, teams, say){
+  const T = teams.map(x => x.team).slice(0, 2), on = (S.games || []).filter(g => !g.demo && !g.off && g.state !== "post" && T.every(t => [g.home, g.away].some(e => String(e.id) === String(t.id)))).sort((a, b) => a.start < b.start ? -1 : 1), g = on[0], w = {SOT:"shots on target", SHOTS:"shots", SOG:"shots on goal"}[K.s];
+  if (!g) return {kind:"none", quiet:true, say:askJoin(T.map(t => t.s)) + (T.length > 1 ? " aren't on each other here." : " haven't got a game coming up here.")};
+  say("Counting the shots in " + askGameName(g)); if (g.sport === "soccer" && g.state === "pre") await askWait("/api/soc?id=" + encodeURIComponent(g.id), null, 20).catch(() => null);
+  const D = await api("/api/game?id=" + encodeURIComponent(g.id)).catch(() => null), G = D && D.game, open = [["Open the game", () => openGame(g.id)]], hs = askShort(g.home), as = askShort(g.away); if (!G) return {kind:"none", quiet:true, say:"Couldn't read " + askGameName(g) + ". Try again in a minute.", btns:open};
+  if (G.state !== "pre"){ const m = G.match || {}, c = {SOT:"SOT", SHOTS:"SH", SOG:"SOG"}[K.s]; return {kind:"none", quiet:true, say:hs + " " + fmt(+m["H_" + c] || 0) + ", " + as + " " + fmt(+m["A_" + c] || 0) + " on " + w + " so far" + (G.detail ? " (" + G.detail + ")" : "") + ".", btns:open}; }
+  const k = (K.whole ? "M" : String(g.home.id) === String(T[0].id) ? "H" : "A") + K.s, o = cardOdds(k, D), X = D.shots || {}; if (!o) return {kind:"none", quiet:true, say:"We haven't got the numbers on that one yet.", btns:open};
+  const line = P.line != null ? P.line : cardLine(o), more = P.side !== "less", c = odAt(o, line, more), name = m => (K.whole ? "" : (k[0] === "H" ? hs : as) + " ") + (K.whole ? m ? "Over " : "Under " : m ? "over " : "under ") + fmt(line) + " " + w;
+  const L = [more, !more].map(m => { const p = odAt(o, line, m), l = msTip({game_id:g.id, athlete_id:"match", name:name(m), stat:k, side:m ? "more" : "less", line, p, label:name(m)}, g); if (l){ l.est = Math.max(1.01, 1 / (p * 1.06)); l.note = askShort(g.away) + " at " + askShort(g.home); } return l; }).filter(l => l && l.c > 0.03);
+  return {kind:"list", P, legs:L, say:name(more) + (K.whole ? " in " + askGameName(g) : "") + ", " + askAt(g) + ": " + pct(c) + " by our own numbers. " + (K.whole ? hs + " should have " + fmt(+(+X["H" + K.s + "_X"]).toFixed(1)) + " and " + as + " " + fmt(+(+X["A" + K.s + "_X"]).toFixed(1)) : (k[0] === "H" ? hs : as) + " should have " + fmt(+(+X[k + "_X"]).toFixed(1))) + ".", btns:open};
+}
 // a place in the question that can only be looked at, on the game's own page: the weather, the ground
 // the total on one game, at the line that was asked for
 async function askTotal(P, g, say){
@@ -18139,6 +18185,7 @@ async function askRun2(P, say, old, X){
   if (solo && !men.length) return {kind:"html", say:solo.solo.n + "'s matches, surfaces and ranking are on a page of their own.", html:() => "", btns:[["Open " + solo.solo.n, () => openTeam(solo.solo.lg, solo.solo.id)]]};
   if (it === "outs"){ const A = await askOuts(P, men, teams, say), m = (men[0] || {}).more || []; if (men.length === 1 && m.length && A) A.two = m.slice(0, 3).map(x => ({n:x.n, lg:x.lg, lgn:x.tn || x.lgn})); return A; }
   if (P.btts || !men.length && askCrn(P, it)) return askBtts(P, teams, say);
+  const shotK = men.length ? null : askShotK(P, teams, it); if (shotK) return askShots(P, shotK, teams, say);
   if (it === "picks" && men.length && !P.stats.length && P.line == null && !P.should){ const h = await askHis(men[0].man, P, P, say); return h.l.length ? {kind:"list", P, legs:h.l.slice(0, P.top || 4), say:(P.top === 1 ? "The safest that pays $1.30 or more" : "His likeliest bets at $1.30 or more") + ", " + askVs(askNext(men[0].man.lg, men[0].man.t), men[0].man.t) + " " + askAt(askNext(men[0].man.lg, men[0].man.t)) + "."} : {kind:"none", say:h.why.trim()}; }
   if (it === "compare" && men.length > 1 || men.length === 2 && !it) return {kind:"cmp", men:men.slice(0, 2).map(x => x.man), key:askStat(P, askSportOf(men[0].man.lg)) || ""};
   if (men.length && it !== "games" && it !== "results") return askMan(P, men[0], N, say);
@@ -19454,7 +19501,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.49";
+    s.src = "engine.js?v=8.6.50";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
