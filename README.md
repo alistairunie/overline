@@ -46,6 +46,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.51** (30 Dec 2026): The whole game on one page
 - **8.6.50** (28 Dec 2026): Shots and shots on target
 - **8.6.49** (28 Dec 2026): Bonus bets read off your slip
 - **8.6.48** (28 Dec 2026): Two touchdowns, a hat-trick, five wickets
@@ -57,7 +58,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.41** (26 Dec 2026): An Ask that listens, numbers that agree, and a way to take a break
 - **8.6.40** (27 Dec 2026): Ask Overline anything, see who's out, and get told when your price is there
 - **8.6.39** (25 Dec 2026): The Boxing Day Test, and a week of cricket results
-- **8.6.38** (25 Dec 2026): Maps on every game, and shot maps for soccer, the NBL and cricket
 
 ## How to use it
 

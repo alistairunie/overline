@@ -15,7 +15,10 @@
                                "ro" and "rd" in a team: carries, yards and touchdowns by lane. Soccer's are shots, on target and goals. Cricket's are scoring shots,
                                runs, fours and sixes, the zones from the batter's leg side round (so a left-hander's go with a right-hander's), "n" is innings,
                                and "p" beside "t" is the season before, the same way. "w" has the men who've played for more than one side.
-    shots/<league>/<team>.json {"v": 1, "to", "n", "p": {player: [name, shots]}}, in the NFL [name, catches, throws, runs] and in cricket [name, shots, "L" or "R"]
+                               8.6.51, for a game's Overview: beside "o" and "d" a team has "ho" and "hd", how its shots came about and how the ones it gave up did (HOW kinds: how_ball,
+                               how_ice, how_pitch), [attempts by kind, points or goals by kind], with the league's in "lg"'s "h". "b" and "v" are its own numbers and what it's given up,
+                               [games, sums...] in the order "bc" has their names (SIDE). The NFL has no "ho": its cells and lanes say it already.
+    shots/<league>/<team>.json {"v": 1, "to", "n", "p": {player: [name, shots]}}, in basketball [name, shots, how] (a digit a shot, with the same "!"s), in the NFL [name, catches, throws, runs] and in cricket [name, shots, "L" or "R"]
     shots/<league>-done.json   the games that are in them, for the job only
 
    A soccer side plays in several competitions and a man's map is all of them, so its players are in shots/soccer/<team>.json whatever the game, and "w" and the
@@ -170,9 +173,73 @@ def played(d, lg):
     return out
 
 
-def read_ball(d, lg):
-    men, out = played(d, lg), {}
+# How a shot came about (8.6.51, for a game's Overview). ESPN has a word for each one ("Pullup Jump Shot", "Cutting Layup Shot") and the clock says which were on the
+# break. Pick and roll by name is only in the NBA's own tracking, which can't be used with betting: what comes off one is here, the pull-ups and drives of the man with
+# the ball and the rolls to the hoop.
+HOW = {"nba": 7, "wnba": 7, "nbl": 7, "nhl": 6}
+HOW.update({l: 8 for l in SOCCER})
+BREAK = 7   # seconds after a steal or a defensive rebound
+
+
+def how_ball(ty, text, quick, again):
+    """0 spot-up, 1 pull-up, 2 drive, 3 cut or roll, 4 post-up, 5 on the break, 6 putback."""
+    t = (ty + " " + text).lower()
+    if "putback" in t or "tip shot" in t or "tip dunk" in t or "tip layup" in t or "tip in" in t or again:
+        return 6
+    if quick:
+        return 5
+    if ty == "Shot":   # the NBL's word for a man going to the hoop (half of them are from inside four feet)
+        return 2
+    if "cutting" in t or "alley" in t:
+        return 3
+    if "pullup" in t or "step back" in t:
+        return 1
+    if "driving" in t or "floating" in t or "running" in t:
+        return 2
+    if "turnaround" in t or "fade" in t or "hook" in t:
+        return 4
+    return 3 if "layup" in t or "dunk" in t or "finger roll" in t else 0
+
+
+def secs(v):
+    """What's left on the clock, in seconds: "5:32", or "32.1" inside the last minute."""
+    try:
+        a = str(v).split(":")
+        return float(a[0]) * 60 + float(a[1]) if len(a) > 1 else float(a[0])
+    except ValueError:
+        return 0.0
+
+
+def hows(d):
+    """[how, for each play in the game that's a shot, None for the rest]."""
+    out, live, own, per = [], None, None, None
+    sides = [str(c["team"]["id"]) for c in d["header"]["competitions"][0]["competitors"]]
     for p in d.get("plays", []):
+        ty, text, team, at = p["type"]["text"], p.get("text") or "", str((p.get("team") or {}).get("id") or ""), secs((p.get("clock") or {}).get("displayValue"))
+        low, who = ty.lower(), p.get("participants") or []
+        man = str(who[0]["athlete"]["id"]) if who else ""
+        if p["period"]["number"] != per:
+            per, live, own = p["period"]["number"], None, None
+        how = None
+        if p.get("shootingPlay") and "Free Throw" not in ty:
+            quick = live is not None and live[0] == team and 0 <= live[1] - at <= BREAK
+            again = own is not None and own[0] == team and own[2] == man and 0 <= own[1] - at <= 2.5 and p.get("pointsAttempted") != 3 and "three point" not in text
+            how, live, own = how_ball(ty, text, quick, again), None, None
+        elif "defensive rebound" in low:
+            live, own = (team, at), None
+        elif "offensive rebound" in low:
+            live, own = None, (team, at, man)
+        elif "steal" in text.lower():
+            live, own = (next((t for t in sides if t != team), ""), at), None
+        elif any(w in low for w in ("turnover", "bad pass", "lost ball", "free throw", "timeout", "foul", "violation", "travel", "end")):
+            live, own = None, None
+        out.append(how)
+    return out
+
+
+def read_ball(d, lg):
+    men, out, came = played(d, lg), {}, hows(d)
+    for p, how in zip(d.get("plays", []), came):
         c, who = p.get("coordinate") or {}, p.get("participants") or []
         x, y = c.get("x"), c.get("y")
         # (the NBL's dunks come without a place, and some of its layups: they're at the hoop)
@@ -184,9 +251,23 @@ def read_ball(d, lg):
         if lg == "nba" and "Heave" in p["type"]["text"] and not p.get("scoringPlay"):
             continue
         team, pid = str(p["team"]["id"]), str(who[0]["athlete"]["id"])
-        x, y = place_ball(x, y, p.get("pointsAttempted") == 3 or "three point" in p["text"], lg)
-        out.setdefault(team, []).append((pid, enc_ball(x, y, p.get("scoringPlay")), zone_ball(x, y, lg), [1, 1 if p.get("scoringPlay") else 0]))
+        three = p.get("pointsAttempted") == 3 or "three point" in p["text"]
+        x, y = place_ball(x, y, three, lg)
+        out.setdefault(team, []).append((pid, enc_ball(x, y, p.get("scoringPlay")), zone_ball(x, y, lg), [1, 1 if p.get("scoringPlay") else 0], how, (3 if three else 2) if p.get("scoringPlay") else 0))
     return men, out
+
+
+def how_ice(p):
+    """0 wrist, 1 snap, 2 slap, 3 a tip or a deflection, 4 a backhand, 5 on the power play whatever it was. None into an empty net."""
+    t, on = p.get("text") or "", (p.get("strength") or {}).get("text")
+    if on == "Empty Net":
+        return None
+    if on == "Power Play":
+        return 5
+    for i, w in ((2, r"Slap"), (1, r"Snap"), (3, r"Tip-In|Tip|Deflected|Bat|Poke"), (4, r"Backhand|Wrap-around")):
+        if re.search(r"\b(%s)\b" % w, t):
+            return i
+    return 0
 
 
 def read_ice(d, lg):
@@ -199,13 +280,58 @@ def read_ice(d, lg):
         end[key] = end.get(key, 0) + c["x"]
         who = [w for w in p.get("participants") or [] if w.get("type") in ("shooter", "scorer", None)] or p.get("participants") or []
         if ty != "Missed" and who:
-            raw.append((team, key, str(who[0]["athlete"]["id"]), c["x"], c["y"], ty == "Goal"))
-    for team, key, pid, x, y, goal in raw:
+            raw.append((team, key, str(who[0]["athlete"]["id"]), c["x"], c["y"], ty == "Goal", how_ice(p)))
+    for team, key, pid, x, y, goal, how in raw:
         if end[key] < 0:
             x, y = -x, -y
         x, y = snap_ice(x, y)
-        out.setdefault(team, []).append((pid, enc_ice(x, y, goal), zone_ice(x, y), [1, 1 if goal else 0]))
+        out.setdefault(team, []).append((pid, enc_ice(x, y, goal), zone_ice(x, y), [1, 1 if goal else 0], how, 1 if goal else 0))
     return men, out
+
+
+# Each side's own numbers out of the game, for how two of them compare (8.6.51): the names go in the file with them.
+SIDE = {
+    "ball": "PTS,FGM,FGA,3PM,3PA,FTM,FTA,OREB,REB,AST,STL,BLK,TO,PITP,FBP",
+    "ice": "G,SOG,PPG,PPO,FOW,HIT,BLK,GV,TK,PIM",
+    "nfl": "PTS,YDS,PLAYS,PASS,RUSH,1D,3DM,3DA,RZM,RZA,SACK,SKY,TO,PEN",
+    "soc": "G,SH,SOT,POSS,COR,FOUL,YC,RC,SV,PM,PA,XM,XA",
+}
+
+
+def kind_of(lg):
+    return "ball" if lg in ("nba", "wnba", "nbl") else "ice" if lg == "nhl" else "nfl" if lg == "nfl" else "soc" if lg in SOCCER else ""
+
+
+def numbers(d, lg):
+    """{team: [its numbers in SIDE's order]}, or nothing where the box hasn't both sides' in it."""
+    k, out, score = kind_of(lg), {}, {}
+    if not k:
+        return out
+    for c in d["header"]["competitions"][0]["competitors"]:
+        score[str(c["team"]["id"])] = int(num(c.get("score")) or 0)
+    for t in (d.get("boxscore") or {}).get("teams", []):
+        v = {x.get("name"): str(x.get("displayValue") or "0") for x in t.get("statistics") or []}
+        one = lambda name: num(v.get(name, "0").replace("%", "")) or 0
+        two = lambda name: [num(x) or 0 for x in (re.split(r"[-/]", v.get(name, "0-0")) + ["0"])[:2]]
+        tid = str(t["team"]["id"])
+        if len(v) < 5 or tid not in score:
+            continue
+        if k == "ball":
+            f, m, l = two("fieldGoalsMade-fieldGoalsAttempted"), two("threePointFieldGoalsMade-threePointFieldGoalsAttempted"), two("freeThrowsMade-freeThrowsAttempted")
+            # (the NBL has every one of them down again as the team's own, and the two together as the total: 24 for a side that gave it up 12 times)
+            his, own = one("turnovers"), one("teamTurnovers")
+            row = [score[tid]] + f + m + l + [one("offensiveRebounds"), one("totalRebounds"), one("assists"), one("steals"), one("blocks"),
+                                              his if own >= his else his + own, one("pointsInPaint"), one("fastBreakPoints")]
+        elif k == "ice":
+            row = [score[tid], one("shotsTotal"), one("powerPlayGoals"), one("powerPlayOpportunities"), one("faceoffsWon"), one("hits"), one("blockedShots"), one("giveaways"), one("takeaways"), one("penaltyMinutes")]
+        elif k == "nfl":
+            third, red, sack = two("thirdDownEff"), two("redZoneAttempts"), two("sacksYardsLost")
+            row = [score[tid], one("totalYards"), one("totalOffensivePlays"), one("netPassingYards"), one("rushingYards"), one("firstDowns")] + third + red + sack + [one("turnovers"), two("totalPenaltiesYards")[1]]
+        else:
+            row = [score[tid], one("totalShots"), one("shotsOnTarget"), one("possessionPct"), one("wonCorners"), one("foulsCommitted"), one("yellowCards"), one("redCards"), one("saves"),
+                   one("accuratePasses"), one("totalPasses"), one("accurateCrosses"), one("totalCrosses")]
+        out[tid] = row
+    return out if len(out) == 2 else {}
 
 
 def short_key(name):
@@ -265,6 +391,23 @@ def read_throws(d, lg):
     return men, out
 
 
+def how_pitch(t, pen):
+    """0 open play in the box, 1 a cross, 2 a through ball, 3 from outside the box, 4 a fast break, 5 a corner, 6 a free kick, 7 a penalty."""
+    if pen:
+        return 7
+    if "from a direct free kick" in t or "following a set piece situation" in t:
+        return 6
+    if "following a corner" in t:
+        return 5
+    if "following a fast break" in t:
+        return 4
+    if "with a through ball" in t:
+        return 2
+    if "with a cross" in t:
+        return 1
+    return 3 if "outside the box" in t or "more than" in t or " yards" in t else 0
+
+
 def read_pitch(d, lg):
     """Every shot but the own goals. A play has names and no numbers, so who it was is looked up on his side's team sheet."""
     men, ids, side, out = {}, {}, {}, {}
@@ -288,8 +431,9 @@ def read_pitch(d, lg):
         on = goal or how in (2, 6)
         who = [w["athlete"].get("displayName") for w in p.get("participants") or [] if w.get("athlete")]
         x, y = snap_pitch(x, y)
-        out.setdefault(team, []).append((ids[team].get(who[0]) if who else None, enc_pitch(x, y, how, " header " in (c.get("text") or p.get("text") or "")), zone_pitch(x, y, pen),
-                                         [1, 1 if on else 0, 1 if goal else 0]))
+        said = c.get("text") or p.get("text") or ""
+        out.setdefault(team, []).append((ids[team].get(who[0]) if who else None, enc_pitch(x, y, how, " header " in said), zone_pitch(x, y, pen),
+                                         [1, 1 if on else 0, 1 if goal else 0], how_pitch(said, pen), 1 if goal else 0))
     return men, out
 
 
@@ -651,19 +795,35 @@ class Book:
         blank, lanes = lambda: [[0] * n for _ in range(k)], lambda: [[0] * LANES for _ in range(3)]
         lg = self.head["lg"] or {"n": 0, "a": blank()}
         fresh = lambda: {"n": 0, "o": blank(), "d": blank()}
+        nh, box = HOW.get(self.lg, 0), numbers(d, self.lg)
+        came = lambda: [[0] * nh for _ in range(2)]
+        if box:
+            self.head["bc"] = SIDE[kind_of(self.lg)]
         for t, o in ((home, away), (away, home)):
             here, them = self.head["t"].setdefault(t, fresh()), self.head["t"].setdefault(o, fresh())
             here["n"] += 1
+            if box:   # its own numbers in "b" and what it gave up in "v", with how many games they're out of
+                for name, of in (("b", t), ("v", o)):
+                    had = here.get(name) or [0] * (len(box[of]) + 1)
+                    here[name] = [round(a + b, 1) for a, b in zip(had, [1] + box[of])]
             lg["n"] += 1
-            got, threw, ran = {}, {}, {}
+            got, threw, ran, how = {}, {}, {}, {}
             for s in shots.get(t, []):
+                if nh and s[4] is not None:
+                    for row, name in ((here, "ho"), (them, "hd"), (lg, "h")):
+                        if name not in row:
+                            row[name] = came()
+                        row[name][0][s[4]] += 1
+                        row[name][1][s[4]] += s[5]
+                    if s[0]:
+                        how[s[0]] = how.get(s[0], "") + str(s[4])
                 for i in range(k):
                     here["o"][i][s[2]] += s[3][i]
                     them["d"][i][s[2]] += s[3][i]
                     lg["a"][i][s[2]] += s[3][i]
                 if s[0]:
                     got[s[0]] = got.get(s[0], "") + s[1]
-                if len(s) > 4 and s[4]:
+                if nfl and s[4]:
                     threw[s[4]] = threw.get(s[4], "") + s[1]
             for s in runs.get(t, []):
                 for i in range(3):
@@ -689,6 +849,10 @@ class Book:
                 row[0] = name
                 if not nfl or pid in got:
                     row[1] += "!" + got.get(pid, "")
+                if kind_of(self.lg) == "ball":   # (how each of them came about, a digit a shot, game by game as they are)
+                    if len(row) < 3:
+                        row.append("!" * (row[1].count("!") - 1))
+                    row[2] += "!" + how.get(pid, "")
                 if nfl and pid in threw:
                     row[2] += "!" + threw[pid]
                 if nfl and pid in ran:

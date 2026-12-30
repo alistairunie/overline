@@ -2236,6 +2236,63 @@ body.hasms .panel.show~.msbar{bottom:calc(env(safe-area-inset-bottom) + 14px);z-
 .mpt .fit{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.3}.mpt .fit b{font-weight:750;color:var(--text)}.mpt .fit.hi b{color:var(--accent)}.mpt .fit.lo b{color:#8fb4f5}
 .mpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.mpm.run{grid-template-columns:repeat(7,minmax(0,1fr))}.mpm i{display:flex;align-items:center;justify-content:center;height:31px;border-radius:6px;font:750 13px/1 var(--num);color:#fff;box-shadow:inset 0 0 0 1px var(--line)}.mpm.run i{height:64px;font-size:11.5px}
 .mpmoreb{display:block;margin:12px auto 0}.mpgo{display:block;margin:12px auto 2px}.mp .shc{margin:10px 2px 0}
+/* 8.6.51: a game's Overview. The card, the faces, the squares and the tiles are the app's own; what's here is how the two sides sit across from each other */
+.ovw{padding-top:2px}.ovw .hsec{margin:24px 2px 10px}.ovw .card{margin-bottom:0}.ovw .mpg.ovh-g{margin-top:10px}
+.ovt{--ch:var(--text);--cv:var(--faint)}.ovt .wbar .end b.nm{font:750 17px/1.2 var(--ui);color:var(--text)}
+.ovt .sk{display:block;width:62px;height:.82em;border-radius:6px;background:rgba(150,172,212,.14)}.ovt .wbar .sk{width:74px;margin:2px 0 7px}.ovt .end.r .sk{margin-left:auto}.ovt .bar:empty{background:rgba(150,172,212,.13)}
+.ovt-l{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:13px;font-size:12px;font-weight:600;color:var(--muted)}
+.ovt-f{display:flex;gap:4px}.ovt-l>:last-child{justify-content:flex-end}.ovt-l>span{text-align:center;line-height:1.25}.ovt-l small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.ovt-f i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:800 11px/1 var(--ui);background:rgba(150,172,212,.13);color:var(--muted)}
+.ovt-f i.W{background:rgba(47,224,138,.17);color:var(--green)}.ovt-f i.L{background:rgba(255,77,99,.17);color:#ff8a99}
+.ovt-t{margin-top:13px;border-top:1px solid var(--line)}
+.ovt-r{display:grid;grid-template-columns:86px minmax(0,1fr) 86px;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ovt-r:last-child{border:0;padding-bottom:1px}
+.ovt-r .h,.ovt-r .a{display:flex;align-items:baseline;gap:6px;min-width:0}.ovt-r .a{flex-direction:row-reverse}
+.ovt-r .h>b,.ovt-r .a>b{font:800 22px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.ovt-r .on>b{color:var(--text)}
+.ovt-r small{font-size:12px;font-weight:600;color:var(--muted)}.ovt-r.ps b{font-size:27px}.ovt-r.ps .m span{margin:0}
+.ovt-r .m{text-align:center;min-width:0}.ovt-r .m span{display:block;font-size:12.5px;line-height:1.25;font-weight:600;color:var(--muted)}
+.ovt-r .bb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px}
+.ovt-r .bb i{position:relative;height:4px;border-radius:2px;background:rgba(150,172,212,.13);overflow:hidden}
+.ovt-r .bb i::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--w);border-radius:2px;background:var(--ch);transform-origin:right}.ovt-r .bb i:last-child::after{right:auto;left:0;background:var(--cv);transform-origin:left}
+.ovk{padding:3px 15px}.ovk-r{display:flex;align-items:center;gap:13px;width:100%;padding:12px 0;text-align:left;border-top:1px solid var(--line)}.ovk-r:first-child{border:0}
+.ovk-r .th{flex:none;width:44px;display:grid;place-items:center}.ovk-r .th .av{width:42px;height:42px}.ovk-r .th>img,.ovk-r .th>.tlogo{width:36px;height:36px;object-fit:contain}
+.ovk-r .tw{display:flex}.ovk-r .tw>*{width:25px!important;height:25px!important;object-fit:contain}.ovk-r .tw>*+*{margin-left:-4px}
+.ovk-r .tx{min-width:0}.ovk-r .tx b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}.ovk-r .tx span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--muted)}
+.ovw .card.ovs{position:relative;padding:0;overflow:hidden;background:radial-gradient(90% 100% at 0 0,var(--ha,transparent),transparent 66%),radial-gradient(90% 100% at 100% 0,var(--hb,transparent),transparent 66%),var(--card)}
+.ovs-t{position:relative;display:grid;grid-template-columns:1fr 1fr;height:186px}
+.ovs-t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(transparent,rgba(17,26,45,.94) 88%);pointer-events:none}.ovs-t>.v{position:absolute;z-index:1;left:50%;top:78px;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(8,13,24,.72);box-shadow:0 0 0 1px var(--line2);font:700 13px/1 var(--ui);color:var(--muted)}
+.ovs-p{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;overflow:hidden;padding:0 15px 12px;text-align:left}.ovs-p.away{align-items:flex-end;text-align:right}
+.ovs-p .cut{position:absolute;left:50%;bottom:26px;height:146px;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+.ovs-p .rd{display:none;position:absolute;left:50%;top:20px;transform:translateX(-50%)}.ovs-p .rd.on,.ovs-p.nc .rd{display:grid}.ovs-p.nc .cut{display:none}.ovs-p .rd .av{width:86px;height:102px}.ovs-p .rd .face:not(.haspic){background:none}.ovs-p .rd .face:not(.haspic)::before{display:none}.ovs-p .rd .face:not(.haspic) .jsy{left:0;top:4%;width:100%;height:92%}
+.ovs-p .nm{position:relative;z-index:1;max-width:100%}.ovs-p .nm small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}.ovs-p .nm b{display:block;font:800 29px/.95 var(--num);text-transform:uppercase;overflow-wrap:anywhere}.ovs-p .nm b.s{font-size:22px}
+.ovs .ovt-t{margin:0 15px;padding-bottom:8px}.ovs .ovt-r{grid-template-columns:72px minmax(0,1fr) 72px;padding:9px 0}.ovs .ovt-r .h>b,.ovs .ovt-r .a>b{font-size:21px}
+.ovh{padding:13px 15px}.ovh-r{display:grid;grid-template-columns:96px minmax(0,1fr) 44px 76px;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line)}
+.ovh-r.hd{border:0;padding:0 0 7px;align-items:end;font-size:12px;line-height:1.25;font-weight:600;color:var(--muted)}.ovh-r.hd b{font:inherit;text-align:right}
+.ovh-r .n{font-size:13px;font-weight:650;line-height:1.25}.ovh-r .br{display:flex;align-items:center;gap:8px}.ovh-r .tk{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(150,172,212,.13)}
+.ovh-r .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:4px;background:#dbe5f6;transform-origin:left}.ovh-r .tk u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--accent);box-shadow:0 0 0 1.5px var(--card)}
+.ovh-r .br em{flex:none;width:34px;font:800 15px/1 var(--num);font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.ovh-r:not(.hd)>b{font:800 15px/1 var(--num);font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}.ovh-r:not(.hd)>b.g{font:650 12.5px/1.2 var(--ui)}.ovw .ovh-r b.hi{color:var(--accent2)}.ovw .ovh-r b.lo{color:#8fb4f5}
+.ovh-k{display:flex;flex-wrap:wrap;gap:5px 15px;margin-top:5px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}.ovh-k span{display:inline-flex;align-items:center;gap:6px}
+.ovh-k u{width:2px;height:13px;border-radius:1px;background:var(--accent)}.ovh-k i{width:11px;height:11px;border-radius:3px}.ovh-k .hot{background:var(--accent2)}.ovh-k .cold{background:#8fb4f5}
+.ovh-w{margin-top:10px;font-size:13px;line-height:1.45;color:var(--muted)}.ovh-w b{color:var(--text)}
+.ovp-b{display:grid;gap:7px;margin:3px 0 2px}.ovp-b>span{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 7px}.ovp-b em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovp-b i{grid-column:1/-1;grid-row:2;height:4px;width:var(--w);min-width:4px;border-radius:2px;background:#5f7399;transform-origin:left}.ovp-b i.hi{background:var(--accent)}.ovp-b i.lo{background:#5b8fe6}.ovp-b b{font:800 14px/1 var(--num);text-align:right;font-variant-numeric:tabular-nums}
+.ovn{padding:3px 15px}.ovn-r{display:grid;grid-template-columns:42px minmax(0,1fr) 86px 50px;align-items:center;gap:7px 11px;width:100%;padding:13px 0;text-align:left;border-top:1px solid var(--line)}.ovn-r:first-child{border:0}
+.ovn-r .av{width:42px;height:42px}.ovn-r .who{min-width:0}.ovn-r .who b{display:block;font-size:14.5px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovn-r .who small{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--muted)}.ovn-r .who em{font-style:normal;font-weight:700;color:var(--text);white-space:nowrap}
+.ovn-r .sb{position:relative;display:flex;align-items:flex-end;gap:3px;height:36px}.ovn-r .sb i{flex:1;border-radius:2.5px 2.5px 1px 1px;background:rgba(255,77,99,.62);transform-origin:bottom}.ovn-r .sb i.y{background:var(--green)}.ovn-r .sb u{position:absolute;left:-3px;right:-3px;height:0;border-top:1.5px dashed rgba(238,243,250,.55)}
+.ovn-r .c{text-align:right}.ovn-r .c b{font:800 25px/1 var(--num);font-variant-numeric:tabular-nums}.ovn-r .c.g b{color:var(--green)}
+.ovn-r .sp{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:3px 13px;font-size:12px;font-weight:550;color:var(--muted)}.ovn-r .sp b{font-weight:750;color:var(--text);font-variant-numeric:tabular-nums}
+.ovg{padding:13px 15px 12px}.ovg-h{display:flex;justify-content:space-between}.ovg-h span{display:flex;align-items:center;gap:8px;font-size:14px}.ovg-h .a{flex-direction:row-reverse}.ovg-h .tlogo{width:22px;height:22px}.ovg .ovt-t{margin-top:10px}
+.ovg .ovt-r .h,.ovg .ovt-r .a{flex-direction:column;align-items:flex-start;gap:4px}.ovg .ovt-r .a{align-items:flex-end}.ovg .ovt-r .h>b,.ovg .ovt-r .a>b{color:var(--text)}.ovg .ovt-r small{white-space:nowrap}.ovg .bb i{height:6px;border-radius:3px}.ovg .bb i::after{border-radius:3px;background:#5f7399!important}.ovg .bb i.hi::after{background:var(--accent)!important}.ovg .bb i.lo::after{background:#5b8fe6!important}
+.ovm{display:flex;gap:9px;margin:0 -14px;padding:1px 14px 3px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 14px}.ovm::-webkit-scrollbar{display:none}
+.ovm-c{flex:none;width:126px;padding:11px 12px;border-radius:16px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line);text-align:left;scroll-snap-align:start}.ovm-c small{display:block;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.ovm-c span{display:flex;align-items:center;gap:7px;padding:3px 0;color:var(--muted)}.ovm-c .tlogo{width:18px;height:18px}.ovm-c em{flex:1;min-width:0;font-style:normal;font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovm-c b{font:800 17px/1 var(--num);font-variant-numeric:tabular-nums}.ovm-c .on{color:var(--text)}
+.ovw .cg>.cg-h,.ovf .cbv>.cg-h{display:none}.ovw .cg-src{margin:8px 4px 0}.ovf-w{margin-top:24px;display:grid;gap:9px}.ovf-w.one{margin-top:12px}.ovf-h{display:flex;align-items:center;gap:9px;width:100%;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px var(--line);text-align:left;font-size:14.5px}.ovf-h small{flex:1;color:var(--muted);font-size:12.5px;font-weight:600}.ovf-h .chev{margin-left:auto;color:var(--muted);font-size:19px;line-height:1;transition:transform .2s var(--ease)}.ovf.on .chev{transform:rotate(90deg)}.ovf.on .card{margin-top:9px}
+.ovw-w{display:flex;flex-direction:column;justify-content:center;gap:14px}.ovw-w i{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(150,172,212,.09),rgba(150,172,212,.18),rgba(150,172,212,.09));background-size:200% 100%;animation:ovshim 1.5s linear infinite}.ovw-w i:nth-child(2){width:78%}.ovw-w i:nth-child(3){width:54%}
+@keyframes ovshim{from{background-position:200% 0}to{background-position:0 0}}@keyframes ovgrow{from{transform:scaleX(0)}}@keyframes ovrise{from{transform:scaleY(0)}}
+.ovw .card.enter .bb i::after,.ovw .card.enter .tk i{animation:ovgrow .6s var(--ease) both;animation-delay:calc(var(--el) * -1ms)}
+@media (prefers-reduced-motion:reduce){.ovw .card.enter .bb i::after,.ovw .card.enter .tk i,.ovw-w i{animation:none}}
+@media (max-width:384px){.ovh-r{grid-template-columns:minmax(0,1fr) 48px 78px}.ovh-r.hd>:first-child{display:none}.ovh-r .br{grid-column:1/-1;grid-row:2}.ovh-r.hd .br,.ovh-r.hd>span{grid-row:auto}.ovn-r{grid-template-columns:42px minmax(0,1fr) 74px 47px}.ovn-r .sp{gap:3px 11px}.ovn-r .sp span:first-child{display:none}.ovh-g .who small{white-space:nowrap}}
+@media (max-width:339px){.ovt-r{grid-template-columns:76px minmax(0,1fr) 76px}.ovn-r .sb{display:none}.ovn-r{grid-template-columns:42px minmax(0,1fr) 47px}}
 /* 8.6.35 (number 36): how a bet went, a line through its game */
 .pathw{margin:12px 0 2px;padding-top:11px;border-top:1px solid var(--line)}
 /* 8.6.37: folded away until the card's tapped */
@@ -3605,6 +3662,10 @@ html.tx .tm-ctl{flex-wrap:wrap}
 html.tx .segs.gseg.g5,html.tx .segs.gseg.g6{flex-wrap:wrap;overflow:visible}html.tx .segs.gseg.g5 button,html.tx .segs.gseg.g6 button{flex:1 1 30%}
 @media (max-width:480px){html.tx .pg{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 html.tx .pg-c .pg-v,html.tx .pg-c .pg-v.tt{flex-wrap:wrap;row-gap:3px}html.tx .pg-c .pg-h{flex-wrap:wrap}
+html.tx .ovt-r{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.1fr)}html.tx .ovt-r .h,html.tx .ovt-r .a{flex-wrap:wrap}html.tx .ovt-l{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}html.tx .ovt-l small{display:none}html.tx .ovt-f{gap:2px}html.tx .ovg .ovt-r small{white-space:normal}html.tx .ovg .ovt-r .a{text-align:right}
+html.tx .ovh-r{grid-template-columns:minmax(0,1fr) 62px 94px;column-gap:10px}html.tx .ovh-r.hd>:first-child{display:none}html.tx .ovh-r .br{grid-column:1/-1;grid-row:2}html.tx .ovh-r.hd>span{grid-row:auto}html.tx .ovh-r .br em{width:auto;min-width:34px}
+html.tx .ovn-r{grid-template-columns:42px minmax(0,1fr) auto}html.tx .ovn-r .sb{grid-column:2/-1;grid-row:2}html.tx .ovn-r .c{grid-column:3;grid-row:1}html.tx .ovn-r .who b{white-space:normal}html.tx .ovp-b em{white-space:normal}html.tx .ovm-c{width:150px}html.tx .ovf-h{flex-wrap:wrap}
+@media (max-width:480px){html.tx2 .mpg.ovh-g{grid-template-columns:minmax(0,1fr)}html.tx2 .ovs .ovt-r{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)}}
 html.tx .formrow .who{flex-wrap:wrap;row-gap:0}html.tx .mrow .mr small,html.tx .seg.mkseg button{white-space:normal}
 /* a pick's head and its row of numbers, reasons in full, and a few rows that were set to one line */
 html.tx .pk-hd{flex-wrap:wrap;row-gap:8px}html.tx .pk-stats{flex-wrap:wrap;row-gap:10px}html.tx2 .pk-stats>div{flex:1 1 42%}html.tx2 .pk-stats>div:nth-child(odd){border-left:0;padding-left:1px}html.tx .pk-stats small{white-space:normal}
@@ -3644,7 +3705,7 @@ html.calm .spin:before{width:42%}
 html.calm .hero,html.calm .card.gcard,html.calm .tn-hero{background:#141f37}
 html.calm .pkhero,html.calm .feedhero,html.calm .mphero,html.calm .home-hero{background:#162036}
 html.calm .pbanner:not(.gold){background:linear-gradient(rgba(61,220,151,.07),rgba(61,220,151,.07)),var(--card)}
-html.calm .card.game,html.calm .hbet,html.calm .hnext .ng,html.calm .hl-rec,html.calm .card.predcard{background:var(--card)}
+html.calm .card.game,html.calm .hbet,html.calm .hnext .ng,html.calm .hl-rec,html.calm .card.predcard,html.calm .ovw .card.ovs{background:var(--card)}
 html.calm .hln.won{background:linear-gradient(rgba(47,224,138,.08),rgba(47,224,138,.08)),var(--card)}html.calm .hln.lost{background:linear-gradient(rgba(255,107,125,.08),rgba(255,107,125,.08)),var(--card)}
 html.calm .tip.tc:not([class*="mu-"]),html.calm .card.pick{background-image:none}
 html.calm .bellc{background:linear-gradient(rgba(242,201,76,.07),rgba(242,201,76,.07)),var(--card)}html.calm .upd{background:rgba(255,122,26,.11)}
@@ -3877,7 +3938,9 @@ const S = {tab:"home", games:null, state:null, gamesErr:"", lastAlertSeen:null, 
 const FRESH = (() => { try{ return localStorage.length === 0; }catch(e){ return false; } })();
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// (and the letters that aren't an accent on another one, as they're typed: Ødegaard is odegaard. Util.letters in the engine says the same)
+const STROKES = {"\u00f8":"o", "\u0142":"l", "\u0111":"d", "\u00f0":"d", "\u00e6":"ae", "\u00df":"ss", "\u00fe":"th", "\u0131":"i", "\u0153":"oe", "\u0127":"h"};
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u00f8\u0142\u0111\u00f0\u00e6\u00df\u00fe\u0131\u0153\u0127]/g, c => STROKES[c]);
 const fmt = v => { v = +v || 0; return Number.isInteger(v) ? String(v) : String(+v.toFixed(1)); };
 const money = v => "$" + (+v || 0).toFixed(2);
 const pct = v => Math.round((+v || 0) * 100) + "%";
@@ -3974,7 +4037,9 @@ function timeText(iso){
 }
 function startText(iso){
   if (!iso) return "";
-  const l = dayLabel(iso);
+  const l = dayLabel(iso), d = new Date(iso), n = new Date();
+  // (8.6.51: a week or more off, a day with no date on it is the wrong one)
+  if (new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate()) > 6.5 * 864e5) return d.toLocaleDateString("en-AU", {weekday:"short", day:"numeric", month:"short"}).replace(",", "") + ", " + timeText(iso);
   return (l === "Today" ? "" : l.split(" ")[0].slice(0, 3) + " ").replace("Tom ", "Tomorrow ") + timeText(iso);
 }
 function ago(t){
@@ -4015,7 +4080,7 @@ function setTab(t){
   render();
   window.scrollTo(0, 0);
 }
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.defaultPrevented && e.target.matches && e.target.matches('div[role="button"][tabindex],[data-ex]:not(button)')){ e.preventDefault(); e.target.click(); } else if (e.key === "Escape") exShut(); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.defaultPrevented && e.target.matches && e.target.matches('div[role="button"][tabindex],[data-ex]:not(button)')){ e.preventDefault(); e.target.click ? e.target.click() : e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); } else if (e.key === "Escape") exShut(); });
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { if (b.dataset.tab === "teams" && S.tab === "teams" && !S.gameId) Object.assign(S.tm, {id:"", pid:"", q:"", from:null}); setTab(b.dataset.tab); });
 // the bell opens Alerts, and a second tap goes back to the page it was opened from (7.7)
 $("bellbtn").onclick = () => { if (S.tab === "alerts") setTab(S.fromTab || "home"); else { S.fromTab = S.tab; setTab("alerts"); } };
@@ -4392,6 +4457,8 @@ const EX_SAYS = {
   zone: "{0&} of {1} come from here[2?. {2} give up|,] {3^} of {4} sides.",
   made: "[2?Throws here: {0} of {1} caught|Shots from here: {0} of {1} went in].",
   gives: "{2} give up {0^} {3} from here of {1} sides.",
+  tape: (who, v, what, at, of) => who + ": " + v + " " + what + ", " + (/%$/.test(v) ? exWays["^"](at).replace("fewest", "lowest").replace("most", "highest") : exWays["^"](at)) + " of " + of + " sides.",
+  way: "{0}: {1}.",
   // how it's gone
   units: v => "Put the same on each and you'd be " + exUp(v).replace(" ", " bets "),
   roi: v => "For every $100 you'd put on, you'd be $" + exUp(v),
@@ -5431,7 +5498,7 @@ async function openPlayerGame(gid, aid){
   if (!gid) return;
   const player = aid && aid !== "match" && !String(aid).startsWith("grp:") ? String(aid) : "";
   S.gameId = gid; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.likelyAgain = null;
-  S.gview = player ? "players" : "tips"; S.focusPlayer = player; S.keepOpen = player;
+  S.gview = player ? "players" : ""; S.focusPlayer = player; S.keepOpen = player;
   showGamePanel();
   renderGame();
   await refreshGame();
@@ -7747,6 +7814,9 @@ var HELP = {
     "A player has his season average, his last 5, 10 and 20 games, and each of those games. Tap a stat to chart it, or put a line in to see how often he's been over it. When he hasn't played 20 this season it goes back into last season.",
     "It's what has happened and nothing else: no projections, lines or grades."]}),
   "game": () => ({title:"This game", body:[
+    "A game that hasn't started opens on Overview, the whole of it on one page. First the two sides beside each other: the chance each wins, the score we expect, then their numbers with where each sits in the league, brighter for whichever is better. What to know is what stands out: who's missing, where one side's strength meets the other's weakness, who's on a run.",
+    "Who to watch is each side's main men on their likeliest bet, with the last ten as bars (green got there), how often he's done it, and Overline's chance.",
+    "How they score is how a side's shots come about, against the rest of the league (the orange mark), and how much of each the other side gives up. Spot-ups are off the catch, pull-ups off the dribble, drives with the ball in hand, cuts and rolls off a pass at the hoop. It's worked out from the play by play. In the NRL and union it's tries by position. It isn't in our chances or picks.",
     "Tap a team's crest for its last 20 results and its players' season.",
     "The star in the top corner puts either team or the league in your favourites, and the bell sends this game's score alerts. Match bets opens the game's own bets: the total, each side, the head to head and the line.",
     "Best spots are the game's elite and great picks, the ones its card counts, at the grade they were picked at, with any the latest grades make elite or great after them. Tap one to pick a line on it. On Tips they're first in Matchups, under Best bets.",
@@ -7759,7 +7829,7 @@ var HELP = {
      "H2H is the last times these two have met: who's won how many, how many were scored, and each game with its box score when you tap it. Players has what today's players averaged in them, Team stats what each side did. Last 5, 10 or all of them, and at either side's ground.",
     "Once the game's on, a player who hasn't come on yet is in the drop-down at the foot of his side, and he moves up when he does. Before the start it has the ones who aren't likely to play. Anyone you're tracking stays up.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
-    "Out lists the regulars missing and how their teammates have gone without them. Preview has the referees and who guards whom in the NBA, and the ground and batter v bowler in the BBL."]}),
+    "Out lists the regulars missing and how their teammates have gone without them. The referees and who guards whom in the NBA, and the ground and batter v bowler in cricket, are at the foot of Overview. Once a game's over they're under Preview."]}),
   "elite.today": () => ({title:"Elite picks", body:[
     "Today's picks, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
     "The ticks and crosses are the last 20 picks marked, oldest first. Tap one to see which it was. The share button beside the day makes a picture of the picks with the words to go with it, for a post.",
@@ -8139,7 +8209,7 @@ function renderTds(el){
   const rf = $("tdsref"); if (rf) rf.onclick = () => { loadTds(true); };
   bindUp(el, renderLadder);
   el.querySelectorAll("[data-tdall]").forEach(b => b.onclick = () => { const k = b.dataset.tdall; S.tdsOpen[k] = !S.tdsOpen[k]; renderLadder(); });
-  el.querySelectorAll("[data-tdgo]").forEach(b => b.onclick = () => { S.gview = "tips"; openGame(b.dataset.tdgo); });
+  el.querySelectorAll("[data-tdgo]").forEach(b => b.onclick = () => { openGame(b.dataset.tdgo, "tips"); });
   el.querySelectorAll("[data-tdp]").forEach(r => r.onclick = e => {
     if (e.target.closest("button")) return;
     openPlayerGame(r.dataset.tdp, r.dataset.tdpid);
@@ -8569,7 +8639,7 @@ function renderFeed(el){
   const rf = $("fdref"); if (rf) rf.onclick = () => { rf.disabled = true; loadFeed(true); };
   const rc = $("fdrec"); if (rc) rc.onclick = openRecord;
   bindTapOpen(el, "ftip");
-  el.querySelectorAll("[data-fopen]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = S.tipMap[b.dataset.fopen]; if (t){ S.gview = "tips"; openGame(t.game_id); } });
+  el.querySelectorAll("[data-fopen]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = S.tipMap[b.dataset.fopen]; if (t){ openGame(t.game_id, "tips"); } });
 }
 
 /* matchups: what each team gives up to each position, and the best spots in the next day and a half */
@@ -10768,8 +10838,8 @@ if (SPLIT_MQ){
   const onSplit = () => { if (S.gameId) document.body.style.overflow = splitOn() ? "" : "hidden"; if (S.gameId && splitOn() && S.tab === "games") renderGames(); };
   if (SPLIT_MQ.addEventListener) SPLIT_MQ.addEventListener("change", onSplit); else if (SPLIT_MQ.addListener) SPLIT_MQ.addListener(onSplit);
 }
-async function openGame(id){
-  S.gameId = id; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.gview = "tips"; S.likelyAgain = null; S.keepOpen = ""; S.outMode = null;
+async function openGame(id, view){
+  S.gameId = id; S.game = null; S.psearch = ""; S.open = {}; S.pbpAll = false; S.gview = view || ""; S.likelyAgain = null; S.keepOpen = ""; S.outMode = null;
   showGamePanel();
   renderGame();
   api("/api/soon?id=" + encodeURIComponent(id)).catch(() => {});   // (8.6.35, number 39: its lines, while the page is on its way)
@@ -11046,8 +11116,10 @@ function renderGame(keepSearch){
   const showTries = triesOn(g), showGoals = goalsOn(g), showBox = boxOn(g);
   // 8.6.20: an NRL game has a Tries view (the try board, the try map and the first try)
   // 8.6.21: a soccer game in the matchups' leagues has a Goals view (scorers, first goal, the goal map, the match's ratings)
-  const showWent = wentOn(g), showHh = hhOn(g);
-  const views = (showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox || showHh) && !(scoreOnly(g) && !showTips && !showHh) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showHh ? [["h2h", "H2H"]] : []).concat(mapOn(g) ? [["maps", "Maps"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric ? [["preview", "Preview"]] : []);
+  const showWent = wentOn(g), showHh = hhOn(g), showOver = ovwOn(g);
+  // 8.6.51: a game that hasn't started opens on its Overview, which has what was the Preview at its foot; one that's on or over opens where it did
+  if (!S.gview) S.gview = showOver && g.state === "pre" ? "over" : "tips";
+  const views = (showOver ? [["over", "Overview"]] : []).concat(showTips ? [["tips", "Tips"]] : []).concat(showWent ? [["went", "How it went"]] : []).concat(showTries ? [["tries", "Tries"]] : []).concat(showGoals ? [["goals", "Goals"]] : []).concat((showTips || showCric || showOut || showTries || showGoals || showBox || showHh) && !(scoreOnly(g) && !showTips && !showHh) ? [["players", scoreOnly(g) ? "The match" : "Players"]] : []).concat(showBox ? [["box", boxWord(g)]] : []).concat(showHh ? [["h2h", "H2H"]] : []).concat(mapOn(g) ? [["maps", "Maps"]] : []).concat(showOut ? [["out", "Out"]] : []).concat(showCric && !showOver ? [["preview", "Preview"]] : []);
   const gv = views.some(v => v[0] === S.gview) ? S.gview : showWent ? "went" : "players";
   if (views.length > 1) h += '<div class="segs gseg' + (views.length > 4 ? " g" + Math.min(6, views.length) : "") + '">' + views.map(v => '<button data-gv="' + v[0] + '" class="' + (gv === v[0] ? "on" : "") + '">' + v[1] + '</button>').join("") + '</div>';
   if (showWent && gv === "went"){
@@ -11056,6 +11128,14 @@ function renderGame(keepSearch){
     bindGameTop(g);
     bindBestSpots(w, g);
     bindWent(w, g);
+    return;
+  }
+  if (showOver && gv === "over"){
+    h += ovwHtml(g);
+    w.innerHTML = herHtml(g.league, h);
+    bindGameTop(g);
+    bindBestSpots(w, g);
+    bindOvw(w, g);
     return;
   }
   if (showBox && gv === "box"){
@@ -11997,7 +12077,7 @@ async function loadNbaPrev(g, force){
   try { [refs, guards] = await Promise.all([api("/api/refs?id=" + encodeURIComponent(g.id) + "&list=1"), api("/api/guards?id=" + encodeURIComponent(g.id))]); }
   catch (e) { refs = c && c.refs; guards = c && c.guards; }
   S.nbaPrev[g.id] = {at: Date.now(), refs, guards};
-  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true);
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true); else ovwDraw(g);
 }
 function nbaPrevHtml(g){
   setTimeout(() => loadNbaPrev(g), 0);
@@ -12081,7 +12161,7 @@ async function loadCric(g){
   let r = null;
   try { r = await api("/api/cricket/game?id=" + encodeURIComponent(g.id)); } catch (e) { r = c && c.r; }
   S.cric[g.id] = {at: Date.now(), r: r || {ok: false, why: "Couldn't read the research just now."}};
-  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true);
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "preview") renderGame(true); else ovwDraw(g);
 }
 function oneDp(v){ return v == null ? "–" : (Math.round(+v * 10) / 10).toFixed(1); }
 function cricHtml(g){
@@ -13389,7 +13469,7 @@ const hhOn = g => !!(g && !g.demo && g.home && g.away && g.home.id && g.away.id)
 const hhV = id => S.hhv[id] || (S.hhv[id] = {n:10, at:"all", seg:"games", open:"", side:"", man:"", sort:""});
 const hhHere = g => !!(S.game && S.game.game && S.game.game.id === g.id && S.gview === "h2h");
 // (ten box scores can land inside a second: one drawing does for the ones that come together)
-function hhDraw(g){ if (!S.hhT) S.hhT = setTimeout(() => { S.hhT = 0; if (hhHere(g) && !S.sheet && !busyTyping()) renderGame(true); }, 120); }
+function hhDraw(g){ if (!S.hhT) S.hhT = setTimeout(() => { S.hhT = 0; if ((hhHere(g) || ovwHere(g)) && !S.sheet && !busyTyping()) renderGame(true); }, 120); }
 // a club's seasons come a couple at a time, so they're asked for together and shown together
 async function loadHh(g){
   const c = S.hh[g.id], now = Date.now(); if (c && (c.busy || now - c.at < (c.err ? 2e4 : 18e5))) return;
@@ -14300,14 +14380,17 @@ function snTable(d, lg, v){
   }
   return h;
 }
+// the ones who've left the league, by how (8.6.51): on a list of who's gone, and after his side's name
+const SN_LEFT = {r:["Retired", "retired"], d:["Delisted", "delisted"], s:["Super League", "gone to the Super League"], u:["Rugby union", "gone to rugby union"], x:["Left", "left since"]};
+const snLeft = d => (d.left || []).map(m => [m[0], m[1], m[2], "", m[3], m[4], m[5]]);
 // who led it: ten at a time, a game or in all. A tap is his own page
 function snLead(d, lg, v){
   const L = d.last, C = L.cols.split(","), st = C.includes(v.stat) ? v.stat : C[0], i = C.indexOf(st), avg = v.per !== "sum", [nm, dp] = SN_STAT[st] || [st, 1], val = m => avg ? m[5 + i] / m[4] : m[5 + i];
-  const M = L.men.filter(m => m[5 + i] > 0 && (!avg || m[4] >= L.min)).sort((a, b) => val(b) - val(a) || b[4] - a[4]).slice(0, v.all ? 20 : 10), gone = {}; (d.moved || []).forEach(m => { gone[m[0]] = m[3]; });
+  const M = L.men.filter(m => m[5 + i] > 0 && (!avg || m[4] >= L.min)).sort((a, b) => val(b) - val(a) || b[4] - a[4]).slice(0, v.all ? 20 : 10), gone = {}, left = {}; (d.moved || []).forEach(m => { gone[m[0]] = m[3]; }); (d.left || []).forEach(m => { left[m[0]] = SN_LEFT[m[5]] || SN_LEFT.x; });
   return '<div class="fchips sn-st" data-keepx="sn-stats">' + C.map(c => '<button data-snst="' + esc(c) + '" class="' + (c === st ? "on" : "") + '">' + esc((SN_STAT[c] || [c])[0]) + '</button>').join("") + '</div>' +
     '<div class="tm-ctl"><div class="small muted">' + L.y + (avg ? ", " + L.min + " games or more" : lg === "wnba" ? ", the regular season" : ", finals and all") + '</div><div class="fchips n">' + [["avg", "A game"], ["sum", "In all"]].map(([k, w]) => '<button data-snper="' + k + '" class="' + ((k === "avg") === avg ? "on" : "") + '">' + w + '</button>').join("") + '</div></div>' +
     '<div class="card tm-lad">' + M.map((m, k) => { const f = faceInner(lg, sportOf(lg), m[0], m[1], 96, "", initials(m[1])), t = d.teams[m[2]] || ["", "", ""], to = gone[m[0]] && d.teams[gone[m[0]]];
-      return '<button class="tm-r sn-m" data-snman="' + esc([m[0], gone[m[0]] || m[2], m[1]].join("|")) + '"><i class="rk">' + (k + 1) + '</i><span class="av s"><span class="face"' + (f.fk ? ' data-fk="' + esc(f.fk) + '"' : '') + '>' + f.html + '</span></span><b>' + esc(m[1]) + '<small>' + esc((to ? t[2] + ", now " + to[2] : t[2]) + " · " + m[4] + (m[4] === 1 ? " game" : " games")) + '</small></b><span class="k">' + esc(avg ? val(m).toFixed(dp) : val(m).toLocaleString("en-AU")) + '</span></button>'; }).join("") + '</div>' +
+      return '<button class="tm-r sn-m" data-snman="' + esc([m[0], gone[m[0]] || m[2], m[1]].join("|")) + '"><i class="rk">' + (k + 1) + '</i><span class="av s"><span class="face"' + (f.fk ? ' data-fk="' + esc(f.fk) + '"' : '') + '>' + f.html + '</span></span><b>' + esc(m[1]) + '<small>' + esc((to ? t[2] + ", now " + to[2] : left[m[0]] ? t[2] + ", " + left[m[0]][1] : t[2]) + " · " + m[4] + (m[4] === 1 ? " game" : " games")) + '</small></b><span class="k">' + esc(avg ? val(m).toFixed(dp) : val(m).toLocaleString("en-AU")) + '</span></button>'; }).join("") + '</div>' +
     (L.men.filter(m => m[5 + i] > 0 && (!avg || m[4] >= L.min)).length > 10 ? '<button class="btn block sn-go" data-snall="1">' + (v.all ? "Top 10" : "Top 20") + '</button>' : '');
 }
 // what each side let in a game to each position: the same games and the same sums as a game's Tries and matchups. More than most is orange and less is blue, as on the maps
@@ -14323,11 +14406,11 @@ function snLet(d, lg, v){
 }
 // who has changed clubs, a side at a time, a new side first
 function snMoves(d, lg){
-  const T = d.teams, inn = {}, out = {}, fresh = d.new || []; d.moved.forEach(m => { (inn[m[3]] = inn[m[3]] || []).push(m); (out[m[2]] = out[m[2]] || []).push(m); });
-  const ids = snSides(d).filter(i => inn[i] || out[i]).sort((a, b) => fresh.includes(b) - fresh.includes(a)), man = (m, o) => '<button data-snman="' + esc([m[0], m[3], m[1]].join("|")) + '">' + esc(m[1]) + ' <small>' + esc((T[o] || [])[2]) + '</small></button>', least = (a, b) => b[5] - a[5];
+  const T = d.teams, inn = {}, out = {}, fresh = d.new || []; d.moved.forEach(m => { (inn[m[3]] = inn[m[3]] || []).push(m); (out[m[2]] = out[m[2]] || []).push(m); }); snLeft(d).forEach(m => { (out[m[2]] = out[m[2]] || []).push(m); });
+  const ids = snSides(d).filter(i => inn[i] || out[i]).sort((a, b) => fresh.includes(b) - fresh.includes(a)), man = (m, o) => '<button data-snman="' + esc([m[0], m[3] || m[2], m[1]].join("|")) + '">' + esc(m[1]) + ' <small>' + esc(o ? (T[o] || [])[2] : (SN_LEFT[m[6]] || SN_LEFT.x)[0]) + '</small></button>', least = (a, b) => b[5] - a[5];
   return ids.map(i => '<div class="card sn-mv"><button class="sn-mh" data-snteam="' + esc(i) + '">' + snLogo(d, i) + '<b>' + esc(T[i][2]) + '</b>' + (fresh.includes(i) ? '<u>New in ' + d.y + '</u>' : '') + '<span class="chev" aria-hidden="true">&rsaquo;</span></button>' +
     (inn[i] ? '<div class="sn-io"><i>In</i><span>' + inn[i].sort(least).map(m => man(m, m[2])).join("") + '</span></div>' : '') + (out[i] ? '<div class="sn-io"><i>Out</i><span>' + out[i].sort(least).map(m => man(m, m[3])).join("") + '</span></div>' : '') + '</div>').join("") +
-    '<div class="small muted tm-note">' + (d.some ? "The trades and the free agents who played last season. Anybody signed since shows at his new club once teams are named." : "Off ESPN's " + d.y + " lists and what's been reported: the ones who played last season and have changed clubs since." + ((d.lists || []).length ? " ESPN has no list up yet for " + esc(askJoin(d.lists.map(i => T[i][2]))) + "." : "")) + '</div>';
+    '<div class="small muted tm-note">' + (d.checked ? "Everybody who played last season and has changed clubs or left the " + esc(snName(lg)) + " since, as of " + esc(snDate(d.checked).replace(/^\w+ /, "")) + ". Anybody who's moved since then shows at his new club once teams are named." : d.some ? "The trades and the free agents who played last season. Anybody signed since shows at his new club once teams are named." : "Off ESPN's " + d.y + " lists and what's been reported: the ones who played last season and have changed clubs since." + ((d.lists || []).length ? " ESPN has no list up yet for " + esc(askJoin(d.lists.map(i => T[i][2]))) + "." : "")) + '</div>';
 }
 const snSegs = (d, lg) => [d.g ? ["draw", "Draw"] : 0, d.last || S.tab === "teams" ? ["table", TESTS[lg] ? "Table" : "Ladder"] : 0, d.last && d.last.men ? ["lead", "Leaders"] : 0, d.last && d.last.let ? ["let", "Let in"] : 0, (d.moved || []).length ? ["moves", "Moves"] : 0].filter(Boolean);
 function snHtml(lg, at){
@@ -14375,7 +14458,7 @@ function snOpen(lg, o){
 function gameMoved(id, G){
   Object.keys(S.forms).forEach(k => { if (k.startsWith(id + "|")) delete S.forms[k]; });
   if ((S.proj || {})[id]) S.proj[id].at = 0; if ((S.tips || {})[id]) S.tips[id].at = 0; if (S.wo) delete S.wo[id];
-  delete S.outs.by[id]; delete S.outs.ups[id];
+  delete S.outs.by[id]; delete S.outs.ups[id]; const ow = S.ovw && S.ovw.by[id]; if (ow && ow.ask) ow.ask.at = 0;
   // the lists that go over many games: whoever's out comes off what's up now, and each is read again the next time it's looked at
   const out = new Set([].concat(...((G && G.teams) || []).map(t => (t.players || []).filter(isOut).map(p => String(p.id))))), off = x => x && x.game_id === id && out.has(String(x.athlete_id));
   if (S.scr && S.scr.rows){ const n = S.scr.rows.length; S.scr.rows = S.scr.rows.filter(x => !off(x)); S.scr.total -= n - S.scr.rows.length; S.scrAt = 1; }
@@ -15308,6 +15391,512 @@ function shGo(again){
 function shStay(){ if (Date.now() - (S.shAt || 0) < 4000 && Date.now() - S.shAt > 350) shGo(true); }
 ["touchstart", "wheel", "pointerdown"].forEach(ev => $("sheet").addEventListener(ev, () => { S.shAt = 0; }, {passive:true, capture:true}));
 
+/* ---------- 8.6.51: a game's Overview ----------
+   Al, 30 Dec 2026, 6:44am: "I want this as its own tab. Towards the front of the game Tab ... Get pick, roll and sporuo numbers if works. Make it look way more professional.
+   Like the rest of the app. Do this for all sports". The whole game on one page: how the two sides compare, their best against each other, what to know, how they score, who
+   to watch, what each side gives up, who's out and how they've gone before. The Preview's referees, who guards whom, the ground and batter v bowler are at its foot. Each part
+   comes from a read of its own and goes in as it lands: the matchup files (/api/map), the ladder, the squads and results Teams has, /api/gives, /api/outs, /api/h2h and /api/ask. */
+S.ovw = {by:{}, side:{}, all:{}, t:0};
+const ovwOn = g => !!(g && !g.demo && !g.off && g.state !== "post" && g.home && g.away && g.home.id && g.away.id);
+const ovwHere = g => !!(S.game && S.game.game && S.game.game.id === g.id && S.gview === "over");
+const ovwOf = g => { const B = S.ovw.by; if (!B[g.id]){ const old = Object.keys(B); if (old.length > 11) delete B[old[0]]; B[g.id] = {pl:{}, at:Date.now()}; } return B[g.id]; };
+// (several reads can land together: one drawing does for the lot)
+function ovwDraw(g){ const o = S.ovw; if (!o.t) o.t = setTimeout(() => { o.t = 0; if (ovwHere(g) && !S.sheet && !busyTyping()) renderGame(true); }, 100); }
+// one read, kept ten minutes, or half a minute when there was nothing in it
+function ovwRead(g, k, f){
+  const O = ovwOf(g), c = O[k], now = Date.now(); if (c && (c.busy || now - c.at < (c.d ? k === "ask" ? 15e4 : 6e5 : 3e4))) return;
+  O[k] = {busy:true, at:now, d:c && c.d}; if (!O.late) O.late = [4600, 9300, 15200].map(ms => setTimeout(() => ovwDraw(g), ms));
+  f().then(r => r && r.ok !== false ? r : null, () => null).then(r => { O[k] = {at:Date.now(), d:r || (c && c.d) || null}; ovwDraw(g); });
+}
+const ovwD = (g, k) => (ovwOf(g)[k] || {}).d || null, ovwBusy = (g, k, ms) => { const c = ovwOf(g)[k]; return !c || c.busy && !c.d && Date.now() - c.at < (ms || 9e3); };
+// (a name to go in a sentence: cricket's short one is its letters, and ESPN cuts some of soccer's to "Melbourne C" and "CC Mariners")
+const ovwName = t => (!t.short || t.short === t.abbr || / [A-Z]$|^[A-Z]{2} /.test(t.short) ? String(t.name || "").replace(/ (A?FC|CF|SC)$/, "") : t.short) || t.abbr || "", ovwMap = g => { const m = (S.mpd || {})[g.id]; return m && m.r; };
+const ovwKind = g => ({ball:"ball", ice:"ice", nfl:"nfl", soc:"soc"})[shKind(g.league)] || "";
+const ovwThe = (g, k, up) => (/^(nba|wnba|nbl|nhl|nfl|nrl|nrlw|superrugby)$/.test(g.league) ? up ? "The " : "the " : "") + ovwName(g[k]), ovwLow = w => /^[A-Z][a-z]/.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w;
+// whose Teams pages a side's are under: the game's own league, or for a cup, the league the side plays in
+function ovwLg(g, k){
+  if (tmHas(g, g[k].id)) return g.league;
+  const m = ovwMap(g), at = m && m[k] && m[k].in; return at && tmHas(Object.assign({}, g, {league:at}), g[k].id) ? at : "";
+}
+function ovwLoad(g){
+  if (tipsOn(g) && !(S.tips[g.id] || {}).data) loadTips(g.id);
+  if (mapOn(g)) loadMap(g);
+  const q = encodeURIComponent, wait = mapOn(g) && !tmHas(g, g.home.id) && !(S.mpd && S.mpd[g.id] && !S.mpd[g.id].busy);
+  if (!wait) ["home", "away"].forEach(k => {
+    const lg = ovwLg(g, k); if (!lg) return;
+    ovwRead(g, "lad" + k, () => tmOnce("/api/teams?lg=" + q(lg)));
+    if (!scoreOnly(g) && g.sport !== "tennis") ovwRead(g, "sq" + k, () => tmOnce(tmU("/squad", {lg, id:g[k].id})));
+    ovwRead(g, "res" + k, () => tmOnce(tmU("", {lg, id:g[k].id})));
+  });
+  if (g.sport !== "tennis" && !scoreOnly(g)) ovwRead(g, "give", () => askWait("/api/gives?id=" + q(g.id), null, 60));
+  loadHh(g); if (outsDue(g)) outTabRead(g);
+  if (cricOn(g)) loadCric(g);
+  if (nbaPrevOn(g)) loadNbaPrev(g);
+  if (g.state === "pre" && !onBreak() && !scoreOnly(g) && g.sport !== "tennis" && FEAT().matchups !== false && S.games.some(x => x.id === g.id) && !(["home", "away"].some(k => ovwLg(g, k) && ovwBusy(g, "sq" + k)))){
+    const men = [].concat(...["home", "away"].map(k => ovwOrder(g, k).slice(0, 8)));
+    ovwRead(g, "ask", () => askWait("/api/ask?leagues=" + q(g.league) + "&games=" + q(g.id) + (men.length ? "&men=" + men.map(q).join(",") : "") + "&sort=chance&pick=best&min_chance=30&price_min=" + (g.sport === "soccer" ? 1.2 : 1.3) + "&price_max=3&limit=300", null, 400));
+  }
+}
+// what Teams has read already is used as it is (and the other way round)
+function tmOnce(u){
+  const k = S.tmd[u]; if (k && k.d && Date.now() - k.at < 6e5) return Promise.resolve(k.d);
+  return api(u).then(r => { if (r && r.ok !== false) S.tmd[u] = {at:Date.now(), d:r, busy:false, err:""}; return r; });
+}
+const ovwLad = (g, k) => { const D = ovwD(g, "lad" + k); if (!D) return null; for (const G of D.groups || []){ const r = G.rows.find(x => String(x.id) === String(g[k].id)); if (r) return {r, of:G.rows.length, G, D}; } return null; };
+const ovwRes = (g, k) => ((ovwD(g, "res" + k) || {}).games || []).filter(x => x.r && Date.parse(x.d) < Date.parse(g.start));
+const ovwHead = (title, small, go, word) => '<div class="hsec"><b>' + title + '</b>' + (small ? '<small>' + small + '</small>' : '') + (go ? '<button data-ovgo="' + go + '">' + word + '</button>' : '') + '</div>';
+// (a card's first moments: its class, and how long it's been up)
+const ovwNew = (g, k) => { const O = ovwOf(g), on = O.on = O.on || {}, el = Date.now() - (on[k] || (on[k] = Date.now())); return el < 600 ? {c:" enter", s:"--el:" + el} : {c:"", s:""}; };
+const ovwWait = h => '<div class="card ovw-w" style="min-height:' + h + 'px"><i></i><i></i><i></i></div>';
+// a place among the league's sides, in the words for which end of it is which
+const ovwAt = (at, of) => at > of / 2 ? ordn(of - at + 1) + " fewest" : ordn(at);
+const ovwPlace = (at, of, dir) => { const low = at > of / 2; return dir ? ordn(at) : low ? (at === of ? "fewest" : ordn(of - at + 1) + " fewest") : at === 1 ? "most" : ordn(at) + " most"; };
+
+/* ----- how they compare ----- */
+// a side's colour on a thin bar: its own, brightened till it stands off the card. (barColour mixes white in, and a dark red comes out pink)
+function ovwColour(hex){
+  if (!/^[0-9a-f]{6}$/i.test(hex || "")) return null;
+  const c = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16) / 255), hi = Math.max(...c), lo = Math.min(...c), d = hi - lo; let l = (hi + lo) / 2;
+  const h = !d ? 0 : hi === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : hi === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4, sat = d ? Math.min(1, d / (1 - Math.abs(2 * l - 1))) : 0;
+  const rgb = q => { const k = (1 - Math.abs(2 * q - 1)) * sat, x = k * (1 - Math.abs(h % 2 - 1)), m = q - k / 2; return [[k, x, 0], [x, k, 0], [0, k, x], [0, x, k], [x, 0, k], [k, 0, x]][Math.floor(h) % 6].map(v => v + m); };
+  const lum = v => v.map(q => q <= 0.03928 ? q / 12.92 : Math.pow((q + 0.055) / 1.055, 2.4)).reduce((t, q, i) => t + q * [0.2126, 0.7152, 0.0722][i], 0);
+  while (l < 0.86 && lum(rgb(l)) < 0.155) l += 0.015;
+  return rgb(l).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255));
+}
+// a side's numbers out of the matchup file: its own a game ("b") and what it's given up ("v"), by the names the file has for them
+function ovwNums(H, id){
+  if (!H || !H.bc || !H.b || !H.b[id] || !(H.b[id][1] > 0)) return null;
+  const c = H.bc.split(","), of = (T, x, k, n) => (+T[x][2 + c.indexOf(k)] || 0) / (n ? T[x][1] : 1), at = x => ({b:k => of(H.b, x, k, 1), v:k => of(H.v, x, k, 1)});
+  const all = Object.keys(H.b).filter(x => H.b[x][1] >= 3 && H.v[x]);
+  return f => { const mine = f(at(id)), v = all.map(x => f(at(x))); return {v:mine, of:all.length, hi:v.filter(x => x > mine + 1e-9).length + 1, lo:v.filter(x => x < mine - 1e-9).length + 1}; };
+}
+const ovwPoss = m => (m.b("FGA") + m.v("FGA") - m.b("OREB") - m.v("OREB") + m.b("TO") + m.v("TO") + 0.44 * (m.b("FTA") + m.v("FTA"))) / 2;
+// [what it is, the number, 1 more is better, -1 fewer is, 0 neither, places, what follows it, how it's said when it's tapped, what the best of them do, and the worst]
+const OVW_TAPE = {
+  ball:[["Points", m => m.b("PTS"), 1, 1, "", "points a game", "score plenty", "struggle to score"], ["Given up", m => m.v("PTS"), -1, 1, "", "points a game given up", "are hard to score on", "give up plenty"],
+    ["Pace", ovwPoss, 0, 1, "", "possessions a game", "play fast", "play slow"], ["Threes", m => m.b("3PM"), 1, 1, "", "threes a game", "make plenty of threes", "don't make many threes"],
+    ["Rebounds", m => m.b("REB"), 1, 1, "", "rebounds a game", "rebound well", "get beaten on the boards"], ["Turnovers", m => m.b("TO"), -1, 1, "", "turnovers a game", "look after the ball", "turn it over a lot"]],
+  ice:[["Goals", m => m.b("G"), 1, 2, "", "goals a game", "score plenty", "struggle to score"], ["Given up", m => m.v("G"), -1, 2, "", "goals a game given up", "are hard to score on", "let plenty in"],
+    ["Shots", m => m.b("SOG"), 1, 1, "", "shots on goal a game", "shoot plenty", "don't shoot much"], ["Shots faced", m => m.v("SOG"), -1, 1, "", "shots on goal a game given up", "don't give up many shots", "give up plenty of shots"],
+    ["Power play", m => 100 * m.b("PPG") / (m.b("PPO") || 1), 1, 0, "%", "of power plays scored on", "make power plays count", "don't score on the power play"],
+    ["Penalty kill", m => 100 - 100 * m.v("PPG") / (m.v("PPO") || 1), 1, 0, "%", "of the other side's power plays kept out", "kill penalties well", "can't kill a penalty"]],
+  nfl:[["Points", m => m.b("PTS"), 1, 1, "", "points a game", "score plenty", "struggle to score"], ["Given up", m => m.v("PTS"), -1, 1, "", "points a game given up", "are hard to score on", "give up plenty"],
+    ["Passing yards", m => m.b("PASS"), 1, 0, "", "passing yards a game", "throw for plenty", "don't throw for much"], ["Rushing yards", m => m.b("RUSH"), 1, 0, "", "rushing yards a game", "run for plenty", "don't run for much"],
+    ["Yards given up", m => m.v("YDS"), -1, 0, "", "yards a game given up", "are hard to move the ball on", "give up plenty of yards"], ["Third downs", m => 100 * m.b("3DM") / (m.b("3DA") || 1), 1, 0, "%", "of third downs made", "keep drives going", "stall on third down"],
+    ["Turnovers", m => m.b("TO"), -1, 1, "", "turnovers a game", "look after the ball", "turn it over a lot"]],
+  soc:[["Goals", m => m.b("G"), 1, 2, "", "goals a game", "score plenty", "struggle to score"], ["Given up", m => m.v("G"), -1, 2, "", "goals a game given up", "are hard to score on", "let plenty in"],
+    ["Shots", m => m.b("SH"), 1, 1, "", "shots a game", "shoot plenty", "don't shoot much"], ["On target", m => m.b("SOT"), 1, 1, "", "shots on target a game", "hit the target plenty", "don't hit the target much"],
+    ["Possession", m => m.b("POSS"), 1, 0, "%", "of the ball", "keep the ball", "don't see much of the ball"], ["Corners", m => m.b("COR"), 1, 1, "", "corners a game", "win plenty of corners", "don't win many corners"],
+    ["Yellow cards", m => m.b("YC"), -1, 1, "", "yellow cards a game", "hardly get booked", "get booked plenty"]]
+};
+const ovwSay = (r, x) => x.v.toFixed(r[3]) + r[4] + " " + r[5] + ", the " + (r[4] === "%" ? ovwPlace(x.hi, x.of).replace("fewest", "lowest").replace("most", "highest") : ovwPlace(x.hi, x.of)) + " of the " + x.of + ".";
+const OVW_COURT = {hard:"Hard courts", clay:"Clay", grass:"Grass"}, ovwCourt = g => { const s = String((((S.tips[g.id] || {}).data || {}).predict || {}).surface || (S.game && S.game.game.surface) || ""); return s.includes("clay") ? "clay" : s.includes("grass") ? "grass" : s ? "hard" : ""; };
+function ovwDuel(g){
+  const D = ["home", "away"].map(k => ovwD(g, "res" + k)), T = D.map(d => (d && d.team) || {}), L = [ovwLad(g, "home"), ovwLad(g, "away")], pr = (((S.tips[g.id] || {}).data || {}).predict) || {}, out = [], c = ovwCourt(g), i = ["hard", "clay", "grass"].indexOf(c) * 2, G = ["home", "away"].map(k => ovwRes(g, k).slice(0, 10));
+  const row = (n, h, a, hp, ap, best, hs, as, hx, ax) => out.push({n, h, a, hp:Math.max(0.03, Math.min(1, hp)), ap:Math.max(0.03, Math.min(1, ap)), best, hs:hs || "", as:as || "", hx, ax});
+  const rk = k => +((L[k] || {}).r || {}).rk || +((pr.ranks || {})[k ? "away" : "home"]) || 0, h = rk(0), a = rk(1); if (h || a) row("Ranking", h ? "No. " + h : "150+", a ? "No. " + a : "150+", h ? 1 - Math.log(h) / 5.1 : 0, a ? 1 - Math.log(a) / 5.1 : 0, h && (!a || h < a) ? "h" : a && a !== h ? "a" : "");
+  const wl = (n, x, y, on) => { if (!(x[0] + x[1] > 0) || !(y[0] + y[1] > 0)) return; const p = x[0] / (x[0] + x[1]), q = y[0] / (y[0] + y[1]); row(n, x.join("-"), y.join("-"), p, q, p > q + 0.004 ? "h" : q > p + 0.004 ? "a" : "", pct(p), pct(q), tells("record", x[0], "", x[1], "", on), tells("record", y[0], "", y[1], "", on)); };
+  if (T[0].year && T[0].year === T[1].year) wl("In " + T[0].year, [+T[0].w || 0, +T[0].x || 0], [+T[1].w || 0, +T[1].x || 0], "in " + T[0].year);
+  if (i >= 0 && T[0].sf && T[1].sf) wl(OVW_COURT[c], T[0].sf.slice(i, i + 2).map(Number), T[1].sf.slice(i, i + 2).map(Number), "on " + (c === "hard" ? "hard courts" : c) + " in " + T[0].year);
+  wl("Last 10", ...G.map(x => [x.filter(y => y.r === "W").length, x.filter(y => y.r === "L").length]), "in the last 10");
+  const gm = G.map(x => { const w = x.reduce((t, y) => t + (+y.gw || 0), 0), l = x.reduce((t, y) => t + (+y.gl || 0), 0); return w + l > 40 ? w / (w + l) : 0; }); if (gm[0] && gm[1]) row("Games won", pct(gm[0]), pct(gm[1]), (gm[0] - 0.35) / 0.35, (gm[1] - 0.35) / 0.35, gm[0] > gm[1] + 0.004 ? "h" : gm[1] > gm[0] + 0.004 ? "a" : "", "last 10", "last 10");
+  if (T[0].titles || T[1].titles) row("Titles", String(T[0].titles || 0), String(T[1].titles || 0), (T[0].titles || 0) / 6, (T[1].titles || 0) / 6, (T[0].titles || 0) > (T[1].titles || 0) ? "h" : (T[1].titles || 0) > (T[0].titles || 0) ? "a" : "", T[0].year ? "in " + T[0].year : "", T[1].year ? "in " + T[1].year : "");
+  return out;
+}
+function ovwRows(g){
+  if (g.sport === "tennis") return ovwDuel(g);
+  const m = ovwMap(g), K = OVW_TAPE[ovwKind(g)], out = [], L = {home:ovwLad(g, "home"), away:ovwLad(g, "away")}, sides = ["home", "away"];
+  if (L.home && L.away && [L.home, L.away].some(x => (+x.r.w || 0) + (+x.r.x || 0) + (+x.r.d || 0) + (+x.r.ot || 0) > 0)){
+    const rec = x => { const r = x.r; return g.sport === "soccer" || g.sport === "cricket" && +r.d > 0 ? [r.w, r.d || 0, r.x].join("-") : [r.w, r.x].concat(+r.ot > 0 ? [r.ot] : +r.d > 0 ? [r.d] : []).join("-"); };
+    const wp = x => (+x.r.w + (+x.r.d || 0) / 2) / Math.max(1, (+x.r.w || 0) + (+x.r.x || 0) + (+x.r.d || 0) + (+x.r.ot || 0)), h = wp(L.home), a = wp(L.away), at = x => x.r.rk ? ordn(x.r.rk) : "";
+    const say = x => tells("record", x.r.w || 0, g.sport === "soccer" || +x.r.d > 0 ? x.r.d || 0 : "", x.r.x || 0, +x.r.ot > 0 ? x.r.ot : "", x.r.rk && x.G.name && x.D.groups.length > 1 && !/\d{4}/.test(x.G.name) ? "to be " + ordn(x.r.rk) + " in the " + x.G.name : "");
+    out.push({n:"Record", h:rec(L.home), a:rec(L.away), hs:at(L.home), as:at(L.away), hp:h, ap:a, best:h > a + 0.004 ? "h" : a > h + 0.004 ? "a" : "", hx:say(L.home), ax:say(L.away)});
+  }
+  const F = m && K && sides.map(k => m[k] && ovwNums(m.heads[m[k].in], m[k].id));
+  if (F && F[0] && F[1]) K.forEach(r => {
+    const [h, a] = F.map(f => f(r[1])), txt = x => x.v.toFixed(r[3]) + r[4], at = x => r[2] < 0 ? x.lo : x.hi, sc = x => 1 - (at(x) - 1) / Math.max(1, x.of - 1);
+    if (!(h.v > 0) && !(a.v > 0)) return;
+    const say = (t, x) => tells("tape", ovwName(t), txt(x), r[5], ovwAt(x.hi, x.of), x.of);
+    out.push({n:r[0], h:txt(h), a:txt(a), hs:ordn(at(h)), as:ordn(at(a)), hp:sc(h), ap:sc(a), best:r[2] === 0 || at(h) === at(a) ? "" : at(h) < at(a) ? "h" : "a", hx:say(g.home, h), ax:say(g.away, a)});
+  });
+  else if (L.home && L.away && L.home.r.pf != null){
+    // no matchup file for this one: the ladder has points for and against
+    const all = L.home.D.groups.reduce((t, G) => t.concat(G.rows), []), gp = r => +r.gp || (+r.w || 0) + (+r.x || 0) + (+r.d || 0) + (+r.ot || 0), unit = g.sport === "soccer" || g.sport === "hockey" ? "goals" : "points", dp = unit === "goals" ? 2 : 1;
+    [[unit === "goals" ? "Goals" : "Points", "pf", 1], ["Given up", "pa", -1]].forEach(([n, k, dir]) => {
+      const v = r => gp(r) ? +r[k] / gp(r) : NaN, V = all.map(v).filter(x => x === x), at = x => V.filter(y => dir > 0 ? y > x + 1e-9 : y < x - 1e-9).length + 1, h = v(L.home.r), a = v(L.away.r); if (h !== h || a !== a) return;
+      const same = L.home.D.lg === L.away.D.lg, sc = x => 1 - (at(x) - 1) / Math.max(1, V.length - 1), end = Math.max(1, Math.round(V.length * 0.12)), top = [];
+      if (V.length >= 8) [["home", h], ["away", a]].forEach(([k2, x]) => { const p = at(x), q = V.length - p + 1; if (Math.min(p, q) <= end) top.push({k:k2, at:Math.min(p, q), h:dir > 0 ? p <= q ? "score plenty" : "struggle to score" : p <= q ? "are hard to score on" : "let plenty in", s:x.toFixed(dp) + " " + unit + " a game" + (dir > 0 ? "" : " given up") + ", the " + ovwPlace(dir > 0 ? p : q, V.length) + " of the " + V.length + "."}); });
+      const say = (t, x) => tells("tape", ovwName(t), x.toFixed(dp), unit + " a game" + (dir > 0 ? "" : " given up"), dir > 0 ? ovwAt(at(x), V.length) : ovwAt(V.length - at(x) + 1, V.length), V.length);
+      out.push({n, top, h:h.toFixed(dp), a:a.toFixed(dp), hs:ordn(at(h)), as:same ? ordn(at(a)) : "", hp:sc(h), ap:same ? sc(a) : 0, best:h === a ? "" : (dir > 0 ? h > a : h < a) ? "h" : "a", hx:say(g.home, h), ax:same ? say(g.away, a) : ""});
+    });
+  }
+  const nr = L.home && L.away && L.home.r.nrr != null && L.away.r.nrr != null;
+  if (nr){ const h = +L.home.r.nrr, a = +L.away.r.nrr, s = v => (v > 0 ? "+" : "") + v.toFixed(2), x = tells("col", "Net run rate", "Runs an over scored, less runs an over given up"); out.push({hx:x, ax:x, n:"Net run rate", h:s(h), a:s(a), hs:"", as:"", hp:Math.max(0.04, Math.min(1, 0.5 + h / 4)), ap:Math.max(0.04, Math.min(1, 0.5 + a / 4)), best:h > a ? "h" : "a"}); }
+  return out;
+}
+function ovwTape(g){
+  const T = (S.tips[g.id] || {}).data || {}, pr = !onBreak() && g.state === "pre" ? T.predict : null, rows = ovwRows(g), wait = ovwBusy(g, "ladhome") && ovwLg(g, "home") || mapOn(g) && !(S.mpd && S.mpd[g.id] && !S.mpd[g.id].busy);
+  const form = k => ovwRes(g, k).length || (((T.form || {})[k] || {}).last || "").length;
+  if (!pr && !rows.length && !form("home") && !form("away")) return wait || tipsOn(g) && !(S.tips[g.id] || {}).data && !(S.tips[g.id] || {}).err ? ovwWait(250) : "";
+  let ch = ovwColour(g.home.color), ca = ovwColour(g.away.color); if (ch && ca && Math.hypot(ch[0] - ca[0], ch[1] - ca[1], ch[2] - ca[2]) < 90) ca = null;
+  const colH = ch ? "rgb(" + ch.join(",") + ")" : "var(--text)", colA = ca ? "rgb(" + ca.join(",") + ")" : "var(--faint)", ha = teamGlow(g.home.color, 0.22), hb = teamGlow(g.away.color, 0.22);
+  const nw = rows.length ? ovwNew(g, "tape") : {c:"", s:""};
+  let h = '<div class="card predcard ovt' + nw.c + '" style="' + (nw.s ? nw.s + ";" : "") + '--ch:' + colH + ';--cv:' + colA + (ha ? ";--ha:" + ha : "") + (hb ? ";--hb:" + hb : "") + '">';
+  const sc = pr && pr.score || {}; let ps = sc.home != null && sc.unit !== "runs" ? '<div class="ovt-r ps"' + tells("score", sc.unit) + '><div class="h' + (+sc.home > +sc.away ? " on" : "") + '"><b>' + esc(sc.home) + '</b></div><div class="m"><span>' + (sc.unit === "sets" ? "Predicted sets" : "Predicted score") + '</span></div><div class="a' + (+sc.away > +sc.home ? " on" : "") + '"><b>' + esc(sc.away) + '</b></div></div>' : "";
+  const tq = S.tips[g.id] || {}, soon = !pr && g.state === "pre" && !onBreak() && tipsOn(g) && !tq.err && (!tq.data || tq.loading) && Date.now() - ovwOf(g).at < 15e3, sk = '<b class="sk" aria-hidden="true"></b>';
+  const w = pr && pr.win, sq = k => { const f = (T.form || {})[k], R = ovwRes(g, k).slice(0, 5).map(x => x.r), L = R.length ? R : f && f.last ? f.last.slice(0, 5).split("") : []; return L.length ? '<div class="ovt-f" role="img" aria-label="' + esc("Last " + L.length + ", newest first: " + L.map(x => x === "W" ? "won" : x === "L" ? "lost" : "drew").join(", ")) + '">' + L.map(r => '<i class="' + esc(r) + '">' + esc(r) + '</i>').join("") + '</div>' : ''; };
+  if (w && (w.home != null)){
+    const dp = w.draw, W = pcts(dp != null ? [+w.home, +dp, +w.away] : [+w.home, +w.away]);
+    const end = (t, i, fav, right) => '<div class="end' + (right ? " r" : "") + (fav ? " fav" : "") + '">' + teamLogo(t, g.sport) + '<div' + tells("win", W[i] + "%", ovwName(t), g.sport === "soccer" ? 1 : "") + '><b>' + W[i] + '%</b><small>' + esc(ovwName(t)) + '</small></div></div>';
+    h += '<div class="wbar"><div class="ends">' + end(g.home, 0, w.home >= w.away) + (dp != null ? '<div class="dr"' + tells("level", W[1] + "%") + '><b>' + W[1] + '%</b>Draw</div>' : '') + end(g.away, W.length - 1, w.away > w.home, true) + '</div>' +
+      '<div class="bar"><i style="width:' + (w.home * 100).toFixed(1) + '%;background:' + colH + '"></i>' + (dp != null ? '<i style="width:' + (dp * 100).toFixed(1) + '%;background:var(--card2)"></i>' : '') + '<i style="width:' + (w.away * 100).toFixed(1) + '%;background:' + colA + '"></i></div></div>';
+  } else if (soon) h += '<div class="wbar"><div class="ends">' + [g.home, g.away].map((t, i) => '<div class="end' + (i ? " r" : "") + '">' + teamLogo(t, g.sport) + '<div>' + sk + '<small>' + esc(ovwName(t)) + '</small></div></div>').join("") + '</div><div class="bar"></div></div>';
+  else h += '<div class="wbar"><div class="ends">' + [g.home, g.away].map((t, i) => '<div class="end' + (i ? " r" : "") + '">' + teamLogo(t, g.sport) + '<div><b class="nm">' + esc(ovwName(t)) + '</b></div></div>').join("") + '</div></div>';
+  const fh = sq("home"), fa = sq("away"); if (fh || fa) h += '<div class="ovt-l">' + (fh || '<span></span>') + '<span>Last five<small>newest first</small></span>' + (fa || '<span></span>') + '</div>';
+  if (soon && g.sport !== "cricket") ps = '<div class="ovt-r ps"><div class="h">' + sk + '</div><div class="m"><span>' + (g.sport === "tennis" ? "Predicted sets" : "Predicted score") + '</span></div><div class="a">' + sk + '</div></div>';
+  if (rows.length || ps) h += '<div class="ovt-t">' + ps + rows.map(r => {
+    const one = (k, v, s, p, x) => '<div class="' + k + (r.best === k ? " on" : "") + '"' + (x || "") + '><b>' + esc(v) + '</b><small>' + esc(s || "") + '</small></div>';
+    return '<div class="ovt-r">' + one("h", r.h, r.hs, r.hp, r.hx) + '<div class="m"><span>' + r.n + '</span><div class="bb"><i style="--w:' + (r.hp * 100).toFixed(0) + '%"></i><i style="--w:' + (r.ap * 100).toFixed(0) + '%"></i></div></div>' + one("a", r.a, r.as, r.ap, r.ax) + '</div>';
+  }).join("") + '</div>';
+  return h + '</div>';
+}
+
+// what the squads' numbers cover, as Teams has it: the season, the Big Bash since last summer, a country's last two years ("say" is for a sentence)
+function ovwSpan(g, say){
+  const D = ovwD(g, "sqhome") || {}, L = ovwD(g, "ladhome") || {}, y = g.sport === "soccer" ? tmSeason(D.season, "") : String(D.season || "");
+  if (TOURS[g.league] || TESTS[g.league]) return (say ? "over " : "") + "the last " + (g.league === "rlint" ? "three" : "two") + " years";
+  if (g.sport === "cricket") return "since " + y;
+  return !say ? y : !y || String(L.season || "").slice(0, 4) === y.slice(0, 4) ? "for the season" : "in " + y;
+}
+/* ----- the best of each side against each other ----- */
+const ovwPl = (g, id) => { for (const t of (S.game && S.game.teams) || []){ const p = t.players.find(q => String(q.id) === String(id)); if (p) return p; } return null; };
+const ovwOut = (g, id) => {
+  const r = (S.outs.by[g.id] || {}).r, p = ovwPl(g, id), at = r && ["h", "a"].some(k => ((r[k] || {}).outs || []).concat((r[k] || {}).gone || []).some(x => String(x.id) === String(id) && (x.st === "out" || x.st === "bench" || !x.st)));
+  return !!at || !!p && (/^(out|not in|rest of)/i.test(p.group || "") || /^(out|injured|suspend)/i.test(p.inj || ""));
+};
+// [the table he's in, what makes him the one, the columns under him, and which of them are the season's]
+const OVW_STAR = {
+  basketball:["basketball", (v, n) => v[1] / n, ["PTS", "REB", "AST", "3PM"], []], hockey:["skaters", (v, n) => v[2] / n, ["PTS", "G", "SOG", "TOI"], []], football:["passing", (v, n) => v[2] / n, ["YDS", "TD", "INT", "CMP%"], []],
+  soccer:["soccer", v => v[1] * 3 + v[2] * 2 + v[4] * 0.3, ["G", "A", "SH", "SOT"], ["G", "A"]], aussie:["aussie", (v, n) => v[0] / n, ["D", "M", "T", "G"], []], league:["league", (v, n) => (v[0] * 2 + v[1] + v[2]) / n + v[3] / n / 150, ["TRY", "MR", "TK", "LB", "TA", "PTS"], []],
+  cricket:["bat", v => v[0], ["R", "AVG", "SR", "HS"], ["R"]]
+};
+function ovwTable(g, k){ const D = ovwD(g, "sq" + k), C = OVW_STAR[g.sport], t = D && C && (D.tables || []).find(x => x.k === C[0]); return t ? t.rows : []; }
+// a side's players by how much of it goes through them, whoever's out left off
+function ovwBest(g, k){
+  const C = OVW_STAR[g.sport], R = ovwTable(g, k).filter(r => +r[5] > 0), most = Math.max(...R.map(r => +r[5]), 1), named = (S.game.teams.find(t => t.side === k) || {}).players || [];
+  return R.filter(r => +r[5] >= Math.min(5, most / 4) && !ovwOut(g, r[0]) && (!named.length || named.some(p => String(p.id) === String(r[0])))).map(r => ({r, s:C[1](r.slice(6).map(Number), +r[5])})).sort((a, b) => b.s - a.s);
+}
+function ovwOrder(g, k){
+  if (g.sport !== "football") return ovwBest(g, k).map(x => String(x.r[0]));
+  const D = ovwD(g, "sq" + k), top = q => { const t = D && (D.tables || []).find(x => x.k === q), c = (TM_COL[q] || []).find(c => c[0] === "YDS"); return t && c ? t.rows.filter(r => +r[5] > 0 && !ovwOut(g, r[0])).map(r => [String(r[0]), parseFloat(tmVal(c, r, "sum")) || 0]).sort((a, b) => b[1] - a[1]).map(x => x[0]) : []; };
+  const P = top("passing"), R = top("rushing").filter(x => x !== P[0]), C = top("receiving"); return [P[0], C[0], R[0], C[1], R[1], C[2]].filter((x, i, L) => x && L.indexOf(x) === i);
+}
+// who a side has prices up on, once there are enough of them for a name that's missing to mean something
+function ovwPriced(g, k){
+  const L = ((S.game && S.game.lines) || {}).players, t = S.game && S.game.teams.find(t => t.side === k); if (!L || !t) return null;
+  const on = new Set(t.players.map(p => String(p.id)).filter(id => L[id])); return on.size >= 4 ? on : null;
+}
+// who's starting for a side, once its team sheet's out (soccer): from there it says who's playing, and not who the bookies have
+function ovwSheet(g, k){
+  const t = S.game && S.game.teams.find(t => t.side === k), on = t ? t.players.filter(p => p.group === "Starting XI").map(p => String(p.id)) : []; return on.length ? new Set(on) : null;
+}
+const ovwFace = (g, id, name, k, big) => avatarHtml(tipPick({athlete_id:id, name, team:g[k].abbr}), big);
+function ovwStars(g){
+  const C = OVW_STAR[g.sport]; if (!C || scoreOnly(g)) return "";
+  if (ovwBusy(g, "sqhome") && ovwLg(g, "home") || ovwBusy(g, "sqaway") && ovwLg(g, "away")) return ovwWait(230);
+  const main = k => { const L = ovwBest(g, k), on = ovwSheet(g, k) || ovwPriced(g, k), x = on && L.find(y => on.has(String(y.r[0]))); return (x || L[0] || {}).r; }, s = {home:main("home"), away:main("away")}; if (!s.home || !s.away) return "";
+  const cols = C[2].map(k => (TM_COL[C[0]] || []).find(c => c[0] === k)).filter(Boolean), val = (r, c) => tmVal(c, r, C[3].includes(c[0]) ? "sum" : "avg");
+  const ha = teamGlow(g.home.color, 0.42), hb = teamGlow(g.away.color, 0.42), who = k => {
+    const r = s[k], nm = String(r[1]), i = nm.lastIndexOf(" ") > 0 ? nm.replace(/ (Jr\.?|Sr\.?|I{2,3}|IV|V)$/i, "").lastIndexOf(" ") : -1, ph = photoFor(g.league, r[0], 350), cut = ph.u && ph.kind === "cut" && FACES[g.league];
+    return '<button class="ovs-p ' + k + '" data-ovp="' + esc(k + "|" + r[0]) + '">' + (cut ? '<img class="cut" src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.classList.add(\'nc\')">' : '') + '<span class="rd' + (cut ? "" : " on") + '">' + ovwFace(g, r[0], nm, k, true) + '</span>' +
+      '<span class="nm"><small>' + esc(i > 0 ? nm.slice(0, i) : g[k].abbr || "") + '</small><b' + (nm.length - i > 11 ? ' class="s"' : '') + '>' + esc(i > 0 ? nm.slice(i + 1) : nm) + '</b></span></button>';
+  };
+  const low = c => ["INT"].includes(c[0]), num = x => parseFloat(String(x).replace(":", "."));
+  const none = x => !(num(x) > 0), show = cols.filter(c => !none(val(s.home, c)) || !none(val(s.away, c))).slice(0, 4); if (!show.length) return "";
+  return ovwHead("Player to player", esc((C[3].length ? "" : "averages, ") + ovwSpan(g)), "players", "Players") +
+    '<div class="card ovs" style="' + (ha ? "--ha:" + ha + ";" : "") + (hb ? "--hb:" + hb : "") + '"><div class="ovs-t">' + who("home") + '<span class="v">v</span>' + who("away") + '</div><div class="ovt-t">' + show.map(c => {
+      const h = val(s.home, c), a = val(s.away, c); if (h === "" && a === "") return "";
+      const d = num(h) - num(a), best = !d || h === "" || a === "" ? "" : (d > 0) !== low(c) ? "h" : "a";
+      return '<div class="ovt-r"><div class="h' + (best === "h" ? " on" : "") + '"><b>' + esc(h || "–") + '</b></div><div class="m"><span>' + esc(c[1].replace(/, out of 100$/, " %")) + '</span></div><div class="a' + (best === "a" ? " on" : "") + '"><b>' + esc(a || "–") + '</b></div></div>';
+    }).join("") + '</div></div>';
+}
+
+/* ----- how they score ----- */
+// the ways a shot comes about, as the site's files have them (shots_seed.py), and what each is
+const OVW_HOW = {
+  ball:{n:["Spot-ups", "Pull-ups", "Drives", "Cuts and rolls", "Post-ups", "Fast breaks", "Putbacks"], per:["Points a shot", (a, p) => (p / a).toFixed(2)], what:"shots", give:"a game",
+    x:["shots off the catch", "shots off the dribble, step backs too", "layups, floaters and runners with the ball in hand", "cuts to the hoop, rolls off a screen and lobs", "hooks, turnarounds and fadeaways", "any shot inside seven seconds of a steal or a defensive rebound", "tip-ins, and shots off his own offensive rebound"]},
+  ice:{n:["Wrist shots", "Snap shots", "Slap shots", "Tips", "Backhands", "Power play"], per:["Go in", (a, p) => pct(p / a)], what:"shots", give:"a game", x:["", "", "", "tips and deflections in front of goal", "backhands and wraparounds", "any shot with a man more on the ice, which the others here leave out"]},
+  soc:{n:["In the box", "Crosses", "Through balls", "From range", "Fast breaks", "Corners", "Free kicks", "Penalties"], per:["Go in", (a, p) => pct(p / a)], what:"shots", give:"a game",
+    x:["open play inside the box, not from a cross or a through ball", "shots from a cross in open play", "shots from a pass in behind", "open play from outside the box", "shots on the counter", "shots that follow a corner", "straight from a free kick, or soon after one", ""]},
+  nfl:{n:["Short throws", "Deep throws", "Runs up the middle", "Runs outside"], per:["Yards a play", (a, p) => (p / a).toFixed(1)], what:"plays", give:"yards a game", x:["throws the play by play calls short", "throws the play by play calls deep", "runs between the guards", "runs off tackle and round the end"]}
+};
+// {n: each way's share of what the side does, what it gets from it, and where the other side sits for giving it up}
+function ovwHowOf(g, k){
+  const m = ovwMap(g), kd = ovwKind(g), W = OVW_HOW[kd], o = k === "home" ? "away" : "home"; if (!m || !W || !m[k] || !m[o]) return null;
+  const A = m.heads[m[k].in], B = m.heads[m[o].in], a = m[k].id, b = m[o].id; let own, lgs, give;
+  if (kd === "nfl"){
+    const part = [[0, 1, 2], [3, 4, 5]], lane = [[2, 3, 4], [0, 1, 5, 6]], sum = (T, id, i, zs) => T && T[id] ? shAdd(T[id][i] || [], zs) : 0;
+    const one = (H, T, R, id) => part.map(z => [sum(H[T], id, 1, z), sum(H[T], id, 3, z)]).concat(lane.map(z => [sum(H[R], id, 1, z), sum(H[R], id, 2, z)]));
+    if (!A.f[a] || !B.t[b]) return null;
+    own = one(A, "f", "rf", a); lgs = own.map(() => 0); Object.keys(A.f).forEach(t => one(A, "f", "rf", t).forEach((x, i) => { lgs[i] += x[0]; }));
+    give = own.map((_, i) => { const v = t => one(B, "t", "rt", t)[i][1] / (B.t[t][0] || 1), all = Object.keys(B.t).filter(t => B.t[t][0] > 0), mine = v(b); return {at:all.filter(t => v(t) > mine + 1e-9).length + 1, of:all.length, per:mine, lg:all.reduce((s, t) => s + v(t), 0) / all.length}; });
+  } else {
+    if (!A.ho || !A.ho[a] || !B.hd || !B.hd[b] || !A.lg.h) return null;
+    const x = A.ho[a]; own = W.n.map((_, i) => [x[1][i] || 0, x[2][i] || 0]); lgs = A.lg.h[0];
+    // (by how many it gives up, not how well they went in: that carries from one half of a season to the other, and the other mostly doesn't)
+    give = W.n.map((_, i) => { const all = Object.keys(B.hd).filter(t => B.hd[t][0] > 0), v = t => (B.hd[t][1][i] || 0) / B.hd[t][0], mine = v(b); return {at:all.filter(t => v(t) > mine + 1e-9).length + 1, of:all.length, per:mine, lg:all.reduce((s, t) => s + v(t), 0) / all.length}; });
+  }
+  const tot = own.reduce((s, x) => s + x[0], 0), lt = lgs.reduce((s, x) => s + x, 0); if (!(tot > 0)) return null;
+  // where the side sits for doing it
+  return {W, kd, tot, rows:W.n.map((n, i) => ({i, n, x:W.x[i], sh:own[i][0] / tot, lg:lgs[i] / (lt || 1), per:own[i][0] ? W.per[1](own[i][0], own[i][1]) : "", v:give[i]})).filter(r => r.sh > 0.025 || r.lg > 0.025), give};
+}
+// rugby has it by who gets over: each spot's share of the side's tries, how many a game that is, and what the other side lets in to it (the try map's numbers)
+const ovwTries = g => { const T = g.sport === "league" && S.game && S.game.matchups && S.game.matchups.tries, M = T && T.map; return M && M.home && M.home.att && M.home.def && M.away && M.away.att && M.away.def && M.avg ? {M, T} : null; };
+function ovwTryOf(g, k){
+  const X = ovwTries(g); if (!X) return null; const {M} = X, A = M[k].att, D = M[k === "home" ? "away" : "home"].def, P = (M.pos || []).filter(p => p !== "IN").concat(["IN"]), at = (T, p, i) => +((T[p] || [])[i]) || 0;
+  const tot = P.reduce((t, p) => t + at(A, p, 0), 0), lt = P.reduce((t, p) => t + (+M.avg[p] || 0), 0); if (!(tot > 0) || !(lt > 0)) return null;
+  const W = {n:P.map(p => tryPos(g, p)), per:["A game"], what:"tries"};
+  return {W, kd:"try", tot, rows:P.map((p, i) => ({i, p, n:W.n[i], x:"", sh:at(A, p, 0) / tot, lg:(+M.avg[p] || 0) / lt, per:at(A, p, 0).toFixed(2), v:{at:at(D, p, 2) || M.of, of:M.of, per:at(D, p, 0), lg:+M.avg[p] || 0}, a:{at:at(A, p, 2) || M.of, of:M.of, per:at(A, p, 0)}})).filter(r => r.sh > 0.025 || r.lg > 0.025)};
+}
+const OVW_TONE = v => !v ? "" : v.at <= Math.ceil(v.of / 3) ? "hi" : v.at > v.of - Math.ceil(v.of / 3) ? "lo" : "";
+function ovwHow(g){
+  const tr = triesOn(g) && !!ovwTries(g), kd = tr ? "try" : ovwKind(g); if (!tr && !OVW_HOW[kd] || scoreOnly(g)) return "";
+  if (!tr && !ovwMap(g)) return S.mpd && S.mpd[g.id] && !S.mpd[g.id].busy ? "" : ovwWait(300);
+  const how = tr ? ovwTryOf : ovwHowOf, at = S.ovw.side[g.id] || "home", both = {home:how(g, "home"), away:how(g, "away")}, H = both[at]; if (!both.home && !both.away) return "";
+  const A = g[at], O = g[at === "home" ? "away" : "home"], nA = esc(A.abbr || A.name), nO = esc(O.abbr || O.name), W = tr ? {per:["A game"], what:"tries"} : OVW_HOW[kd], big = H ? Math.max(...H.rows.map(r => Math.max(r.sh, r.lg)), 0.01) : 1;
+  let h = ovwHead(kd === "nfl" ? "How they move it" : "How they " + (kd === "ball" || tr ? "score" : "shoot"), "", tr ? "tries" : "maps", tr ? "Tries" : "Maps") + '<div class="segs bxt ovw-s">' + ["home", "away"].map(s => '<button data-ovs="' + s + '" class="' + (at === s ? "on" : "") + '">' + logoHtml(g[s].logo, g[s].color, g[s].abbr) + '<span>' + esc(g[s].abbr || g[s].name) + '</span></button>').join("") + '</div>';
+  if (!H) return h + '<div class="card"><div class="small muted">Not enough of ' + nA + '\'s games to go on yet.</div></div>';
+  const nw = ovwNew(g, "how" + at);
+  h += '<div class="card ovh' + nw.c + '" style="' + nw.s + '"><div class="ovh-r hd"><span></span><span>Share of ' + nA + '\'s ' + W.what + '</span><b>' + W.per[0] + '</b><b>' + nO + (tr ? ' let in' : ' give up') + '</b></div>' + H.rows.map(r => {
+    const t = OVW_TONE(r.v), rank = ovwPlace(r.v.at, r.v.of);
+    return '<div class="ovh-r"' + (r.x ? tells("way", r.n, r.x) : "") + '><span class="n">' + r.n + '</span><span class="br"><span class="tk"><i style="--w:' + (100 * r.sh / big).toFixed(1) + '%"></i><u style="left:' + (100 * r.lg / big).toFixed(1) + '%"></u></span><em>' + pct(r.sh) + '</em></span><b>' + esc(r.per || "–") + '</b><b class="g ' + t + '">' + esc(rank) + '</b></div>';
+  }).join("") + '<div class="ovh-k"><span><u></u>League average</span><span><i class="hot"></i>Give up a lot</span><span><i class="cold"></i>Not much</span></div>';
+  // the part of it that suits them best and the part that doesn't, in words
+  const lot = H.rows.filter(r => r.sh >= 0.08 && r.p !== "IN"), b = lot.filter(r => r.sh >= r.lg * 1.05 && OVW_TONE(r.v) === "hi").sort((a, b) => b.sh / b.lg * b.v.per / b.v.lg - a.sh / a.lg * a.v.per / a.v.lg)[0], w = lot.filter(r => r.sh >= r.lg * 1.05 && OVW_TONE(r.v) === "lo").sort((a, b) => a.v.per / a.v.lg - b.v.per / b.v.lg)[0];
+  const tell = (r, say) => '<div class="ovh-w"><b>' + say + ovwLow(r.n) + '.</b> ' + pct(r.sh) + ' of their ' + W.what + ' against the league\'s ' + pct(r.lg) + ', and ' + nO + (tr ? ' let in the ' : ' give up the ') + ovwPlace(r.v.at, r.v.of) + '.</div>';
+  if (b) h += tell(b, "Good for them: "); if (w) h += tell(w, "Tough for them: ");
+  h += '</div>';
+  if (kd !== "ball") return h;
+  // basketball has it for each man: the four ways he gets most of his, and what the other side gives up of them
+  const m = ovwMap(g), all = !!S.ovw.all[g.id], men = ((m[at] || {}).men || []).map(x => {
+    const p = ovwPl(g, x[0]), s = String(x[3] || ""), games = s.split("!").length - 1, q = s.replace(/!/g, ""); if (!p && (S.game.teams || []).some(t => t.players.length) || ovwOut(g, x[0]) || q.length < 40) return null;
+    const n = W.n.map((_, i) => q.split(String(i)).length - 1), fit = n.reduce((t, c, i) => t + c / q.length * H.give[i].per / (H.give[i].lg || 1), 0) - 1;
+    return {id:x[0], name:p ? p.name : x[1], per:q.length / games, n:n.map((c, i) => ({i, sh:c / q.length})).sort((a, b) => b.sh - a.sh), fit:Math.round(fit * 100)};
+  }).filter(Boolean).sort((a, b) => b.per - a.per), show = all ? men : men.slice(0, 4);
+  if (!men.length) return h;
+  return h + '<div class="mpg ovh-g">' + show.map(x => '<button class="mpt" data-ovp="' + at + "|" + esc(x.id) + '"><span class="who">' + ovwFace(g, x.id, x.name, at) + '<span><b>' + esc(bxName(x.name)) + '</b><small>' + x.per.toFixed(1) + ' shots a game</small></span></span><span class="ovp-b">' +
+    x.n.slice(0, 4).map(q => '<span><em>' + W.n[q.i] + '</em><i class="' + OVW_TONE(H.give[q.i]) + '" style="--w:' + (100 * q.sh / x.n[0].sh).toFixed(0) + '%"></i><b>' + pct(q.sh) + '</b></span>').join("") + '</span><span class="fit ' + (x.fit >= 3 ? "hi" : x.fit <= -3 ? "lo" : "") + '">' + nO + (Math.abs(x.fit) < 2 ? " about average for him" : ' give up <b>' + Math.abs(x.fit) + '% ' + (x.fit > 0 ? "more" : "less") + '</b> of his') + '</span></button>').join("") + '</div>' +
+    (men.length > 4 ? '<button class="btn small mpmoreb" id="ovall">' + (all ? "Show fewer" : "Show all " + men.length) + '</button>' : '');
+}
+
+/* ----- what to know: the few things that stand out, most telling first ----- */
+// [its name in the matchup file, how it reads]: where one side does a lot of it and the other gives a lot of it up
+const OVW_MEET = {ball:[["PTS", "points"], ["3PM", "threes"], ["REB", "rebounds"], ["PITP", "points in the paint"], ["FBP", "fast break points"], ["FTA", "free throws"], ["AST", "assists"]], ice:[["G", "goals"], ["SOG", "shots on goal"], ["PPG", "power play goals"]],
+  nfl:[["PTS", "points"], ["PASS", "passing yards"], ["RUSH", "rushing yards"]], soc:[["G", "goals"], ["SH", "shots"], ["SOT", "shots on target"], ["COR", "corners"]]};
+const OVW_ON = {PTS:"pts", G:"pts", "3PM":"3", REB:"reb", SOG:"sh", SH:"sh", SOT:"sh", COR:"cor", PASS:"pass", RUSH:"rush", Points:"pts", Goals:"pts", "Given up":"def", Shots:"sh", "On target":"sh", Threes:"3", Rebounds:"reb", Corners:"cor", "Passing yards":"pass", "Rushing yards":"rush", PPG:"pp", "Power play":"pp"};
+// whose recent run says something: the stat in his bets, the column in Teams, its unit
+const OVW_RUN = {basketball:["PTS", "PTS", "points"], hockey:["SOG", "SOG", "shots on goal"], football:["PASS_YDS", "YDS", "passing yards"], soccer:["SH", "SH", "shots"], aussie:["D", "D", "disposals"], cricket:["R", "R", "runs"]};
+const OVW_VW = {pts:"points", "pass yds":"passing yards", "rush yds":"rushing yards", "rec yds":"receiving yards"};
+function ovwFacts(g){
+  const out = [], sides = ["home", "away"], opp = k => k === "home" ? "away" : "home", nm = k => ovwThe(g, k), Nm = k => ovwThe(g, k, 1), R = (S.outs.by[g.id] || {}).r, U = S.outs.ups[g.id] || {}, and2 = L => L.join(" and ");
+  // who's missing, and who does more for it
+  const his = (k, x) => { if (g.sport !== "hockey") return ""; const r = ovwTable(g, k).find(r => String(r[0]) === String(x.id)), c = (TM_COL.skaters || [])[0]; const v = r && +r[5] >= 10 && c && c[0] === "PTS" ? tmVal(c, r, "avg") : ""; return parseFloat(v) > 0 ? v + " points" : ""; };
+  sides.forEach(k => {
+    const kk = k === "home" ? "h" : "a", L = (((R || {})[kk] || {}).outs || []).filter(x => !(g.sport === "hockey" && x.p === "G")), val = x => x.v > (g.sport === "soccer" ? 0.95 : 0) ? fmt(x.v) + " " + (OVW_VW[x.vw] || x.vw) : his(k, x);
+    const worth = x => g.sport === "basketball" ? x.v || 0 : g.sport === "hockey" ? parseFloat(val(x)) || 0 : x.big;
+    const X = L.filter(x => x.st === "out" && x.big >= 0.8).sort((a, b) => worth(b) - worth(a)).slice(0, 2), D = L.filter(x => (x.st === "questionable" || x.st === "doubtful") && x.big >= 0.9).sort((a, b) => worth(b) - worth(a)).slice(0, 2), doubt = and2(D.map(x => lastName(x.n))) + (D.length > 1 ? " are" : " is") + " in doubt";
+    const up = (U[kk] || []).filter(x => x.now >= x.was * 1.1).sort((a, b) => b.now / b.was - a.now / a.was)[0];
+    if (X.length) out.push({w:9 + Math.min(2, X[0].big), k, id:X[0].id, n:X[0].n, h:"No " + X.map(x => lastName(x.n)).join(" or "), s:(X.length > 1 ? "Out for " + nm(k) + ": " + and2(X.map((x, i) => x.n + (val(x) ? " (" + val(x) + (i ? "" : " a game") + ")" : ""))) + "." : X[0].n + " is out for " + nm(k) + (val(X[0]) ? ". He gets " + val(X[0]) + " a game" : "") + ".") +
+      (up ? " " + askPoss(lastName(up.n)) + " " + ovwLow(OVW_STATS[up.k] || String(up.sh)) + " go from " + fmtUp(up.was) + " to " + fmtUp(up.now) + " without " + (X.length > 1 ? "them." : "him.") : "") + (D.length ? " " + doubt + "." : "")});
+    const B = L.filter(x => x.st === "bench" && x.big >= 0.8 && x.v >= 1.5).sort((a, b) => b.v - a.v)[0];
+    if (B) out.push({w:8.2, k, id:B.id, n:B.n, h:lastName(B.n) + " is on the bench", s:"He gets " + val(B) + " a game for " + nm(k) + "."});
+    if (D.length && !X.length) out.push({w:8.4 + Math.min(1, D[0].big / 3), k, id:D[0].id, n:D[0].n, h:doubt, s:(val(D[0]) ? "Worth " + and2(D.map(val).filter(Boolean)) + " a game to " + nm(k) + ". " : "") + "Check before the start."});
+  });
+  if (g.sport === "soccer" && g.state === "pre") sides.forEach(k => {
+    const on = ovwSheet(g, k) ? null : ovwPriced(g, k), X = on && on.size > 4 ? ovwBest(g, k).slice(0, 2).map(x => x.r).filter(r => !on.has(String(r[0]))) : []; if (!X.length) return; const two = X.length > 1;
+    out.push({w:8, k, id:X[0][0], n:X[0][1], h:"No price on " + X.map(r => lastName(r[1])).join(" or "), s:"There are prices on " + on.size + " of " + (two ? "their" : "his") + " teammates at " + nm(k) + " and none on " + (two ? "them. Check they're" : "him. Check he's") + " playing."});
+  });
+  // where one side's strength meets the other's weakness, or the other way about
+  const m = ovwMap(g), MT = OVW_MEET[ovwKind(g)], N = m && MT ? {home:m.home && ovwNums(m.heads[m.home.in], m.home.id), away:m.away && ovwNums(m.heads[m.away.in], m.away.id)} : null;
+  if (N && N.home && N.away) sides.forEach(k => {
+    const L = MT.map(([q, w]) => { const a = N[k](x => x.b(q)), b = N[opp(k)](x => x.v(q)); return {q, w, a, b, s:(1 - a.hi / a.of) + (1 - b.hi / b.of)}; }).filter(x => x.a.v > 0 && x.b.v > 0).sort((x, y) => y.s - x.s), hi = L[0], lo = L[L.length - 1], dp = v => g.sport === "football" && v >= 30 ? 0 : v < 3 ? 2 : 1;
+    const say = x => "They get " + x.a.v.toFixed(dp(x.a.v)) + " a game, the " + ovwPlace(x.a.hi, x.a.of) + ", and " + nm(opp(k)) + " give up " + x.b.v.toFixed(dp(x.b.v)) + ", the " + ovwPlace(x.b.hi, x.b.of) + ".";
+    if (hi && hi.a.hi <= hi.a.of * 0.4 && hi.b.hi <= hi.b.of * 0.4) out.push({w:5 + hi.s, k, q:OVW_ON[hi.q], h:hi.w.charAt(0).toUpperCase() + hi.w.slice(1) + " suit " + nm(k), s:say(hi)});
+    else if (lo && lo.a.hi > lo.a.of * 0.66 && lo.b.hi > lo.b.of * 0.66) out.push({w:4.6 - lo.s, k, q:OVW_ON[lo.q], h:"Not many " + lo.w + " for " + nm(k), s:say(lo)});
+  });
+  if (ovwTries(g)) sides.forEach(k => {
+    const H = ovwTryOf(g, k), x = H && H.rows.filter(r => r.p !== "IN" && r.a.per > r.v.lg * 1.2 && r.v.per > r.v.lg * 1.2).sort((a, b) => b.a.per * b.v.per / b.v.lg / b.v.lg - a.a.per * a.v.per / a.v.lg / a.v.lg)[0];
+    if (x) out.push({w:5.2 + Math.min(1, x.a.per * x.v.per / x.v.lg / x.v.lg / 4), k, h:"Look at " + askPoss(nm(k)) + " " + tryPoses(g, x.p), s:"They get " + x.a.per.toFixed(2) + " tries a game, the " + ovwPlace(x.a.at, x.a.of) + ", and " + nm(opp(k)) + " let in " + x.v.per.toFixed(2) + " to them, the " + ovwPlace(x.v.at, x.v.of) + "."});
+  });
+  if (!N) ovwRows(g).forEach(r => (r.top || []).forEach(t => out.push({w:3.7 - t.at * 0.1, k:t.k, q:OVW_ON[r.n], top:1, h:Nm(t.k) + " " + t.h, s:t.s})));
+  // and where one of them is right at the top of the league, or the bottom
+  const TP = OVW_TAPE[ovwKind(g)];
+  if (N && TP) sides.forEach(k => TP.forEach(r => {
+    const x = N[k] && N[k](r[1]); if (!x || !(x.v > 0)) return;
+    const up = r[2] < 0 ? x.lo : x.hi, dn = r[2] < 0 ? x.hi : x.lo, end = Math.max(1, Math.round(x.of * 0.07)), at = Math.min(up, dn);
+    if (at <= end) out.push({w:3.7 - at * 0.1, k, q:OVW_ON[r[0]], top:1, h:Nm(k) + " " + (up <= dn ? r[6] : r[7]), s:ovwSay(r, x)});
+  }));
+  if (g.sport === "tennis"){
+    const c = ovwCourt(g), i = ["hard", "clay", "grass"].indexOf(c) * 2, on = {hard:"on hard courts", clay:"on clay", grass:"on grass"}[c];
+    sides.forEach(k => { const t = (ovwD(g, "res" + k) || {}).team || {}, w = +((t.sf || [])[i]) || 0, l = +((t.sf || [])[i + 1]) || 0, L = ovwRes(g, k), run = L.findIndex(x => x.r !== "W"), n = run < 0 ? L.length : run, last = L[0], ago = last ? Math.round((Date.parse(g.start) - Date.parse(last.d)) / 864e5) : 0;
+      if (w + l >= 10 && w / (w + l) >= 0.74) out.push({w:4.4 + w / (w + l), k, h:nm(k) + " is hard to beat " + on, s:w + "-" + l + " " + on + " in " + t.year + "."});
+      else if (w + l >= 6 && w / (w + l) <= 0.4) out.push({w:4.3, k, h:nm(k) + " has struggled " + on, s:w + "-" + l + " " + on + " in " + t.year + "."});
+      if (n >= 4) out.push({w:4 + Math.min(1.4, n * 0.12), k, h:nm(k) + " has won " + n + " in a row", s:"The last of them: " + last.sets + " against " + last.o.n + "."});
+      if (ago >= 21) out.push({w:3.5, k, h:nm(k) + " hasn't played for " + ago + " days", s:"The last one was the " + (last.c || "tournament before") + (last.rd ? ", " + ({F:"the final", Final:"the final", SF:"the semi-finals", QF:"the quarter-finals"}[last.rd] || last.rd) : "") + "."});
+    });
+  }
+  // whoever's running hot or gone quiet, of the ones it goes through
+  const Q = OVW_RUN[g.sport], A = ovwD(g, "ask"), C = OVW_STAR[g.sport];
+  if (Q && A) sides.forEach(k => {
+    const L = ovwBest(g, k).slice(0, 4).map(({r}) => { const x = (A.rows || []).find(y => String(y.athlete_id) === String(r[0]) && y.stat === Q[0]), c = (TM_COL[C[0]] || []).find(c => c[0] === Q[1]), s = c && parseFloat(tmVal(c, r, "avg")), v = x && x.form && x.form.avg10; return v > 0 && s > 0 && +r[5] >= 14 ? {r, v, s, q:v / s} : null; }).filter(Boolean).sort((a, b) => Math.abs(Math.log(b.q)) - Math.abs(Math.log(a.q))), x = L[0];
+    if (x && (x.q >= 1.14 || x.q <= 0.84)) out.push({w:4.5 + Math.min(1.5, Math.abs(Math.log(x.q)) * 4), k, id:x.r[0], n:x.r[1], h:lastName(x.r[1]) + (x.q > 1 ? " is on a run" : " has gone quiet"), s:fmt(x.v) + " " + Q[2] + " a game over the last 10, " + (x.q > 1 ? "up" : "down") + " from " + fmt(x.s) + " " + ovwSpan(g, 1) + "."});
+  });
+  // form, rest, home and away
+  const res = {home:ovwRes(g, "home"), away:ovwRes(g, "away")}, day = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }, off = k => res[k][0] ? Math.round((day(g.start) - day(res[k][0].d)) / 864e5) : null;
+  if (g.sport !== "tennis") sides.forEach(k => {
+    const L = res[k].map(x => x.r), f = L[0], n = L.findIndex(x => x !== f), run = n < 0 ? L.length : n, ten = L.slice(0, 10), w = ten.filter(x => x === "W").length, l = ten.filter(x => x === "L").length, last = res[k][0];
+    if (run >= 4 && (f === "W" || f === "L")) out.push({w:3.4 + Math.min(1.6, run * 0.2), k, h:Nm(k) + (f === "W" ? " have won " : " have lost ") + run + " in a row", s:ten.length >= 8 && w < ten.length && l < ten.length && run < 8 ? "That's " + (f === "W" ? w + " wins" : l + " losses") + " in the last " + ten.length + "." : "The last of them: " + last.us + "-" + last.th + (last.o && last.o.n ? " against " + (nm(k) !== ovwName(g[k]) ? "the " : "") + (last.o.s || last.o.n) : "") + "."});
+    else if (ten.length === 10 && (w >= 8 || l >= 8)) out.push({w:3.6, k, h:Nm(k) + (w >= 8 ? " are flying" : " are struggling"), s:(w >= 8 ? w + " wins" : l + " losses") + " in their last 10."});
+  });
+  if (g.sport === "soccer" || g.sport === "hockey"){
+    const G = k => res[k].map(x => [parseInt(x.us, 10), parseInt(x.th, 10)]).filter(x => x[0] >= 0 && x[1] >= 0), run = (L, f) => { const i = L.findIndex(x => !f(x)); return i < 0 ? L.length : i; };
+    if (g.sport === "soccer") sides.forEach(k => {
+      const L = G(k), on = run(L, x => x[0] > 0), off0 = run(L, x => x[0] === 0), leak = run(L, x => x[1] > 0), shut = run(L, x => x[1] === 0);
+      if (off0 >= 3) out.push({w:4.6 + off0 * 0.1, k, q:"pts", h:Nm(k) + " can't find a goal", s:"They haven't scored in their last " + off0 + "."});
+      else if (shut >= 3) out.push({w:4.5 + shut * 0.1, k, q:"def", h:Nm(k) + " aren't letting any in", s:"No goals against in their last " + shut + "."});
+      else if (leak >= 7) out.push({w:3.5 + Math.min(1, leak * 0.07), k, q:"def", h:"No clean sheet for " + nm(k), s:"They've let one in every time for " + leak + " games."});
+      else if (on >= 8) out.push({w:3.3 + Math.min(1, on * 0.06), k, q:"pts", h:Nm(k) + " keep scoring", s:"At least one in each of their last " + on + "."});
+    });
+    const n = g.sport === "soccer" ? 3 : 7, A = G("home").slice(0, 10), B = G("away").slice(0, 10), up = L => L.filter(x => x[0] + x[1] >= n).length, a = up(A), b = up(B);
+    if (A.length === 10 && B.length === 10 && (a >= 7 && b >= 7 || a <= 3 && b <= 3)) out.push({w:4.2 + Math.abs(a + b - 10) * 0.06, k:"home", two:1, h:a >= 7 ? "Goals in both their games" : "Not many goals in either's games", s:(g.sport === "soccer" ? "Three" : "Seven") + " or more in " + a + " of " + askPoss(nm("home")) + " last 10 and " + b + " of " + askPoss(nm("away")) + "."});
+  }
+  const dh = off("home"), da = off("away");
+  if (g.sport !== "tennis" && dh != null && da != null && dh > 0 && da > 0 && dh < 40 && da < 40){
+    const quick = g.sport === "basketball" || g.sport === "hockey", tired = quick && (dh === 1) !== (da === 1) ? (dh === 1 ? "home" : "away") : "", gap = g.sport === "football" ? 4 : g.sport === "soccer" || g.sport === "league" || g.sport === "aussie" ? 3 : 99;
+    if (tired){ const o = opp(tired), d = tired === "home" ? da : dh; out.push({w:5.6, k:tired, h:Nm(tired) + " played yesterday", s:"It's the second night in a row for them. " + Nm(o) + " have had " + (d - 1) + (d === 2 ? " day" : " days") + " off."}); }
+    else if (Math.abs(dh - da) >= gap){ const k = dh > da ? "home" : "away"; out.push({w:4, k, h:"Fresher legs for " + nm(k), s:Math.max(dh, da) + " days since their last one. " + Nm(opp(k)) + " have had " + Math.min(dh, da) + "."}); }
+  }
+  const LH = ovwLad(g, "home"), LA = ovwLad(g, "away"), sp = (x, q) => { const a = String((x && x.r[q]) || "").split("-").map(Number); return a.length > 1 && a[0] + a[1] >= 6 ? {t:x.r[q], p:a[0] / a.reduce((s, y) => s + y, 0)} : null; }, hm = sp(LH, "hm"), aw = sp(LA, "aw");
+  if (hm && aw && (hm.p >= 0.74 && aw.p < 0.6 || aw.p <= 0.28 && hm.p > 0.4)) out.push({w:3.9 + hm.p - aw.p, k:hm.p >= 0.7 ? "home" : "away", h:hm.p >= 0.7 ? Nm("home") + " are hard to beat at home" : Nm("away") + " don't travel well", s:hm.p >= 0.7 ? hm.t + " there this season. " + Nm("away") + " are " + aw.t + " away." : aw.t + " away this season. " + Nm("home") + " are " + hm.t + " at home."});
+  else if (hm && aw && aw.p >= 0.7 && hm.p <= 0.55) out.push({w:3.8 + aw.p - hm.p, k:"away", h:Nm("away") + " travel well", s:aw.t + " away this season. " + Nm("home") + " are " + hm.t + " at home."});
+  const cg = ((S.cric || {})[g.id] || {}).r, cv = cg && cg.ok && cg.venue, cl = cg && cg.league;
+  if (cv && cv.n && cv.fi && cl && cl.fi){
+    const d = Math.round(cv.fi.med - cl.fi.med), c = cv.chase || {}, m = (c.bat || 0) + (c.chase || 0), p = m ? (c.chase || 0) / m : 0.5;
+    out.push({w:4.8, k:"home", two:1, h:"Par's about " + fmt(Math.round(cv.fi.med)) + " here", s:(Math.abs(d) < 4 ? "About the same as the rest of the league" : Math.abs(d) + (d > 0 ? " more" : " fewer") + " than the rest of the league") + ", from " + cv.n + " first innings."});
+    if (m >= 8 && (p >= 0.6 || p <= 0.4)) out.push({w:4.75, k:"home", two:1, h:p >= 0.6 ? "Chasing works here" : "Runs on the board win here", s:"The side batting " + (p >= 0.6 ? "second" : "first") + " has won " + Math.max(c.bat || 0, c.chase || 0) + " of " + m + "."});
+  }
+  const tg = cg && cg.ok && cg.tour && cg.ground;
+  if (tg && tg.n){
+    const d = Math.round(tg.avg[0] - cg.avg), F = tg.first || [0, 0, 0], n = F[0] + F[1] + (F[2] || 0), kind = String(TOURS[cg.tour] || "games");
+    out.push({w:4.8, k:"home", two:1, h:fmt(tg.avg[0]) + " is the usual first innings here", s:(Math.abs(d) < (cg.tour === "test" ? 12 : 6) ? "About the same as anywhere" : Math.abs(d) + (d > 0 ? " more" : " fewer") + " than everywhere else") + ", from " + tg.n + " " + kind + " since 2015."});
+    if (n >= 6) out.push({w:4.7, k:"home", two:1, h:F[0] >= n * 0.6 ? "Batting first has worked here" : F[1] >= n * 0.6 ? "Batting second has worked here" : "Either way at the toss", s:"The side batting first has won " + F[0] + " and lost " + F[1] + (F[2] ? (cg.tour === "test" ? ", with " + F[2] + " drawn" : ", with " + F[2] + " tied") : "") + "."});
+  }
+  // the weather, when it's the kind that shows up in a game
+  const wx = String(((S.tips[g.id] || {}).data || {}).weather || ""), wind = +(/(\d+) ?(?:km\/h|kph)/.exec(wx) || [])[1] || 0;
+  if (wx && (wind >= 25 || /rain|snow|storm|shower/i.test(wx))) out.push({w:5.2, k:"home", h:wind >= 25 ? "It'll be windy" : /snow/i.test(wx) ? "Snow about" : "Rain about", s:wx.charAt(0).toUpperCase() + wx.slice(1) + "."});
+  // how it's gone between them
+  const M = ((S.hh[g.id] || {}).games || []).slice(0, 8), wh = M.filter(x => x.r === "W").length, la = M.filter(x => x.r === "L").length;
+  if (M.length >= 4 && Math.max(wh, la) / M.length >= 0.74) out.push({w:4.1, k:wh > la ? "home" : "away", h:Nm(wh > la ? "home" : "away") + (g.sport === "tennis" ? " has" : " have") + " had the better of it", s:"Won " + Math.max(wh, la) + " of the last " + M.length + " between them."});
+  // one of a kind each, whichever side it's for, and never more than three about one of them
+  const seen = {}, per = {}; let tops = 0; return out.sort((a, b) => b.w - a.w).filter(x => { const t = x.q && x.k + "|" + x.q; if (t && seen[t] || x.top && tops > 1) return false; if (t) seen[t] = 1; if (x.top) tops++; const q = x.h.replace(Nm(x.k), "").replace(nm(x.k), ""); if (seen[q] || !x.two && (per[x.k] || 0) > 2) return false; if (!x.two) per[x.k] = (per[x.k] || 0) + 1; return seen[q] = true; }).slice(0, 5);
+}
+function ovwKnow(g){
+  const early = Date.now() - ovwOf(g).at < 4500, waiting = ovwBusy(g, "reshome") && ovwLg(g, "home") || early && (ovwBusy(g, "ask") && !!ovwOf(g).ask || outsDue(g) && !(S.outs.by[g.id] || {}).r || cricOn(g) && !((S.cric || {})[g.id] || {}).r);
+  if (early && waiting) return ovwHead("What to know") + ovwWait(330);
+  const F = ovwFacts(g); if (!F.length) return waiting ? ovwWait(180) : "";
+  return ovwHead("What to know") + '<div class="card ovk">' + F.map(x => '<' + (x.id ? 'button' : 'div') + ' class="ovk-r"' + (x.id ? ' data-ovp="' + x.k + "|" + esc(x.id) + '"' : '') + '><span class="th">' + (x.id ? ovwFace(g, x.id, x.n, x.k) : x.two ? '<span class="tw">' + crestHtml(g.home, g.sport, 48) + crestHtml(g.away, g.sport, 48) + '</span>' : g.sport === "tennis" ? ovwFace(g, g[x.k].id, g[x.k].name, x.k) : crestHtml(g[x.k], g.sport, 72)) + '</span><span class="tx"><b>' + esc(x.h) + '</b><span>' + esc(x.s) + '</span></span></' + (x.id ? 'button' : 'div') + '>').join("") + '</div>';
+}
+
+/* ----- who to watch: each side's regulars, on the bet of theirs we think likeliest ----- */
+const OVW_MAIN = {basketball:"PTS REB AST 3PM PR PA RA PRA DD", hockey:"SOG PTS G A SV", football:"PASS_YDS PASS_TD CMP RUSH_YDS RUSH_ATT REC_YDS REC RR_YDS ATD", soccer:"SOT SH G A GA SV", aussie:"D G M T K HB CL", league:"TRY MR TK TA LB", cricket:"R W 4S 6S"};
+function ovwPicks(g){
+  const A = ovwD(g, "ask"); if (!A || onBreak()) return [];
+  const by = {}, main = (OVW_MAIN[g.sport] || "").split(" "), key = r => r.p + Math.min(r.hits / r.k, 0.6) / 2;
+  (A.rows || []).forEach(r => { if (r.athlete_id === "match" || r.side !== "more" || !main.includes(r.stat) || r.injury || !(r.price > 1) || !(r.k >= 5) || !(r.hits / r.k >= 0.2) || ovwOut(g, r.athlete_id)) return; const h = by[r.athlete_id]; if (!h || key(r) > key(h)) by[r.athlete_id] = r; });
+  const out = []; ["home", "away"].forEach(k => {
+    const order = ovwOrder(g, k), at = id => { const i = order.indexOf(String(id)); return i < 0 ? 99 : i; };
+    out.push(...Object.values(by).filter(r => { const p = ovwPl(g, r.athlete_id), t = p && S.game.teams.find(t => t.players.includes(p)); return t && t.side === k; }).sort((a, b) => at(a.athlete_id) - at(b.athlete_id) || b.p - a.p).slice(0, 3).map(r => Object.assign({at:k}, r)));
+  });
+  return out;
+}
+// his season and his games against this side, off his own log: asked for once the rest is up, two at a time
+async function ovwLogs(g, L){
+  const O = ovwOf(g), want = L.filter(r => !O.pl[r.athlete_id]); if (!want.length || O.plBusy) return; O.plBusy = true;
+  const next = async () => { while (want.length){ const r = want.shift(); O.pl[r.athlete_id] = {}; try{ const b = await api(formUrl({id:r.athlete_id}, g)); if (b && b.games) O.pl[r.athlete_id] = b; }catch(e){} ovwDraw(g); } };
+  await Promise.all([next(), next()]); O.plBusy = false;
+}
+function ovwWatch(g){
+  if (g.state !== "pre" || onBreak() || scoreOnly(g) || g.sport === "tennis") return "";
+  const L = ovwPicks(g); if (!L.length) return ovwOf(g).ask && ovwBusy(g, "ask", 4e4) ? ovwHead("Who to watch") + ovwWait(ovwOrder(g, "home").length && ovwOrder(g, "away").length ? 560 : 280) : "";
+  setTimeout(() => { if (ovwHere(g)) ovwLogs(g, L); }, 900);
+  S.ovwL = L;
+  return ovwHead("Who to watch", "and Overline's chance", "tips", "Tips") + '<div class="card ovn">' + L.map((r, i) => {
+    const b = ovwOf(g).pl[r.athlete_id] || {}, all = (b.games || []).filter(x => x.v[r.stat] != null), vs = all.filter(x => sameOpp(x, b)).concat((b.vs_prev || []).filter(x => x.v[r.stat] != null)), hit = v => +v > r.line, n = G => G.filter(x => hit(x.v[r.stat])).length;
+    const v = (r.last || []).slice(0, 10).reverse(), top = Math.max(r.line * 1.3, ...v, 1), yn = r.yesno, f = r.form || {};
+    const sp = [["L5", f.l5 != null ? f.l5 + "/" + f.l5n : ""], ["L10", r.hits + "/" + r.k], ["Season", all.length > 10 && b.season ? n(all) + "/" + all.length : ""], ["v " + (r.at === "home" ? g.away.abbr : g.home.abbr), vs.length ? n(vs) + "/" + vs.length : ""]].filter(x => x[1]);
+    return '<button class="ovn-r" data-ovn="' + i + '">' + ovwFace(g, r.athlete_id, r.name, r.at) + '<span class="who"><b>' + esc(bxName(r.name)) + '</b><small>' + esc(String(r.label).replace(/: Yes$/, "")) + ' <em>' + money(r.price) + '</em></small></span>' +
+      '<span class="sb" aria-hidden="true">' + v.map(x => '<i class="' + (hit(x) ? "y" : "") + '" style="height:' + (yn ? (hit(x) ? 100 : 16) : Math.max(8, 100 * x / top)).toFixed(0) + '%"></i>').join("") + (yn ? '' : '<u style="bottom:' + (100 * r.line / top).toFixed(0) + '%"></u>') + '</span>' +
+      '<span class="c' + (r.p >= 0.6 ? " g" : "") + '"' + '><b>' + pct(r.p) + '</b></span><span class="sp">' + sp.map(x => '<span>' + esc(x[0]) + ' <b>' + x[1] + '</b></span>').join("") + '</span></button>';
+  }).join("") + '</div>';
+}
+
+/* ----- what each side gives up, by position ----- */
+const OVW_STATS = {PTS:"Points", REB:"Rebounds", AST:"Assists", "3PM":"Threes", SOG:"Shots", G:"Goals", A:"Assists", SV:"Saves", SH:"Shots", SOT:"Shots on target", PASS_YDS:"Passing yards", PASS_TD:"Passing TDs", CMP:"Completions", RUSH_YDS:"Rushing yards", RUSH_ATT:"Carries",
+  REC:"Catches", REC_YDS:"Receiving yards", ATD:"Touchdowns", TRY:"Tries", MR:"Run metres", TK:"Tackles", LB:"Line breaks", TA:"Try assists", D:"Disposals", M:"Marks", K:"Kicks", HB:"Handballs", CL:"Clearances", T:"Tackles", R:"Runs", W:"Wickets"};
+function ovwGives(g){
+  const D = ovwD(g, "give"); if (!D) return ovwBusy(g, "give") && !scoreOnly(g) && (ovwOf(g).give || {}).busy ? ovwWait(280) : "";
+  const hockeyPts = g.sport === "hockey", L = (D.rows || []).filter(r => OVW_STATS[r[2]] && !(r[0] === "G" && g.sport === "hockey") && !(r[2] === "A" && g.sport === "soccer") && r[3] > 0).map((r, i) => ({i, r, s:Math.max(Math.abs(r[6] - (r[4] + 1) / 2), Math.abs(r[8] - (r[4] + 1) / 2)) / r[4]})).sort((a, b) => b.s - a.s), per = {}, st = {}, use = [];
+  L.forEach(x => { const p = x.r[0], q = x.r[2]; if (use.length < 7 && (per[p] || 0) < 3 && (st[q] || 0) < 3){ per[p] = (per[p] || 0) + 1; st[q] = (st[q] || 0) + 1; use.push(x); } });
+  if (use.length < 3) return "";
+  const word = r => (hockeyPts && r[2] === "PTS" ? "Points" : OVW_STATS[r[2]]) + (r[2] === "SV" || ["football", "aussie", "league"].includes(g.sport) ? " by " : " to ") + r[1], dp = v => v >= 100 ? 0 : v >= 3 ? 1 : 2;
+  const nw = ovwNew(g, "give");
+  return ovwHead("What each side gives up", "a game, " + esc(D.span || "")) + '<div class="card ovg' + nw.c + '" style="' + nw.s + '"><div class="ovg-h">' + ["home", "away"].map((k, i) => '<span' + (i ? ' class="a"' : '') + '>' + logoHtml(g[k].logo, g[k].color, g[k].abbr) + '<b>' + esc(g[k].abbr || ovwName(g[k])) + '</b></span>').join("") + '</div>' +
+    '<div class="ovt-t">' + use.sort((a, b) => a.i - b.i).map(({r}) => {
+      const one = (c, t, v, at) => '<div class="' + c + '"' + tells("let", ovwName(t), ovwAt(at, r[4]), r[4], ovwLow(hockeyPts && r[2] === "PTS" ? "Points" : OVW_STATS[r[2]]), r[1], D.span) + '><b>' + v.toFixed(dp(v)) + '</b><small>' + ovwPlace(at, r[4]) + '</small></div>', bar = at => '<i class="' + OVW_TONE({at, of:r[4]}) + '" style="--w:' + (100 * (r[4] - at + 1) / r[4]).toFixed(0) + '%"></i>';
+      return '<div class="ovt-r">' + one("h", g.home, +r[5], r[6]) + '<div class="m"><span>' + esc(word(r)) + '</span><div class="bb">' + bar(r[6]) + bar(r[8]) + '</div></div>' + one("a", g.away, +r[7], r[8]) + '</div>';
+    }).join("") + '</div></div>';
+}
+
+/* ----- who's out, and how they've gone before ----- */
+function ovwOuts(g){
+  if (!outsDue(g)) return ""; const O = S.outs.by[g.id];
+  return ovwHead("Who's out", "", withoutOn(g) || outsDue(g) ? "out" : "", "More") + (O && O.r ? ["h", "a"].reduce((t, k) => t + ((O.r[k] || {}).outs || []).filter(x => x.big >= 0.5 || x.st === "bench").length, 0) > 6 ? outsMini(g, O.r, true) : outsGame(g, O.r, {in:true}) : O && S.outRead !== g.id ? "" : ovwWait(120));
+}
+function ovwPast(g){
+  const c = S.hh[g.id], M = ((c && c.games) || []).slice(0, 8); if (!M.length) return "";
+  const w = M.filter(x => x.r === "W").length, l = M.filter(x => x.r === "L").length, d = M.length - w - l, tn = g.sport === "tennis";
+  const say = w === l ? w + " each" + (d ? ", " + d + " drawn" : "") : ovwName(w > l ? g.home : g.away) + " " + Math.max(w, l) + " of the last " + M.length;
+  const short = t => tn ? lastName(t.name || t.short) : t.abbr || ovwName(t);
+  return ovwHead("Last meetings", M.length > 1 ? esc(say) : "", "h2h", "H2H") + '<div class="ovm">' + M.map(x => '<button class="ovm-c" data-ovgo="h2h"><small>' + esc(hhDay(x.d)) + '</small><span class="' + (x.r === "W" ? "on" : "") + '">' + (tn ? '' : logoHtml(g.home.logo, g.home.color, g.home.abbr)) + '<em>' + esc(short(g.home)) + '</em><b>' + esc(String(x.us)) + '</b></span><span class="' + (x.r === "L" ? "on" : "") + '">' + (tn ? '' : logoHtml(g.away.logo, g.away.color, g.away.abbr)) + '<em>' + esc(short(g.away)) + '</em><b>' + esc(String(x.th)) + '</b></span></button>').join("") + '</div>';
+}
+// cricket: the ground, and each side's batters against the other's bowlers a tap away
+function ovwGround(g, c, fold){
+  if (!cricOn(g)) return ""; const r = c && c.r; if (!r) return ovwWait(300); if (!r.ok) return "";
+  const src = 'Ball-by-ball data from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a>, to ' + esc(dayMonth(r.through)) + '. ', name = r.tour ? r.ground ? r.ground.name : r.venue_name || "" : r.ground ? shortGround(r.ground) : r.venue_name || "";
+  return ovwHead("The ground", esc(name)) + (r.tour ? tourGround(g, r) : groundCard(g, r) + '<div class="small muted cg-src">' + src + 'Shown, not counted in the tips yet: grounds with few games swing.</div>' + '<div class="ovf-w one">' + fold("bvb", "Batter v bowler", "12 balls or more", () => bvbCard(g, r)) + '</div>');
+}
+function ovwHtml(g){
+  setTimeout(() => { if (ovwHere(g)) ovwLoad(g); }, 0);
+  const c = cricOn(g) ? (S.cric || {})[g.id] : null, n = nbaPrevOn(g) ? (S.nbaPrev || {})[g.id] : null;
+  // (a fold for the long ones that were the Preview's: open what you're after)
+  const fold = (k, t, s, h) => { const on = !!(S.ovw.open || {})[k]; return '<div class="ovf' + (on ? " on" : "") + '"><button class="ovf-h" data-ovf="' + k + '" aria-expanded="' + on + '"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '<span class="chev" aria-hidden="true">&rsaquo;</span></button>' + (on ? h() : '') + '</div>'; };
+  return '<div class="ovw">' + ovwTape(g) + ovwKnow(g) + ovwStars(g) + ovwWatch(g) + ovwHow(g) + ovwGround(g, c, fold) + ovwGives(g) + ovwOuts(g) + ovwPast(g) +
+    (n && (n.refs || n.guards) ? '<div class="ovf-w">' + fold("refs", "Referees", n.refs && n.refs.ok ? (n.refs.named ? "Tonight's crew" : n.refs.by_hand ? "Picked by you" : "Not named yet") : "", () => refsCard(g, n.refs)) + fold("gw", "Who guards whom", n.guards && n.guards.ok ? esc((n.guards.seasons || []).join(" and ")) : "", () => guardsCard(g, n.guards)) + '</div>' : "") + '</div>';
+}
+function bindOvw(w, g){
+  const go = v => { S.gview = v; renderGame(); if (v === "tips") loadTips(g.id); const p = $("gamepanel"), s = document.querySelector(".gseg"); if (p && s) p.scrollTop = Math.max(0, s.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 8); };
+  w.querySelectorAll("[data-ovgo]").forEach(b => b.onclick = () => go(b.dataset.ovgo));
+  w.querySelectorAll("[data-ovs]").forEach(b => b.onclick = () => { S.ovw.side[g.id] = b.dataset.ovs; S.ovw.all[g.id] = false; renderGame(true); });
+  w.querySelectorAll("[data-ovf]").forEach(b => b.onclick = () => { const o = S.ovw.open = S.ovw.open || {}; o[b.dataset.ovf] = !o[b.dataset.ovf]; renderGame(true); });
+  const all = $("ovall"); if (all) all.onclick = () => { S.ovw.all[g.id] = !S.ovw.all[g.id]; renderGame(true); };
+  w.querySelectorAll("[data-ovp]").forEach(b => b.onclick = () => { const [k, id] = b.dataset.ovp.split("|"), p = ovwPl(g, id), lg = ovwLg(g, k); if (p) openSheet(p, g); else if (lg) openTeam(lg, g[k].id, id); });
+  w.querySelectorAll("[data-ovn]").forEach(b => b.onclick = () => { const r = (S.ovwL || [])[+b.dataset.ovn], p = r && ovwPl(g, r.athlete_id); if (p) openSheet(p, g, r.stat, {line:r.line, price:r.price, side:r.side}); });
+  // (the past meetings stay where they were slid to when the page is drawn again)
+  const m = w.querySelector(".ovm"); if (m){ const X = S.ovw.x = S.ovw.x || {}; if (X[g.id]) m.scrollLeft = X[g.id]; m.addEventListener("scroll", () => { X[g.id] = m.scrollLeft; }, {passive:true}); }
+  bindOuts(w); if (cricOn(g)) bindCric(w, g); if (nbaPrevOn(g)) bindNbaPrev(w, g);
+}
+
 /* ---------- 8.6.38: a game's Maps tab ----------
    Before the start, where one side gets its shots (or throws, or runs) beside where the other gives them up, and each man's own. Once it's on, the game's own as
    it goes, all of them or one man's, with the season a tap away. The season comes from /api/map (Form.gameMap) and the game's own with its page (S.game.map). */
@@ -15319,7 +15908,7 @@ async function loadMap(g){
   S.mpd[g.id] = {busy:true, at:Date.now(), r:had && had.r};
   let r = null; try { r = await api("/api/map?id=" + encodeURIComponent(g.id)); } catch (e) {}
   S.mpd[g.id] = {at:Date.now(), r: r && r.ok ? r : had && had.r, none: !(r && r.ok)};
-  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "maps") renderGame(true);
+  if (S.game && S.game.game && S.game.game.id === g.id && S.gview === "maps") renderGame(true); else ovwDraw(g);
 }
 // what's picked on it: the side (at), the game's own or the season (v), throws or runs (k), and one man (man)
 function mapPicked(g){
@@ -15852,6 +16441,20 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.51", "30 Dec 2026", "The whole game on one page", [
+    "Every game that hasn't started opens on Overview now: the whole of it on one page, in every sport",
+    "The two sides are beside each other first. The chance each wins, the score we expect and the last five, then their numbers with where each sits in the league",
+    "What to know is what stands out: who's missing and who gets more for it, where one side's strength meets the other's weakness, who's on a run, who played yesterday, and in soccer who there's no price on",
+    "Who to watch has the main men on each side, each on his likeliest bet, with his last ten as bars, how often he's done it and Overline's chance",
+    "How they score is new. In basketball it's spot-ups, pull-ups, drives, cuts and rolls, post-ups, fast breaks and putbacks, with how much of each the other side gives up, then every player's own mix",
+    "Hockey and soccer have it by the kind of shot, the NFL by throws and runs, and the NRL and union by who gets over the line",
+    "Under that is what each side gives up to each position, who's out and the last times they met. Tap anything to open what it's about",
+    "The referees, who guards whom, the ground and batter v bowler have moved from Preview to Overview",
+    "NFL matchups count the players who've gone on injured reserve since. Their yards had been dropping out of what the other side gave up",
+    "Soccer players with a letter like \u00f8 in their name had no lines on them here: \u00d8degaard, H\u00f8jlund, S\u00f8rloth and 33 more. They do now, and a slip with one of them on it reads",
+    "The NRL's and AFL's 2027 sides leave out the ones who've retired, been delisted or gone to another code or league. Moves in Teams lists them all, with everybody who's changed clubs",
+    "Teams had last year's results up for MLS, Mexico, Brazil, Argentina, the NWSL and a few other soccer sides. They're this season's now, and a game a week or more away says its date"
+  ]],
   ["8.6.50", "28 Dec 2026", "Shots and shots on target", [
     "Total shots and total shots on target are bets now, for the match and for each team, in every soccer competition. The NHL has shots on goal the same way",
     "They're read off your slip like the rest of it. \"Over 5.5 Shots on Target\" for the match used to be the leg it couldn't follow",
@@ -17287,7 +17890,7 @@ function askTypo(w){
 // (each pattern's made the once: there are a few hundred, and a question's read half a dozen times)
 const ASK_REX = {}, askRex = (re, f) => ASK_REX[(f || "-") + re] || (ASK_REX[(f || "-") + re] = new RegExp(re, f || ""));
 function askParse(text){
-  const raw = " " + String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[a-z0-9]{3,}/g, w => Object.prototype.hasOwnProperty.call(ASK_SLIP, w) ? ASK_SLIP[w] : w).replace(/[a-z]{5,}/g, askTypo).replace(/\b(what|who|where|when|how)s\b/g, "$1's").replace(/\bwots?\b(?= (?:on|is|the|a)\b)/g, "what's") + " ";
+  const raw = " " + String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u00f8\u0142\u0111\u00f0\u00e6\u00df\u00fe\u0131\u0153]/g, c => ({"\u00f8":"o", "\u0142":"l", "\u0111":"d", "\u00f0":"d", "\u00e6":"ae", "\u00df":"ss", "\u00fe":"th", "\u0131":"i", "\u0153":"oe"})[c]).replace(/[a-z0-9]{3,}/g, w => Object.prototype.hasOwnProperty.call(ASK_SLIP, w) ? ASK_SLIP[w] : w).replace(/[a-z]{5,}/g, askTypo).replace(/\b(what|who|where|when|how)s\b/g, "$1's").replace(/\bwots?\b(?= (?:on|is|the|a)\b)/g, "what's") + " ";
   let s = raw.replace(/>=|=>|\u2265/g, " at least ").replace(/<=|=<|\u2264/g, " at most ").replace(/</g, " under ").replace(/>/g, " over ").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[:;](?=\s)/g, " , ").replace(/[\u201c\u201d"?!;:()[\]]/g, " ").replace(/\.(?=\s)/g, " ").replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/\s*,\s*/g, " , ")
     .replace(/^[\s\S]*$/, m => askNums(m)).replace(/\bman(?:chester)? (city|united|utd|u)\b/g, (m, a) => a === "city" ? "mancity" : "manutd").replace(/\ball blacks\b/g, "allblacks").replace(/\bleague one\b/g, "league 1").replace(/\bleague two\b/g, "league 2").replace(/\bone(?=[ -](?:leg|from|per|player|pick|bet|each)\b)/g, "1").replace(/\ba couple(?: of)?\b/g, "2")
     .replace(/\b(?:a )?(?:hundred|100) ?per ?cent\b/g, "100%").replace(/(\d) ?per ?cent\b/g, "$1%").replace(/(\d+(?:\.\d+)?) ?(?:dollars?|bucks|aud)\b/g, "$$$1").replace(/\b([ou])(\d+(?:\.\d+)?)\b/g, (m, a, b) => (a === "o" ? "over " : "under ") + b).replace(/\s+/g, " ");
@@ -17872,7 +18475,7 @@ const ASK_SAYS = {
   start: ["Where to start", "Open a game you're watching anyway and tap a player. The big number is how likely we make the bet, and under it is what the price needs. If ours is higher, the price is fair for it. That's most of what you need. Elite has the day's few picks if you'd rather be shown. Betting's meant to be fun, so keep it small."],
   futures: ["Premierships and futures", "There's nothing here on who wins a title: Overline goes game by game. The tennis majors are the exception, where every player has a chance of winning it on the tournament's page."],
   tv: ["What's on TV", "Overline doesn't know which channel a game's on. Games has everything coming up with its start time."],
-  ground: ["The ground", "The game's own page has it: open the match, then Preview, for what sides score there batting first, and how the pitch has played."],
+  ground: ["The ground", "The game's own page has it: open the match, and it's on Overview, with what sides score there batting first and how the pitch has played."],
   idea: ["That's one for the maker", "I can only answer from the numbers, I can't change the app. Tell the bloke who can: @OverlineStats on X, or the Discord. Most of what's in here started as somebody asking for it."]
 };
 const ASK_SAYB = {
@@ -18097,10 +18700,10 @@ async function askSn(P, teams, men, say){
   }
   if (!d.g) return w.k === "draw" || w.k === "start" ? {kind:"none", quiet:true, say:"The " + d.y + " " + nm + " draw isn't out yet. The days to round one and every game show in Teams once it is.", btns:open("Open the " + nm, {})} : null;
   if (w.k === "new"){ const N = (d.new || []).map(i => "the " + snFull(lg, d, i)); return N.length ? {kind:"none", quiet:true, say:askJoin(N).replace(/^t/, "T") + " are new to the " + nm + " in " + d.y + ".", btns:[["Open " + T[d.new[0]][2], () => openTeam(lg, d.new[0])]]} : null; }
-  const inn = (d.moved || []).filter(m => m[3] === id).sort((a, b) => b[5] - a[5]), gone = (d.moved || []).filter(m => m[2] === id).sort((a, b) => b[5] - a[5]), names = (L, o) => { const N = L.map(m => m[1] + " (" + (T[m[o]] || [])[2] + ")"); return N.length > 13 ? N.slice(0, 12).join(", ") + " and " + (N.length - 12) + " more" : askJoin(N); }, fresh = id && (d.new || []).includes(id);
+  const inn = (d.moved || []).filter(m => m[3] === id).sort((a, b) => b[5] - a[5]), gone = (d.moved || []).concat(snLeft(d)).filter(m => m[2] === id).sort((a, b) => b[5] - a[5]), names = (L, o) => { const N = L.map(m => m[1] + " (" + (m[3] ? (T[m[o]] || [])[2] : { s:"Super League", u:"rugby union" }[m[6]] || (SN_LEFT[m[6]] || SN_LEFT.x)[0].toLowerCase()) + ")"); return N.length > 13 ? N.slice(0, 12).join(", ") + " and " + (N.length - 12) + " more" : askJoin(N); }, fresh = id && (d.new || []).includes(id);
   if (w.k === "moves" || w.k === "side" && fresh){
-    if (!id) return (d.moved || []).length ? {kind:"none", quiet:true, say:d.moved.length + " players who played in the " + nm + " in " + on.y + " are at another club for " + d.y + (d.some ? ", by trade or free agency" : "") + ".", btns:open("Who's gone where", {seg:"moves"})} : null;
-    if (!inn.length && !gone.length) return null; const part = d.some ? " Trades and free agents only." : "";
+    if (!id) return (d.moved || []).length ? {kind:"none", quiet:true, say:d.moved.length + " players who played in the " + nm + " in " + on.y + " are at another club for " + d.y + (d.some && !d.checked ? ", by trade or free agency" : "") + ((d.left || []).length ? ", and " + d.left.length + " have left the league" : "") + ".", btns:open("Who's gone where", {seg:"moves"})} : null;
+    if (!inn.length && !gone.length) return null; const part = d.some && !d.checked ? " Trades and free agents only." : "";
     return {kind:"none", quiet:true, say:(fresh ? "The " + snFull(lg, d, id) + " are new in " + d.y + ", so they haven't named a side yet. " : "") + (inn.length ? "In: " + names(inn, 2) + "." : "") + (gone.length ? (inn.length ? " Out: " : "Out: ") + names(gone, 3) + "." : "") + part, btns:[["Open " + me, () => openTeam(lg, id)], ["Every move", () => snOpen(lg, {seg:"moves"})]]};
   }
   if (w.k === "side") return null;
@@ -18166,7 +18769,7 @@ async function askRun2(P, say, old, X){
   if (it === "results" && men.length && !teams.length) it = "";
   if (!["multi", "help", "record", "mine", "win", "picks"].includes(it) && P.line == null && !P.hits){ const A = await askSn(P, teams, men, say); if (A) return A; }
   if (P.season) return askSeason(P, teams, say);
-  if (it === "weather") return askSpot(P, teams, "weather", "The forecast's on the game's own page, under Preview, and the wind's already in a passing game's chances.");
+  if (it === "weather") return askSpot(P, teams, "weather", "The forecast's on the game's own page, under Tips, and the wind's already in a passing game's chances.");
   if (it === "compare" && men.length < 2 && !teams.length) return askCant(P);
   if (it === "multi"){
     // "make it just Jokic and Curry": their own legs as they were, and one for whoever wasn't in it
@@ -18793,19 +19396,19 @@ function outsGame(g, r, o){
 // the game's Out tab: its list, then who goes up for it, read again every three minutes while it's up
 async function outTabRead(g){
   const at = S.outs.by[g.id]; if (S.outRead === g.id || at && Date.now() - at.at < 3 * 60e3) return; S.outRead = g.id;
-  const here = () => S.gameId === g.id && S.gview === "out" && S.game;
+  const here = () => S.gameId === g.id && (S.gview === "out" || S.gview === "over") && S.game;
   try{ await loadOuts([g]); if (here()) renderGame(true); const r = (S.outs.by[g.id] || {}).r;
     if (r && g.state === "pre" && ["h", "a"].some(k => ((r[k] || {}).outs || []).some(x => x.st === "out" && x.big >= 0.8 && x.miss != null && x.miss < 8))){ const u = await askWait("/api/ups?id=" + encodeURIComponent(g.id), null, 16); S.outs.ups[g.id] = u && u.ok ? u : {}; if (here()) renderGame(true); }
   }catch(e){} finally{ S.outRead = ""; }
 }
 const fmtUp = v => v < 1 ? (+v).toFixed(2) : fmt(v);
 // the same shut: a line a side, the regulars in bold, and who goes up. A tap opens it
-function outsMini(g, r){
+function outsMini(g, r, here){
   const U = S.outs.ups[g.id] || {}, side = (k, t) => { const all = ((r[k] || {}).outs || []).filter(outCounts), L = all.slice(0, 7), more = all.length - L.length;
     const say = [["out", "out"], ["doubtful", "doubtful"], ["questionable", "in doubt"], ["bench", "on the bench"]].map(([st, w]) => { const n = L.filter(x => x.st === st); return n.length ? n.map(x => x.big >= 1 ? '<b>' + esc(x.s || x.n) + '</b>' : esc(x.s || x.n)).join(", ") + ' <em class="' + st + '">' + w + '</em>' : ""; }).filter(Boolean);
     return '<div class="om-s">' + logoHtml(t.logo, t.color, t.abbr) + '<span' + (say.length ? '' : ' class="no"') + '>' + (say.join("; ") || (r.named ? "Everybody's in" : OUT_LIST.includes(g.league) || g.league === "nbl" ? "Nobody listed" : "Not named yet")) + (more > 0 ? " and " + more + " more" : "") + '</span></div>'; };
   const ups = [].concat(U.a || [], U.h || []).sort((a, b) => b.x - a.x).slice(0, 3);
-  return '<button class="card om" data-ouo="' + esc(g.id) + '"><span class="om-h"><b>' + esc(askShort(g.away) + " @ " + askShort(g.home)) + '</b><small>' + esc((g.league_short || "") + " · " + (g.state === "in" ? "On now" : startText(g.start))) + '</small><span class="chev">&#8250;</span></span>' + side("a", g.away) + side("h", g.home) +
+  return '<button class="card om" ' + (here ? 'data-ovgo="out">' : 'data-ouo="' + esc(g.id) + '"><span class="om-h"><b>' + esc(askShort(g.away) + " @ " + askShort(g.home)) + '</b><small>' + esc((g.league_short || "") + " · " + (g.state === "in" ? "On now" : startText(g.start))) + '</small><span class="chev">&#8250;</span></span>') + side("a", g.away) + side("h", g.home) +
     (ups.length ? '<span class="om-u"><i>Goes up</i> ' + ups.map(x => esc(x.s || x.n) + ' <strong>' + esc(x.sh) + " " + fmtUp(x.now) + '</strong> from ' + fmtUp(x.was)).join(", ") + '</span>' : '') + '</button>';
 }
 function outsNews(G, n){
@@ -19501,7 +20104,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.50";
+    s.src = "engine.js?v=8.6.51";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

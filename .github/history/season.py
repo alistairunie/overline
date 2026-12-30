@@ -9,6 +9,7 @@ One small file a league, so a phone makes one read:
   {"v": 1, "lg", "at": the day it was made, "y": the season to come, "n": what its first games are called, "from": when the first one starts ("" with no draw up yet),
    "teams": {id: [code, name, short name, crest, colour]}, "new": [sides that weren't in it last season], "gone": [ones that were],
    "grounds": [name], "g": [[id, start, round, home, away, ground, what else]], "moved": [[player, name, from, to, position, games last season]],
+   "left": [[player, name, from, position, games last season, how]], "checked": the day the ones by hand were gone over,
    "last": {"y", "from", "to", "lad": [{"name", "rows"}] (the ladder as it finished, a row as Form.ladder has it), "fin": [[id, date, home, away, home score, away score, what it was]],
             "rep": State of Origin's the same way, "cols", "min": games before an average counts, "men": [[player, name, side, position, games, then a total for each of cols]],
             "let": {"pos", "of": {stat: {side: [games, what it let in a game in each position]}}}}}
@@ -51,9 +52,17 @@ NEW_SIDES = {"nrl": {"289856": ["PER", "Bears", "Bears", LOGO + "rugby/teams/500
 # Jett Cleary at the Knights, and he's gone back to Penrith). One here goes over ESPN's; one with no "to" is left out. Do both again each December
 BY_HAND = {"afl": {2027: [["1361", "11", "16"], ["1534", "5", "13"], ["13552", "11", "2"], ["1451", "15", "7"], ["1304", "2", "3"], ["37", "2", "3"], ["13484", "13", "2"], ["1157", "4", "5"], ["13511", "5", "2"], ["13767", "9", "17"],
                           ["706", "8", "9"], ["1496", "13", "10"], ["13695", "13", "10"], ["1151", "7", "6"], ["13606", "11", "18"], ["1173", "10", "13"], ["1292", "13", "6"], ["13447", "9", "6"], ["766", "18", "14"], ["222", "14", "16"],
-                          ["739", "16", "14"], ["1457", "1", "12"], ["545", "8", "17"], ["440", "17", "10"], ["459", "16", "13"], ["1200", "15", "6"], ["1122", "4", "9"], ["86", "8", "14"], ["139", "11", "17"], ["1213", "8", "12"]]},
+                          ["739", "16", "14"], ["1457", "1", "12"], ["545", "8", "17"], ["440", "17", "10"], ["459", "16", "13"], ["1200", "15", "6"], ["1122", "4", "9"], ["86", "8", "14"], ["139", "11", "17"], ["1213", "8", "12"],
+                          ["89", "8", "18"], ["75", "4", "15"], ["1434", "12", "5"], ["13411", "16", "5"], ["13437", "17", "9"], ["765", "11", "5"], ["1553", "14", "4"], ["13516", "18", "7"], ["1603", "13", "18"], ["1034", "1", "16"]]},
            "nrl": {2027: [["326653", "289201", "289199"], ["297208", "289196", ""], ["289614", "289207", "289195"], ["307421", "289207", "289195"], ["299198", "289194", "289195"], ["290127", "289201", "289195"], ["296006", "289208", "289195"],
-                          ["305527", "289200", "289856"], ["296011", "289206", "289204"], ["301379", "289207", "289194"], ["305433", "289205", "289199"]]}}
+                          ["305527", "289200", "289856"], ["296011", "289206", "289204"], ["301379", "289207", "289194"], ["305433", "289205", "289199"],
+                          ["325887", "289206", "289208"], ["290303", "289194", "289200"]]}}
+# the ones who've left the league altogether, by how: r retired, d delisted, s to the Super League, u to rugby union, x gone from his club with nothing said about where. Nobody's lists take them off (ESPN had
+# Mark Nawaqanitawase at the Roosters for 2027 after he'd gone to Japan), so they're by hand too: the ones nrl.com's signings tracker and afl.com.au's ins and outs had gone on 30 December 2026, each of them on
+# no club's 2027 list at a second site. The AFL's last ten above came from the same: delisted, and picked up by somebody else. CHECKED is the day it was all gone over. Do it again each December
+LEFT = {"nrl": {2027: {"r": "294478 289785 289924 290112 291876 291846 289704 291849 290351", "s": "289654 294444 289927 291787 289668 291816 289932 299200 297213 294734 290960 294483 290086 297210 297241 295494 294465 291857 302002 294477", "u": "306874 289935", "x": "289928 289781 290353 326222 304594 299289 289737"}},
+        "afl": {2027: {"r": "1104 835 449 874 422 255 784 4 126 123 822 40 1062 454 138 796 619", "d": "1521 864 13387 1046 1539 1454 1412 1394 1316 1121 1387 13551 13478 474 13558 13442 13441 13399 1299 1422 13504 1302 1113 777 254 13673 13501 13487 1255 1149 1142 1493 1472 13771 13662 13528 13492 13424 1064 1030 172 1452 13634 13408"}}}
+CHECKED = {2027: "2026-12-30"}
 
 
 SLOWED = []
@@ -482,6 +491,10 @@ def make(lg, site, read, now):
             w = who.get(p); out["moved"] = [m for m in out.get("moved") or [] if m[0] != p]
             if w and w[1] == f and t: out["moved"].append([p, w[0], f, t, w[2], w[3]])
         if out.get("moved") and not cfg.get("squads"): out["some"] = 1      # (there are more than these)
+        gone = LEFT.get(lg, {}).get(out["y"], {}); at = {m[0] for m in out.get("moved") or []}
+        if gone:
+            out["left"] = [[p, who[p][0], who[p][1], who[p][2], who[p][3], k] for k, L_ in gone.items() for p in L_.split() if p in who and p not in at]
+            out["checked"] = CHECKED[out["y"]]
     elif not d: print("%s: nothing up, and nothing kept" % lg); return None
     return out
 
@@ -503,6 +516,9 @@ def right(d):
         if m[2] not in d["teams"]: bad.append("nobody's side: %s" % m[1])
     for m in d.get("moved", []):
         if m[2] == m[3] or m[2] not in d["teams"] or m[3] not in d["teams"]: bad.append("moved nowhere: %s" % m[1])
+    both = {m[0] for m in d.get("moved", [])}
+    for m in d.get("left", []):
+        if m[2] not in d["teams"] or m[0] in both or m[5] not in "rdsux": bad.append("left wrong: %s" % m[1])
     return bad
 
 
