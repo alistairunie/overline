@@ -46,6 +46,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.54** (31 Dec 2026): Fresher prices for the daily posts
 - **8.6.53** (31 Dec 2026): One multi a day for the NBA and the NFL
 - **8.6.52** (30 Dec 2026): Elite stays Elite when its price drops
 - **8.6.51** (30 Dec 2026): The whole game on one page
@@ -57,7 +58,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.45** (27 Dec 2026): Card bets on the soccer
 - **8.6.44** (27 Dec 2026): Bets settled right, the footy's draw, and your players on Home
 - **8.6.43** (26 Dec 2026): H2H on every game, and the Test up to the minute
-- **8.6.41** (26 Dec 2026): An Ask that listens, numbers that agree, and a way to take a break
 
 ## How to use it
 
