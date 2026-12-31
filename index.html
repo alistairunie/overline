@@ -1371,6 +1371,7 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .blt .bt b i{font:650 12px var(--ui);font-style:normal;color:var(--faint);margin-left:1px}
 .blt .bt span{display:block;font-size:11.5px;color:var(--faint);line-height:1.45}
 .blt .bt em{font:700 11.5px var(--num);font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted);margin-left:3px}.blt .bt em.pos{color:var(--green)}.blt .bt em.neg{color:var(--red)}
+.bl-also{margin-top:14px;font-size:12.5px;font-weight:650;color:var(--muted)}.bl-also+.blt{margin-top:8px}
 .blold{margin-top:14px;border-top:1px solid var(--line);padding-top:2px}
 .blold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 2px;font-weight:650;font-size:13.5px;color:var(--muted)}
 .blold summary::-webkit-details-marker{display:none}
@@ -7882,8 +7883,9 @@ var HELP = {
   "elite.bets": () => ({title:"Daily bets", body:[
     "Every bet the app has posted to Discord, at 1 unit each: a winner pays its price less the stake, a loser is -1 and a void is 0.",
     "Posts still going are at the top, with Track to put their bets in My picks at the posted line and price. A post that had nothing good enough to put up says so there too.",
-    "The totals started again at 0 with the games of 1 January 2027, when the posts became one multi a day for the NBA and one for the NFL. A multi's one bet, for 1 unit: its legs aren't counted by themselves. What the posts had come to before that is under Before 1 Jan.",
-    "The report card splits the posted bets by kind of post, stat and price. A group with 12 or more bets that's down over 10% and not beating the closing price is marked to look at.",
+    "The totals started again at 0 with the games of 1 January 2027, when the two main posts became one multi a day for the NBA and one for the NFL. A multi's one bet, for 1 unit: its legs aren't counted by themselves. What the posts had come to before that is under Before 1 Jan.",
+    "Best bets, Elite picks and NHL bets go up beside those as singles, each with its own total. A play can be in more than one post, so the totals aren't for adding together.",
+    "The report card splits the posted bets by kind of post, stat and price. A bet that's in two posts counts in both of those, and once by stat and price. A group with 12 or more bets that's down over 10% and not beating the closing price is marked to look at.",
     "Beat the close: each single's price when it went up against the bookie's last price before the game. When the price shortened after it went up, it beat the close. CLV is by how much on average. It's the quickest honest sign the picks have an edge, long before the hit rate settles. A bet whose price was added after it went up isn't counted.",
     "Copy for the sheet puts the last 31 days of posted bets on your clipboard, a row a bet."]}),
   "plays.tips": () => ({title:"Tips", body:[
@@ -9407,6 +9409,13 @@ function blTile(k){
       '<span class="exd"' + tells("roi", k.roi * 100) + '>ROI ' + (k.roi >= 0 ? "+" : "") + (k.roi * 100).toFixed(1) + '% on ' + staked + (staked === 1 ? ' bet' : ' bets') + '</span>' + clvSpan(k.clv)
       : '<b>-</b><span>None settled yet</span>') + '</div>';
 }
+// 8.6.55 (Al, 31 Dec 2026: "nba and nfl stand alone and our mains"): the two mains by themselves, then the ones that go up beside them
+function blTiles(ks, L){
+  const all = ks.filter(k => !L.since || k.on !== false || k.staked), grid = l => '<div class="blt">' + l.map(blTile).join("") + '</div>';
+  if (!L.since) return grid(all);
+  const of = keys => keys.map(k => all.find(x => x.kind === k)).filter(Boolean), two = of(["nba", "nfl"]), rest = of(["best", "elite", "nhl"]);
+  return (two.length ? grid(two) : '') + (rest.length ? '<div class="bl-also">Also posted, as singles</div>' + grid(rest) : '');
+}
 /* 8.6.53 (Al, 30 Dec 2026: "From jan 1st posts I want to restart travkjng"): the totals start again with the games of 1 January, and what they'd come to before that is kept in a fold under them, as it ended */
 function blOld(ks, since){
   const old = ks.filter(k => k.old && k.old.staked).map(k => Object.assign({}, k.old, {name:k.old.name || k.name}));
@@ -9519,7 +9528,7 @@ function renderBetsLog(el){
   // 8.6.0: what's still going first, with its Track button; then the running totals, the report card and what's done
   const open = (L.posts || []).filter(p => p.open), quiet = blQuiet(L);
   if (open.length || quiet) h += '<h2 class="first">Going now</h2>' + open.map(blPost).join("") + quiet;
-  h += '<h2' + (open.length || quiet ? '' : ' class="first"') + '>Running total</h2><div class="card">' + (L.since ? '<div class="small muted">Since the games of ' + esc(L.since) + '</div>' : '') + '<div class="blt">' + ks.filter(k => !L.since || k.on !== false || k.staked).map(blTile).join("") + '</div>' +
+  h += '<h2' + (open.length || quiet ? '' : ' class="first"') + '>Running total</h2><div class="card">' + (L.since ? '<div class="small muted">Since the games of ' + esc(L.since) + '</div>' : '') + blTiles(ks, L) +
     (L.starts ? '<div class="small muted" style="margin-top:10px">These start again at 0 with the games of ' + esc(L.starts) + '.</div>' : '') +
     (L.started && !L.since ? '<div class="small muted" style="margin-top:10px">Since ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + '</div>' : '') + (L.since ? blOld(ks, L.since) : '') + '</div>';
   if ((L.posts || []).length) h += reportCard();
@@ -9920,17 +9929,17 @@ function morningSettings(s){
     return h;
   };
   // 8.6.53: what each takes from the games of 1 January 2027 on (Tips.fresh). Al, 30 and 31 Dec 2026: "I want to make these better. Not losing.", "I want NBA and NFL to run everyday", "Lets do multi from different games",
-  // "Call them NBA Best Bets and NFL Best Bets". The other three are switched off then (Tips.postsNow) and are down the bottom
-  let h = '<div class="label" style="margin-top:16px">Daily posts</div><div class="small muted" style="margin:2px 0 8px">Two a day, each one multi for 1 unit: the best 2 or 3 bets over all the day\'s games, each from a different game, with why it was picked. With only one good enough it goes up by itself. With none there\'s no post, and Daily bets says so.' + ((S.state.ledger || {}).since ? '' : ' That\'s from the games of 1 January 2027 on, and the totals start again at 0 with them.') + '</div>' +
+  // "Call them NBA Best Bets and NFL Best Bets". 8.6.55 (31 Dec): "I still want to track elite, NHL, best bets ... But nba and nfl stand alone and our mains", so the other three go up beside them, under a heading of their own
+  let h = '<div class="label" style="margin-top:16px">Daily posts</div><div class="small muted" style="margin:2px 0 8px">The two main ones are each one multi for 1 unit: the best 2 or 3 bets over all the day\'s games, each from a different game, with why it was picked. With only one good enough it goes up by itself. With none there\'s no post, and Daily bets says so.' + ((S.state.ledger || {}).since ? '' : ' That\'s from the games of 1 January 2027 on, and the totals start again at 0 with them.') + '</div>' +
     kind("nba", "NBA Best Bets", "Goes up on the day of the games. Overs or unders, on a player's main line or an X+ one. Each leg is from $1.50, and we make it 64% or better at a price that pays for it. No steals or blocks. Only players on 22 minutes or more, over their games or their last 5.", s.morning_on, "mtime", s.morning_time || "05:00") +
     // 7.9.4: the NFL plays; 7.9.7: the night before, our time, once their lines are in
     '<div style="margin-top:12px">' + kind("nfl", "NFL Best Bets", "Goes up the night before any day there's a game, once every game's lines are in (it waits up to 2 hours for them). Passing yards, passing TDs and receiving yards, overs and X+. Each leg is from $1.50, and we make it 62% or better. On a day with one game it's a same game multi of the best 2, counted at about what a bookie pays for one.",
       s.nfl_on, "ntime", s.nfl_time || "22:00", nflDaysRow(s)) + '</div>' +
-    '<div class="label" style="margin-top:16px">Finished posts</div><div class="small muted" style="margin:2px 0 8px">Off from 1 January 2027. They\'re singles, up to 3 a post, on nobody who\'s in the two above.</div>' +
+    '<div class="label" style="margin-top:16px">Also posted</div><div class="small muted" style="margin:2px 0 8px">Singles, 1 unit each, and each post has a running total of its own. They can have the same plays as the two above, and what\'s in them never changes what those pick.</div>' +
+    kind("best", "Best bets", "The 3 likeliest of the NBA's and NFL's for the 24 hours to the next one, one a game, by the same rules as the two above.", s.best_on, "btime", s.best_time || "22:00") +
+    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "Every NBA and NFL Elite and Great from $1.40 for the 24 hours to the next one, likeliest first, up to 8. No steals or blocks, and no head to heads: those stay in the app.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
     // 8.6.15 (Al, 21 Dec: "Do number 3"): the NHL's own post
-    kind("nhl", "NHL bets", "Ones we make 70% or better, from $1.40. Hockey hasn't paid from $1.50.", nhlOn, "htime", s.nhl_time || "05:00") +
-    '<div style="margin-top:12px">' + kind("best", "Best bets", "Whatever's left of the NBA's and NFL's best, for the 24 hours to the next one.", s.best_on, "btime", s.best_time || "22:00") + '</div>' +
-    '<div style="margin-top:12px">' + kind("elite", "Elite picks", "The Elite players that pay $1.50. Most pay about $1.40, and every one's in the app as ever.", s.elite_on, "etime", s.elite_time || "23:00") + '</div>' +
+    '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 overs we make 70% or better, from $1.40 at a price that pays for it, from different games where it can.", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : !!s.elite_on) +
       (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '');
@@ -16550,6 +16559,13 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("sm
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.55", "31 Dec 2026", "Best bets, Elite and NHL carry on", [
+    "Best bets, Elite picks and NHL bets keep going up beside the two main posts, as singles at 1 unit each. Each has a running total of its own, from 0 with the games of 1 January",
+    "NBA Best Bets and NFL Best Bets stand alone. The same play can be in more than one post now, and what's in the others never changes what those two pick",
+    "Best bets is the 3 likeliest from the NBA and NFL, one a game, by the same rules as the main two",
+    "Elite picks is every NBA and NFL Elite and Great that pays $1.40 or more, and each one says which it is. No steals or blocks and no head to heads: they're in the app as ever",
+    "NHL bets have to pay for the chance we give them now, as well as be 70% or better"
+  ]],
   ["8.6.54", "31 Dec 2026", "Fresher prices for the daily posts", [
     "The bookie's prices are read again in the half hour before NBA Best Bets and NFL Best Bets go up",
     "A bet whose price has gone is left out of a daily post, and it takes the next best",
@@ -20240,7 +20256,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.54";
+    s.src = "engine.js?v=8.6.55";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
