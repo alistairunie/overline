@@ -22,7 +22,7 @@ CFG = {"k": 160.0, "off": 8.0, "shape": 0.38, "w": 0.55, "spill": 0.5, "start": 
 SURF = ("hard", "clay", "grass")
 # the majors still to come, for the page before ESPN has them up: first day, last day, the draw, the surface
 NEXT = [
-    {"id": "154-2027", "name": "Australian Open", "place": "Melbourne Park", "surface": "hard", "from": "2027-01-17", "to": "2027-01-31", "draw": "2027-01-14"},
+    {"id": "154-2027", "name": "Australian Open", "place": "Melbourne Park", "surface": "hard", "land": "aus", "from": "2027-01-17", "to": "2027-01-31", "draw": "2027-01-14"},
 ]
 
 
@@ -65,15 +65,36 @@ def get(url, tries=3):
     raise RuntimeError("%s: %s" % (url[:120], str(err)[:120]))
 
 
-def results(board):
+def both(d):
+    """everything on that day. ESPN's list of the lot has the United Cup and the other team events in it, which neither tour's own list does; the two tours' where that one doesn't come"""
+    u = "https://site.api.espn.com/apis/site/v2/sports/tennis/%s/scoreboard?dates=" + d.strftime("%Y%m%d")
+    try:
+        b = json.loads(get(u % "all"))
+        if b.get("events"): return [b]
+    except Exception as e: print("the list of everything didn't come:", str(e)[:100])
+    out = []
+    for tour in ("atp", "wta"): out.append(json.loads(get(u % tour))); time.sleep(0.5)
+    return out
+
+
+def whose(slug, comp, women):
+    """"atp" or "wta": by the list it's on, or by who's playing in a team event, where the men's and the women's singles are in with the mixed doubles. None for doubles"""
+    if slug in ("mens-singles", "womens-singles"): return "wta" if slug[0] == "w" else "atp"
+    ids = [str(c.get("id") or "") for c in comp.get("competitors", [])]
+    if not slug.startswith("mixed") or len(ids) != 2 or not all(i.isdigit() for i in ids): return None
+    return "wta" if any(i in women for i in ids) else "atp"
+
+
+def results(board, women=()):
     """a scoreboard's finished singles matches, as the ratings want them: (day, id, tour, winner, loser, their names, surface, games won and lost, best of five, retired, qualifying)"""
     out = []
     for e in board.get("events", []):
         major = any(k in (e.get("name") or "") for k in ("Australian Open", "Roland Garros", "French Open", "Wimbledon", "US Open"))
         for g in e.get("groupings", []):
             slug = (g.get("grouping") or {}).get("slug", "")
-            if slug not in ("mens-singles", "womens-singles"): continue
             for c in g.get("competitions", []):
+                tour = whose(slug, c, women)
+                if not tour: continue
                 st = (c.get("status") or {}).get("type") or {}
                 if st.get("name") not in ("STATUS_FINAL", "STATUS_RETIRED") or len(c.get("competitors", [])) != 2: continue
                 a, b = c["competitors"]
@@ -84,7 +105,6 @@ def results(board):
                 d = (c.get("date") or "")[:16]
                 q = "ualif" in ((c.get("round") or {}).get("displayName") or "")
                 place = (c.get("venue") or {}).get("fullName") or (e.get("venue") or {}).get("displayName") or ""
-                tour = "wta" if slug[0] == "w" else "atp"
                 out.append((d, str(c["id"]), tour, str(w["id"]), str(x["id"]), (w.get("athlete") or {}).get("displayName") or "", (x.get("athlete") or {}).get("displayName") or "",
                             surface(place, int(d[5:7]), int(d[:4])), games[0], games[1], tour == "atp" and major and not q, st["name"] == "STATUS_RETIRED", q))
     return out
@@ -106,12 +126,12 @@ def chance(diff, five=False):
 
 
 def play(book, m):
-    """one result into the ratings. book: {(tour, id): [name, overall, hard, clay, grass, n, n hard, n clay, n grass, last day]}"""
+    """one result into the ratings. book: {(tour, id): [name, overall, hard, clay, grass, n, n hard, n clay, n grass, last day, for six matches after a long time out how many he's had since (0 otherwise), and his last match: the court (1 hard, 2 clay, 3 grass), how many games, 1 if he had to stop hurt]}"""
     d, mid, tour, w, x, wn, xn, surf, gw, gl, five, ret, q = m
     s = SURF.index(surf); P = []
     for pid, nm in ((w, wn), (x, xn)):
         r = book.get((tour, pid))
-        if r is None: r = book[(tour, pid)] = [nm] + [CFG["qstart"] if q else CFG["start"]] * 4 + [0, 0, 0, 0, ""]
+        if r is None: r = book[(tour, pid)] = [nm] + [CFG["qstart"] if q else CFG["start"]] * 4 + [0, 0, 0, 0, "", 0, 0, 0, 0]
         if nm: r[0] = nm
         P.append(r)
     a, b = P
@@ -125,7 +145,12 @@ def play(book, m):
         r[2 + s] += sign * ks * (1 - ps) * much
         for o in range(3):
             if o != s: r[2 + o] += sign * after
+        # (150 days or more out: 1 Jan 2027, tools/backtest/tennis-2027-01-01. The app takes something off him till he's had six)
+        out = (date.fromisoformat(d[:10]) - date.fromisoformat(r[9])).days if r[9] else 0
+        back = 1 if out >= 150 else r[10] + 1 if len(r) > 10 and 0 < r[10] < 6 else 0
         r[5] += 1; r[6 + s] += 1; r[9] = d[:10]
+        # (and his last match, which the app takes something off him for: TennisForm.lastOne)
+        r[10:] = [back, s + 1, gw + gl, 1 if ret and sign < 0 else 0]
 
 
 def write(book, through, path, seen):
@@ -133,10 +158,21 @@ def write(book, through, path, seen):
     keep, back = [(date.fromisoformat(through[:10]) - timedelta(days=n)).isoformat() for n in (400, 1100)]
     out = {"v": 1, "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "through": through, "cfg": CFG, "next": [n for n in NEXT if n["to"] >= date.today().isoformat()], "seen": sorted(seen)}
     for tour in ("atp", "wta"):
-        out[tour] = {pid: [r[0]] + [round(v, 1) for v in r[1:5]] + r[5:9] + [r[9]] for (t, pid), r in book.items() if t == tour and (r[9] >= keep or r[9] >= back and r[5] >= 40)}
+        out[tour] = {pid: [r[0]] + [round(v, 1) for v in r[1:5]] + r[5:9] + r[9:] for (t, pid), r in book.items() if t == tour and (r[9] >= keep or r[9] >= back and r[5] >= 40)}
     if min(len(out["atp"]), len(out["wta"])) < 300: raise SystemExit("too few players: %d men, %d women" % (len(out["atp"]), len(out["wta"])))
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("%s: %d men, %d women, results to %s, %d KB" % (path, len(out["atp"]), len(out["wta"]), through, os.path.getsize(path) // 1000))
+
+
+def once(ms):
+    """ESPN has some matches up twice under two numbers, 1,675 of them in 2021 and 2022: the same two with the same games inside half a day is one"""
+    had, out = {}, []
+    for m in ms:
+        k, t = (m[2], m[3], m[4], m[8], m[9]), datetime.fromisoformat(m[0][:16])
+        if k in had and t - had[k] < timedelta(hours=14): continue
+        had[k] = t; out.append(m)
+    if len(out) < len(ms): print(len(ms) - len(out), "were up twice")
+    return out
 
 
 def full(src, out_dir):
@@ -149,9 +185,8 @@ def full(src, out_dir):
         w, x = (a, b) if a[3] else (b, a)
         major = any(k in (r["e"] or "") for k in ("Australian Open", "Roland Garros", "French Open", "Wimbledon", "US Open")); q = "ualif" in (r["r"] or "")
         ms.append((r["d"], r["id"], r["t"], w[0], x[0], w[1], x[1], surface(r["v"], int(r["d"][5:7]), int(r["d"][:4])), sum(s[0] for s in w[4]), sum(s[0] for s in x[4]), r["t"] == "atp" and major and not q, r["st"] == "STATUS_RETIRED", q))
-    ms.sort(key=lambda m: (m[0], m[1])); book = {}
-    for m in ms: play(book, m)
-    through = ms[-1][0]
+    ms.sort(key=lambda m: (m[0], m[1])); book = {}; through = ms[-1][0]
+    for m in once(ms): play(book, m)
     # the last fortnight's matches by their ids, so an update never counts one twice
     write(book, through, os.path.join(out_dir, "tennis-ratings.json"), {m[1] for m in ms if m[0][:10] >= (date.fromisoformat(through[:10]) - timedelta(days=16)).isoformat()})
 
@@ -163,14 +198,13 @@ def update(folder):
     day, today, new, there, boards, days = since - timedelta(days=2), datetime.now(timezone.utc).date(), {}, {}, [], []
     while day < today: days.append(day); day += timedelta(days=6)
     for d in days + [today]:
-        for tour in ("atp", "wta"):
-            b = json.loads(get("https://site.api.espn.com/apis/site/v2/sports/tennis/%s/scoreboard?dates=%s" % (tour, d.strftime("%Y%m%d"))))
-            if d == today: boards.append((tour, b))
-            for m in results(b):
+        for b in both(d):
+            if d == today: boards.append(b)
+            for m in results(b, had["wta"]):
                 there[m[1]] = m[0]
                 if m[1] not in seen and m[0][:10] >= (since - timedelta(days=3)).isoformat(): new[m[1]] = m
             time.sleep(0.5)
-    ms = sorted(new.values(), key=lambda m: (m[0], m[1]))
+    ms = once(sorted(new.values(), key=lambda m: (m[0], m[1])))
     for m in ms: play(book, m)
     print(len(ms), "new results")
     if ms or had.get("next") != [n for n in NEXT if n["to"] >= date.today().isoformat()]:
@@ -197,7 +231,7 @@ def bracket(url):
 
 def draws(boards, path):
     out = {"v": 1, "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "events": {}}
-    for tour, b in boards:
+    for b in boards:
         for e in b.get("events", []):
             slugs = {(g.get("grouping") or {}).get("slug") for g in e.get("groupings", [])}
             for t, slug, kind in (("atp", "mens-singles", 1), ("wta", "womens-singles", 2)):

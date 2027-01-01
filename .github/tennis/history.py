@@ -15,7 +15,7 @@ does: the ones between Christmas and New Year are the new season's."""
 import json, os, re, sys, time
 from datetime import date, datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ratings import get, surface
+from ratings import both, get, surface, whose
 
 KEEP = 22        # matches kept for each player
 ROUND = {"Round 1": "R1", "Round 2": "R2", "Round 3": "R3", "Round 4": "R4", "Quarterfinal": "QF", "Semifinal": "SF", "Final": "Final", "Group Stage": "Group",
@@ -31,14 +31,15 @@ def event_name(n):
     return re.sub(r"\s+", " ", n).strip()
 
 
-def rows_of(board):
+def rows_of(board, women=()):
     """a scoreboard's finished singles matches: (tour, id, time, event, event id, place, round, winner, loser, sets, how), a player being (id, name, country)"""
     out = []
     for e in board.get("events", []):
         for g in e.get("groupings", []):
             slug = (g.get("grouping") or {}).get("slug", "")
-            if slug not in ("mens-singles", "womens-singles"): continue
             for c in g.get("competitions", []):
+                tour = whose(slug, c, women)
+                if not tour: continue
                 st = ((c.get("status") or {}).get("type") or {}).get("name")
                 P = []
                 for x in c.get("competitors", []):
@@ -46,7 +47,7 @@ def rows_of(board):
                     f = re.search(r"/countries/\d+/([a-z]+)\.", ((a.get("flag") or {}).get("href") or "")) if isinstance(a.get("flag"), dict) else None
                     P.append((str(x.get("id") or ""), a.get("displayName") or "", f.group(1).upper() if f else "", bool(x.get("winner")), [(int(s.get("value") or 0), s.get("tiebreak")) for s in x.get("linescores", [])]))
                 place = (c.get("venue") or {}).get("fullName") or (e.get("venue") or {}).get("displayName") or ""
-                r = row("wta" if slug[0] == "w" else "atp", str(c.get("id")), (c.get("date") or "")[:16], e.get("name"), str(e.get("id")), place, (c.get("round") or {}).get("displayName") or "", st, P)
+                r = row(tour, str(c.get("id")), (c.get("date") or "")[:16], e.get("name"), str(e.get("id")), place, (c.get("round") or {}).get("displayName") or "", st, P)
                 if r: out.append(r)
     return out
 
@@ -123,8 +124,13 @@ def write(doc, path, ranked):
 
 
 def ranked(tour):
-    d = json.loads(get("https://site.api.espn.com/apis/site/v2/sports/tennis/%s/rankings" % tour))
-    return [str((x.get("athlete") or {}).get("id")) for x in (d.get("rankings") or [{}])[0].get("ranks", [])]
+    d = json.loads(get("https://site.api.espn.com/apis/site/v2/sports/tennis/%s/rankings" % tour)); ids = [str((x.get("athlete") or {}).get("id")) for x in (d.get("rankings") or [{}])[0].get("ranks", [])]
+    if ids: return ids
+    # (the page went blank on 1 January 2027, waiting for the new season's first: last season's last are under their own week, the players by number)
+    try:
+        weeks = json.loads(get("https://sports.core.api.espn.com/v2/sports/tennis/leagues/%s/rankings?lang=en&region=us" % tour)).get("items") or [{}]
+        return re.findall(r"/athletes/(\d+)", get(weeks[0]["$ref"].replace("http://", "https://")))
+    except Exception as e: print("no rankings for", tour, str(e)[:100]); return []
 
 
 def full(src, out):
@@ -145,6 +151,7 @@ def full(src, out):
 
 
 def update(folder):
+    women = set(json.load(open(os.path.join(folder, "wta.json"), encoding="utf-8"))["players"]); had = {}
     for t in ("atp", "wta"):
         path = os.path.join(folder, t + ".json")
         d = opened(json.load(open(path, encoding="utf-8"))); d["_ids"] |= set(d.get("seen", []))
@@ -152,9 +159,9 @@ def update(folder):
         day, days, found = since - timedelta(days=2), [], {}
         while day < today: days.append(day); day += timedelta(days=6)
         for x in days + [today]:
-            for r in rows_of(json.loads(get("https://site.api.espn.com/apis/site/v2/sports/tennis/%s/scoreboard?dates=%s" % (t, x.strftime("%Y%m%d"))))):
+            if x not in had: had[x] = [r for b in both(x) for r in rows_of(b, women)]; time.sleep(0.5)
+            for r in had[x]:
                 if r[0] == t and r[2][:10] >= (since - timedelta(days=3)).isoformat(): found[r[1]] = r
-            time.sleep(0.5)
         new = sum(add(d, r) for r in sorted(found.values(), key=lambda r: (r[2], r[1])))
         d["_when"] = {g[0]: g[1] for g in d["games"]}; d["_when"].update({i: r[2] for i, r in found.items()})
         print(t, new, "new results")
