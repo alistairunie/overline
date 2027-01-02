@@ -46,6 +46,7 @@ Overline was called ClutchUp up to version 4.10. Your picks, slips and settings 
 
 The latest versions. The Update log in the app has every one.
 
+- **8.6.59** (3 Jan 2027): Matchups on every player's boxes, set betting, and who's in goal
 - **8.6.58** (2 Jan 2027): Two picks from a game, and two legs in the main posts
 - **8.6.57** (2 Jan 2027): Multis by chance, and whether they pay enough
 - **8.6.56** (2 Jan 2027): Tennis put right, fresher prices, and more in Overline's chance
@@ -57,7 +58,6 @@ The latest versions. The Update log in the app has every one.
 - **8.6.50** (28 Dec 2026): Shots and shots on target
 - **8.6.49** (28 Dec 2026): Bonus bets read off your slip
 - **8.6.48** (28 Dec 2026): Two touchdowns, a hat-trick, five wickets
-- **8.6.47** (28 Dec 2026): Prices that keep coming
 
 ## How to use it
 

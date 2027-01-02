@@ -12,6 +12,7 @@
 @font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 </style>
 <style>
 /*
@@ -862,6 +863,8 @@ nav.tabs button.on:before{content:"";position:absolute;top:3px;left:50%;width:18
 .od-m{font-size:12.5px;line-height:1.4;color:var(--muted)}
 .odds .od-r:first-child{margin-top:2px}.odds .od-w:first-child{margin-top:-6px;border-top:0}.odds .od-f:first-child{margin-top:0;padding-top:0;border-top:0}
 .mknote{margin-top:10px}
+.pc-net{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:650;color:var(--amber)}.pc-net.on{color:var(--green)}.pc-net.fc{color:var(--muted)}
+.badge.net{background:rgba(47,224,138,.14);color:var(--green)}.badge.nonet{background:var(--card2);color:var(--muted)}
 .pc-inj{display:inline-block;max-width:62%;margin-top:10px;padding:6px 10px;border-radius:10px;background:rgba(9,15,28,.4);color:#ffd0d7;font:700 12.5px/1.3 var(--ui)}
 .stabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:2px 18px 4px}
 .stabs::-webkit-scrollbar{display:none}
@@ -1261,12 +1264,12 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 #smres.stale,#sgres.stale{opacity:.5}
 .mkbox.pc input{width:52px}.mkbox.pc input::placeholder{color:var(--muted);font-weight:600;font-size:18px;opacity:.8}
 .mkn{margin:10px 4px 14px;line-height:1.45}
-.pays,.less{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.4;background:var(--sunk);border:1px solid var(--line)}
-.pays b,.less b{color:var(--text)} .pays span,.less span{flex:1;min-width:0;color:var(--muted)}
+.pays,.lessb{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.4;background:var(--sunk);border:1px solid var(--line)}
+.pays b,.lessb b{color:var(--text)} .pays span,.lessb span{flex:1;min-width:0;color:var(--muted)}
 .pays i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 var(--num);font-style:normal;color:#06121f;background:var(--muted)}
 .pays.ok{border-color:color-mix(in srgb,var(--green) 45%,transparent)} .pays.ok i{background:var(--green)} .pays.ok b{color:var(--green)}
 .pays.no i{background:var(--red)} .pays.no b{color:var(--red)}
-.less .linkbtn{flex:none}
+.lessb .linkbtn{flex:none}
 .smleg .r small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap} .smleg .r small.ok{color:var(--green)}
 .cfull{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);line-height:1.45}
 .smsum{margin-bottom:8px}
@@ -1402,6 +1405,24 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .mine .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .mine b{flex:none;font:800 15px/1 var(--num);font-variant-numeric:tabular-nums}
 .blp .murr .grow{min-width:0}
+.bln{margin-top:10px;padding:9px 12px 4px;border-radius:12px;background:var(--sunk)}
+.blnh{display:flex;gap:8px;font-size:11.5px;color:var(--faint);font-weight:650;margin-bottom:3px}
+.blnr{display:flex;align-items:center;gap:9px;min-height:34px;font-size:13px;font-weight:650}
+.blnr .grow{min-width:0;line-height:1.3}
+.blnr i,.fitr i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.blnr i{margin-left:5px;color:var(--amber,#f0b04a)}.blnr i.off{color:var(--red)}
+.blnr .was{color:var(--faint);font:650 12.5px/1 var(--num);font-variant-numeric:tabular-nums}
+.blnr b{flex:none;min-width:44px;text-align:right;font:800 13.5px/1 var(--num);font-variant-numeric:tabular-nums}.blnr b.dn{color:var(--amber,#f0b04a)}.blnr b.off{color:var(--red);font:700 12px/1 var(--ui)}
+.blacts{flex-wrap:wrap}.blacts .btn svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px}
+.ppch{justify-content:center;margin-top:12px}
+.blfit summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.blfit summary::-webkit-details-marker{display:none}.blfit summary b{font-size:14.5px;font-weight:750;flex:1}
+.blfit{margin-bottom:10px}
+.fith{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}.fith b{font-size:13.5px;font-weight:750}.fith span{font-size:11.5px;color:var(--faint)}
+.fitn{font-size:11.5px;font-weight:650;color:var(--faint);margin:10px 0 2px}
+.fitr{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:6px 0;text-align:left;border-top:1px solid var(--line)}
+.fitr .grow{min-width:0}.fitr .ft{display:block;font-size:13.5px;font-weight:650;line-height:1.3}.fitr .sub{display:block;font-size:11.5px;color:var(--faint);margin-top:1px}
+.fitr i.take{color:var(--accent)}
+.fitr .fp{flex:none;color:var(--muted);font:700 12.5px/1 var(--num);font-variant-numeric:tabular-nums}.fitr b{flex:none;min-width:42px;text-align:right;font:800 14px/1 var(--num);font-variant-numeric:tabular-nums}
 .blp .murr .sub{display:block;font-size:11.5px;color:var(--faint);margin-top:1px;line-height:1.35}
 .blp .murr .pr{flex:none;width:42px;text-align:right;color:var(--muted);font:700 12.5px/1 var(--num);font-variant-numeric:tabular-nums}
 .blp .bu{flex:none;width:50px;text-align:right;font:800 14px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -3539,6 +3560,13 @@ body[data-tab="picks"]{--glow:rgba(52,235,152,.13);--glow2:rgba(102,182,255,.08)
 .player.pkrow.g{background:linear-gradient(100deg,rgba(47,224,138,.11),rgba(47,224,138,.02) 70%);box-shadow:inset 0 0 0 1.5px rgba(47,224,138,.6)}
 .pg-c.pk-e{box-shadow:inset 0 0 0 1.5px var(--mu-elite),0 0 16px rgba(242,201,76,.22)}
 .pg-c.pk-g{box-shadow:inset 0 0 0 1.5px var(--mu-great),0 0 16px rgba(47,224,138,.16)}
+/* 8.6.59: the matchup round every other box: blue Good, red Tough, and no glow, so the picks still stand out. The key over them has the same four */
+.pg-c.mt-b{box-shadow:inset 0 0 0 1.5px var(--mu-good)}
+.pg-c.mt-t{box-shadow:inset 0 0 0 1.5px var(--mu-tough)}
+.pgmu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 2px 12px;font:600 11.5px/1.2 var(--ui);color:var(--muted)}
+.pgmu span{margin-right:2px}
+.pgmu i{font-style:normal;padding:4px 9px;border-radius:8px;color:var(--text);background:#0e172a}
+.pgmu .e{box-shadow:inset 0 0 0 1.5px var(--mu-elite)}.pgmu .g{box-shadow:inset 0 0 0 1.5px var(--mu-great)}.pgmu .b{box-shadow:inset 0 0 0 1.5px var(--mu-good)}.pgmu .t{box-shadow:inset 0 0 0 1.5px var(--mu-tough)}
 h3.muh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 h3.muh small{font-size:12.5px;color:var(--muted);font-weight:650}
 /* 8.6.18: each stat's tab on a player in its grade's colour, with its gem */
@@ -5174,6 +5202,8 @@ const LGO_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" st
 
 const isWin = p => p.stat === "HWIN" || p.stat === "AWIN";
 const isCap = p => p.stat === "HCAP" || p.stat === "ACAP";
+// 8.6.59: a tennis match's set score ("Hurkacz to win 2-0": Leagues.setBets). It says itself what it is, so there's no Yes after it
+const isSetBet = p => /^[HA](2[01]|3[012]|15)$/.test(p.stat || "") && (p.sport || (p.game || {}).sport) === "tennis";
 // 8.6.44 (AL-1): a side that's in front hasn't won yet, nor one that's behind lost: the engine has them as "hit" and "bust", and My picks, Home and the count ticked and crossed them
 const nowSt = p => !p.final && (p.status === "hit" || p.status === "bust") && (isWin(p) || isCap(p) || p.stat === "DRAW" || p.stat === "TOPBAT") ? "live" : p.status;
 // A line or handicap as a bookie writes it: More = the side giving the start, Less = the side getting it.
@@ -5226,6 +5256,7 @@ function pickWhat(p){
   if (isCap(p) && p.line != null) return esc(capText(p)) + at;
   if (p.stat === "DRAW") return (p.side === "more" ? "Draw" : "No draw") + at;
   if (p.stat === "ATD" && p.line > 0.75) return tdWords(+p.line, p.side === "more") + at;
+  if (isSetBet(p)) return esc(p.stat_name) + (p.side === "more" ? "" : ": no") + at;
   if (p.yesno) return esc(p.stat_name) + (p.stat === "FB" && p.fb_ft ? " (free throws count)" : "") + ": " + (p.side === "more" ? "Yes" : "No") + at;
   if (p.line == null) return "Tracking " + esc(p.stat_name);
   return (p.side === "more" ? "Over " : "Under ") + fmt(p.line) + " " + esc(p.stat_name) + at;
@@ -7426,16 +7457,18 @@ async function slipOurs(s){
 function shareLegs(L, rows, N){
   const n = L.length, one = L.every(l => l.game_id === L[0].game_id) ? L[0].away_abbr + " @ " + L[0].home_abbr : "", at = i => { const r = (rows || [])[i] || {}, l = L[i]; return {c:r.p != null ? r.p : l.c, pr:r.price || l.price || null}; }, bet = l => l.athlete_id === "match" ? l.what : l.name + " " + l.what;
   return {tier:"", label:n < 2 ? "My pick" : one ? "Same game multi" : "My multi", game:one || n + "-leg multi", small:one ? "" : [...new Set(L.map(l => l.league_short).filter(Boolean))].join(", "), legs:L.map((l, i) => { const t = l.athlete_id === "match", a = at(i); return {name:t ? l.what : l.name, bet:t ? l.away_abbr + " @ " + l.home_abbr : l.what, price:a.pr, st:"", c:a.c != null ? a.c : null}; }),
+    pays:n > 1 && !N.about ? paysCard(N.p, N.price) : null,
     cells:[N.price > 1 ? ["$" + (+N.price).toFixed(2), N.about ? "about" : "price"] : null, N.p != null ? [pctOne(N.p), OURS, "#2fe693"] : null, N.price > 1 ? [pctOne(1 / N.price), "to break even"] : null].filter(Boolean),
     text:L.map((l, i) => bet(l) + (at(i).c != null ? " (" + pct(at(i).c) + ")" : "")).join("\n") + (n > 1 && N.price > 1 ? "\n" + n + " legs at " + (N.about ? "about " : "") + "$" + (+N.price).toFixed(2) : "") + (n > 1 && N.p != null ? " · " + pctOne(N.p) + " Overline's chance" : "") + " · via Overline", alt:one ? "Same game multi on " + one : n + "-leg multi"};
 }
+const paysCard = (p, price, about) => { const q = paysOf(p, price, about); return q ? Object.assign(q, {p, price}) : null; };
 const pctOne = v => v >= 0.1 ? pct(v) : v >= 0.001 ? (v * 100).toFixed(1) + "%" : "Under 0.1%";
 async function shareSlip(s){
   const L = slipLine(s), n = s.legs.length, paid = s.status === "won", O = await slipOurs(s);
   // (a slip nobody's named goes by the game it's on, or it'd say "Same game multi" twice)
   const gs = s.legs.map(l => ((S.state.picks || []).find(p => p.id === l.pick) || {}).game || {}), one = gs[0] && gs[0].home && gs[0].away && gs.every(g => g.home === gs[0].home && g.away === gs[0].away) ? gs[0].away + " @ " + gs[0].home : "";
   const ours = O.all == null ? null : O.now ? [pathWord({now: O.all}), "to land now"] : [pctOne(O.all), OURS, "#2fe693"];
-  return {tier: "", now: O.live, label: s.name || one ? slipKind(s) : "My multi", game: s.name || one || slipName(s), small: s.name || one ? "" : [...new Set(gs.map(g => g.league_short).filter(Boolean))].join(", "), legs: s.legs.map((l, i) => { const st = l.state || l.result || ""; return {name: l.short || l.name, bet: l.label, price: l.odds, st, c: O.each[i]}; }), line: L, result: s.status === "won" || s.status === "lost" ? s.status : "",
+  return {tier: "", now: O.live, pays: n > 1 && s.status === "open" && O.all != null && !O.now ? paysCard(O.all, +s.price) : null, label: s.name || one ? slipKind(s) : "My multi", game: s.name || one || slipName(s), small: s.name || one ? "" : [...new Set(gs.map(g => g.league_short).filter(Boolean))].join(", "), legs: s.legs.map((l, i) => { const st = l.state || l.result || ""; return {name: l.short || l.name, bet: l.label, price: l.odds, st, c: O.each[i]}; }), line: L, result: s.status === "won" || s.status === "lost" ? s.status : "",
     cells: [["$" + (+s.price).toFixed(2), "price"], paid ? [money(s.ret), "paid", "#2fe693"] : ours, [s.legs.filter(l => (l.state || l.result) === "won").length + "/" + n, "legs landed"]].filter(Boolean),
     text: s.legs.map((l, i) => (l.short || l.name) + " " + l.label + (O.each[i] != null ? " (" + pctGo(O.each[i]) + ")" : "")).join("\n") + "\n" + n + " legs at $" + (+s.price).toFixed(2) + (O.all != null && !O.now ? " · " + pctOne(O.all) + " Overline's chance" : "") + " · via Overline", alt: slipName(s)};
 }
@@ -7510,7 +7543,7 @@ async function shareCanvas(card){
     if (card.why) end += scLines(c, card.why, "500 32px " + UI, W - 2 * P, 3) * 44 + 30;
   }
   // (8.6.35: a line through the game needs its own room)
-  const H = Math.max(1350 + (L ? 90 : 0), end + more + 170 + 190); cv.height = H;
+  const H = Math.max(1350 + (L ? 90 : 0), end + more + 170 + 190 + (card.pays ? 70 : 0)); cv.height = H;
   const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1626"); bg.addColorStop(1, "#060a12"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
   const glow = c.createRadialGradient(W * 0.85, 120, 10, W * 0.85, 120, 700); glow.addColorStop(0, T[1] + "55"); glow.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = glow; c.fillRect(0, 0, W, H);
   // the mark: a bar gone past its tick, over the name
@@ -7569,6 +7602,11 @@ async function shareCanvas(card){
     });
   }
   if (inBand) scStamp(c, card.result === "won", W - P - 160, end + (cellsTop - end) / 2, 1, NUM);
+  // 8.6.59: whether a multi pays enough for its chance, as the builder says it (paysOf). Nothing on one that's under way or over
+  if (card.pays && cells.length){
+    const q = card.pays, y = cellsTop + 234, col = q.c === "ok" ? "#2fe693" : q.c === "no" ? "#ff7a8c" : "#ffc53d", long = q.h + " " + q.s; c.beginPath(); c.arc(P + 18, y - 10, 18, 0, 7); c.fillStyle = col; c.fill(); c.textAlign = "center"; scText(c, q.i, P + 18, y - 1, "800 24px " + UI, "#06121f"); c.textAlign = "left";
+    const w = scText(c, q.h, P + 50, y, "700 29px " + UI, "#ffffff") + 14; c.font = "500 27px " + UI; if (c.measureText(q.s).width <= W - 2 * P - 50 - w) scText(c, q.s, P + 50 + w, y, "500 27px " + UI, "#aab6cc"); else if (long) scText(c, "Worth " + bigMoney(fairOf(q.p)) + ", pays " + bigMoney(q.price) + ".", P + 50 + w, y, "500 27px " + UI, "#aab6cc", W - 2 * P - 50 - w);
+  }
   c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(P, H - 150, W - 2 * P, 2);
   scText(c, "overlinestats.com", P, H - 92, "700 32px " + UI, "#ffffff");
   c.textAlign = "right"; scText(c, "18+ · Gamble responsibly", W - P, H - 92, "500 28px " + UI, "#8794ab"); c.textAlign = "left";
@@ -7675,9 +7713,170 @@ async function shareCardGo(b){
 document.addEventListener("click", e => { const b = e.target && e.target.closest ? e.target.closest("#scshare") : null; if (b) shareCardGo(b); });
 function shareSgm(s, M){
   const g = sgGame(M);
-  return {tier: "", label: "Same game multi", game: g.matchup || "", legs: s.legs.map(l => { const w = smWords(l); return {name: w[0], bet: w[1] || "", price: l.price || l.est, c: l.p > 0 ? +l.p : null}; }),
+  return {tier: "", label: "Same game multi", game: g.matchup || "", pays: s.legs.every(l => l.price > 1) ? paysCard(s.p, s.price, true) : null, legs: s.legs.map(l => { const w = smWords(l); return {name: w[0], bet: w[1] || "", price: l.price || l.est, c: l.p > 0 ? +l.p : null}; }),
     cells: [["$" + (+s.price).toFixed(2), s.about ? "about" : "price"], [pctOne(s.p), OURS, "#2fe693"], ["$" + (+s.fair).toFixed(2), "fair price"]],
     text: sgText(s, M) + "\nvia Overline", alt: "Same game multi on " + (g.matchup || "")};
+}
+/* ---------- 8.6.59: a daily post as a picture, before and after ----------
+   His two a day come from another chat, which looks between 5:20 and 7:05am; one that goes up after that, or by hand, was missed. The look is the one he settled on there (31 December 2026: "I like it. Maybe state 1U on
+   each multi", "Like this if we hit"): floodlights, a card a leg in his side's colours, and the poster when everything's cashed. Its rules too: no photos, no club's logo, no running total, no bookie's name, and every
+   word and number off the post (Tips.picture). Both mains go on the one picture, and he can put any of the day's on or take one off. */
+const PP_G = {won:"#2fe38a", lost:"#ff4d5e", void:"#c9d3e2", open:"#ffc53d", split:"#ffc53d"}, PP_A = "Anton,'Big Shoulders',Impact,sans-serif", PP_I = "Figtree,system-ui,sans-serif";
+const PP_MARK = ["M14.842,11.175H17.158A5.018,5.018 0 0 1 22.177,16.193V23.142A5.018,5.018 0 0 1 17.158,28.16H14.842A5.018,5.018 0 0 1 9.823,23.142V16.193A5.018,5.018 0 0 1 14.842,11.175ZM16,14.649A2.316,2.316 0 0 0 13.684,16.965V22.37A2.316,2.316 0 0 0 18.316,22.37V16.965A2.316,2.316 0 0 0 16,14.649Z",
+  "M10.209,5.384H21.791A1.93,1.93 0 0 1 21.791,9.244H10.209A1.93,1.93 0 0 1 10.209,5.384Z", "M20.632,3.84A.656,.656 0 0 1 21.289,4.496V10.133A.656,.656 0 0 1 19.976,10.133V4.496A.656,.656 0 0 1 20.632,3.84Z"];
+const ppRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), ppHex = a => "#" + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+const ppMix = (a, b, t) => { const x = ppRgb(a), y = ppRgb(b); return ppHex(x.map((v, i) => v * t + y[i] * (1 - t))); };
+const ppA = (h, a) => h + Math.round(a * 255).toString(16).padStart(2, "0");
+// a side's colour as it is under a light: never darker than this, or navy on navy is nothing at all
+function ppNeon(h){
+  const [r, g, b] = ppRgb(h).map(v => v / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l0 = (M + m) / 2, s0 = d ? d / (1 - Math.abs(2 * l0 - 1)) : 0; if (s0 < .12) return "#c9d3e2";
+  const hh = d ? (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) : 0, l = Math.max(l0, .6), s = Math.max(s0, .85), C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs(hh % 2 - 1)), k = l - C / 2;
+  return ppHex([[C, X, 0], [X, C, 0], [0, C, X], [0, X, C], [X, 0, C], [C, 0, X]][Math.floor(hh) % 6].map(v => (v + k) * 255));
+}
+// words no wider than their room: the type comes down till they fit, never the words
+function ppText(c, t, x, y, px, face, color, maxW, weight){
+  const f = v => (weight || 400) + " " + v + "px " + face; let v = px; c.font = f(v);
+  while (maxW && v > 14 && c.measureText(t).width > maxW) c.font = f(--v);
+  c.fillStyle = color; c.fillText(t, x, y); return c.measureText(t).width;
+}
+function ppSpaced(c, t, x, y, gap){ for (const ch of t){ c.fillText(ch, x, y); x += c.measureText(ch).width + gap; } return x - gap; }
+const ppWide = (c, t, gap) => [...t].reduce((n, ch) => n + c.measureText(ch).width + gap, -gap);
+function ppGrad(c, W, H, deg, stops){
+  const a = deg * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a), len = Math.abs(W * sx) + Math.abs(H * sy), g = c.createLinearGradient(W / 2 - sx * len / 2, H / 2 - sy * len / 2, W / 2 + sx * len / 2, H / 2 + sy * len / 2);
+  stops.forEach(([at, col]) => g.addColorStop(at, col)); return g;
+}
+function ppLights(c, x, flip, w){
+  c.save(); c.translate(x + w / 2, 26 + w * 38 / 132); c.rotate(flip * Math.PI / 180); c.scale(w / 132, w / 132); c.translate(-66, -38);
+  for (const [blur, col] of [[30, "#8fb4ff"], [11, "#cfe0ff"]]){ c.shadowColor = col; c.shadowBlur = blur; c.fillStyle = "#f4f8ff"; for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++){ c.beginPath(); c.arc(18 + k * 24, 16 + r * 22, 7.5, 0, 7); c.fill(); } }
+  c.restore();
+}
+function ppMark(c, x, y, h, fill, white){ const k = h / 27; c.save(); c.translate(x - 7 * k, y - 2.5 * k); c.scale(k, k); c.fillStyle = fill; c.fill(new Path2D(PP_MARK[0]), "evenodd"); c.fill(new Path2D(PP_MARK[1])); c.fillStyle = white; c.fill(new Path2D(PP_MARK[2])); c.restore(); }
+function ppTick(c, x, y, w, k){
+  c.save(); c.translate(x, y); c.scale(w / 102, w / 102); c.fillStyle = PP_G[k]; c.beginPath(); c.arc(51, 51, 49, 0, 7); c.fill(); c.strokeStyle = "#0b1220"; c.lineWidth = 14; c.lineCap = c.lineJoin = "round";
+  c.stroke(new Path2D({won:"M20,52 L42,74 L82,28", lost:"M26,26 L76,76 M76,26 L26,76", void:"M24,51 H78", open:"M51,24 V54 L70,66"}[k])); c.restore();
+}
+const ppResult = l => l.r === "won" || l.r === "lost" ? l.r : l.r ? "void" : "open";
+const ppFmt = v => v == null ? "" : String(+(+v).toFixed(1));
+// what's said under a leg that's over: how far it landed or missed by
+function ppNote(l){
+  const k = ppResult(l); if (k === "void") return "Didn't count"; if (k === "open") return "Still to play";
+  if (l.got == null || l.ln == null) return k === "won" ? "Landed" : "Missed";
+  const by = Math.abs(+l.got - +l.ln); return (k === "won" ? "Landed by " : "Missed by ") + ppFmt(by);
+}
+// the sections as the picture says them
+function ppSections(posts, results){
+  return posts.map(q => {
+    const main = q.kind === "nba" || q.kind === "nfl", n = q.legs.length, one = n === 1, k = results ? (q.done ? q.mo || one ? q.r || "void" : q.units > 0 ? "won" : q.units < 0 ? "lost" : "split" : "open") : "";
+    return {title: main ? q.kind.toUpperCase() + " Best Bets" : {best:"Best Bets", elite:"Elite Picks", nhl:"NHL Bets"}[q.kind] || q.name, sport:q.kind === "nfl" ? "NFL" : q.kind === "nba" ? "NBA" : "", main,
+      kind: one ? "Single" : q.mo ? q.same ? "Same game multi" : n + " leg multi" : n + " singles", price: q.mo ? q.price : one ? q.legs[0].price : null, multi: !!q.mo, k,
+      label: k === "open" ? "STILL TO PLAY" : q.mo || one ? {won:"CASHED", lost:"MISSED", void:"VOID"}[k] : q.won + " OF " + q.legs.filter(l => ppResult(l) !== "void").length, units: q.done ? q.units : null, legs: q.legs};
+  });
+}
+const ppUnits = v => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(+v || 0).toFixed(2);
+async function ppCanvas(posts){
+  try { await Promise.all(["400 80px Anton", "800 29px Figtree", "700 23px Figtree", "600 18px Figtree", "500 21px Figtree"].map(f => document.fonts.load(f))); } catch (e) {}
+  const results = posts.some(q => q.done), D = ppSections(posts, results), day = posts.filter(q => q.done).reduce((n, q) => n + (+q.units || 0), 0), d = new Date(posts[0].day + "T12:00:00"), date = d.toLocaleDateString("en-AU", {weekday:"short", day:"numeric", month:"short", year:"numeric"}).replace(/,/g, "");
+  const swept = results && D.every(s => s.k === "won" && s.legs.every(l => ppResult(l) === "won"));
+  return swept ? ppPoster(D, day, date) : ppBoard(D, day, date, results);
+}
+function ppBoard(D, day, date, results){
+  const W = 1080, P = 44, cv = document.createElement("canvas"); cv.width = W; cv.height = 10; let c = cv.getContext("2d");
+  const why = l => results ? ppNote(l) : l.why || "", deep = l => { c.font = "500 21px " + PP_I; return scLines(c, why(l), "500 21px " + PP_I, 640, 2); }, LH = l => why(l) ? 173 + deep(l) * 27 : 176;
+  let H = 34 + 209 + 24 + 29 + 28 + (results ? 118 : 0); D.forEach(s => { H += 58 + 24; s.legs.forEach(l => H += 16 + LH(l)); });
+  cv.height = H; c = cv.getContext("2d"); c.textBaseline = "alphabetic";
+  c.fillStyle = "#0b1220"; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(W / 2, H / 2); c.rotate(25 * Math.PI / 180); c.fillStyle = "#ffffff05"; for (let x = -1800; x < 1800; x += 26) c.fillRect(x, -2400, 2, 4800); c.restore();
+  c.save(); c.translate(W / 2, 0); c.scale(620, 300); const r = c.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, "#ff7a1a38"); r.addColorStop(.72, "#ff7a1a00"); c.fillStyle = r; c.fillRect(-1, -1, 2, 2.2); c.restore();
+  for (const a of [116, 244]){ c.fillStyle = ppGrad(c, W, H, a, [[0, "#dbe8ff2e"], [.24, "#dbe8ff00"]]); c.fillRect(0, 0, W, H); }
+  ppLights(c, 36, -9, 150); ppLights(c, W - 186, 9, 150);
+  // the top: the mark, what it is, and the day
+  c.font = "800 29px " + PP_I; const bw = ppWide(c, "OVERLINE", 8.7), bx = (W - bw - 48) / 2; ppMark(c, bx, 34, 50, "#ff7a1a", "#eef3fa"); c.fillStyle = "#eef3fa"; c.font = "800 29px " + PP_I; ppSpaced(c, "OVERLINE", bx + 48, 70, 8.7);
+  c.textAlign = "center"; c.save(); c.shadowColor = "#ff7a1a80"; c.shadowBlur = 34; const only = D.length === 1 && !D[0].main && !results; ppText(c, (results ? "Results" : only ? D[0].title : "Best Bets").toUpperCase(), W / 2, 84 + 111, 112, PP_A, "#eef3fa", W - 420); c.restore();
+  const dw = ppText(c, date.toUpperCase(), W / 2, 236, 32, PP_A, "#ff7a1a"); [W / 2 - dw / 2 - 210, W / 2 + dw / 2 + 20].forEach(x => { scRound(c, x, 222, 190, 4, 2); c.fillStyle = "#ff7a1a"; c.fill(); });
+  c.textAlign = "left"; let y = 34 + 209 + 24;
+  for (const s of D){
+    // what's on, and what it pays
+    const col = s.k ? PP_G[s.k] : "#ff7a1a", bits = [[s.kind + (s.k && s.price ? " $" + (+s.price).toFixed(2) : ""), 0]]; if (!s.k) { if (s.price) bits.push(["$" + (+s.price).toFixed(2), 1]); bits.push([s.price ? "1U" : "1U each", 1]); } else { bits.push([s.label, 1]); if (s.units != null) bits.push([ppUnits(s.units) + "U", 1]); }
+    const wide = b => { c.font = b[1] ? "400 40px " + PP_A : "700 23px " + PP_I; return c.measureText(b[0]).width; }, tw = bits.reduce((n, b) => n + wide(b) + 16, 24); c.save(); c.shadowColor = ppA(col, .45); c.shadowBlur = 26; scRound(c, W - P - tw, y, tw, 58, 12); c.fillStyle = col; c.fill(); c.restore();
+    let x = W - P - tw + 20; bits.forEach(b => { const w = wide(b); c.fillStyle = "#0b1220"; c.fillText(b[0], x, y + (b[1] ? 44 : 37)); x += w + 16; });
+    ppText(c, (only ? "Singles" : s.title).toUpperCase(), P, y + 46, 46, PP_A, "#eef3fa", W - 2 * P - tw - 24); y += 58;
+    for (const l of s.legs){ y += 16; const h = LH(l); ppLeg(c, l, P, y, W - 2 * P, h, results, why(l)); y += h; }
+    y += 24;
+  }
+  if (results){ scRound(c, P, y, W - 2 * P, 94, 16); c.fillStyle = "#ffffff12"; c.fill(); c.strokeStyle = "#ffffff2b"; c.lineWidth = 1; c.stroke(); c.font = "700 26px " + PP_I; const a = c.measureText("The day").width; c.font = "400 54px " + PP_A; const t = ppUnits(day) + "U", b = c.measureText(t).width, x = (W - a - b - 18) / 2;
+    ppText(c, "The day", x, y + 56, 26, PP_I, "#eef3fa", 0, 700); ppText(c, t, x + a + 18, y + 67, 54, PP_A, day < 0 ? PP_G.lost : PP_G.won); y += 118; }
+  ppText(c, "overlinestats.com", P, H - 34, 24, PP_I, "#eef3fa", 0, 700); c.textAlign = "right"; ppText(c, "Chances are estimates, not locks. Bet what you can afford. 18+", W - P, H - 35, 20, PP_I, "#a9bad2", 0, 500); c.textAlign = "left";
+  return cv;
+}
+function ppLeg(c, l, x, y, w, h, results, why){
+  const c1 = /^#?[0-9a-f]{6}$/i.test(l.color || "") ? "#" + String(l.color).replace("#", "") : "#2b4a86", k = results ? ppResult(l) : "", neon = k ? PP_G[k] : ppNeon(c1), dim = k === "lost" ? .78 : 1;
+  c.save(); c.globalAlpha = dim; c.shadowColor = ppA(neon, .55); c.shadowBlur = 20; scRound(c, x + 1.5, y + 1.5, w - 3, h - 3, 20); c.fillStyle = "#0d1526"; c.fill(); c.shadowBlur = 0; c.save(); c.clip();
+  const g = c.createLinearGradient(x, y, x + w * .96, y + h * .2); g.addColorStop(0, ppMix(c1, "#0b1220", .82)); g.addColorStop(.48, ppMix(c1, "#0b1220", .34)); g.addColorStop(1, "#0d1526"); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.textAlign = "right"; c.globalAlpha = .10 * dim; ppText(c, String(l.nick || l.team || "").split(" ").slice(-1)[0].toUpperCase(), x + w + 8, y + h / 2 + 80, 188, PP_A, neon, w * .8); c.globalAlpha = dim; c.textAlign = "left";
+  // (a glow off the inside of the edge)
+  c.shadowColor = ppA(neon, .4); c.shadowBlur = 26; c.strokeStyle = neon; c.lineWidth = 4; scRound(c, x, y, w, h, 20); c.stroke(); c.restore();
+  c.strokeStyle = neon; c.lineWidth = 3; scRound(c, x + 1.5, y + 1.5, w - 3, h - 3, 19); c.stroke();
+  // how likely, or what he finished on
+  const cx = x + 22 + 69, cy = y + h / 2, R = 56; c.save(); c.shadowColor = ppA(neon, .6); c.shadowBlur = 9; c.lineWidth = 12; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fillStyle = k ? "#0b1220cc" : "#0b1220aa"; c.fill(); c.strokeStyle = k ? neon : "#ffffff1f"; c.stroke();
+  if (!k && l.p > 0){ c.strokeStyle = neon; c.lineCap = "round"; c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * l.p); c.stroke(); } c.restore();
+  c.textAlign = "center"; if (k){ ppText(c, k === "open" ? "TO" : "GOT", cx, cy - 15, 15, PP_I, "#c3d0e3", 0, 800); ppText(c, k === "open" ? "PLAY" : l.got == null ? "-" : ppFmt(l.got), cx, cy + 31, k === "open" ? 30 : 46, PP_A, "#ffffff", 84); } else { ppText(c, l.p > 0 ? Math.round(l.p * 100) + "%" : "-", cx, cy + 10, 38, PP_A, "#ffffff"); ppText(c, "chance", cx, cy + 31, 14, PP_I, "#c3d0e3", 0, 700); } c.textAlign = "left";
+  // the price, or the tick
+  let right = x + w - 26; if (k){ ppTick(c, right - 92, cy - 46, 92, k); right -= 92 + 22; } else { c.textAlign = "right"; right -= ppText(c, "$" + (+l.price || 0).toFixed(2), right, cy + 25, 66, PP_A, "#eef3fa") + 22; c.textAlign = "left"; }
+  // who, what, why, and where
+  const mx = x + 182, mw = right - mx, lines = why ? scLines(c, why, "500 21px " + PP_I, Math.min(mw, 640), 2) : 0, tall = 59 + 44 + lines * 27 + 23 + (lines ? 9 : 6); let t = y + (h - tall) / 2;
+  ppText(c, String(l.name).toUpperCase(), mx, t + 52, 52, PP_A, "#eef3fa", mw); t += 62; ppText(c, String(l.pick).toUpperCase(), mx, t + 37, 37, PP_A, ppMix(neon, "#ffffff", .42), mw); t += 47;
+  if (lines){ scWrap(c, why, mx, t + 21, "500 21px " + PP_I, "#e3ebf6", Math.min(mw, 640), 27, 2); t += lines * 27 + 3; }
+  const hit = /(\d+) of (?:his|her) last 10\b/.exec(l.why || ""), bits = [[l.team, "#ffffff"], [[l.game, k ? "" : l.time].filter(Boolean).join(", "), "#b9c8dd"], k ? ["$" + (+l.price || 0).toFixed(2), "#b9c8dd"] : null].filter(b => b && b[0]), pw = hit && !k ? 120 + 6 : 0; c.font = "600 18px " + PP_I; let px = 18;
+  const need = () => bits.reduce((n, b) => n + c.measureText(b[0]).width + 16, -16) + (hit && !k ? 16 + pw + c.measureText(hit[1] + " of last 10").width : 0); while (px > 13 && need() > mw) c.font = "600 " + (--px) + "px " + PP_I;
+  let bx = mx; bits.forEach(b => { c.fillStyle = b[1]; c.fillText(b[0], bx, t + 19); bx += c.measureText(b[0]).width + 16; });
+  if (hit && !k){ for (let i = 0; i < 10; i++){ scRound(c, bx + i * 12, t + 4, 8, 17, 3); c.fillStyle = i < +hit[1] ? neon : "#ffffff2b"; c.fill(); } c.fillStyle = "#b9c8dd"; c.fillText(hit[1] + " of last 10", bx + 126, t + 19); }
+  c.restore();
+}
+// everything cashed: the poster
+function ppPoster(D, day, date){
+  const W = 1080, two = D.length > 1, H = Math.max(1000, 872 + D.reduce((n, s) => n + 74 + 150 * s.legs.length, 0) - (two ? 150 : 170)), cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d"); let seed = 7; const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
+  const oval = (x, y, rx, ry, a) => { c.save(); c.translate(x, y); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, a); g.addColorStop(.72, a.slice(0, 7) + "00"); c.fillStyle = g; c.fillRect(-3, -3, 6, 6); c.restore(); };
+  c.fillStyle = "#0b1220"; c.fillRect(0, 0, W, H); for (const a of [118, 242]){ c.fillStyle = ppGrad(c, W, H, a, [[0, "#dbe8ff33"], [.25, "#dbe8ff00"]]); c.fillRect(0, 0, W, H); } oval(W / 2, H * 1.02, 900, 260, "#ff8a2a70"); oval(W * .2, H * .62, 620, 640, "#ff7a1a5e");
+  ppLights(c, 34, -9, 140); ppLights(c, W - 174, 9, 140);
+  // the mark as a trophy, and the broom through it when both of them cashed
+  const hh = Math.min(H - 530, 840), k = Math.min(430 / 512, hh / 900); c.save(); c.translate(-6 + (430 - 512 * k) / 2 + 42 * k, H - 52 - 900 * k); c.scale(k, k); c.save(); c.translate(-232, -84); c.scale(29, 29); c.translate(16, 16); c.rotate(-6 * Math.PI / 180); c.translate(-16, -16);
+  const met = (y0, y1) => { const g = c.createLinearGradient(8, y0, 24, y1); [[0, "#ffd9a0"], [.28, "#ff9433"], [.55, "#ff6a00"], [.8, "#b53f00"], [1, "#ffb066"]].forEach(q => g.addColorStop(q[0], q[1])); return g; }; c.shadowColor = "#ff7a1a88"; c.shadowBlur = 34;
+  [[0, 11, 28, "evenodd"], [1, 5, 9.3, "nonzero"]].forEach(([i, a, b, r]) => { const q = new Path2D(PP_MARK[i]); c.fillStyle = met(a, b); c.fill(q, r); c.shadowBlur = 0; c.strokeStyle = "#ffe3bd"; c.lineWidth = .16; c.stroke(q); }); c.fillStyle = "#ffffff"; c.fill(new Path2D(PP_MARK[2])); c.restore();
+  if (two){ c.save(); c.translate(330, 590); c.rotate(20 * Math.PI / 180); c.scale(.93, .93); const wd = c.createLinearGradient(-15, 0, 15, 0); [[0, "#7a3f0c"], [.4, "#f3bd6a"], [1, "#8a4a12"]].forEach(q => wd.addColorStop(q[0], q[1])); scRound(c, -15, -600, 30, 590, 15); c.fillStyle = wd; c.fill(); c.fillStyle = "#b9691a"; c.fill(new Path2D("M-20,-34 H20 L50,8 Q0,24 -50,8 Z")); c.lineCap = "round";
+    for (let i = 0; i < 230; i++){ const t = rnd(0, 1), x = -46 + 92 * t, e = -150 + 300 * t + rnd(-14, 14), y = 300 + rnd(-26, 22) - Math.abs(t - .5) * 36; c.strokeStyle = ["#ffd27a", "#f2ab3c", "#c97a1c", "#8f4f10", "#ffe6ab", "#e0922a"][Math.floor(rnd(0, 5.99))]; c.lineWidth = rnd(2, 5); c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x * 1.25, y * .5, e, y); c.stroke(); }
+    c.strokeStyle = "#ff7a1a"; c.lineWidth = 9; c.stroke(new Path2D("M-54,16 Q0,34 54,16 M-64,42 Q0,62 64,42 M-75,70 Q0,92 75,70")); c.restore(); }
+  c.restore(); for (let i = 0; i < 150; i++){ const y = H - Math.abs((rnd(-1, 1) + rnd(-1, 1) + rnd(-1, 1)) * H * .3); c.globalAlpha = rnd(.3, .95); c.fillStyle = ["#ffb35c", "#ff7a1a", "#ffe2b0"][Math.floor(rnd(0, 2.99))]; c.beginPath(); c.arc(rnd(0, W), y, rnd(1, 4.6), 0, 7); c.fill(); } c.globalAlpha = 1;
+  c.font = "800 27px " + PP_I; const bw = ppWide(c, "OVERLINE", 8.1), bx = (W - bw - 44) / 2; ppMark(c, bx, 32, 46, "#ff7a1a", "#eef3fa"); c.fillStyle = "#eef3fa"; c.font = "800 27px " + PP_I; ppSpaced(c, "OVERLINE", bx + 44, 65, 8.1);
+  const lean = (cx, cy, rot, sk, fn) => { c.save(); c.translate(cx, cy); c.rotate(rot * Math.PI / 180); c.transform(1, 0, Math.tan(sk * Math.PI / 180), 1, 0, 0); fn(); c.restore(); };
+  lean(W / 2, 258, -4, -10, () => { c.textAlign = "center"; const g1 = c.createLinearGradient(0, -174, 0, -64), g2 = c.createLinearGradient(0, -90, 0, 175); [[.25, "#ffffff"], [.62, "#93a5c0"], [.82, "#ffffff"]].forEach(q => g1.addColorStop(q[0], q[1])); [[.14, "#fff0cf"], [.36, "#ffb648"], [.6, "#ff7a1a"], [.74, "#b64200"], [.88, "#ffc46b"]].forEach(q => g2.addColorStop(q[0], q[1]));
+    const s = D[0], a = two ? "CLEAN" : ((s.sport || s.title) + " " + (s.multi ? "multi" : s.legs.length > 1 ? "bets" : "bet")).toUpperCase(), b = two ? "SWEEP" : "CASHED"; ppText(c, a, 0, -74 + 5, 96, PP_A, "#05090f", 900); ppText(c, a, 0, -74, 96, PP_A, g1, 900); c.save(); c.shadowColor = "#ff7a1a99"; c.shadowBlur = 26; ppText(c, b, 0, 148 + 7, 250, PP_A, "#2a0f00", 960); c.restore(); ppText(c, b, 0, 148, 250, PP_A, g2, 960); });
+  c.textAlign = "left"; const rw = 606, rx = W - 44 - rw; let y = 482;
+  for (const s of D){
+    ppText(c, (s.sport || s.title).toUpperCase(), rx, y + 45, 40, PP_A, "#ffffff"); const a = c.measureText((s.sport || s.title).toUpperCase()).width; ppText(c, s.kind + (s.price ? " $" + (+s.price).toFixed(2) : ""), rx + a + 16, y + 39, 23, PP_I, "#d9e3f1", 0, 700); c.textAlign = "right"; ppText(c, ppUnits(s.units) + "U", rx + rw, y + 45, 40, PP_A, "#2fe38a"); c.textAlign = "left"; y += 74;
+    for (const l of s.legs){ const c1 = /^#?[0-9a-f]{6}$/i.test(l.color || "") ? "#" + String(l.color).replace("#", "") : "#2b4a86"; lean(rx + rw / 2, y + 68, 0, -7, () => { c.save(); c.shadowColor = "#ff7a1a70"; c.shadowBlur = 20; scRound(c, -rw / 2, -68, rw, 136, 10); const g = c.createLinearGradient(-rw / 2, 0, rw / 2, 40); g.addColorStop(0, ppMix(c1, "#0b1220", .85)); g.addColorStop(.88, "#0b1220"); c.fillStyle = g; c.fill(); c.restore(); c.strokeStyle = "#ffb35c"; c.lineWidth = 3; scRound(c, -rw / 2 + 1.5, -66.5, rw - 3, 133, 9); c.stroke(); });
+      const iw = rw - 30 - 26 - 74 - 12; ppText(c, String(l.name).toUpperCase(), rx + 30, y + 52, 42, PP_A, "#ffffff", iw); ppText(c, String(l.pick).toUpperCase(), rx + 26, y + 92, 31, PP_A, "#ffc275", iw); const g = l.got == null ? "Landed" : "Got " + ppFmt(l.got), gw = ppText(c, g, rx + 22, y + 120, 19, PP_I, "#ffffff", 0, 800); ppText(c, l.team || "", rx + 22 + gw + 12, y + 120, 19, PP_I, "#d3deee", iw - gw - 12, 600); ppTick(c, rx + rw - 26 - 74, y + 31, 74, "won"); y += 150; }
+  }
+  y += 12; lean(rx + rw / 2, y + 64, -2, -10, () => { const g = c.createLinearGradient(-rw / 2, 0, rw / 2, 20); [[0, "#ff7a1a"], [.45, "#ffc46b"], [1, "#ff8a2a"]].forEach(q => g.addColorStop(q[0], q[1])); c.beginPath(); [[0, 12], [3, 0], [34, 6], [66, 0], [98, 5], [100, 24], [97, 46], [100, 78], [96, 100], [60, 94], [28, 100], [2, 95], [3, 70], [0, 52]].forEach(([a, b], i) => c[i ? "lineTo" : "moveTo"](-rw / 2 + rw * a / 100, -64 + 128 * b / 100)); c.closePath(); c.fillStyle = g; c.fill();
+    const t = ppUnits(day) + "U"; c.font = "400 88px " + PP_A; const a = c.measureText(t).width; c.font = "400 34px " + PP_A; const b = c.measureText(date.toUpperCase()).width, x = -(a + b + 20) / 2; ppText(c, t, x, 32, 88, PP_A, "#0b1220"); ppText(c, date.toUpperCase(), x + a + 20, 12, 34, PP_A, "#0b1220"); });
+  c.shadowColor = "#000000"; c.shadowBlur = 6; ppText(c, "overlinestats.com", 44, H - 28, 23, PP_I, "#ffffff", 0, 700); c.textAlign = "right"; ppText(c, "Bet what you can afford. 18+", W - 44, H - 29, 19, PP_I, "#d3deee", 0, 500);
+  return cv;
+}
+async function openPostPic(key){
+  let R; try { R = await api("/api/morning/picture?key=" + encodeURIComponent(key)); } catch (e) { toast({kind:"bust", title:"Couldn't make the picture", body:e.message, tap:false}); return; }
+  const all = R.posts || [], me = all[0], on = new Set([me.key]), main = k => k === "nba" || k === "nfl";
+  if (main(me.kind)){ const q = all.find(z => main(z.kind) && z.kind !== me.kind && !z.mine) || all.find(z => main(z.kind) && z.kind !== me.kind); if (q) on.add(q.key); }
+  const order = {nba:0, nfl:1, best:2, elite:3, nhl:4};
+  let o = $("shareov"); if (!o){ o = document.createElement("div"); o.id = "shareov"; o.className = "shareov"; document.body.appendChild(o); }
+  const close = () => { o.hidden = true; o.innerHTML = ""; };
+  const draw = async () => {
+    const use = all.filter(q => on.has(q.key)).sort((a, b) => (order[a.kind] || 0) - (order[b.kind] || 0)); let cv; try { cv = await ppCanvas(use); } catch (e) { toast({kind:"bust", title:"Couldn't make the picture", body:e.message || "Try again", tap:false}); return; }
+    const url = cv.toDataURL("image/png"), name = "overline-" + me.day + "-" + use.map(q => q.kind).join("-") + (use.some(q => q.done) ? "-results" : "");
+    o.innerHTML = '<div class="share-in"><img alt="' + esc(use.map(q => q.name + ": " + q.legs.map(l => l.name + " " + l.pick).join(", ")).join(". ")) + '" src="' + url + '">' + (all.length > 1 ? '<div class="chips ppch">' + all.map(q => '<button class="chip' + (on.has(q.key) ? " on" : "") + '" data-pp="' + esc(q.key) + '">' + esc((q.mine ? "Yours, " : "") + q.name) + '</button>').join("") + '</div>' : '') +
+      '<div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button class="btn primary" id="scgo">Share</button><button class="btn" id="scsave">Save image</button><button class="btn" id="scclose">Close</button></div></div>';
+    o.hidden = false; $("scclose").onclick = close; o.onclick = e => { if (e.target === o) close(); }; $("scsave").onclick = () => savePicture(url, name); $("scgo").onclick = () => sendPicture(cv, url, name, "");
+    o.querySelectorAll("[data-pp]").forEach(b => b.onclick = () => { const k = b.dataset.pp; if (on.has(k)){ if (on.size < 2) return; on.delete(k); } else on.add(k); draw(); });
+  };
+  await draw();
 }
 /* ---------- 8.6.35 (the third review, number 37): posts made for you ----------
    One tap makes the picture and the words: today's picks, how yesterday's went, the week, the month. Only the app's own picks and results, and never where to
@@ -7921,6 +8120,7 @@ var HELP = {
      "H2H is the last times these two have met: who's won how many, how many were scored, and each game with its box score when you tap it. Players has what today's players averaged in them, Team stats what each side did. Last 5, 10 or all of them, and at either side's ground.",
     "Once the game's on, a player who hasn't come on yet is in the drop-down at the foot of his side, and he moves up when he does. Before the start it has the ones who aren't likely to play. Anyone you're tracking stays up.",
     "A player with an elite or great pick is picked out in gold or green, with a tag beside his name and the stat's box ringed. Tap the tag to pick a line for that stat, or tap the player for every stat.",
+    "Every other box has its matchup round it: blue for a good one, red for a tough one, nothing for an even one. It's what the other side gives up in that stat to players in his position, and the same grade his card has.",
     "Out lists the regulars missing and how their teammates have gone without them. The referees and who guards whom in the NBA, and the ground and batter v bowler in cricket, are at the foot of Overview. Once a game's over they're under Preview."]}),
   "elite.today": () => ({title:"Elite picks", body:[
     "Today's picks, likeliest first: Elite, then Great. The big number is Overline's chance, how likely we make it, with the bookies' own chance under it. Beside the price is how often it has to land to break even, green when we make it likelier than that. Then where he projects and his last ten, with the reason under them. Tap a card to pick a line and track it, or the share button to send it. From 6pm, tomorrow's picks show here too.",
@@ -9481,12 +9681,14 @@ const blUnits = u => u == null ? "" : (u > 0 ? "+" : u < 0 ? "-" : "") + Math.ab
 const blCls = u => u == null ? "" : u > 0 ? " pos" : u < 0 ? " neg" : "";
 const BL_RES = {won:["won", "Won"], lost:["lost", "Lost"], "void":["", "Void"], push:["", "Void"], "":["open", "To play"]};
 // (8.6.53: the singles and the multis have their own units when a post has both, as one can carry the other)
+// 8.6.59: a kind that has bets of his own in it says how each side's gone. The total stays the two together
+function blSides(z){ return !z ? '' : [["The app's own", z.app], ["Yours", z.his]].map(([n, x]) => '<span class="sd">' + n + ': ' + x.won + ' of ' + x.staked + ' <em class="' + blCls(x.units).trim() + '"' + tells("units", blUnits(x.units)) + '>' + blUnits(x.units) + '</em></span>').join(""); }
 function blTile(k){
   const n = (k.won || 0) + (k.lost || 0), staked = k.staked || 0, both = !!k.multi_n && n > 0;
   const part = (w, t, name, u) => '<span>' + w + ' of ' + t + ' ' + name + (both && u != null ? ' <em class="' + blCls(u).trim() + '"' + tells("units", blUnits(u)) + '>' + blUnits(u) + '</em>' : '') + '</span>';
   return '<div class="bt"><small>' + esc(k.name + (k.time ? ", " + k.time : "")) + (k.on === false ? ' (off)' : '') + '</small>' +
     (staked ? '<b class="' + blCls(k.units).trim() + '"' + tells("units", blUnits(k.units)) + '>' + blUnits(k.units) + ' <i>units</i></b>' + (n || !k.multi_n ? part(k.won, n, "singles", k.singles) : "") + (k.multi_n ? part(k.multi_won, k.multi_n, "multis", k.multis) : "") +
-      '<span class="exd"' + tells("roi", k.roi * 100) + '>ROI ' + (k.roi >= 0 ? "+" : "") + (k.roi * 100).toFixed(1) + '% on ' + staked + (staked === 1 ? ' bet' : ' bets') + '</span>' + clvSpan(k.clv)
+      '<span class="exd"' + tells("roi", k.roi * 100) + '>ROI ' + (k.roi >= 0 ? "+" : "") + (k.roi * 100).toFixed(1) + '% on ' + staked + (staked === 1 ? ' bet' : ' bets') + '</span>' + clvSpan(k.clv) + blSides(k.sides)
       : '<b>-</b><span>None settled yet</span>') + '</div>';
 }
 // 8.6.55 (Al, 31 Dec 2026: "nba and nfl stand alone and our mains"): the two mains by themselves, then the ones that go up beside them
@@ -9531,13 +9733,97 @@ function blPost(p){
   const left = (p.bets || []).filter(b => b.u == null).length;
   const tail = p.open ? (left ? left + " to play" : "") : "";
   return '<div class="card blp"><div class="blh"><b>' + esc(p.name) + '</b><span>' + esc(p.title || p.day) + (tail ? ", " + tail : "") + '</span>' + (p.mine ? '<span class="blmine">Yours</span>' : '') +
-    '<span class="bu' + blCls(p.staked ? p.units : null) + '">' + (p.staked ? blUnits(p.units) : "") + '</span></div>' + (p.bets || []).map(blRow).join("") + blTrack(p) + mineFoot(p) + '</div>';
+    '<span class="bu' + blCls(p.staked ? p.units : null) + '">' + (p.staked ? blUnits(p.units) : "") + '</span></div>' + (p.bets || []).map(blRow).join("") + blNow(p) + blTrack(p) + blActs(p) + mineFoot(p) + '</div>';
 }
+/* 8.6.59 (Al, 1 January 2027, 8:30pm: "Do all 7"; 2 January, 4:08pm: "Yes"): what he'd been having done by hand on a post's morning. Each bet that hasn't started has what it pays now beside what it went up at, as he passes the
+   post on after it's up; a man who's out, or a line that's gone, can be swapped for the next best (Tips.swap); and Scrap and Post again are on the post itself ("I clicked post. But i didn't get an option to scrap"). */
+function blNow(p){
+  const all = []; (p.bets || []).forEach(b => b.m ? (b.legs || []).forEach(l => all.push(l)) : all.push(b));
+  const on = p.open ? all.filter(l => l.n) : [];
+  if (!on.length) return "";
+  const r = on.map(l => {
+    const n = l.n, o = +n.o || 0, v = +n.now || 0, off = n.in === "out" || n.in === "doubtful", said = {out:"Out", doubtful:"Doubtful", questionable:"Questionable"}[n.in];
+    return '<div class="blnr"><span class="grow">' + esc(n.n || l.t) + (said ? ' <i class="' + (off ? "off" : "") + '">' + said + '</i>' : '') + '</span>' + (p.can_swap && (off || n.gone) ? '<button class="btn small" data-blswap="' + esc(n.a) + '" data-key="' + esc(p.key) + '">Swap</button>' : '') +
+      (o > 1 && (n.gone || v > 1 && Math.abs(v - o) > .004) ? '<span class="was">was $' + o.toFixed(2) + '</span>' : '') + '<b class="' + (n.gone ? "off" : o > 1 && v > 0 && v < o - .004 ? "dn" : "") + '">' + (n.gone ? "Line gone" : v > 1 ? "$" + v.toFixed(2) : "-") + '</b></div>';
+  }).join("");
+  return '<div class="bln"><div class="blnh"><span class="grow">Price now</span>' + (p.read ? '<span>read ' + esc(ago(p.read / 1000)) + '</span>' : '') + '</div>' + r + '</div>';
+}
+function blActs(p){
+  const b = (p.pic ? '<button class="btn small" data-blpic="' + esc(p.key) + '">' + SHARE_ICON + 'Picture</button>' : '') + (p.open && !p.mine && p.can_scrap ? '<button class="btn small" data-blagain="' + esc(p.kind) + '">Post again</button><button class="btn small" data-blscrap="' + esc(p.kind) + '">Scrap it</button>' : '');
+  return b ? '<div class="bltr blacts">' + b + '</div>' : "";
+}
+function bindBlActs(el){
+  const sure = (b, t) => { if (b.dataset.sure === "1") return true; b.dataset.sure = "1"; b.dataset.was = b.textContent; b.textContent = t; setTimeout(() => { if (b.isConnected && !b.disabled && b.dataset.sure === "1"){ b.dataset.sure = ""; b.textContent = b.dataset.was; } }, 5000); return false; };
+  el.querySelectorAll("[data-blscrap]").forEach(b => b.onclick = async () => {
+    if (!sure(b, "Tap again to scrap it")) return;
+    b.disabled = true;
+    try{ await api("/api/morning/scrap", {kind:b.dataset.blscrap}); S.blAt = 0; loadBetsLog(); loadState(); toast({kind:"event", title:"Post scrapped", body:"Its message says so, and its bets are out of the record", tap:false}); }
+    catch(e){ b.disabled = false; b.dataset.sure = ""; b.textContent = b.dataset.was; toast({kind:"bust", title:"Couldn't scrap it", body:e.message, tap:false}); }
+  });
+  el.querySelectorAll("[data-blpic]").forEach(b => b.onclick = async () => { b.disabled = true; await openPostPic(b.dataset.blpic); b.disabled = false; });
+  el.querySelectorAll("[data-blagain]").forEach(b => b.onclick = async () => {
+    if (b.dataset.new !== "1" && !sure(b, "Tap again: this one's scrapped")) return;
+    if (b.dataset.new === "1" && !sure(b, "Tap again to post it")) return;
+    b.disabled = true; b.textContent = "Reading the games...";
+    try{
+      await api("/api/morning/now", {kind:b.dataset.blagain});
+      toast({kind:"event", title:"Posting " + ({nba:"NBA Best Bets", nfl:"NFL Best Bets", best:"the best bets", elite:"the elite picks", nhl:"the NHL bets"}[b.dataset.blagain] || "it"), body:"It reads the games first, so give it a minute or two", tap:false});
+      for (const t of [45, 90, 150]) setTimeout(() => { S.blAt = 0; if (muHere("bets")) loadBetsLog(); }, t * 1000);
+    }catch(e){ b.disabled = false; b.dataset.sure = ""; b.textContent = b.dataset.was; toast({kind:"bust", title:"Couldn't post", body:e.message, tap:false}); }
+  });
+  el.querySelectorAll("[data-blswap]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Looking...";
+    try{
+      const r = await api("/api/swap", {key:b.dataset.key, a:b.dataset.blswap});
+      toast({kind:"event", title:"Swapped in " + r["in"].split(" @ ")[0], body:"The message in Discord says so" + (r.price ? ", and the multi's $" + (+r.price).toFixed(2) + " now" : ""), tap:false});
+      S.blAt = 0; loadBetsLog();
+    }catch(e){ b.disabled = false; b.textContent = "Swap"; toast({kind:"bust", title:"No swap", body:e.message, tap:false}); }
+  });
+}
+/* What fits now (Al, 1 January: "Who is next closest?", 2 January: "Best 3 now"): every bet that's good enough for the two mains this minute, the ones a post would take marked, then the few that are closest and what each needs.
+   To look at: nothing in it posts by itself (Tips.fits) */
+async function loadFits(){
+  if (S.fitsOn) return;
+  S.fitsOn = true; S.fitsErr = "";
+  try{ S.fits = await api("/api/fits"); S.fitsAt = Date.now(); }
+  catch(e){ S.fitsErr = e.message; }
+  S.fitsOn = false;
+  if (!muHere("bets")) return;
+  const b = $("blfitin"); if (b){ b.innerHTML = fitsHtml(); bindFits(b); }
+  if (S.fits && S.fits.reading && S.fitOpen) setTimeout(() => { if (S.fitOpen && muHere("bets")) loadFits(); }, 6000);
+}
+function fitsHtml(){
+  const F = S.fits;
+  if (!F) return S.fitsErr ? '<div class="small err" style="margin-top:10px">' + esc(S.fitsErr) + '</div>' : '<div class="spin" style="margin:16px auto"></div>';
+  // (in the one that's up, or what a post made now would take)
+  const up = new Set(); ((S.bl || {}).posts || []).filter(p => p.open && !p.mine).forEach(p => (p.bets || []).forEach(b => (b.legs || [b]).forEach(l => l.n && up.add(p.kind + "|" + l.n.g + "|" + l.n.a))));
+  const row = (r, kind) => '<button class="fitr" data-fit="' + esc([r.g, r.a, r.s, r.ln, r.d].join("|")) + '"><span class="grow"><span class="ft">' + esc(String(r.text).split(" @ ")[0]) + '</span><span class="sub">' + esc([r.game, r.time].filter(Boolean).join(", ")) + '</span></span>' +
+    (kind && up.has(kind + "|" + r.g + "|" + r.a) ? '<i class="take">In the post</i>' : r.take ? '<i class="take">Would go in</i>' : r.needs ? '<i>' + esc(r.needs) + '</i>' : '') + '<span class="fp">' + (/needs \d+%/.test(r.needs || "") ? Math.floor(r.p * 100) : Math.round(r.p * 100)) + '%</span><b>$' + (+r.o).toFixed(2) + '</b></button>';
+  const open = new Set(((S.bl || {}).posts || []).filter(p => p.open && !p.mine).map(p => p.kind));
+  let h = (F.kinds || []).map(k => {
+    const fit = k.fit || [], near = k.near || [], takes = fit.filter(r => r.take).length;
+    let t = '<div class="fith"><b>' + esc(k.name) + '</b><span>' + esc(k.none ? "" : (k.games || 0) + (k.games === 1 ? " game" : " games") + (k.read ? ", prices read " + ago(k.read / 1000) : "")) + '</span></div>';
+    if (k.none) return t + '<div class="small muted">' + esc(k.none) + '.</div>';
+    if (k.reading) return t + '<div class="small muted">Still reading the games. It fills in by itself.</div>';
+    t += fit.length ? fit.map(r => row(r, k.kind)).join("") : '<div class="small muted">' + esc(k.wait || "Nothing is good enough right now") + '.</div>';
+    if (takes && !open.has(k.kind) && ((S.bl || {}).kinds || []).some(x => x.kind === k.kind && x.on)) t += '<button class="btn small block" style="margin-top:8px" data-blagain="' + esc(k.kind) + '" data-new="1">Post ' + (takes > 1 ? "these two" : "this one") + ' now</button>';
+    if (near.length) t += '<div class="fitn">Next closest</div>' + near.map(r => row(r, "")).join("");
+    return t;
+  }).join("");
+  return h + '<button class="btn small" id="fitagain" style="margin-top:12px">Look again</button>';
+}
+function bindFits(b){
+  b.querySelectorAll("[data-fit]").forEach(r => r.onclick = () => { const [g, a, st, ln, d] = r.dataset.fit.split("|"); openMatchup({game_id:g, athlete_id:a, stat:st, mark:+ln, line:+ln, side:d === "less" ? "less" : "more", under:d === "less"}); });
+  const g = $("fitagain"); if (g) g.onclick = () => { S.fits = null; b.innerHTML = fitsHtml(); loadFits(); };
+  bindBlActs(b);
+}
+function fitsCard(){ return '<details class="card blfit" id="blfit"' + (S.fitOpen ? ' open' : '') + '><summary><b>What fits now</b><span class="small muted">And what\'s closest</span></summary><div id="blfitin">' + (S.fitOpen ? fitsHtml() : '') + '</div></details>'; }
 /* (1 January 2027, Al: "Can we add the multi of sample amd perine so it counts in our tracking?", "And the feature in app"): a bet he's shared himself, counted with the app's posts of a kind. It's one of his own slips. It goes
    in before its first game starts and comes off only before then, it marks itself, and nothing of it goes to Discord (Tips.addMine). */
 function mineFoot(p){
   if (!p.mine || !p.open) return "";
-  return '<div class="bltr">' + (p.can_drop ? '<button class="btn small" data-minedrop="' + esc(p.key) + '">Take it off</button><span class="small muted">You can until its first game starts</span>' : '<span class="small muted">It marks itself when it\'s over</span>') + '</div>';
+  return '<div class="bltr">' + (p.can_drop && !p.up ? '<button class="btn small" data-mineup="' + esc(p.key) + '">Post it to Discord</button>' : '') + (p.can_drop ? '<button class="btn small" data-minedrop="' + esc(p.key) + '">Take it off</button>' : '') +
+    '<span class="small muted">' + (p.up ? "Up in Discord. " : "") + (p.can_drop ? "" : "It marks itself when it\'s over") + '</span></div>';
 }
 const MINE_LG = {nba:"nba", nfl:"nfl", nhl:"nhl"};
 function mineSlips(){ return ((S.state || {}).slips || []).filter(s => s.status === "open" && +s.price > 1 && (s.legs || []).length && s.legs.every(l => l.status === "waiting" && !l.cant && !l.state)); }
@@ -9547,13 +9833,13 @@ function mineKind(s, ks){
 }
 function openShared(){
   const L = S.bl || {}, main = {nba:0, nfl:1}, ks = (L.kinds || []).slice().sort((a, b) => (main[a.kind] ?? 2) - (main[b.kind] ?? 2)), in_ = new Set((L.posts || []).filter(p => p.mine).map(p => p.slip)), list = mineSlips().filter(s => !in_.has(s.id));
-  const x = S.sheet = {mine:true, id:(list[0] || {}).id, kind:list[0] ? mineKind(list[0], ks) : ""};
+  const x = S.sheet = {mine:true, up:false, id:(list[0] || {}).id, kind:list[0] ? mineKind(list[0], ks) : ""};
   const nm = k => (ks.find(z => z.kind === k) || {name:"the app's"}).name;
   const draw = () => {
     if (S.sheet !== x) return;
     const s = list.find(q => q.id === x.id);
     let h = '<div class="grab"></div><div style="font-weight:700;font-size:18px">Add a bet you\'ve shared</div>' +
-      '<div class="small muted" style="margin-top:4px">It counts in Daily bets and the running totals with the app\'s own, at 1 unit and the price on your slip. It marks itself, and nothing goes to Discord.</div>';
+      '<div class="small muted" style="margin-top:4px">It counts in Daily bets and the running totals with the app\'s own, at 1 unit and the price on your slip, and it marks itself.</div>';
     if (!s){
       h += '<div class="empty" style="margin-top:14px"><b>No slips waiting to start</b>Add the bet to your picks first. It has to go in here before its first game starts.</div>' +
         (FEAT().scan ? '<button class="btn primary block" id="mineadd">Add it with a screenshot</button>' : '');
@@ -9563,28 +9849,37 @@ function openShared(){
         '<div class="label" style="margin-top:14px">Counts with</div><div class="fchips" style="flex-wrap:wrap">' + ks.map(k => '<button data-minek="' + esc(k.kind) + '" class="' + (k.kind === x.kind ? "on" : "") + '">' + esc(k.name) + '</button>').join("") + '</div>';
       // the app's own of that kind that's still going: both count, and how to have only the one
       const own = (L.posts || []).filter(p => p.open && !p.mine && p.kind === x.kind);
-      if (own.length) h += '<div class="small muted">' + esc(nm(x.kind)) + ' has one of its own going (' + esc(own[0].title || own[0].day) + '), and both count. To have only yours, scrap that one first in Settings, Discord posts.</div>';
-      h += '<button class="btn primary block" id="minego" style="margin-top:12px">Count it with ' + esc(nm(x.kind)) + '</button>';
+      if (own.length) h += '<div class="small muted">' + esc(nm(x.kind)) + ' has one of its own going (' + esc(own[0].title || own[0].day) + '), and both count. To have only yours, scrap that one first, on its card.</div>';
+      // (Al, 2 January 2027, 9:55am: "Can we make thay post to discord?": only this one, and only when it's switched on)
+      h += '<div style="margin-top:12px">' + tog("mineup", "Post it to Discord too", "It goes up with " + nm(x.kind) + " as an extra one: each leg, the price on your slip, then its ticks and the units. The slip itself and your stake never do.", x.up) + '</div>';
+      h += '<button class="btn primary block" id="minego" style="margin-top:12px">' + (x.up ? 'Count it and post it' : 'Count it with ' + esc(nm(x.kind))) + '</button>';
     }
     h += '<div id="sheeterr" class="err" style="margin-top:8px"></div><button class="btn block" id="minecancel" style="margin-top:8px">Cancel</button>';
     $("sheetin").innerHTML = h;
     $("sheetin").querySelectorAll("[data-mine]").forEach(b => b.onclick = () => { x.id = b.dataset.mine; x.kind = mineKind(list.find(q => q.id === x.id), ks); draw(); });
     $("sheetin").querySelectorAll("[data-minek]").forEach(b => b.onclick = () => { x.kind = b.dataset.minek; draw(); });
     $("minecancel").onclick = closeSheet;
+    const mu = $("mineup"); if (mu) mu.onclick = () => { x.up = !x.up; draw(); };
     const add = $("mineadd"); if (add) add.onclick = () => openScan(true);
     const go = $("minego"); if (go) go.onclick = async () => {
       go.disabled = true; go.textContent = "Putting it in...";
       try{
-        const r = await api("/api/mine", {slip:x.id, kind:x.kind});
+        const r = await api("/api/mine", {slip:x.id, kind:x.kind, up:x.up});
         closeSheet(); S.blAt = 0; loadBetsLog();
-        toast({kind:"event", title:"Counted with " + r.name, body:"It marks itself once its games are over", tap:false});
-      }catch(e){ go.disabled = false; go.textContent = "Count it with " + nm(x.kind); $("sheeterr").textContent = e.message; }
+        toast({kind:r.note ? "bust" : "event", title:"Counted with " + r.name + (r.up ? ", and up in Discord" : ""), body:r.note || "It marks itself once its games are over", tap:false});
+      }catch(e){ go.disabled = false; go.textContent = x.up ? "Count it and post it" : "Count it with " + nm(x.kind); $("sheeterr").textContent = e.message; }
     };
   };
   draw(); openSheetPanel(); $("sheet").scrollTop = 0;
 }
 function bindMine(el){
   const add = $("bladd"); if (add) add.onclick = openShared;
+  el.querySelectorAll("[data-mineup]").forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Tap again to post it"; return; }
+    b.disabled = true;
+    try{ await api("/api/mine", {up:b.dataset.mineup}); S.blAt = 0; loadBetsLog(); toast({kind:"event", title:"Up in Discord", body:"It ticks itself as its legs land", tap:false}); }
+    catch(e){ b.disabled = false; b.dataset.sure = ""; b.textContent = "Post it to Discord"; toast({kind:"bust", title:"It didn't go up", body:e.message, tap:false}); }
+  });
   el.querySelectorAll("[data-minedrop]").forEach(b => b.onclick = async () => {
     if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Tap again to take it off"; return; }
     b.disabled = true;
@@ -9668,7 +9963,7 @@ function renderBetsLog(el){
   const open = (L.posts || []).filter(p => p.open), quiet = blQuiet(L);
   if (open.length || quiet) h += '<h2 class="first">Going now</h2>' + open.map(blPost).join("") + quiet;
   const puts = ks.some(k => k.on) || (L.posts || []).length; // (this is the phone that posts)
-  if (puts) h += '<button class="showall bladd" id="bladd">Add a bet you\'ve shared</button>';
+  if (puts) h += (ks.some(k => k.on && (k.kind === "nba" || k.kind === "nfl")) ? fitsCard() : '') + '<button class="showall bladd" id="bladd">Add a bet you\'ve shared</button>';
   h += '<h2' + (open.length || quiet || puts ? '' : ' class="first"') + '>Running total</h2><div class="card">' + (L.since ? '<div class="small muted">Since the games of ' + esc(L.since) + '</div>' : '') + blTiles(ks, L) +
     (L.starts ? '<div class="small muted" style="margin-top:10px">These start again at 0 with the games of ' + esc(L.starts) + '.</div>' : '') +
     (L.started && !L.since ? '<div class="small muted" style="margin-top:10px">Since ' + esc(new Date(L.started + "T12:00:00").toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + '</div>' : '') + (L.since ? blOld(ks, L.since) : '') + '</div>';
@@ -9683,6 +9978,9 @@ function renderBetsLog(el){
   bindMu(el);
   bindBlTrack(el);
   bindMine(el);
+  bindBlActs(el);
+  const fd = $("blfit"); if (fd) fd.ontoggle = () => { S.fitOpen = fd.open; if (fd.open){ const b = $("blfitin"); if (!b.innerHTML) b.innerHTML = fitsHtml(); bindFits(b); if (!S.fits || Date.now() - (S.fitsAt || 0) > 60e3) loadFits(); } };
+  if (S.fitOpen && $("blfitin")){ bindFits($("blfitin")); if (!S.fits || Date.now() - (S.fitsAt || 0) > 120e3) loadFits(); }
   el.querySelectorAll("[data-blk]").forEach(b => b.onclick = () => { S.blKind = b.dataset.blk; renderMu(); });
   el.querySelectorAll("[data-rcd]").forEach(b => b.onclick = () => { S.rcDays = +b.dataset.rcd; LS.set("rcDays", S.rcDays); loadReport(); renderMu(); });
   const rcd = $("rcd"); if (rcd) rcd.ontoggle = () => { S.rcOpen = rcd.open; };
@@ -10092,7 +10390,8 @@ function morningSettings(s){
     '<div style="margin-top:12px">' + kind("nhl", "NHL bets", "Up to 3 overs we make 70% or better, from $1.40 at a price that pays for it, from different games where it can.", nhlOn, "htime", s.nhl_time || "05:00") + '</div>' +
     // 8.4: this phone sends new Elite picks out to everyone's Elite pick alerts (the owner's account only)
     (acctState().signed_in ? '<div style="margin-top:10px">' + tog("esh", "Send Elite picks to everyone's app", "As each new Elite pick is made, this phone sends it out, so everyone with Elite pick alerts on gets it. Only the owner's account can.", s.elite_share != null ? !!s.elite_share : !!s.elite_on) +
-      (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '');
+      (s.elite_share_note ? '<div class="small neg" style="margin-top:6px">' + esc(s.elite_share_note) + '</div>' : '') + '</div>' : '') +
+    '<div style="margin-top:10px">' + tog("pal", "Tell me about the posts", "An alert on this phone when one goes up, when somebody in one is out or in doubt, when a price has gone, when another bet fits, and when somebody big is ruled out of a game they look at.", s.post_alerts !== false) + '</div>';
   h += standInRow(s);
   if (s.morning_on || nhlOn || s.best_on || s.elite_on || s.nfl_on){
     h += '<div class="rule" style="margin-top:12px"><span>A unit is</span><span class="row" style="gap:6px"><span class="muted">$</span><input id="munit" type="number" inputmode="decimal" step="1" min="1" value="' + (+s.unit_size || 10) + '"></span></div>';
@@ -10163,6 +10462,7 @@ function bindNewSettings(s){
   t("aup", "au_props"); t("mon", "morning_on"); t("sin", "stand_in"); t("bon", "best_on"); t("eon", "elite_on"); t("non", "nfl_on");
   // 8.6.15: the NHL bets' switch, which follows the NBA bets' until it's been set
   const hon = $("hon"); if (hon) hon.onclick = async () => { await api("/api/settings", {nhl_on: !(s.nhl_on != null ? !!s.nhl_on : !!s.morning_on)}); await loadState(); renderSettings(); };
+  const pal = $("pal"); if (pal) pal.onclick = async () => { await api("/api/settings", {post_alerts: s.post_alerts === false}); await loadState(); renderSettings(); };
   const esh = $("esh"); if (esh) esh.onclick = async () => { await api("/api/settings", {elite_share: !(s.elite_share != null ? !!s.elite_share : !!s.elite_on)}); await loadState(); renderSettings(); };
   const mm = $("mmu"); if (mm) mm.onclick = async () => { await api("/api/settings", {morning_mu: s.morning_mu === false}); await loadState(); renderSettings(); };
   const mr = $("mrecap"); if (mr) mr.onclick = async () => { await api("/api/settings", {morning_recap: s.morning_recap === false}); await loadState(); renderSettings(); };
@@ -10655,6 +10955,13 @@ function ladSig(){ return JSON.stringify([S.state && S.state.ladder, ((S.state &
 function tog(id, title, sub, on){
   return '<div class="toggle"><div><b>' + esc(title) + '</b><div class="small muted">' + esc(sub) + '</div></div><button class="switch' + (on ? " on" : "") + '" id="' + id + '"></button></div>';
 }
+// 8.6.59 (number 70): the day's picks in one alert, for whoever'd rather. The website's only has it while the server's half can do it, or the picks would keep coming one by one with it shut
+function eliteOften(s){
+  if (!s.elite_push || WEB && LS.get("pushOn", false) && !pushCan("daily")) return "";
+  const d = !!s.elite_daily;
+  return '<div class="seg" style="margin-top:10px"><button class="' + (d ? "" : "on") + '" data-elday="0">As they drop</button><button class="' + (d ? "on" : "") + '" data-elday="1">Once a day</button></div>' +
+    (d ? '<div class="rule" style="margin-top:8px"><span>At</span><input id="eldat" type="time" value="' + esc(s.elite_daily_at || "07:00") + '"></div><div class="small muted" style="margin-top:4px">One alert with every pick that\'s still up for the next day. A favourite\'s still comes by itself.</div>' : '');
+}
 function extraSettings(s){
   let h = "";
   if (FEAT().pace) h += '<h2>Extra alerts</h2><div class="card">' +
@@ -10662,7 +10969,7 @@ function extraSettings(s){
     '<div style="height:12px"></div>' + tog("lna", "Price moves", "Before the game, tells you when the price on a pick moves 8% or more, or the line does", s.line_alerts) +
     '<div style="height:12px"></div>' + tog("nws", "Team news", "Before the game, tells you if a player in your picks is ruled out or questionable, and in soccer if they're on the bench once the line-up is out", s.news_alerts !== false) +
     '<div style="height:12px"></div>' + tog("mna", "Minutes alerts", "During NBA, WNBA and NBL games, on players you're holding: when a starter has sat 8 minutes or more, when he's in foul trouble early, and when it's a blowout and the starters are likely to sit", s.minutes_alerts !== false) +
-    '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) +
+    '<div style="height:12px"></div>' + tog("elp", "Elite pick alerts", "Tells you as soon as a new Elite pick drops, so you don't have to wait for Discord" + (WEB ? ". With Overline closed it needs alerts on and your account signed in." : "."), !!s.elite_push) + eliteOften(s) +
     // 8.6.23: the bet that's going, on the lock screen (Notifications.bar). The website's has its own switch, with its alerts (pushCard)
     (APP ? '<div style="height:12px"></div>' + tog("lvb", "Your bet on the lock screen", "While a bet is going: pull it down for every leg, with a bar that changes colour as it gets there and its chance.", s.live_bar !== false) +
       // Android 16's own pinned note can only have words (Notifications.tracking)
@@ -10693,6 +11000,8 @@ function bindExtraSettings(s){
   const lv = $("lvb"); if (lv) lv.onclick = async () => { await api("/api/settings", {live_bar: s.live_bar === false}); await loadState(); renderSettings(); };
   const mn = $("mna"); if (mn) mn.onclick = async () => { await api("/api/settings", {minutes_alerts: s.minutes_alerts === false}); await loadState(); renderSettings(); };
   const nw = $("nws"); if (nw) nw.onclick = async () => { await api("/api/settings", {news_alerts: s.news_alerts === false}); await loadState(); renderSettings(); };
+  document.querySelectorAll("[data-elday]").forEach(b => b.onclick = async () => { const on = b.dataset.elday === "1"; if (on === !!s.elite_daily) return; await api("/api/settings", {elite_daily:on}); await loadState(); renderSettings(); });
+  const ea = $("eldat"); if (ea) ea.onchange = async () => { try{ await api("/api/settings", {elite_daily_at:ea.value}); await loadState(); toast({kind:"event", title:"Saved", body:"The day's Elite picks come at " + timeText(new Date(2027, 0, 1, +ea.value.split(":")[0], +ea.value.split(":")[1]).toISOString()), tap:false}); }catch(e){ toast({kind:"bust", title:"Couldn't save", body:e.message, tap:false}); } };
   ["qfrom", "qto"].forEach(id => { const el = $(id); if (el) el.onchange = async () => {
     try{ await api("/api/settings", {[id === "qfrom" ? "quiet_from" : "quiet_to"]: el.value}); await loadState(); toast({kind:"event", title:"Quiet hours saved", body:"Only results notify from " + (S.state.settings.quiet_from || "23:00") + " until " + (S.state.settings.quiet_to || "06:00")}); }
     catch(err){ toast({kind:"bust", title:"Couldn't save that", body:err.message}); }
@@ -11492,7 +11801,7 @@ function renderGame(keepSearch){
     const pj = (S.proj || {})[g.id], pd = pj && pj.d;
     // 8.6.0: what the colours mean is under the ?
     if (pd && pd.reading && !g.off) h += '<div class="pgkey"><span class="pgread"><span class="spin sm"></span>Working out projections</span></div>';
-    h += accLine(g);
+    h += accLine(g) + pgMuKey(g);
   }
   h += outBar(g);
   if (g.roster_only) h += '<div class="small muted" style="margin:4px 2px 10px">' + esc(rosterNote(g)) + '</div>';
@@ -11562,7 +11871,7 @@ function renderGame(keepSearch){
       const chip = pks.length ? pks.slice(0, 2).map(x => '<span class="muchip ' + x.tier + '" data-mustat="' + esc(x.stat) + '" title="' + esc(TIER_NAME[x.tier] + (x.picked ? " pick" : " matchup")) + '">' + tierGem(x.tier) + esc(statShortOf(x) + (isUn(x) ? " under" : "")) + '</span>').join("")
         : mb && (mb.tier === "elite" || mb.tier === "great") ? '<span class="muchip ' + mb.tier + '" data-mustat="' + esc(mb.stat) + '" title="' + esc(TIER_NAME[mb.tier] + " matchup") + '">' + esc(mb.short) + '</span>' : '';
       h += '<div class="player' + (p.dnp ? " dnp" : "") + (pks.length ? " pkrow " + (pks.some(x => x.tier === "elite") ? "e" : "g") : "") + '" data-p="' + esc(p.id) + '"><div class="num"' + (fi.fk ? ' data-fk="' + esc(fi.fk) + '"' : '') + '>' + fi.html + '</div><div class="grow"><div class="nm">' + (p.on ? '<span class="ondot" title="' + (g.sport === "basketball" ? "On court" : "On the pitch") + '"></span>' : '') + esc(p.name) +
-        (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + (seen && seen(p) ? '<span class="juston">Just on</span>' : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') +
+        (flag ? ' ' + teamLogo(flag, "tennis") : '') + (p.pos ? ' <span class="muted small">' + esc(p.pos) + '</span>' : '') + (p.jersey && !tennis ? '<span class="jn">#' + esc(p.jersey) + '</span>' : '') + (FEAT().screener ? injBadge(p.inj) : '') + netTag(g, p) + (seen && seen(p) ? '<span class="juston">Just on</span>' : '') + chip + (n ? ' <span class="tracked">' + n + ' tracked</span>' : '') +
         (pgrid && mins ? '<span class="pmin">' + esc(mins) + '</span>' : '') + '</div>' +
         // 8.6.0: with the boxes up, his numbers are in them, so the line of stats under his name goes (his minutes stay)
         // (8.6.23: a Test's players keep theirs: the boxes are the first innings, the line has both)
@@ -13000,6 +13309,8 @@ const CARD_BETS = {BTC:1, RED:1, HCD:1, ACD:1, MCARDS:1};
 // 8.6.50 (Al, 28 Dec 2026: "Total shots (both and each team), Total SOT (Both and each team)"): and on its shots, the NHL's as well (Dvp.shotsShown: the first line it's not sure of, then more than it, more than the next...)
 const SHOT_BETS = {MSOT:1, HSOT:1, ASOT:1, MSHOTS:1, HSHOTS:1, ASHOTS:1, MSOG:1, HSOG:1, ASOG:1};
 function cardOdds(key, G = S.game || {}){
+  // (8.6.59: a tennis match's set scores, off the match's own chance: {H20: 0.46, ...})
+  if (G.sets_p) return G.sets_p[key] != null ? {p:[G.sets_p[key]]} : null;
   const s = SHOT_BETS[key] && G.shots && G.shots[key];
   if (s && s.length > 1) return {p: Array(Math.max(0, Math.round(s[0] - 0.5))).fill(0.99).concat(s.slice(1))};
   const c = CARD_BETS[key] && G.cards, p = c && c[key]; return p && p.length ? {p} : null;
@@ -13277,6 +13588,8 @@ function propGrid(g, p){
   // 8.6.17: a stat he's picked on (elite or great) is ringed, and its box always shows
   const hi = {}, hu = {};
   ((S.gbBy || {})[p.id] || []).forEach(x => { if (!hi[x.stat]){ hi[x.stat] = x.tier; hu[x.stat] = isUn(x); } });
+  // 8.6.59: and every other box has its matchup round it, as his card has it: blue for Good, red for Tough, nothing for Even. (Gold and green are the picks': a matchup by itself is Good at most)
+  const mt = muOn(g)[p.id] || {};
   // a stat with no line and nothing projected (a quarterback's catches, a centre's threes) is left out; once the
   // game's on, a player who has boxes also gets the one-or-more stat he already has one of (a touchdown, a goal),
   // whatever was projected (8.6.19). A player with no boxes still has none.
@@ -13309,12 +13622,21 @@ function propGrid(g, p){
     // 8.6.32: with somebody marked out, how far that's moved it (the engine keeps what it was)
     const had = now == null && v != null && was[k] != null ? projMove(v, was[k], want.length) : "";
     const cap = now != null ? (at != null && now > at ? (YDS_BACK[k] && g.state === "in" ? "Over for now" : hu[k] ? "Gone over" : "Landed") : v != null ? "Proj " + esc(shown) : "Now") : v == null ? "No proj" : !ln ? "Projected" : v > at ? "Over" : v < at ? "Under" : "Level";
-    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : "") + '"><div class="pg-h' + (had ? " mv" : "") + '"><span>' + esc(pr ? pr.short : k) + '</span>' + had + '</div>' +
+    return '<div class="pg-c ' + state + (hi[k] ? " pk-" + (hi[k] === "elite" ? "e" : "g") : mt[k] ? " mt-" + (mt[k] === "tough" ? "t" : "b") : "") + '"' + (hi[k] || mt[k] ? ' title="' + (hi[k] ? TIER_NAME[hi[k]] + " pick" : mt[k] === "tough" ? "Tough matchup" : "Good matchup") + '"' : "") + '><div class="pg-h' + (had ? " mv" : "") + '"><span>' + esc(pr ? pr.short : k) + '</span>' + had + '</div>' +
       '<div class="pg-v' + (ln && (big + ln.lab).length > (/\+$/.test(ln.lab) ? 6 : 7) ? " tt" : "") + '"><i class="' + (now != null ? "" : cls) + '">' + big + '</i>' + (ln ? '<b>' + esc(ln.lab) + '</b>' : '') + '</div>' +
       '<div class="pg-t">' + (val != null ? '<u style="width:' + pos(val) + '%"></u>' : '') + (now != null && v != null ? '<q style="left:' + pos(+v) + '%"></q>' : '') + (at != null ? '<s style="left:' + pos(at) + '%"></s>' : '') + '</div>' +
       '<em>' + cap + '</em></div>';
   });
   return cells.length ? '<div class="pg" style="--n:' + cells.length + '">' + cells.join("") + '</div>' : "";
+}
+// 8.6.59: everybody's matchups on a game's boxes ({player: {stat: tier}}, off the projections). None on a break, or once it's over
+const muOn = g => onBreak() || g.state === "post" ? {} : (((S.proj || {})[g.id] || {}).d || {}).mu || {};
+// and what the colours are, over the boxes: only the ones that are there
+function pgMuKey(g){
+  const M = muOn(g), has = {}; Object.keys(M).forEach(p => Object.keys(M[p]).forEach(k => { has[M[p][k] === "tough" ? "t" : "b"] = 1; }));
+  const pk = gameBest(g).filter(x => x.athlete_id !== "match"); if (pk.some(x => x.tier === "elite")) has.e = 1; if (pk.some(x => x.tier === "great")) has.g = 1;
+  const on = [["e", "Elite"], ["g", "Great"], ["b", "Good"], ["t", "Tough"]].filter(x => has[x[0]]);
+  return on.length ? '<div class="pgmu"><span>Matchups</span>' + on.map(x => '<i class="' + x[0] + '">' + x[1] + '</i>').join("") + '</div>' : "";
 }
 // how far a projection's moved: to a tenth, or a hundredth for a goal or a try where there's room for it
 function projMove(v, was, n){
@@ -14892,6 +15214,7 @@ function cardInner(x, pr){
       (m && TIER_BADGE[tier] && (pickOn || !/<i class=/.test(px || "")) ? '<span class="pc-tier ' + esc(tier) + '">' + tierGem(tier) + '<b>' + (pickOn ? TIER_BADGE[tier] : MATCHUP_IS[tier].charAt(0).toUpperCase() + MATCHUP_IS[tier].slice(1)) + '</b></span>' : '') + '</div>' +
     '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last) + '</b></div>' +
     (base && base.injury ? '<div class="pc-inj">' + esc(base.injury + (base.injury_note ? ": " + base.injury_note : "")) + '</div>' : '') +
+    netSay(g, x.p) +
     '<div class="pc-hero' + (good === true ? " up" : good === false ? " down" : "") + '"><span class="pc-ol' + olBar(x, out ? null : A) + '"></span><div class="pc-n"' + (ex ? tells(...ex) : "") + '><b>' + esc(big) + '</b><span class="pc-lab">' + esc(lab) + (pr.short && !statIn ? ' <em>' + esc(pr.short) + '</em>' : '') + '</span></div>' + (bet ? '<span class="pc-bet"' + (pr.yesno ? "" : tells("bet", line, more ? "" : 1)) + '>' + esc(bet) + '</span>' : '') + px + (sub ? '<span class="pc-sub">' + esc(sub) + '</span>' : '') + '</div>' +
     cardCtl(x, pr, A) + '</div>';
 }
@@ -15045,7 +15368,9 @@ function odWhy(x, pr, o, c, from, more, last, line){
   const avg = last.length ? last.reduce((a, v) => a + v, 0) / last.length : null, nm = l => l.slice(0, 3).map(shortSur).join(", ") + (l.length > 3 ? " and " + (l.length - 3) + " more" : "");
   const bits = [];
   // (8.6.56: what the NBA's prices leave out has a word beside the thing it moved)
-  const far = v => Math.abs(+v || 0), plus = key === "3PM" && far(say.tries) >= 0.05 ? "They let sides take " + (say.tries > 0 ? "a lot of" : "few") + " threes" : key === "REB" && far(say.pace) >= 0.015 ? "Both sides together play " + (say.pace > 0 ? "fast" : "slow") : "", lately = key === "3PM" && far(say.share) >= 0.15 ? (say.share > 0 ? ". More of the ball than usual in his last 3, which doesn't last" : ". Less of the ball than usual in his last 3, which doesn't last") : "";
+  const far = v => Math.abs(+v || 0), plus = key === "3PM" && far(say.tries) >= 0.05 ? "They let sides take " + (say.tries > 0 ? "a lot of" : "few") + " threes" : key === "REB" && far(say.pace) >= 0.015 ? "Both sides together play " + (say.pace > 0 ? "fast" : "slow") : "", lately = key === "3PM" && far(say.share) >= 0.15 ? (say.share > 0 ? ". More of the ball than usual in his last 3, which doesn't last" : ". Less of the ball than usual in his last 3, which doesn't last")
+    // (8.6.59: a soccer player's goals say less than where he's been shooting from)
+    : key === "G" && say.worth != null ? ". His chances have been worth " + (+say.worth).toFixed(2) + " goals a start" + (+say.pens ? ", and he's taken " + (+say.pens === 1 ? "a penalty" : say.pens + " penalties") + " this season" : "") : "";
   let mt = D && D.text ? D.text : base.matchup && base.matchup[key] ? base.matchup[key].text : "";
   if (plus) mt = mt ? mt.replace(/\.$/, "") + ". " + plus : plus;
   // (a stat with no words for a thing still has its row when it moved the number, or the rows don't add up to the dial)
@@ -15108,7 +15433,9 @@ function cardsInner(x, pr){
   const c = odAt(o, line, more), shot = !!SHOT_BETS[pr.key], C = (shot ? S.game.shots : S.game.cards) || {}, of = pr.key.slice(1), e = shot ? [C["H" + of + "_X"], C["A" + of + "_X"]] : C.exp || [], n = Math.floor(line) + 1, cells = [], add = (v, l, cls, ...ex) => cells.push('<div' + (cls ? ' class="' + cls + '"' : '') + tells(...ex) + '><b>' + v + '</b><span>' + esc(l) + '</span></div>'), be = x.odds > 1 && !onBreak() ? 1 / x.odds : 0;
   if (c != null) add(odPct(c), "Overline\'s chance", "", "ch", odPct(c), be ? odPct(be) : "");
   if (c != null && be){ const g3 = priceGap(c, x.odds); add(odPct(be), "To break even", g3 > 0 ? "up" : g3 < -1 ? "dn" : "", "be", odPct(be), money(x.odds)); }
-  if (pr.key === "BTC") [["HCD", g.home], ["ACD", g.away]].forEach(k => { const q = cardOdds(k[0]); if (q) add(odPct(q.p[0]), k[1].abbr + " to get one", "", "chance", odPct(q.p[0]), hhName(k[1]) + " get a card"); });
+  // (a set score has the other ways he could do it beside it)
+  if (S.game.sets_p){ const w = k => k.slice(1) === "15" ? "-1.5 sets" : k[1] + "-" + k[2], h = pr.key[0], who = lastName(h === "H" ? g.home.name : g.away.name); Object.keys(S.game.sets_p).filter(k => k[0] === h && k !== pr.key && k.slice(1) !== "15").slice(0, 2).forEach(k => add(odPct(S.game.sets_p[k]), who + " " + w(k), "", "ch", odPct(S.game.sets_p[k]), "")); }
+  else if (pr.key === "BTC") [["HCD", g.home], ["ACD", g.away]].forEach(k => { const q = cardOdds(k[0]); if (q) add(odPct(q.p[0]), k[1].abbr + " to get one", "", "chance", odPct(q.p[0]), hhName(k[1]) + " get a card"); });
   else if (pr.key !== "RED") (pr.key[0] === "H" ? [[g.home, e[0]]] : pr.key[0] === "A" ? [[g.away, e[1]]] : [[g.home, e[0]], [g.away, e[1]]]).forEach(k => shot ? add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should have", "", "shots", fmt(+(+k[1]).toFixed(1)), hhName(k[0]), of === "SOT" ? " on target" : of === "SOG" ? " on goal" : "")
     : add(fmt(+(+k[1]).toFixed(1)), k[0].abbr + " should get", "", "cards", fmt(+(+k[1]).toFixed(1)), hhName(k[0])));
   let h = '<div class="facts2' + (cells.length === 4 ? " four" : "") + '">' + cells.join("") + '</div>';
@@ -15117,6 +15444,7 @@ function cardsInner(x, pr){
     if (r.length > 1) h += '<div class="odds ' + odCls(c) + '"><div class="od-r" style="--n:' + r.length + '">' + r.map(k => { const v = odAt(o, k - 0.5, more); return '<button data-odn="' + k + '" class="' + (k === n ? "on" : "") + '" aria-label="' + esc((more ? k + " or more" : "under " + k) + ", " + odPct(v)) + '"><u>' + odPct(v) + '</u><i style="height:' + Math.round(3 + v * 44) + 'px"></i><small>' + (more ? k + "+" : "&lt;" + k) + '</small></button>'; }).join("") + '</div></div>';
   }
   if (shot) return h + '<div class="small muted" style="margin:0 2px 2px">' + (of === "SOG" ? "Overtime counts, a shootout doesn\'t." : of === "SOT" ? "Goals count as on target. Own goals and shots that hit the post don\'t." : "Every shot counts: on target, off it and blocked.") + (g.sport === "soccer" ? " It\'s for the 90 minutes and stoppage time." : "") + ' No bookie\'s price on these comes through to us, so the chance is our own.</div>';
+  if (S.game.sets_p) return h + '<div class="small muted" style="margin:0 2px 2px">Worked out from the chance of each of them winning the match. No bookie\'s price on set betting comes through to us yet.</div>';
   return h + '<div class="small muted" style="margin:0 2px 2px">' + (pr.key === "RED" ? 'A straight red or a second yellow.' : 'Yellows and reds to players count, one card each. A second yellow isn\'t counted, the red is.') + ' No bookie\'s price on these comes through to us, so the chance is our own.</div>';
 }
 // a number tapped is the line just under it
@@ -15839,6 +16167,9 @@ function ovwTape(g){
   // (8.6.56: how long each has had off, and a busy week in words)
   const rs = ovwRestOf(g, {home:ovwRes(g, "home"), away:ovwRes(g, "away")}), rd = x => '<div' + (x.gap === 1 ? ' class="bb"' : '') + '><b>' + x.off + '</b>' + (x.short ? '<small>' + x.short + '</small>' : '') + '</div>';
   if (rs) h += '<div class="ovt-l rs">' + rd(rs.home) + '<span>Rest</span>' + rd(rs.away) + '</div>';
+  // 8.6.59 (number 63): who's in goal, and what he's stopped this season. To look at: it's in no chance of ours
+  const nt = g.state === "pre" && g.nets, gk = k => { const q = nt[k]; if (!q) return '<div></div>'; const r = ovwNets(g, k).find(x => String(x[0]) === q.id), sv = r && +r[9] > 60 ? (r[8] / r[9]).toFixed(3).replace(/^0/, "") : ""; return '<div data-ovp="' + k + "|" + esc(q.id) + '" role="button" tabindex="0"><b>' + esc(lastName(q.n)) + '</b><small>' + esc([q.w, sv ? sv + " saved" : ""].filter(Boolean).join(", ")) + '</small></div>'; };
+  if (nt && (nt.home || nt.away)) h += '<div class="ovt-l rs">' + gk("home") + '<span>In goal</span>' + gk("away") + '</div>';
   if (soon && g.sport !== "cricket") ps = '<div class="ovt-r ps"><div class="h">' + sk + '</div><div class="m"><span>' + (g.sport === "tennis" ? "Predicted sets" : "Predicted score") + '</span></div><div class="a">' + sk + '</div></div>';
   if (rows.length || ps) h += '<div class="ovt-t">' + ps + rows.map(r => {
     const one = (k, v, s, p, x) => '<div class="' + k + (r.best === k ? " on" : "") + '"' + (x || "") + '><b>' + esc(v) + '</b><small>' + esc(s || "") + '</small></div>';
@@ -15872,6 +16203,21 @@ function ovwBest(g, k){
   const C = OVW_STAR[g.sport], R = ovwTable(g, k).filter(r => +r[5] > 0), most = Math.max(...R.map(r => +r[5]), 1), named = (S.game.teams.find(t => t.side === k) || {}).players || [];
   return R.filter(r => +r[5] >= Math.min(5, most / 4) && !ovwOut(g, r[0]) && (!named.length || named.some(p => String(p.id) === String(r[0])))).map(r => ({r, s:C[1](r.slice(6).map(Number), +r[5])})).sort((a, b) => b.s - a.s);
 }
+// on a goalie's own card, before a game: whether he's the one that's been named. A save bet on one who doesn't start is off at most bookies
+function netSay(g, p){
+  const t = p && g.sport === "hockey" && g.state === "pre" && g.nets && S.game && (S.game.teams || []).find(t => t.players.some(q => q.id === p.id)); if (!t) return "";
+  // (a skater's has who he's shooting at)
+  if (p.pos !== "G"){ const o = g.nets[t.side === "home" ? "away" : "home"]; return o ? '<div class="pc-net fc">' + (o.w === "Confirmed" ? "Facing " : "Likely facing ") + esc(o.n) + '</div>' : ""; }
+  const q = g.nets[t.side]; if (!q) return "";
+  return q.id === String(p.id) ? '<div class="pc-net on">' + (q.w === "Confirmed" ? "Confirmed" : "Expected") + ' in goal</div>' : '<div class="pc-net">' + esc(q.n) + (q.w === "Confirmed" ? " is" : " is expected") + ' in goal</div>';
+}
+// the same on the Players list, beside a goalie's name
+function netTag(g, p){
+  if (p.pos !== "G" || g.sport !== "hockey" || g.state !== "pre" || !g.nets) return "";
+  const k = ["home", "away"].find(k => g.nets[k] && g.nets[k].id === String(p.id)), side = p.team === (g.home || {}).abbr ? "home" : "away";
+  return k ? ' <span class="badge net">' + (g.nets[k].w === "Confirmed" ? "In goal" : "Expected") + '</span>' : g.nets[side] ? ' <span class="badge nonet">' + (g.nets[side].w === "Confirmed" ? "Not in goal" : "Not expected") + '</span>' : "";
+}
+const ovwNets = (g, k) => { const D = ovwD(g, "sq" + k), t = D && (D.tables || []).find(x => x.k === "goalies"); return t ? t.rows : []; };
 function ovwOrder(g, k){
   if (g.sport !== "football") return ovwBest(g, k).map(x => String(x.r[0]));
   const D = ovwD(g, "sq" + k), top = q => { const t = D && (D.tables || []).find(x => x.k === q), c = (TM_COL[q] || []).find(c => c[0] === "YDS"); return t && c ? t.rows.filter(r => +r[5] > 0 && !ovwOut(g, r[0])).map(r => [String(r[0]), parseFloat(tmVal(c, r, "sum")) || 0]).sort((a, b) => b[1] - a[1]).map(x => x[0]) : []; };
@@ -16071,6 +16417,11 @@ function ovwFacts(g){
       if (ago >= 21) out.push({w:3.5, k, h:nm(k) + " hasn't played for " + ago + " days", s:"The last one was the " + (last.c || "tournament before") + (last.rd ? ", " + ({F:"the final", Final:"the final", SF:"the semi-finals", QF:"the quarter-finals"}[last.rd] || last.rd) : "") + "."});
     });
   }
+  // somebody other than the regular in goal
+  if (g.sport === "hockey" && g.state === "pre" && g.nets) sides.forEach(k => {
+    const q = g.nets[k], L = ovwNets(g, k), top = L.slice().sort((a, b) => +b[5] - +a[5])[0], r = q && L.find(x => String(x[0]) === q.id), n = r ? +r[5] : 0; if (!q || !top || String(top[0]) === q.id || +top[5] < 10 || n > +top[5] * 0.6) return;
+    out.push({w:6.3, k, id:q.id, n:q.n, h:lastName(q.n) + (q.w === "Confirmed" ? " is" : " is expected") + " in goal for " + nm(k), s:"He's played " + (n ? n === 1 ? "once" : n + " times" : "none") + " for them this season. " + top[1] + " has had " + top[5] + " of their games."});
+  });
   // whoever's running hot or gone quiet, of the ones it goes through
   const Q = OVW_RUN[g.sport], A = ovwD(g, "ask"), C = OVW_STAR[g.sport];
   if (Q && A) sides.forEach(k => {
@@ -16677,6 +17028,7 @@ function renderSheet(){
   else if (!pr.mono && !pr.yesno && !SETTLE[x.stat]) h += '<div class="small muted" style="margin-top:8px">Yards can go back down on a loss, so this one stays open until full time.</div>';
   if (g.sport === "cricket") h += '<div class="small muted" style="margin-top:8px">' + cricketRule(x.stat, g.league) + '</div>';
   else if (x.stat === "HWIN" || x.stat === "AWIN" || x.stat === "DRAW") h += '<div class="small muted" style="margin-top:8px">' + (g.sport === "soccer" ? "Settles on the score after 90 minutes." : g.sport === "tennis" ? "Settles on the result. If a player retires it still stands once a set is done." : "Settles on the final score.") + ' You get one alert with the result.</div>';
+  else if (g.sport === "tennis" && /^[HA](2[01]|3[012]|15)$/.test(x.stat || "")) h += '<div class="small muted" style="margin-top:8px">If a player retires, it\'s void. The match has to be played out.</div>';
   else if (g.sport === "tennis") h += '<div class="small muted" style="margin-top:8px">If a player retires, this stands only if it was already decided. Otherwise it\'s void.</div>';
   h += '<div id="sheeterr" class="err" style="margin-top:10px"></div><div class="sheetbar"><button class="btn" id="scancel">Cancel</button>' + (FEAT().slips && !g.demo && g.state !== "post" && !onBreak() ? '<button class="btn" id="sms">+ Slip</button>' : '') + (onBreak() ? '<button class="btn grow" data-break="1">On a break till ' + esc(new Date(breakTo()).toLocaleDateString("en-AU", {day:"numeric", month:"short"})) + '</button>' : '<button class="btn primary grow" id="sadd">' + addLabel(x) + '</button>') + '</div>';
   // 8.6.35: the row of stats stays where it was swiped to, with the one he's on in view (it went back to the front on every tap)
@@ -16761,6 +17113,21 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}, by:"price",
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.59", "3 Jan 2027", "Matchups on every player's boxes, set betting, and who's in goal", [
+    "The Players page shows every matchup: each box has a border, gold for an Elite pick, green for a Great one, blue for a Good matchup and red for a Tough one. It's in every sport with matchup grades",
+    "Tennis set betting is in: 2-0, 2-1, the best of five ones, and winning by two sets or more. Track it, put it in a multi or read it off a slip, with Overline's chance on its card",
+    "NHL games say who's in goal before the start, and whether it's confirmed, with his save percentage. It's on Overview, the Players list, a goalie's own card, and a skater's card says who he's facing. It's there to look at and isn't in anyone's chance",
+    "One Elite alert a day, if you'd rather that than one for every pick. Turn it on in Settings and pick the time. A favourite player's picks still come as they go up",
+    "The picture of a multi you share says if it pays enough, and so does a multi Ask makes",
+    "Slips: a player's under written as Under (+3.5) is read now, an ad on the slip isn't taken for a bet, and a price that lost its point in the picture is put right",
+    "Soccer: a player's chance of a goal, a shot on target or a shot counts how good his chances have been this season, not only how many went in. His card says what they've been worth a start and how many penalties he's taken",
+    "Games that are on or about to start are looked at every 5 minutes for new prices",
+    "On the Board, good bets past the two picks from a game go by how likely they are. On a busy day some fell off the end",
+    "A goalkeeper who's never had a shot doesn't get a chance of one",
+    "The Under and No buttons are back in line",
+    "The NFL posts leave quarterbacks out in the last round of the season, when some of them sit down early or don't play",
+    "For whoever posts the daily bets: each leg's price now, what fits the rules this minute and what's closest, a swap when somebody's ruled out, Post again and Scrap on the post itself, a picture of it before and after, alerts about it, and a bet of your own can go up with them"
+  ]],
   ["8.6.58", "2 Jan 2027", "Two picks from a game, and two legs in the main posts", [
     "Elite and Great take two picks at most from a game: the first two to go up. The third and later ones from a game have landed far less often since Christmas, and a whole page of picks from one game wins or loses together",
     "The ones past two aren't gold, and the player's card says why",
@@ -19661,7 +20028,7 @@ function askMultiHtml(A){
   if (!n) return askTryHtml();
   return '<div class="askls">' + L.map((l, i) => askLegHtml(l, i, "askleg", '<span class="askx2">' + (left.length ? '<button class="msx" data-askswap="' + i + '" aria-label="' + esc("Swap " + (l.name || l.what)) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></button>' : '') + '<button class="msx" data-askoff="' + i + '" aria-label="' + esc("Take off " + (l.name || l.what)) + '">&#10005;</button></span>')).join("") + '</div>' +
     (left.length && n < 25 ? '<button class="askmore" data-askadd="1">+ Add another<small>' + left.length + ' more ' + (left.length === 1 ? "fits" : "fit") + '</small></button>' : '') +
-    lotHtml(p, pr, n, R && R.about, "what the price needs") +
+    lotHtml(p, pr, n, R && R.about, "what the price needs") + (n > 1 && p != null && pr > 1 && !(R && (R.about || R.twice && R.twice.length)) ? paysHtml(p, pr) : '') +
     (R && R.twice && R.twice.length ? '<div class="msn no">Two of these are the same thing, so a bookie won\'t put them together. Swap one.</div>' : R && R.sgm ? '<div class="msn">Your bookie prices legs from one game together itself, so its price will be a bit different.</div>' : '') +
     '<div class="askbt"><button class="btn primary grow" data-askslip="1"' + (R && R.twice && R.twice.length ? ' disabled' : '') + '>' + (on ? "Open your slip" : S.ms.legs.length ? "Add to your slip" : "Put it on my slip") + '</button><button class="btn" data-askcopy="1">Copy</button><button class="btn" data-askshare="1">Share</button></div>' +
     '<div class="fchips askc" data-keepx="chips">' + askMultiChips(A).map(([t], i) => '<button data-askch="' + i + '">' + esc(t) + '</button>').join("") + '</div>';
@@ -20049,19 +20416,20 @@ const fairOf = p => p > 0 ? 1 / p : 0;
 const aPct = t => (/^(8|11%|18%|11\.|18\.)/.test(t) ? "An " : "A ") + t;
 // (a long one never gets the tick: every leg's chance is out by a little, and over that many legs a little adds up to a lot. That it's short of enough still holds)
 const LONG = 0.04;
-function paysHtml(p, price, about){
-  if (!(p > 0) || !(price > 1)) return "";
+function paysOf(p, price, about){
+  if (!(p > 0) || !(price > 1)) return null;
   const e = p * price, c = e >= 1.01 ? "ok" : e >= 0.99 ? "ev" : "no", few = p < 0.1;
-  if (c !== "no" && p < LONG) return '<div class="pays ev"><i aria-hidden="true">?</i><span><b>A long shot.</b> It\'s ' + oneIn(p) + '. A small miss on each leg adds up over this many, so there\'s no saying if ' + bigMoney(price) + ' is enough.</span></div>';
-  return '<div class="pays ' + c + '"><i aria-hidden="true">' + (c === "no" ? "&#10005;" : "&#10003;") + '</i><span><b>' + (c === "ok" ? "Pays enough." : c === "ev" ? "About fair." : "Doesn\'t pay enough.") + '</b> ' + (p < 0.01 ? "A " + oneIn(p) : aPct(few ? (p * 100).toFixed(1) + "%" : pct(p))) + ' chance is worth ' + bigMoney(fairOf(p)) + ', and this pays ' + (about ? "about " : "") + bigMoney(price) + '.</span></div>';
+  if (c !== "no" && p < LONG) return {c:"ev", i:"?", h:"A long shot.", s:"It's " + oneIn(p) + ". A small miss on each leg adds up over this many, so there's no saying if " + bigMoney(price) + " is enough."};
+  return {c, i:c === "no" ? "\u2715" : "\u2713", h:c === "ok" ? "Pays enough." : c === "ev" ? "About fair." : "Doesn't pay enough.", s:(p < 0.01 ? "A " + oneIn(p) : aPct(few ? (p * 100).toFixed(1) + "%" : pct(p))) + " chance is worth " + bigMoney(fairOf(p)) + ", and this pays " + (about ? "about " : "") + bigMoney(price) + "."};
 }
+function paysHtml(p, price, about){ const q = paysOf(p, price, about); return q ? '<div class="pays ' + q.c + '"><i aria-hidden="true">' + q.i + '</i><span><b>' + esc(q.h) + '</b> ' + esc(q.s) + '</span></div>' : ""; }
 // a leg's own: what it's worth, green where it pays more
 const fairLeg = (p, price) => p > 0 && price > 1 ? '<small class="' + (p * price >= 1 ? "ok" : "") + '">worth ' + money(fairOf(p)) + '</small>' : "";
 // the lot without its weakest leg. "guess": some of it's at our own price, so there's no saying what it pays is enough
 function lessHtml(who, p, price, about, id, guess){
   const e = guess || p < LONG ? 0 : p * price;
   if (p < 0.03) return "";
-  return '<div class="less"><span>Without <b>' + esc(who) + '</b> it\'s <b>' + pctS(p) + '</b> at ' + (about ? "about " : "") + '<b>' + bigMoney(price) + '</b>' + (e >= 1.01 ? ', which pays enough' : '') + '.</span><button class="linkbtn" data-less="' + esc(id) + '">Take it out</button></div>';
+  return '<div class="lessb"><span>Without <b>' + esc(who) + '</b> it\'s <b>' + pctS(p) + '</b> at ' + (about ? "about " : "") + '<b>' + bigMoney(price) + '</b>' + (e >= 1.01 ? ', which pays enough' : '') + '.</span><button class="linkbtn" data-less="' + esc(id) + '">Take it out</button></div>';
 }
 // (the least likely one, or the one that pays worst for its chance when it's what the lot pays that's short)
 function weakest(L, short){
@@ -20578,7 +20946,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.58";
+    s.src = "engine.js?v=8.6.59";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
