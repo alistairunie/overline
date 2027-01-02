@@ -18,7 +18,7 @@
                                8.6.51, for a game's Overview: beside "o" and "d" a team has "ho" and "hd", how its shots came about and how the ones it gave up did (HOW kinds: how_ball,
                                how_ice, how_pitch), [attempts by kind, points or goals by kind], with the league's in "lg"'s "h". "b" and "v" are its own numbers and what it's given up,
                                [games, sums...] in the order "bc" has their names (SIDE). The NFL has no "ho": its cells and lanes say it already.
-    shots/<league>/<team>.json {"v": 1, "to", "n", "p": {player: [name, shots]}}, in basketball [name, shots, how] (a digit a shot, with the same "!"s), in the NFL [name, catches, throws, runs] and in cricket [name, shots, "L" or "R"]
+    shots/<league>/<team>.json {"v": 1, "to", "n", "p": {player: [name, shots]}}, in soccer [name, shots, the shots he set up] (8.6.60: "-" for a game from before they were kept), in basketball [name, shots, how] (a digit a shot, with the same "!"s), in the NFL [name, catches, throws, runs] and in cricket [name, shots, "L" or "R"]
     shots/<league>-done.json   the games that are in them, for the job only
 
    A soccer side plays in several competitions and a man's map is all of them, so its players are in shots/soccer/<team>.json whatever the game, and "w" and the
@@ -408,9 +408,14 @@ def how_pitch(t, pen):
     return 3 if "outside the box" in t or "more than" in t or " yards" in t else 0
 
 
+# who the words say set a shot up: "Assisted by Bruno Guimaraes with a cross following a corner."
+SET_UP = re.compile(r"Assisted by ([^.]+?)(?: with an? | following an? | from an? |\.|$)")
+
+
 def read_pitch(d, lg):
-    """Every shot but the own goals. A play has names and no numbers, so who it was is looked up on his side's team sheet."""
-    men, ids, side, out = {}, {}, {}, {}
+    """Every shot but the own goals, and under "setups" the ones each man set up for somebody else, in the same letters (8.6.60). A play has names and no numbers, so who it was is looked up
+    on his side's team sheet."""
+    men, ids, side, out, sets = {}, {}, {}, {}, {}
     for r in d.get("rosters", []):
         t = str(r["team"]["id"])
         side[r["team"].get("displayName")] = t
@@ -434,6 +439,12 @@ def read_pitch(d, lg):
         said = c.get("text") or p.get("text") or ""
         out.setdefault(team, []).append((ids[team].get(who[0]) if who else None, enc_pitch(x, y, how, " header " in said), zone_pitch(x, y, pen),
                                          [1, 1 if on else 0, 1 if goal else 0], how_pitch(said, pen), 1 if goal else 0))
+        by = None if pen else SET_UP.search(said)
+        by = ids[team].get(by.group(1).strip()) or (ids[team].get(who[1]) if len(who) > 1 else None) if by else None
+        if by:
+            sets.setdefault(team, {})[by] = sets.get(team, {}).get(by, "") + enc_pitch(x, y, how, " header " in said)
+    if out:
+        out["setups"] = sets
     return men, out
 
 
@@ -715,7 +726,7 @@ class Squads:
             self.teams[t] = had(os.path.join(self.dir, t + ".json")) or {"v": 1, "to": "", "s": 0, "n": 0, "p": {}}
         return self.teams[t]
 
-    def add(self, lg, year, day, t, men, got):
+    def add(self, lg, year, day, t, men, got, sets):
         home = self.head["l"].get(t)
         if lg in HOME:
             self.head["l"][t] = lg
@@ -734,7 +745,11 @@ class Squads:
         for pid, name in men.items():
             row = T["p"].setdefault(pid, [name, ""])
             row[0] = name
+            # (and the shots he set up, a game at a time as his own are. A file from before they were kept has none for the games in it: "-" says so)
+            if len(row) < 3:
+                row.append("!-" * row[1].count("!"))
             row[1] += "!" + got.get(pid, "")
+            row[2] += "!" + sets.get(pid, "")
             if t not in self.at.setdefault(pid, []):
                 self.at[pid].append(t)
                 self.seen(pid)
@@ -787,7 +802,7 @@ class Book:
         elif year < self.head["s"]:
             return False
         men, shots = READ[self.lg](d, self.lg)
-        runs = shots.pop("runs", {})
+        runs, sets = shots.pop("runs", {}), shots.pop("setups", {})
         if not shots:
             return False
         nfl = self.lg == "nfl"
@@ -833,7 +848,7 @@ class Book:
                 if s[0]:
                     ran[s[0]] = ran.get(s[0], "") + s[1]
             if self.squads:
-                self.squads.add(self.lg, year, day, t, men.get(t, {}), got)
+                self.squads.add(self.lg, year, day, t, men.get(t, {}), got, sets.get(t, {}))
                 continue
             T = self.team(t)
             T["n"], T["to"] = T["n"] + 1, max(T["to"], day)

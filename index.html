@@ -1158,6 +1158,17 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .trch.got b{color:var(--green)}.trch.got small:first-of-type{color:var(--text);font-weight:650}
 .trrow.off{opacity:.45}.trch.offc b{font-size:15px;color:var(--muted)}
 .opnd{display:flex;align-items:center;gap:12px}.opnd .grow b{display:block;font-size:16px}.opnd .grow small{color:var(--muted);font-size:12.5px}
+/* 8.6.60: who's scored, under the score, and what they were before it started */
+.scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;margin:10px 2px 2px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.3}
+.scr .c{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.scr .c.aw{align-items:flex-end;text-align:right}
+.scr button{all:unset;cursor:pointer;max-width:100%;border-radius:8px}
+.scr button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.scr b{font-weight:650}
+.scr i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.scr small{display:block;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.scr small.f{color:var(--gold)}
+.trch small.wasp{white-space:nowrap}
 .trpx{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:8px;font-size:11.5px;font-weight:750;background:var(--card2);color:var(--muted);white-space:nowrap}
 .trpx.up{background:rgba(47,224,138,.14);color:var(--green)}
 .trpx.dn{background:rgba(255,77,99,.11);color:var(--red)}
@@ -9611,9 +9622,18 @@ function wasTxt(y){
   return "Went up at " + money(y.went_up) + (y.last_px > 1 ? ", last price " + money(y.last_px) + "." : y.last_gone ? ". Its line had gone by the start." : ".");
 }
 function wasLine(x){
-  const D = S.muDay; if (!D || !x || !x.p || !x.g || x.g.state === "pre" || onBreak()) return "";
-  const id = x.p.isMatch ? "match" : String(x.p.id), ln = parseFloat(x.line);
-  const y = dayUp(D).concat(dayUp(D.recap)).find(r => r.game_id === x.g.id && String(r.athlete_id) === id && r.stat === x.stat && isUn(r) === (x.side === "less") && (/WIN$/.test(r.stat) || r.mark == null || Math.abs(+r.mark - ln) < 1e-6)), t = wasTxt(y);
+  if (!x || !x.p || !x.g || x.g.state === "pre" || onBreak()) return "";
+  const D = S.muDay, id = x.p.isMatch ? "match" : String(x.p.id), ln = parseFloat(x.line);
+  const y = (D ? dayUp(D).concat(dayUp(D.recap)) : []).find(r => r.game_id === x.g.id && String(r.athlete_id) === id && r.stat === x.stat && isUn(r) === (x.side === "less") && (/WIN$/.test(r.stat) || r.mark == null || Math.abs(+r.mark - ln) < 1e-6)), t = wasTxt(y);
+  return (t ? '<div class="small muted wasln">' + esc(t) + '</div>' : "") + wasCard(x, !!t);
+}
+// 8.6.60: and on every other bet once its game's on, in every sport: its last price before the start, or his own line then where that one wasn't up. On a goal, a try or a touchdown, what he was to score first as well
+function wasCard(x, said){
+  const g = x.g, q = WAS_ST[g.sport], id = x.p.isMatch ? "match" : String(x.p.id), un = x.side === "less", ln = parseFloat(x.line), w = wasOf(g);
+  if (!S.was[g.id] || !w && Date.now() - S.was[g.id].at > 60000) loadWas(g).then(y => { if (y && S.sheet === x && $("wasbox")) $("wasbox").innerHTML = wasLine(x); });
+  if (!w) return "";
+  const px = said ? null : wasPx(g, id, x.stat, ln, un), first = q && x.stat === q[0] ? wasFirst(g, id) : null, m = w.p && (w.p[id] || {})[x.stat], two = m && m.o.find(a => m.u.some(b => Math.abs(a[0] - b[0]) < 1e-6)), u = two && m.u.find(b => Math.abs(two[0] - b[0]) < 1e-6);
+  const t = px ? "Before the start this was " + money(px) + (first ? ", and he was " + money(first) + " to score first." : ".") : first ? "Before the start he was " + money(first) + " to score first." : !said && two && u ? "Before the start " + (x.p.isMatch ? "the" : "his") + " line was " + fmt(two[0]) + ": " + money(two[1]) + " over, " + money(u[1]) + " under." : "";
   return t ? '<div class="small muted wasln">' + esc(t) + '</div>' : "";
 }
 // 8.6.23 (the second review, number 18): leagues with fewer than 5 results go in one row, so 2 of 2 isn't a full green bar
@@ -11618,6 +11638,8 @@ async function refreshGame(){
   catch(e){ S.gameErr = /not found/i.test(e.message) && (navigator.onLine === false || S.feedNow && !S.feedNow.ok || (S.games || []).some(g => g.id === id)) ? "Check your signal. It\'ll come up by itself once it can be read." : e.message; }
   if (S.gameId) renderGame();
   // an open card on a live game keeps its quarter by quarter numbers fresh
+  const wg = S.game && S.game.game;
+  if (wg && (wg.state !== "pre" || WAS_ST[wg.sport] && (S.gview === "goals" || S.gview === "tries"))) loadWas(wg).then(y => { if (!y) return; if (S.gameId === id) renderGame(true); if (S.sheet && S.sheet.g && S.sheet.g.id === id && $("wasbox")) $("wasbox").innerHTML = wasLine(S.sheet); });
   if (S.sheet && S.sheet.g && S.sheet.g.id === id && S.game && S.game.game && S.game.game.state === "in") loadPeriods(S.sheet);
   // team lists still being sorted by the last game: look again soon rather than at the next 10 second refresh
   const g = S.game && S.game.game;
@@ -11650,6 +11672,7 @@ function renderGame(keepSearch){
     '<div class="row" style="justify-content:center;gap:6px">' + gameBadge(g, true) + (g.demo ? '' : '<span class="badge lg">' + esc(compOf(g)) + '</span>') + '</div>' +
     (where ? '<div class="small muted" style="text-align:center;margin-top:6px">' + esc(where) + '</div>' : '') +
     '<div class="scorebox">' + side(g.home) + '<div class="sc' + (cricket && !pre ? " cv" : pre ? " vs" : "") + '">' + (pre ? "vs" : cricket ? "v" : esc(g.home.score) + "-" + esc(g.away.score)) + '</div>' + side(g.away) + '</div>';
+  h += scorersHtml(g);
   if (cricket && g.note && !pre) h += '<div class="cnote">' + esc(g.note) + '</div>';
   h += predLine(g);
   if (tennis && (g.sets || []).length && !pre){
@@ -12084,6 +12107,7 @@ function bindGameTop(g){
   // (8.6.43: with seven tabs they can be wider than a small phone, and the one that's on has to be in sight)
   const gon = w.querySelector(".gseg .on"), gst = gon && gon.parentNode; if (gst && gst.scrollWidth > gst.clientWidth + 1) gst.scrollLeft = Math.max(0, gon.offsetLeft - gst.offsetLeft - (gst.clientWidth - gon.offsetWidth) / 2);
   const gtn = $("gtourn"); if (gtn) gtn.onclick = () => openTourn(tnId(g), g.league);
+  w.querySelectorAll("[data-scr]").forEach(b => { if (b.dataset.scr) b.onclick = () => { const q = WAS_ST[g.sport]; for (const tm of S.game ? S.game.teams : []){ const p = tm.players.find(y => String(y.id) === b.dataset.scr); if (p) return openSheet(p, g, q && q[0]); } }; });
   w.querySelectorAll("[data-gteam]").forEach(b => { b.onclick = () => openTeam(g.league, b.dataset.gteam); b.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); b.click(); } }; });
   bindOff(g);
   const f = $("follow"); if (f) f.onclick = async () => {
@@ -12914,11 +12938,11 @@ function triesBoard(g, T){
   h += upSegs() + (rows.length ? '' : upNone(N)) + '<div class="card" style="padding:0"' + (rows.length ? '' : ' hidden') + '>' + rows.map((x, i) => {
     if (side && x.side !== side) return "";
     const opp = x.side === "home" ? g.away.abbr : g.home.abbr, hot = x.let_rank && x.let_rank <= 3;
-    const px = L ? "" : boardPx(x, "TRY");
+    const px = L ? wasTag(g, x.id, N) : boardPx(x, "TRY");
     return '<div class="trrow' + (x.scored ? " got" : "") + '" data-tr="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(tryPos(g, x.pos)) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + '</small>' +
       '<span class="trlet' + (hot ? " hot" : "") + '">' + (x.games ? x.tries + ' tr' + (x.tries === 1 ? 'y' : 'ies') + ' in ' + x.games + '. ' : 'No games yet. ') + (x.let == null ? 'No games yet for ' + esc(opp) + '.' : esc(opp) + ' let in ' + (+x.let).toFixed(2) + ' a game to ' + esc(tryPoses(g, x.pos)) + (x.let_rank ? ', ' + ordn(x.let_rank) + ' most of ' + x.of : '')) + '</span></div>' +
-      (L && (N < 2 || x.off) && liveCell(x, "again") || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
+      (L && (N < 2 || x.off) && liveCell(x, "again", wasTag(g, x.id, 1)) || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
@@ -12953,6 +12977,7 @@ function triesMap(g, T){
   return h;
 }
 function triesFirst(g, T){
+  firstAsk(g);
   const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0.5;
   const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
   const fx = (n, of) => of ? n + ' of ' + of : '-';
@@ -12973,8 +12998,8 @@ function triesFirst(g, T){
     S.trFirst = cs;
     h += '<h3>First try scorer</h3><div class="card" style="padding:0">' + cs.map((x, i) => '<div class="trrow" data-trf="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(tryPos(g, x.pos)) + ' &middot; ' + esc(x.team) + '</small></div>' +
-      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small></div></div>').join("") + '</div>' +
-      '<div class="trnote">His side\'s chance to score first, times his share of its likely tries. No first try prices in the feeds yet, so the fair price is ours.</div>';
+      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + firstPx(g, x.id) + '</div></div>').join("") + '</div>' +
+      '<div class="trnote">His side\'s chance to score first, times his share of its likely tries. The fair price is ours.' + (Object.keys((wasOf(g) || {}).f || {}).length ? '' : ' A bookie\'s shows beside it once it\'s up.') + '</div>';
   }
   return h;
 }
@@ -12999,14 +13024,53 @@ const SOC_POSES = {F:"forwards", M:"midfielders", D:"defenders"};
 const SOC_KIND = ["Forwards", "Midfielders", "Defenders", "Headers", "Penalties", "Own goals"];
 const SOC_BLOCKS = ["1-15", "16-30", "31-45", "46-60", "61-75", "76-90"];
 const f2 = v => (+v || 0).toFixed(2);
+// ---------- 8.6.60: what everybody was before it started (Al, 2 January 2027, 11:43pm, about a first goalscorer's price that was gone once he'd scored: "Do this for all sports") ----------
+// /api/was has the last prices before the start (SportsbetLines.was), who was what to score first, and who's scored and when (Dvp.scorers). It's only ever said as what somebody WAS: nothing of it is a price to bet at, no chance goes
+// beside it, and on a break none of it shows.
+S.was = {};
+const WAS_ST = {soccer:["G", "goal"], hockey:["G", "goal"], football:["ATD", "touchdown"], league:["TRY", "try"], aussie:["G", "goal"]};
+const wasOf = g => g && (S.was[g.id] || {}).d || null;
+async function loadWas(g){
+  if (!g || g.demo || !g.id) return false;
+  const k = S.was[g.id] = S.was[g.id] || {at:0};
+  if (k.busy || Date.now() - k.at < 8000) return false;
+  k.busy = true;
+  let d = null; try { d = await api("/api/was?id=" + encodeURIComponent(g.id)); } catch(e){ /* the last answer stays */ }
+  k.busy = false; k.at = Date.now();
+  if (!d) return false;
+  const t = JSON.stringify(d); if (t === k.t) return false;
+  k.t = t; k.d = d; return true;
+}
+// a bet's last price before the start, or null
+function wasPx(g, id, stat, line, under){
+  const w = wasOf(g), m = w && w.p && (w.p[String(id)] || {})[stat]; if (!m || onBreak()) return null;
+  const r = (under ? m.u : m.o).find(q => Math.abs(q[0] - line) < 1e-6); return r && r[1] > 1 ? r[1] : null;
+}
+const wasFirst = (g, id) => { const w = wasOf(g), v = w && !onBreak() && w.f ? +w.f[String(id)] : 0; return v > 1 ? v : null; };
+// beside somebody on a list of scorers, for the number of them that's chosen
+function wasTag(g, id, n){ const q = WAS_ST[g.sport], p = q ? wasPx(g, id, q[0], n - 0.5) : null; return p ? '<small class="wasp">was ' + money(p) + '</small>' : ""; }
+// what somebody is to score first, before the start (and what he was, after it)
+const firstAsk = g => { if (!S.was[g.id] || Date.now() - S.was[g.id].at > 60000) loadWas(g).then(y => { if (y && S.gameId === g.id) renderGame(true); }); };
+function firstPx(g, id){ const v = wasFirst(g, id), w = wasOf(g); return !v ? "" : g.state === "pre" ? '<span class="trpx">' + money(v) + (w.fb ? " " + esc(w.fb) : "") + '</span>' : '<small class="wasp">was ' + money(v) + '</small>'; }
+// under the score: every scorer, his times, and what he was. The first one's price is the one to have had
+function scorersHtml(g){
+  const w = g.state === "pre" || g.off ? null : wasOf(g), q = WAS_ST[g.sport], L = w && w.s || []; if (!q || !L.length) return "";
+  const aus = g.sport === "aussie", one = x => {
+    const n = x.at.length, first = x.first ? wasFirst(g, x.id) : null, p = x.own || !x.id ? null : wasPx(g, x.id, q[0], 0.5), two = n > 1 && !x.own && x.id ? wasPx(g, x.id, q[0], n - 0.5) : null;
+    const say = first ? "was " + money(first) + " first" : two ? "was " + money(two) + " for " + n : p ? "was " + money(p) : "", t = x.at.filter(Boolean).join(", ");
+    return '<button data-scr="' + esc(x.id || "") + '"' + (x.id ? '' : ' disabled') + '><b>' + esc(x.name ? shortSur(x.name) : x.side === "home" ? g.home.short || g.home.name : g.away.short || g.away.name) + '</b> <i>' + esc((aus ? "first goal, " : "") + t) + (x.own ? ' (own goal)' : x.pen ? ' (' + (x.pen > 1 ? x.pen + ' pens' : 'pen') + ')' : '') + '</i>' +
+      (say ? '<small' + (first ? ' class="f"' : '') + '>' + say + '</small>' : '') + (first && p ? '<small>' + money(p) + ' to score</small>' : '') + '</button>';
+  };
+  return '<div class="scr" aria-label="Who\'s scored">' + ["home", "away"].map(k => '<div class="c ' + (k === "home" ? "ho" : "aw") + '">' + L.filter(x => x.side === k).map(one).join("") + '</div>').join("") + '</div>';
+}
 // 8.6.23 (the second review, number 17): once a game's on, a scorer has a tick and his minute, a man who's come off is
 // greyed, and the rest show the chance in the time left. The same for the NRL's tries.
-function scoredCell(x, word){
+function scoredCell(x, word, was){
   const at = (x.at || []).filter(Boolean).join(", ");
-  return '<div class="trch got"><b>&#10003;' + (x.scored > 1 ? ' ' + x.scored : '') + '</b><small>' + esc(at || "Scored") + '</small>' + (!x.off && x.chance >= 0.01 ? '<small class="again">' + pct(x.chance) + ' ' + word + '</small>' : '') + '</div>';
+  return '<div class="trch got"><b>&#10003;' + (x.scored > 1 ? ' ' + x.scored : '') + '</b><small>' + esc(at || "Scored") + '</small>' + (was || "") + (!x.off && x.chance >= 0.01 ? '<small class="again">' + pct(x.chance) + ' ' + word + '</small>' : '') + '</div>';
 }
-function liveCell(x, word){
-  if (x.scored) return scoredCell(x, word);
+function liveCell(x, word, was){
+  if (x.scored) return scoredCell(x, word, was);
   if (x.off) return '<div class="trch offc"><b>Off</b><small>' + esc(x.off_at || "") + '</small></div>';
   return null;
 }
@@ -13014,7 +13078,7 @@ function openedCard(g, O, what){
   if (!O) return "";
   const t = O.side === "home" ? g.home : g.away;
   return '<div class="card opened"><h4 style="margin:0 0 8px">First ' + what + '</h4><div class="opnd">' + avatarHtml(tipPick(O.own || !O.id ? {athlete_id:"match", name:t.name, team:t.abbr} : {athlete_id:O.id, name:O.name, team:t.abbr})) +
-    '<div class="grow"><b>' + esc(O.name || t.short || t.name) + '</b><small>' + esc((O.own ? "Own goal, to " : "") + (t.short || t.name)) + '</small></div><div class="trch got"><b>&#10003;</b><small>' + esc(O.at || "") + '</small></div></div></div>';
+    '<div class="grow"><b>' + esc(O.name || t.short || t.name) + '</b><small>' + esc((O.own ? "Own goal, to " : "") + (t.short || t.name)) + '</small></div><div class="trch got"><b>&#10003;</b><small>' + esc(O.at || "") + '</small>' + (!O.own && wasFirst(g, O.id) ? '<small class="wasp">was ' + money(wasFirst(g, O.id)) + '</small>' : '') + '</div></div></div>';
 }
 const liveNote = L => L.left > 0 ? "About " + L.left + (L.left === 1 ? " minute" : " minutes") + " left." : "In the last moments.";
 function goalsOn(g){ return !!(FEAT().matchups && g && !g.demo && g.sport === "soccer" && g.state !== "post" && S.game && S.game.matchups); }
@@ -13069,17 +13133,18 @@ function goalsBoard(g, T){
   S.gsList = rows;
   h += upSegs() + (rows.length ? '' : upNone(N)) + '<div class="card" style="padding:0"' + (rows.length ? '' : ' hidden') + '>' + rows.map((x, i) => {
     if (side && x.side !== side) return "";
-    const px = L ? "" : boardPx(x, "G");
+    const px = L ? wasTag(g, x.id, N) : boardPx(x, "G");
     const tag = (x.hot === "hot" ? '<span class="gstag hot">Running hot</span>' : x.hot === "due" ? '<span class="gstag due">Due</span>' : '') + (x.pens ? '<span class="gstag pen">Pens</span>' : '');
     const form = x.starts ? x.goals + (x.goals === 1 ? ' goal' : ' goals') + ' and ' + x.sot + ' on target in ' + x.starts + (x.starts === 1 ? ' start' : ' starts') + (x.hot ? ' (' + f2(x.exp) + ' goals expected on those shots)' : '') : 'No starts in the last few weeks';
     return '<div class="trrow' + (x.scored ? " got" : x.off ? " off" : "") + '" data-gs="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + (x.jersey ? ' #' + esc(x.jersey) : '') + ' &middot; ' + esc(x.team) + (x.came_on ? ' &middot; on ' + esc(x.came_on) : '') + (L ? '' : tag) + '</small>' +
       (L ? '' : '<span class="trlet' + (x.hot === "hot" ? " hot" : "") + '">' + esc(form) + '</span>') + '</div>' +
-      (L && (N < 2 || x.off) && liveCell(x, "again") || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
+      (L && (N < 2 || x.off) && liveCell(x, "again", wasTag(g, x.id, 1)) || '<div class="trch"><b>' + (N > 1 && x.chance >= 1 ? "&#10003;" : upPct(x.chance)) + '</b><small>' + (N > 1 && x.chance >= 1 ? "landed" : x.fair ? 'fair ' + money(x.fair) : '') + '</small>' + px + '</div>') + '</div>';
   }).join("") + '</div>';
   return h;
 }
 function goalsFirst(g, T){
+  firstAsk(g);
   const F = T.first || {}, H = F.home || {}, A = F.away || {}, ph = +F.p_home || 0, pa = +F.p_away || 0, pn = +F.p_none || 0;
   const col = (t, alt) => tint(String(t.color || "").replace("#", "")) || alt;
   const fx = (n, of) => of ? n + ' of ' + of : '-';
@@ -13095,8 +13160,8 @@ function goalsFirst(g, T){
     S.gsFirst = cs;
     h += '<h3>First goalscorer</h3><div class="card" style="padding:0">' + cs.map((x, i) => '<div class="trrow" data-gsf="' + i + '">' + avatarHtml(tipPick({athlete_id:x.id, name:x.name, team:x.team})) +
       '<div class="grow"><b>' + esc(x.name) + '</b><small><span class="trpos">' + esc(x.pos) + '</span>' + esc(SOC_POS[x.pos] || x.pos) + ' &middot; ' + esc(x.team) + '</small></div>' +
-      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small></div></div>').join("") + '</div>' +
-      '<div class="trnote">His share of the goals both sides should get, times the chance there is one. The fair price is ours.</div>';
+      '<div class="trch"><b>' + pct1(x.chance) + '</b><small>fair ' + money(x.fair) + '</small>' + firstPx(g, x.id) + '</div></div>').join("") + '</div>' +
+      '<div class="trnote">His share of the goals both sides should get, times the chance there is one. The fair price is ours.' + (Object.keys((wasOf(g) || {}).f || {}).length ? '' : ' A bookie\'s shows beside it once it\'s up.') + '</div>';
   }
   return h;
 }
@@ -14769,12 +14834,16 @@ function tmPlayerHtml(){
     }).join("") + '</table></div></div>';
   return h + '<div class="small muted tm-note">Tap a heading to chart it, or a ' + (TOURS[lg] ? "match for its box score. " : "game for its box score. ") + tmFrom(lg) + '</div>';
 }
+// where a surname starts: ["Maxim", "De Cuyper"], ["Kenneth", "Walker III"], ["Virgil", "van Dijk"] (8.6.60: one way of it for every card. His read "Maxim De" over "CUYPER")
+function nameCut(name){
+  const parts = String(name || "").trim().split(/\s+/); let cut = parts.length - 1;
+  if (cut > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[cut])) cut--;
+  while (cut > 1 && /^(de|den|der|van|von|ten|ter|le|la|lo|el|al|di|da|do|dos|das|del|della|mac|bin|ben|st\.?|te)$/i.test(parts[cut - 1])) cut--;
+  return [parts.slice(0, cut).join(" "), parts.slice(cut).join(" ")];
+}
 // a name on a card: the first names small over the last
 function tmNameHtml(name){
-  const parts = String(name).trim().split(/\s+/); let cut = parts.length > 1 ? parts.length - 1 : parts.length;
-  if (cut > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[cut])) cut--;
-  if (cut > 1 && /^(de|van|von|der|le|la|el|al|te|di|da|dos|del|mac|st\.?)$/i.test(parts[cut - 1])) cut--;
-  const one = parts.length < 2, first = one ? "" : parts.slice(0, cut).join(" "), last = one ? parts.join(" ") : parts.slice(cut).join(" ");
+  const [first, last] = nameCut(name);
   return '<div class="pc-name">' + (first ? '<small>' + esc(first) + '</small>' : '') + '<b' + (last.length >= 13 ? ' class="xl"' : last.length >= 11 ? ' class="l"' : last.length >= 9 ? ' class="m"' : '') + '>' + esc(last || "…") + '</b></div>';
 }
 function tmCard(D, r, name, team, sp, lg, st){
@@ -15188,10 +15257,7 @@ function cardInner(x, pr){
   if (ph.want || ph.miss) wantPhoto(g.league, g.sport, p.id, p.name, true);
   const tc = p.team === g.home.abbr ? g.home.color : p.team === g.away.abbr ? g.away.color : "";
   // first name small, surname big, with Jr. and the like kept on the surname
-  const parts = String(p.name || "").trim().split(/\s+/);
-  let cut = parts.length > 1 ? parts.length - 1 : parts.length;
-  if (cut > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[cut])) cut--;
-  const one = parts.length < 2, first = one ? "" : parts.slice(0, cut).join(" "), last = one ? parts.join(" ") : parts.slice(cut).join(" ");
+  const [first, last] = nameCut(p.name);
   const pos = D && D.pos_name ? D.pos_name : "", posTag = p.pos || POS_TAG[pos.toLowerCase()] || (pos ? pos.split(" ")[0] : "");
   // elite: the first time he shows as elite on this sheet the card flips in. A redraw part way through
   // carries the flip on from where it was rather than starting it again.
@@ -15370,7 +15436,7 @@ function odWhy(x, pr, o, c, from, more, last, line){
   // (8.6.56: what the NBA's prices leave out has a word beside the thing it moved)
   const far = v => Math.abs(+v || 0), plus = key === "3PM" && far(say.tries) >= 0.05 ? "They let sides take " + (say.tries > 0 ? "a lot of" : "few") + " threes" : key === "REB" && far(say.pace) >= 0.015 ? "Both sides together play " + (say.pace > 0 ? "fast" : "slow") : "", lately = key === "3PM" && far(say.share) >= 0.15 ? (say.share > 0 ? ". More of the ball than usual in his last 3, which doesn't last" : ". Less of the ball than usual in his last 3, which doesn't last")
     // (8.6.59: a soccer player's goals say less than where he's been shooting from)
-    : key === "G" && say.worth != null ? ". His chances have been worth " + (+say.worth).toFixed(2) + " goals a start" + (+say.pens ? ", and he's taken " + (+say.pens === 1 ? "a penalty" : say.pens + " penalties") + " this season" : "") : "";
+    : key === "G" && say.worth != null ? ". His chances have been worth " + (+say.worth).toFixed(2) + " goals a start" + (+say.pens ? ", and he's taken " + (+say.pens === 1 ? "a penalty" : say.pens + " penalties") + " this season" : "") : key === "A" && say.sets != null ? ". The shots he's set up have been worth " + (+say.sets).toFixed(2) + " goals a start" : "", was = (say.was || {})[key];
   let mt = D && D.text ? D.text : base.matchup && base.matchup[key] ? base.matchup[key].text : "";
   if (plus) mt = mt ? mt.replace(/\.$/, "") + ". " + plus : plus;
   // (a stat with no words for a thing still has its row when it moved the number, or the rows don't add up to the dial)
@@ -15381,7 +15447,7 @@ function odWhy(x, pr, o, c, from, more, last, line){
   if (avg == null && n.form) bits.push(["form", "Form", "Lately, against the longer run"]);
   if (say.mins == null && n.minutes) bits.push(["minutes", "Minutes", "Lately, against the usual"]);
   if (say.known == null && n.out) bits.push(["out", "Who's out", "On either side"]);
-  if (avg != null) bits.push(["form", "Form", (pr.yesno ? "Yes in " : fmt(+avg.toFixed(1)) + " a game, " + (more ? Math.floor(line) + 1 + "+" : "under") + " in ") + hits + " of " + last.length + lately]);
+  if (avg != null) bits.push(["form", "Form", (pr.yesno ? "Yes in " : fmt(+avg.toFixed(1)) + " a game, " + (more ? Math.floor(line) + 1 + "+" : "under") + " in ") + hits + " of " + last.length + lately + (was > 0 ? ". " + String(+(+was).toFixed(was < 2 ? 2 : 1)) + (g.sport === "soccer" ? " a start" : " a game") + " before this season" : "")]);
   if (say.mins != null) bits.push(["minutes", "Minutes", fmt(say.mins) + " a game" + (Math.abs(say.mins3 - say.mins) >= 1.5 ? ", " + fmt(say.mins3) + " over the last three" : ", steady")]);
   if (say.known != null){
     const a = say.with || [], b = say.against || [];
@@ -15403,7 +15469,7 @@ function odWhy(x, pr, o, c, from, more, last, line){
   else if (left){ n.rest = left; h += row("rest", more ? "Overs" : "Unders", left < 0 === more ? "Overs land a bit less than they're priced" : more ? "These overs land a bit more than they're priced" : "Overs land a bit more than they're priced"); }
   return h + '<div class="tot"' + tells("ch", odPct(c), x.odds > 1 && !onBreak() ? odPct(1 / x.odds) : "") + '><b>Overline</b><span></span><u class="exd">' + odPct(c) + '</u></div></details>';
 }
-const shortSur = n => { const p = String(n || "").trim().split(/\s+/); return p.length < 2 ? p[0] || "" : p.slice(1).join(" "); };
+const shortSur = n => nameCut(n)[1];
 function oddsInner(x, pr){
   const A = betChance(x, pr), g = x.g, key = pr.key;
   if (!A || A.c == null) return "";
@@ -16239,7 +16305,7 @@ function ovwStars(g){
   const main = k => { const L = ovwBest(g, k), on = ovwSheet(g, k) || ovwPriced(g, k), x = on && L.find(y => on.has(String(y.r[0]))); return (x || L[0] || {}).r; }, s = {home:main("home"), away:main("away")}; if (!s.home || !s.away) return "";
   const cols = C[2].map(k => (TM_COL[C[0]] || []).find(c => c[0] === k)).filter(Boolean), val = (r, c) => tmVal(c, r, C[3].includes(c[0]) ? "sum" : "avg");
   const ha = teamGlow(g.home.color, 0.42), hb = teamGlow(g.away.color, 0.42), who = k => {
-    const r = s[k], nm = String(r[1]), i = nm.lastIndexOf(" ") > 0 ? nm.replace(/ (Jr\.?|Sr\.?|I{2,3}|IV|V)$/i, "").lastIndexOf(" ") : -1, ph = photoFor(g.league, r[0], 350), cut = ph.u && ph.kind === "cut" && FACES[g.league];
+    const r = s[k], nm = String(r[1]), i = nameCut(nm)[0].length || -1, ph = photoFor(g.league, r[0], 350), cut = ph.u && ph.kind === "cut" && FACES[g.league];
     return '<button class="ovs-p ' + k + '" data-ovp="' + esc(k + "|" + r[0]) + '">' + (cut ? '<img class="cut" src="' + esc(ph.u) + '" alt="" onerror="this.parentNode.classList.add(\'nc\')">' : '') + '<span class="rd' + (cut ? "" : " on") + '">' + ovwFace(g, r[0], nm, k, true) + '</span>' +
       '<span class="nm"><small>' + esc(i > 0 ? nm.slice(0, i) : g[k].abbr || "") + '</small><b' + (nm.length - i > 11 ? ' class="s"' : '') + '>' + esc(i > 0 ? nm.slice(i + 1) : nm) + '</b></span></button>';
   };
@@ -17113,6 +17179,16 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}, by:"price",
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.60", "3 Jan 2027", "Last season counts, and what everybody was before the start", [
+    "Overline's chance knows what a player did last season now, in the NBA, NHL, NFL and soccer. It only went back a few weeks before. His card says what he did a game, under What's in it",
+    "Soccer players are a good deal closer: shots, fouls, fouls won, assists, cards and the rest. What he sets up for others counts towards an assist",
+    "Hockey has fewer golds and they've been better ones: 12 of 16 this season where the old way had 28 of 41",
+    "Who's scored is under the score on every game, with the time and what each one was before the start. Goals in soccer and the NHL, touchdowns in the NFL, tries when the footy's back",
+    "Once a game's on, a player's card says what the bet was before it started, and a scorer's what he was to score first. It stays there after the game",
+    "First goalscorer, first touchdown and first try prices are in, for the first time. They show before the start on a soccer match's First goal page",
+    "Soccer's live chances run down through stoppage time. They used to stay where they were at 90 until the whistle",
+    "A surname stays whole on a card: De Cuyper, not Cuyper"
+  ]],
   ["8.6.59", "3 Jan 2027", "Matchups on every player's boxes, set betting, and who's in goal", [
     "The Players page shows every matchup: each box has a border, gold for an Elite pick, green for a Great one, blue for a Good matchup and red for a Tough one. It's in every sport with matchup grades",
     "Tennis set betting is in: 2-0, 2-1, the best of five ones, and winning by two sets or more. Track it, put it in a multi or read it off a slip, with Overline's chance on its card",
@@ -20946,7 +21022,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.59";
+    s.src = "engine.js?v=8.6.60";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);

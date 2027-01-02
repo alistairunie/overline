@@ -7,7 +7,8 @@
 # Big Bash and the cricket internationals. The first two and the NHL and the NFL go in every player's games (form/) as well, from the
 # same read of each finished game on ESPN. h2h.py adds each day's results to the past meetings (h2h/) the H2H tab reads: out of the
 # files above where a league has one, and ESPN's scoreboards for the rest. season.py makes each league's page between seasons (season/): the draw,
-# how the last one finished and who has changed clubs, once a day, and it leaves a league alone while its season's on.
+# how the last one finished and who has changed clubs, once a day, and it leaves a league alone while its season's on. last.py keeps what every
+# player did last season (last/), for the app's own numbers: it looks at the date once a day and only reads anything when a season has gone by.
 name: Team history
 on:
   schedule:
@@ -48,19 +49,24 @@ jobs:
         if: github.event.schedule != '43 5 * * *'
         continue-on-error: true
         run: python3 -I .github/history/season.py . --update
+      - name: Last season's numbers
+        id: last
+        if: github.event.schedule != '43 5 * * *'
+        continue-on-error: true
+        run: python3 -I .github/history/last.py . --update
       - name: What was missed
         id: missed
         run: >-
           python3 -I .github/missed.py hist/missed-history.json "nbl=${{ steps.nbl.outcome }}" "rugby=${{ steps.rugby.outcome }}"
-          "shots=${{ steps.shots.outcome }}" "h2h=${{ steps.h2h.outcome }}" "season=${{ steps.season.outcome }}"
+          "shots=${{ steps.shots.outcome }}" "h2h=${{ steps.h2h.outcome }}" "season=${{ steps.season.outcome }}" "last=${{ steps.last.outcome }}"
       - name: Commit them if they changed
         if: always()
         run: |
-          git add hist shots form h2h season
+          git add hist shots form h2h season last
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#^shots/.*#shots#; s#^form/.*#form#; s#^h2h/.*#h2h#; s#^season/.*#season#; s#.json##' | sort -u | tr '\n' ' ')"
+          git commit -m "Team history: $(git diff --cached --name-only | sed 's#hist/##; s#^shots/.*#shots#; s#^form/.*#form#; s#^h2h/.*#h2h#; s#^season/.*#season#; s#^last/.*#last#; s#.json##' | sort -u | tr '\n' ' ')"
           git pull --rebase
           git push
           # a push from a workflow may not start the site's own build: ask for one (fine if it can't)
