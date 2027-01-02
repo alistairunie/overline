@@ -1259,6 +1259,15 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 @media (max-width:380px){.mktog .mkseg button{font-size:12px;letter-spacing:-.01em}}
 #smres,#sgres{transition:opacity .15s}
 #smres.stale,#sgres.stale{opacity:.5}
+.mkbox.pc input{width:52px}.mkbox.pc input::placeholder{color:var(--muted);font-weight:600;font-size:18px;opacity:.8}
+.mkn{margin:10px 4px 14px;line-height:1.45}
+.pays,.less{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.4;background:var(--sunk);border:1px solid var(--line)}
+.pays b,.less b{color:var(--text)} .pays span,.less span{flex:1;min-width:0;color:var(--muted)}
+.pays i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 var(--num);font-style:normal;color:#06121f;background:var(--muted)}
+.pays.ok{border-color:color-mix(in srgb,var(--green) 45%,transparent)} .pays.ok i{background:var(--green)} .pays.ok b{color:var(--green)}
+.pays.no i{background:var(--red)} .pays.no b{color:var(--red)}
+.less .linkbtn{flex:none}
+.smleg .r small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap} .smleg .r small.ok{color:var(--green)}
 .smsum{margin-bottom:8px}
 .smsum .mkseg{margin-top:12px}
 .smsum .smbtns{gap:7px;margin-top:11px;flex-wrap:wrap}
@@ -6643,7 +6652,7 @@ function drawMs(bump){
 }
 function openMs(){
   S.sheet = {ms: true};
-  $("sheetin").innerHTML = '<div class="grab"></div><div class="msh"><b>Your slip</b><span id="mscount"></span><button class="linkbtn" id="msshare">Share</button><button class="linkbtn" id="msclear">Clear</button></div><div id="msrows"></div><div id="mssum"></div>' +
+  $("sheetin").innerHTML = '<div class="grab"></div><div class="msh"><b>Your slip</b><span id="mscount"></span><button class="linkbtn" id="msshare">Share</button><button class="linkbtn" id="msclear">Clear</button></div><div id="msrows"></div><div id="mssum"></div><div id="mspays"></div>' +
     '<div class="msin"><label><span>Price</span><i>$</i><input id="msprice" type="number" inputmode="decimal" step="0.01" min="1" aria-label="Price on your slip"></label><label><span>Stake</span><i>$</i><input id="msstake" type="number" inputmode="decimal" step="1" min="0" aria-label="Stake"></label></div><div class="small" id="msret"></div><div id="mswarn" class="warn"></div>' + careLine() + '<div id="sheeterr" class="err"></div>' +
     '<div class="sheetbar"><button class="btn" id="scancel">Close</button><button class="btn" id="mscopy">Copy</button><button class="btn primary grow" id="msgo2">Track it</button></div>';
   const st = LS.get("lastStake", null);
@@ -6668,6 +6677,8 @@ function msRet(){
   const s = parseFloat($("msstake").value) || 0, p = parseFloat($("msprice").value) || 0, ov = s > 0 ? overLimit(s) : 0;
   $("msret").textContent = s > 0 && p > 1 ? "Returns " + money(s * p) + " if it lands" : S.ms.legs.length === 1 ? "No stake needed: it's tracked as a pick on its own without one." : "";
   $("mswarn").textContent = ov > 0.004 ? "That takes you " + money(ov) + " past your " + money(S.state.weekly.limit) + " weekly limit." : "";
+  // (the price he's typed off his slip, when he has)
+  const N = msNow(), px = $("mspays"); if (px) px.innerHTML = p > 1 ? paysHtml(N.p, p) : N.price > 1 ? paysHtml(N.p, N.price, N.about) : "";
 }
 // the three numbers under a slip, and under a multi that's been asked for: the chance of the lot, the price and what that needs
 const lotHtml = (p, px, n, about, last) => '<div class="mssum ' + (p != null ? odCls(p) : "") + '"><div class="c"' + (p != null ? tells("all", pctS(p), n) : "") + '><i style="--v:' + Math.round((p || 0) * 100) + '%"></i><b>' + msPct(p) + '</b><small>' + (n > 1 ? "chance they all land" : "chance it lands") + '</small></div><div class="c"' + (px > 1 ? tells("px", px) : "") + '><b>' + (px ? msMoney(px) : "-") + '</b><small>' +
@@ -7957,16 +7968,18 @@ var HELP = {
     "Filters sets the sport, the bet, the order and the lowest price, and whether Plays reads every sport or just the leagues on your Games tab. The line at the top is how the tips have gone; tap it for the record."]}),
   "plays.multi": () => ({title:"Multi", body:[
     "Pick a sport and every game gives you its best. Type the price you want each leg near, and how many legs from each game. A leg can be a fifth either side of the price (or two fifths, where nothing's closer), and the one that pays the most for its chance goes in. One bet a player.",
+    "Or pick the legs by chance: type a percentage and every leg is at least that, by Overline's chance, with the best value in each game going in. Best value is the most it pays for its chance, not the likeliest.",
+    "Pays enough means what it pays is more than its chance is worth: a 50% chance is worth $2.00. A leg at 85% can still be poor value, so look at that as well as the percentage. From 3 legs it shows what you'd have without the one holding it back.",
     "Overs, Unders or Both, and Players, Match or Both. Overs has the X+ bets, anytime scorers and, for match bets, wins and handicaps in it. Each sport keeps what you last had.",
     "A player's chance is Overline's own, the one on his card. A match bet's is the bookies', with their margin taken out.",
     "Every game's in to start with. Tap one to leave it out, or go for the best 3, 5 or 8. Swap it takes a leg out for the next best in that game.",
     "Soccer opens on match bets: bookies keep a lot more of a price on soccer players, so those legs land less often for what they pay.",
-    "All sports is a multi from the day's tips instead, a leg a game, the likeliest mix that gets to your price.", pricesNote()]}),
+    "All sports is a multi from the day's tips instead, a leg a game, the likeliest mix that gets to your price. It takes a percentage for each leg as well.", pricesNote()]}),
   "plays.sgm": () => ({title:"Same game multi", body:[
-    "Pick a game and type a price. Overline looks through that game's player bets, up to 6 legs and 2 a player, for the ones most likely to all land at that price or better.",
+    "Pick a game and type a price. Overline looks through that game's player bets, up to 6 legs and 2 a player, for the ones most likely to all land at that price or better. Type a percentage and every leg has to be at least that by Overline's chance too. When legs that good can't get to your price you get the closest they come.",
     "Overs, Unders or Both. Each leg's chance is Overline's own, the one on his card. Before Sportsbet has a game up it goes on the other bookies' lines, and once it does every leg is Sportsbet's.",
     "Legs that go together count together, like a quarterback's yards with his receivers', or one player's points and rebounds. How much was measured on every game we have in each sport. Bookies pay less for those in a same game multi, and so does the price here.",
-    "The fair price is where the multi breaks even by these chances. Most come in under it at the bookie's price, which is where a boost helps. Your bookie prices its own same game multis, so go by the price on your slip.",
+    "Pays enough means the price is more than its chance is worth. Most same game multis don't, which is where a boost helps. Your bookie prices its own, so type the price on your slip to see how that one stands.",
     S.sg && S.sg.no_price ? "Some of these have no price yet, so they're at the fair one from DraftKings' line, less a typical margin. Your bookie's will differ." : pricesNote()]}),
   "plays.tds": () => ({title:"TD chance", body:[
     "Every NFL game this week with each player's chance of an anytime touchdown, two or more, and the first of the game, from 20,000 simulated games.",
@@ -9774,7 +9787,7 @@ async function loadMulti(){
   S.multiLoading = true; S.multiErr = "";
   const q = S.mQ, want = JSON.stringify(q);
   if (S.tab === "ladder" && S.playsSeg === "multi" && multiAll()) renderLadder();
-  try{ S.multi = await api("/api/multi?legs=" + q.legs + "&target=" + q.target + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : "") + "&kind=" + encodeURIComponent((q.kind || "") + (q.side && q.side !== "both" ? ":" + q.side : ""))); S.multiFor = want; S.multiAt = Date.now(); }
+  try{ S.multi = await api("/api/multi?legs=" + q.legs + "&target=" + q.target + (q.sport ? "&sport=" + encodeURIComponent(q.sport) : "") + "&kind=" + encodeURIComponent((q.kind || "") + (q.side && q.side !== "both" ? ":" + q.side : "")) + (+q.pct > 0 ? "&pct=" + (+q.pct) : "")); S.multiFor = want; S.multiAt = Date.now(); }
   catch(e){ S.multiErr = e.message; }
   S.multiLoading = false;
   if (S.multiAgain){ S.multiAgain = false; return loadMulti(); }
@@ -9804,9 +9817,9 @@ function renderMulti(el){
   else if (F && !F.building && !S.multiLoading && !S.multiErr && (!M || S.multiFor !== JSON.stringify(q))) loadMulti();
   S.feedDrawn = feedSig();
   let h = top;
-  h += '<div class="card mkc">' + mkBox("m_target", "Whole slip pays", q.target, "At least this, from $1.50 to $100") +
+  h += '<div class="card mkc">' + mkBox("m_target", "Whole slip pays", q.target, "At least this, from $1.50 to $100") + mkPct("m_pct", "Each leg at least", q.pct, "By Overline's chance. Empty is any") +
     '<div class="mkrow"><span class="k">Legs</span>' + mkSeg("ml", [2, 3, 4, 5, 6].map(n => [n, String(n)]), q.legs, "How many legs") + '</div>' +
-    '<div class="mktog">' + mkSeg("mside", SIDE3, q.side || "both", "Overs or unders") + mkSeg("mkind", [["props", "Players"], ["match", "Match"], ["", "Both"]], q.kind || "", "Which bets") + '</div></div>' + ASK_SAY;
+    '<div class="mktog">' + mkSeg("mside", SIDE3, q.side || "both", "Overs or unders") + mkSeg("mkind", [["props", "Players"], ["match", "Match"], ["", "Both"]], q.kind || "", "Which bets") + '</div></div>' + pctSay("all", +q.pct) + ASK_SAY;
   if (!F || F.building){
     h += F ? readingHtml(F, "Reading the games first: ") : S.feedErr ? '<div class="empty"><b>Couldn\'t read the games</b>' + esc(S.feedErr) + '</div><button class="btn block" id="mretry">Try again</button>' : '<div class="spin"></div>';
   } else if (!M || S.multiFor !== JSON.stringify(q)){
@@ -9816,8 +9829,10 @@ function renderMulti(el){
     h += '<div class="empty"><b>No multi to show</b>' + esc(/^Not enough games read yet/.test(M.none) ? "There aren't enough games with prices on them in the next day and a half for " + q.legs + " legs. Try fewer legs, or a multi from one sport above." : M.none) + '</div>';
   } else {
     const done = M.legs.every(legTracked), fair = M.legs.some(l => !l.price);
+    if (M.short) h += '<div class="small muted mkn">' + esc(M.short) + '</div>';
     h += '<div class="card play"><div class="top"><div><span class="badge best">' + M.legs.length + '-leg multi</span><div class="kind">At <span class="price exd" style="color:var(--text)"' + tells("px", M.price) + '>' + money(M.price) + '</span> · fair <i class="exd"' + tells("fair", money(M.fair)) + '>' + money(M.fair) + '</i>' + (fair ? '' : tenGets(M.price)) + '</div></div>' +
-      '<div class="chance"' + tells("all", pct(M.p), M.legs.length) + '>' + pct(M.p) + '<small>all land</small></div></div>' + M.legs.map(multiLeg).join("") +
+      '<div class="chance"' + tells("all", pct(M.p), M.legs.length) + '>' + pct(M.p) + '<small>all land</small></div></div>' + M.legs.map(multiLeg).join("") + (fair ? '' : paysHtml(M.p, M.price)) +
+      (M.legs.length > 2 ? (x => lessHtml(x.athlete_id === "match" || x.label.indexOf(x.name) === 0 ? x.label : x.name + " " + x.label, M.p / x.p, M.price / (x.price || x.fair), fair, M.legs.indexOf(x), fair))(weakest(M.legs, M.p * M.price < 0.99)) : '') +
       '<div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" id="mtrack"' + (done ? " disabled" : "") + '>' + (done ? "Tracking all legs" : "Track all " + M.legs.length + " legs") + '</button>' +
       (HOOK() ? '<button class="btn small" id="mpost">Post</button>' : '') + '<button class="btn small" id="mref">Read the games again</button></div></div>';
     h += '<div class="small muted" style="margin:0 2px 12px">' + (fair ? "A leg without a price is counted at its fair price. " : "The price is the legs multiplied. ") + 'Bookies sometimes pay a little less on multis, so go by the price on your slip.</div>';
@@ -9828,6 +9843,12 @@ function renderMulti(el){
   const upd = (k, v) => { S.mQ[k] = v; LS.set("mQ", S.mQ); S.multi = null; S.multiErr = ""; if (S.feed && !S.feed.building) loadMulti(); else renderLadder(); };
   el.querySelectorAll("[data-ml]").forEach(b => b.onclick = () => upd("legs", +b.dataset.ml));
   bindPrice("m_target", 1.5, 100, () => +S.mQ.target || 3, v => upd("target", v));
+  bindPct("m_pct", () => +S.mQ.pct || 0, v => upd("pct", v));
+  el.querySelectorAll("[data-less]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.less, x = M.legs[i]; if (!x) return;
+    const L = M.legs.filter((l, j) => j !== i), p = L.reduce((a, l) => a * l.p, 1), price = L.reduce((a, l) => a * (l.price || l.fair), 1);
+    S.multi = Object.assign({}, M, {legs:L, p, price, fair:1 / p}); renderLadder();
+  });
   el.querySelectorAll("[data-mside]").forEach(b => b.onclick = () => upd("side", b.dataset.mside));
   el.querySelectorAll("[data-mkind]").forEach(b => b.onclick = () => upd("kind", b.dataset.mkind));
   const rt = $("mretry"); if (rt) rt.onclick = () => { S.feedErr = ""; S.multiErr = ""; if (!S.feed || S.feed.building) loadFeed(true); else loadMulti(); renderLadder(); };
@@ -13050,6 +13071,7 @@ async function loadAcc(){
   else if (S.sheet && S.sheet.p) updateFormBox();
   else if (S.gameId && S.game && S.gview === "players" && !S.sheet) renderGame(true);
   else if (muHere("record") && !busyTyping()) renderMu();
+  else if (S.tab === "ladder" && /^(multi|sgm)$/.test(S.playsSeg) && !busyTyping()) renderLadder();
 }
 function accOf(k, win){
   const o = {n:0, hit:0, ln:0, lo:0, lt:0, sn:0, sr:0, games:0, rows:[], sums:[], from:"", to:""};
@@ -16727,11 +16749,18 @@ function renderSheetSides(){
 }
 
 /* ---------- 7.7: home page, guides, sport multi, new version note ---------- */
-S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}}, LS.get("smQ", {})); delete S.smQ.min; S.homeView = null;
+S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}, by:"price", pct:65}, LS.get("smQ", {})); delete S.smQ.min; S.homeView = null;
 // Al (13 Dec): "give the app and website a home page/welcome page. With links to how to, sports, FAQ etc etc"
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.57", "2 Jan 2027", "Multis by chance, and whether they pay enough", [
+    "Type a percentage and every leg of a multi has to be at least that, by Overline's chance. It's in All sports, one sport and same game multis, and it says how often that sort of chance has landed in that sport",
+    "One sport can pick its legs by chance in place of price: type 65% and it takes the best value in each game that's 65% or better",
+    "Every multi, and your slip, says if it pays enough: what its chance is worth beside what it pays. Each leg has what it's worth under its chance, green when the price is better than that",
+    "From three legs up it shows what you'd have without the one holding it back, and a tap takes it out. One sport has Pays enough as well, to keep only the legs that are worth their price",
+    "When legs that good can't get to your price, you get the closest they come and it says so"
+  ]],
   ["8.6.56", "2 Jan 2027", "Tennis put right, fresher prices, and more in Overline's chance", [
     "Tennis has the United Cup and every qualifying match now, and a tournament shows from two days before it starts",
     "Each tennis match has Overline's chance beside both names on the list, before you open it",
@@ -19967,6 +19996,65 @@ function bindPrice(id, lo, hi, get, set){
   b.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); b.blur(); } };
 }
 
+/* ---------- 8.6.57: multis (Al, 2 January 2027, 4:08pm: "Anything else to make multis better? Maybe add an above certain percentage stat") ----------
+   A percentage every leg has to be up to, by Overline's chance (Sgm.leastOf has the rule, the same in all three builders); whether what it pays is enough for
+   the chance of it; and what it'd be without its weakest leg. */
+const PCT_MOST = 95;
+function mkPct(id, label, v, hint){
+  return '<div class="mkrow"><label for="' + id + '">' + esc(label) + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</label><span class="mkbox pc"><input id="' + id + '" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" placeholder="any" value="' + (+v > 0 ? fmt(+v) : '') + '"><i>%</i></span></div>';
+}
+// typed like a price is. Empty is any, unless it has to have one ("need": what it goes back to)
+function bindPct(id, get, set, need){
+  const b = $(id); if (!b) return;
+  let t = 0;
+  const take = end => {
+    clearTimeout(t);
+    const w = String(b.value).replace(",", ".").trim(); let v = w === "" ? 0 : Math.round(parseFloat(w) * 10) / 10;
+    if (!(v >= 0)) v = get();
+    if (v > 0 && v < 1) v = Math.round(v * 100);   // (0.7 is 70%)
+    v = Math.min(PCT_MOST, v);
+    if (need && !v) v = end ? need : get();
+    if ((end || v === 0 || v >= 10) && Math.abs(v - (get() || 0)) > 1e-9) set(v);
+    if (end) b.value = get() > 0 ? fmt(get()) : "";
+  };
+  b.onfocus = () => setTimeout(() => { try{ b.select(); }catch(e){} }, 0);
+  b.oninput = () => { clearTimeout(t); t = setTimeout(() => take(false), 700); };
+  b.onchange = () => take(true);
+  b.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); b.blur(); } };
+}
+// how that sort of chance has gone this season (the record's own bands), under the box it's typed in
+function pctSay(k, v){
+  if (!(v > 0)) return "";
+  setTimeout(loadAcc, 0);
+  const i = Math.min(9, Math.floor(v / 10)), key = k === "all" ? "all" : accKey(k), q = accFrom(accBands(key, "all"), i, i + 1);
+  if (q.n < 50) return "";
+  return '<div class="small muted mkn">When we\'ve said ' + accBand(i) + (key === "all" ? "" : " in " + (["soccer", "cricket", "rugby"].includes(key) ? "" : "the ") + esc(accIn(key))) + ', it\'s landed ' + pct(q.did) + ' of the time. What it pays is the other half of it.</div>';
+}
+// what a chance is worth beside what it pays. "ours": the price is our own guess at it, so there's nothing to tell
+const fairOf = p => p > 0 ? 1 / p : 0;
+const aPct = t => (/^(8|11%|18%|11\.|18\.)/.test(t) ? "An " : "A ") + t;
+// (a long one never gets the tick: every leg's chance is out by a little, and over that many legs a little adds up to a lot. That it's short of enough still holds)
+const LONG = 0.04;
+function paysHtml(p, price, about){
+  if (!(p > 0) || !(price > 1)) return "";
+  const e = p * price, c = e >= 1.01 ? "ok" : e >= 0.99 ? "ev" : "no", few = p < 0.1;
+  if (c !== "no" && p < LONG) return '<div class="pays ev"><i aria-hidden="true">?</i><span><b>A long shot.</b> It\'s ' + oneIn(p) + '. A small miss on each leg adds up over this many, so there\'s no saying if ' + bigMoney(price) + ' is enough.</span></div>';
+  return '<div class="pays ' + c + '"><i aria-hidden="true">' + (c === "no" ? "&#10005;" : "&#10003;") + '</i><span><b>' + (c === "ok" ? "Pays enough." : c === "ev" ? "About fair." : "Doesn\'t pay enough.") + '</b> ' + (p < 0.01 ? "A " + oneIn(p) : aPct(few ? (p * 100).toFixed(1) + "%" : pct(p))) + ' chance is worth ' + bigMoney(fairOf(p)) + ', and this pays ' + (about ? "about " : "") + bigMoney(price) + '.</span></div>';
+}
+// a leg's own: what it's worth, green where it pays more
+const fairLeg = (p, price) => p > 0 && price > 1 ? '<small class="' + (p * price >= 1 ? "ok" : "") + '">worth ' + money(fairOf(p)) + '</small>' : "";
+// the lot without its weakest leg. "guess": some of it's at our own price, so there's no saying what it pays is enough
+function lessHtml(who, p, price, about, id, guess){
+  const e = guess || p < LONG ? 0 : p * price;
+  if (p < 0.03) return "";
+  return '<div class="less"><span>Without <b>' + esc(who) + '</b> it\'s <b>' + pctS(p) + '</b> at ' + (about ? "about " : "") + '<b>' + bigMoney(price) + '</b>' + (e >= 1.01 ? ', which pays enough' : '') + '.</span><button class="linkbtn" data-less="' + esc(id) + '">Take it out</button></div>';
+}
+// (the least likely one, or the one that pays worst for its chance when it's what the lot pays that's short)
+function weakest(L, short){
+  const v = x => short ? x.p * (x.price || x.fair || 0) : x.p;
+  return L.reduce((a, x) => !a || v(x) < v(a) ? x : a, null);
+}
+
 /* A sport's multi: the best of every game near the price asked for (Sgm.eachGame) */
 S.smPart = {}; S.smDrop = []; S.smSel = {top:0, on:{}, off:{}};
 function smOpt(k){ return (S.smOpts || (S.sm && S.sm.options) || []).find(o => o.key === k) || {}; }
@@ -19974,7 +20062,7 @@ function smOpt(k){ return (S.smOpts || (S.sm && S.sm.options) || []).find(o => o
 function smBets(k){ return smOpt(k).players === false ? "match" : (S.smQ.bets || {})[k] || (k === "soccer" ? "match" : "players"); }
 function smUrl(){
   const q = S.smQ, k = q.sport, part = S.smPart[k];
-  return "/api/sportmulti?sport=" + encodeURIComponent(k) + "&leg=" + q.leg + "&each=" + q.each + "&sides=" + sideQ(q, k) + "&bets=" + smBets(k) + (part ? "&part=" + encodeURIComponent(part) : "") + (S.smDrop.length ? "&drop=" + encodeURIComponent(S.smDrop.join(",")) : "");
+  return "/api/sportmulti?sport=" + encodeURIComponent(k) + "&leg=" + q.leg + (q.by === "pct" ? "&pct=" + (+q.pct || 65) : "") + "&each=" + q.each + "&sides=" + sideQ(q, k) + "&bets=" + smBets(k) + (part ? "&part=" + encodeURIComponent(part) : "") + (S.smDrop.length ? "&drop=" + encodeURIComponent(S.smDrop.join(",")) : "");
 }
 const smUp = () => S.tab === "ladder" && S.playsSeg === "multi" && !multiAll();
 async function loadSportMulti(extra){
@@ -20008,15 +20096,17 @@ function smLeg(l, g){
   const w = smWords(l), t = smTier(l), T = muTeams(l), who = Object.assign({}, l, T ? {home_abbr:T.h.abbr, away_abbr:T.a.abbr} : {});
   return '<div class="smleg">' + avatarHtml(feedPick(who)) + '<div class="grow"><div class="l1">' + esc(w[0]) + injBadge(l.injury) + (t ? tierBadge(t, "mutier inl") : '') + '</div>' + (w[1] ? '<div class="l2">' + esc(w[1]) + '</div>' : '') +
     (g ? '<div class="why">' + esc(smWhen(g)) + '</div>' : '') + '<div class="why">' + esc([smLast(l), l.book && l.book !== "Sportsbet" ? l.book + "'s price" : ""].filter(Boolean).join(" · ")) + '</div></div>' +
-    '<div class="r"><b>' + (l.price ? money(l.price) : '~' + money(l.est)) + '</b><span>' + pct(l.p) + '</span><button class="linkbtn" data-smdrop="' + esc(l.id) + '" aria-label="Swap it for the next best">Swap</button></div></div>';
+    '<div class="r"><b>' + (l.price ? money(l.price) : '~' + money(l.est)) + '</b><span>' + pct(l.p) + '</span>' + fairLeg(l.p, l.price) + '<button class="linkbtn" data-smdrop="' + esc(l.id) + '" aria-label="Swap it for the next best">Swap</button></div></div>';
 }
 // (short: the bet's right above it)
 const smLast = l => l.athlete_id === "match" ? "The bookies' chance, less their margin" : l.form && l.form.l10n >= 3 ? l.form.l10 + " of his last " + l.form.l10n + ", averaging " + fmt(l.form.avg10) : "";
 const smWhen = g => g.matchup + " · " + (g.day || "").slice(0, 3) + " " + g.time + (g.sport === "soccer" ? " · " + g.league_short : "");
 // which games are in: all of them, or the best few by what they pay for their chance, with any tick of your own on top
 const smHas = M => (M.games || []).filter(g => (g.legs || []).length);
+const smPays = g => !g.about && g.p * g.price >= 0.995;
 function smBest(M){
   const n = S.smSel.top; if (!n) return null;
+  if (n === "ok") return new Set(smHas(M).filter(smPays).map(g => g.id));
   return new Set(smHas(M).slice().sort((a, b) => b.p * b.price - a.p * a.price).slice(0, n).map(g => g.id));
 }
 function smOn(M){
@@ -20039,7 +20129,7 @@ function smText(M, on, t){
 // one leg: a row with its tick. More: the game with its own price and chance, then its legs
 function smGame(g, on){
   const n = g.legs.length, tick = '<button class="smtick" data-smtick="' + esc(g.id) + '" aria-pressed="' + on + '" aria-label="' + esc((on ? "Leave out " : "Put in ") + g.matchup) + '">' + (on ? '&#10003;' : '') + '</button>';
-  const short = n < S.smQ.each ? '<div class="small muted smshort">Only ' + n + ' near ' + money(S.smQ.leg) + ' here.</div>' : '';
+  const short = n < S.smQ.each ? '<div class="small muted smshort">Only ' + n + (S.smQ.by === "pct" ? ' at ' + fmt(+S.smQ.pct || 65) + '% or better' : ' near ' + money(S.smQ.leg)) + ' here.</div>' : '';
   if (n === 1) return '<div class="card smg one' + (on ? '' : ' out') + '" data-smgame="' + esc(g.id) + '">' + tick + '<div class="grow">' + herHtml(g.league, smLeg(g.legs[0], g)) + short + '</div></div>';
   return '<div class="card smg' + (on ? '' : ' out') + '" data-smgame="' + esc(g.id) + '"><div class="smgt">' + tick + '<span class="grow"><b>' + esc(g.matchup) + '</b><small>' + esc((g.day || "").slice(0, 3) + " " + g.time + (g.sport === "soccer" ? " · " + g.league_short : "")) + '</small></span>' +
     '<span class="smgp"><b>' + money(g.price) + '</b><small>' + pctS(g.p) + (n === 2 ? ' both land' : ' all ' + n) + '</small></span></div>' + herHtml(g.league, g.legs.map(l => smLeg(l)).join("")) + short + '</div>';
@@ -20053,11 +20143,12 @@ function drawSm(){
     const has = smHas(M), on = smOn(M), inIt = new Set(on.map(g => g.id)), none = (M.games || []).filter(g => !(g.legs || []).length && !g.wait), wait = (M.games || []).filter(g => g.wait).length;
     if (M.reading && wait) h += readingHtml({done:M.done || 0, total:M.total || 0}, "Reading the games: ");
     if (has.length){
-      const t = smTotal(on), done = on.length && t.legs.every(legTracked), c = S.smSel, mine = Object.keys(c.on).length || Object.keys(c.off).length;
-      const tops = [[0, "All " + has.length]].concat([3, 5, 8].filter(x => x < has.length).map(x => [x, "Best " + x]));
+      const t = smTotal(on), low = on.length > 2 ? weakest(on, t.p * t.price < 0.99) : null, done = on.length && t.legs.every(legTracked), c = S.smSel, mine = Object.keys(c.on).length || Object.keys(c.off).length;
+      const okN = has.filter(smPays).length, tops = [[0, "All " + has.length]].concat([3, 5, 8].filter(x => x < has.length).map(x => [x, "Best " + x]), okN && okN < has.length ? [["ok", "Pays enough " + okN]] : []);
       h += '<div class="card play sgb smsum"><div class="top"><div><span class="badge best">' + esc(name) + ' · ' + t.legs.length + (t.legs.length === 1 ? ' leg' : ' legs') + '</span><div class="sgprice"><small>' + (t.about ? 'About, at fair prices' : 'The legs multiplied') + '</small>' + (on.length ? '<i class="exd"' + tells("px", t.price) + '>' + bigMoney(t.price) + '</i>' + (t.about ? '' : tenGets(t.price)) : '-') + '</div></div>' +
         '<div class="chance"' + (on.length ? tells("all", pctS(t.p), t.legs.length, oneIn(t.p)) : "") + '>' + (!on.length ? '-' : t.p >= 0.001 ? pctS(t.p) : oneIn(t.p)) + '<small>' + (!on.length ? 'no games in it' : t.p >= 0.001 ? 'all land, ' + oneIn(t.p) : 'all land') + '</small></div></div>' +
         (tops.length > 1 ? mkSeg("smtop", tops, mine ? "x" : c.top, "Games in it") : '') +
+        (on.length && !t.about ? paysHtml(t.p, t.price, t.same) : '') + (low ? lessHtml(low.legs.length > 1 ? low.legs.length + " legs from " + low.matchup : smWords(low.legs[0]).filter(Boolean).join(" "), t.p / low.p, t.price / low.price, t.about || t.same, low.id, t.about) : '') +
         '<div class="row smbtns"><button class="btn small' + (done || !on.length ? '' : ' primary') + '" id="smtrack"' + (done || !on.length ? ' disabled' : '') + '>' + (done ? 'Following all legs' : 'Track all ' + t.legs.length) + '</button><button class="btn small" id="smcopy"' + (on.length ? '' : ' disabled') + '>Copy</button>' +
         (HOOK() ? '<button class="btn small" id="smpost">Post</button>' : '') + '<button class="btn small" id="smref">Read again</button></div></div>';
       const books = new Set(t.legs.map(l => l.book || "").filter(Boolean));
@@ -20066,7 +20157,7 @@ function drawSm(){
       // the best few go first, so the ones in it are together. A tick of your own moves nothing
       const best = smBest(M), first = best ? has.filter(g => best.has(g.id)).concat(has.filter(g => !best.has(g.id))) : has;
       h += '<div class="smgames">' + first.map(g => smGame(g, inIt.has(g.id))).join("") + '</div>';
-    } else if (M.none || !M.reading) h += '<div class="empty"><b>No multi to show</b>' + esc(M.none || (none.length && none.every(g => /No unders/.test(g.none)) ? "Bookies don't price unders on these yet. Try overs or both." : none.length && none.every(g => /up yet/.test(g.none)) ? "No lines up yet. Bookies put most player lines up on the day." : "Nothing near " + money(S.smQ.leg) + ". Try another price.")) + '</div>';
+    } else if (M.none || !M.reading) h += '<div class="empty"><b>No multi to show</b>' + esc(M.none || (none.length && none.every(g => /No unders/.test(g.none)) ? "Bookies don't price unders on these yet. Try overs or both." : none.length && none.every(g => /up yet/.test(g.none)) ? "No lines up yet. Bookies put most player lines up on the day." : (S.smQ.by === "pct" ? "Nothing at " + fmt(+S.smQ.pct || 65) + "% or better. Try a lower percentage." : "Nothing near " + money(S.smQ.leg) + ". Try another price."))) + '</div>';
     if (has.length && none.length) h += '<div class="card smnone">' + none.map(g => '<div><b>' + esc(g.matchup) + '</b><span>' + esc((g.day || "").slice(0, 3) + " " + g.time) + '</span><em>' + esc(g.none) + '</em></div>').join("") + '</div>';
     if (S.smErr) h += '<div class="small muted smnote">' + esc("Couldn't read it again: " + S.smErr) + '</div>';
   }
@@ -20075,7 +20166,7 @@ function drawSm(){
   const rt = $("smretry"); if (rt) rt.onclick = () => { S.smErr = ""; loadSportMulti(); drawSm(); };
   if (!same) return;
   const on = smOn(M), t = smTotal(on);
-  w.querySelectorAll("[data-smtop]").forEach(b => b.onclick = () => { S.smSel = {top:+b.dataset.smtop, on:{}, off:{}}; drawSm(); });
+  w.querySelectorAll("[data-smtop]").forEach(b => b.onclick = () => { S.smSel = {top:b.dataset.smtop === "ok" ? "ok" : +b.dataset.smtop, on:{}, off:{}}; drawSm(); });
   w.querySelectorAll("[data-smgame]").forEach(b => b.onclick = e => {
     if (e.target.closest("[data-smdrop]")) return;
     const id = b.dataset.smgame, c = S.smSel, was = on.some(g => g.id === id);
@@ -20084,6 +20175,7 @@ function drawSm(){
     drawSm();
   });
   w.querySelectorAll("[data-smdrop]").forEach(b => b.onclick = () => { S.smDrop = S.smDrop.concat([b.dataset.smdrop]); loadSportMulti(); drawSm(); });
+  w.querySelectorAll("[data-less]").forEach(b => b.onclick = () => { const c = S.smSel; delete c.on[b.dataset.less]; c.off[b.dataset.less] = 1; drawSm(); });
   const ud = $("smundrop"); if (ud) ud.onclick = () => { S.smDrop = []; loadSportMulti(); drawSm(); };
   const rf = $("smref"); if (rf) rf.onclick = () => { rf.disabled = true; rf.textContent = "Reading..."; loadSportMulti("&refresh=1"); };
   const cp = $("smcopy"); if (cp) cp.onclick = () => copyLegs(smText(M, on, t).replace(/\*\*/g, "").replace(/^🎯 /, "").replace(/\n_.*_$/, ""), cp);
@@ -20120,14 +20212,18 @@ function renderSportMulti(el){
   let h = multiTop();
   if (parts.length) h += '<div class="fchips smparts">' + (soccer ? '' : '<button data-smpart="all" class="' + (M.part === "all" ? "on" : "") + '">All days</button>') + parts.map(x => '<button data-smpart="' + esc(x.key) + '" class="' + (M.part === x.key ? "on" : "") + '">' + esc(x.name) + ' <span class="n">' + x.games + '</span></button>').join("") +
     (soccer ? '<button data-smpart="all" class="' + (M.part === "all" ? "on" : "") + '">All leagues</button>' : '') + '</div>';
-  h += '<div class="card mkc">' + mkBox("smprice", "Each leg pays", q.leg, "Close to this, from $1.10 to $10") +
+  const byPct = q.by === "pct";
+  h += '<div class="card mkc"><div class="mkrow"><span class="k">Pick the legs by</span>' + mkSeg("smby", [["price", "Price"], ["pct", "Chance"]], byPct ? "pct" : "price", "Pick the legs by") + '</div>' +
+    (byPct ? mkPct("smpct", "Each leg at least", q.pct || 65, "Overline's chance. Each game's best value goes in") : mkBox("smprice", "Each leg pays", q.leg, "Close to this, from $1.10 to $10")) +
     '<div class="mkrow"><span class="k">Legs from each game</span>' + mkSeg("smeach", [1, 2, 3, 4].map(n => [n, String(n)]), q.each, "Legs from each game") + '</div>' +
-    '<div class="mktog">' + mkSeg("smside", SIDE3, sideQ(q, k), "Overs or unders") + (only ? '' : mkSeg("smbets", BETS3, bets, "Which bets")) + '</div></div>' + ASK_SAY + '<div id="smres"></div>';
+    '<div class="mktog">' + mkSeg("smside", SIDE3, sideQ(q, k), "Overs or unders") + (only ? '' : mkSeg("smbets", BETS3, bets, "Which bets")) + '</div></div>' + (byPct ? pctSay(k, +q.pct || 65) : '') + ASK_SAY + '<div id="smres"></div>';
   el.innerHTML = h;
   bindSegs(el, "ps", setPlaysSeg);
   bindMultiTop(el);
   const upd = f => { f(); LS.set("smQ", S.smQ); S.smErr = ""; loadSportMulti(); if (busyTyping()) drawSm(); else renderLadder(); };
   bindPrice("smprice", 1.1, 10, () => +S.smQ.leg || 2, v => upd(() => { S.smQ.leg = v; S.smDrop = []; }));
+  bindPct("smpct", () => +S.smQ.pct || 65, v => upd(() => { S.smQ.pct = v; S.smDrop = []; }), 65);
+  el.querySelectorAll("[data-smby]").forEach(b => b.onclick = () => { if (S.smQ.by !== b.dataset.smby) upd(() => { S.smQ.by = b.dataset.smby; S.smDrop = []; }); });
   el.querySelectorAll("[data-smeach]").forEach(b => b.onclick = () => upd(() => { S.smQ.each = +b.dataset.smeach; }));
   el.querySelectorAll("[data-smside]").forEach(b => b.onclick = () => upd(() => { S.smQ.side = Object.assign({}, S.smQ.side, {[k]:b.dataset.smside}); }));
   el.querySelectorAll("[data-smbets]").forEach(b => b.onclick = () => upd(() => { S.smQ.bets = Object.assign({}, S.smQ.bets, {[k]:b.dataset.smbets}); }));
@@ -20140,7 +20236,7 @@ function renderSportMulti(el){
 /* The SGM builder (7.9.8, Al: "a section in the app that can make same game multis for each sport. Fully backed on
    data. So you can target one game and use promotions such as jetboost. Have this for NFL and NBA first.
    They should be multis of probably $10+ that are backed on data") */
-S.sgQ = Object.assign({sport:"", game:"", target:10, legs:0, side:{}, lock:[], drop:[]}, LS.get("sgQ", {})); delete S.sgQ.sides;
+S.sgQ = Object.assign({sport:"", game:"", target:10, legs:0, pct:0, side:{}, lock:[], drop:[]}, LS.get("sgQ", {})); delete S.sgQ.sides;
 S.sgBoost = {};
 const pct1 = v => { const x = (+v || 0) * 100; return (x < 10 ? x.toFixed(1) : String(Math.round(x))) + "%"; };
 function sgUrl(q, extra){
@@ -20148,6 +20244,7 @@ function sgUrl(q, extra){
   if (q.sport) u += "&sport=" + encodeURIComponent(q.sport);
   if (q.game) u += "&game=" + encodeURIComponent(q.game);
   if (+q.legs) u += "&legs=" + (+q.legs);
+  if (+q.pct > 0) u += "&pct=" + (+q.pct);
   if ((q.lock || []).length) u += "&lock=" + encodeURIComponent(q.lock.join(","));
   if ((q.drop || []).length) u += "&drop=" + encodeURIComponent(q.drop.join(","));
   return u + (extra || "");
@@ -20171,7 +20268,7 @@ async function loadSgm(extra){
   if (S.sgAgain){ S.sgAgain = false; if (S.tab === "ladder" && S.playsSeg === "sgm" && JSON.stringify(q) !== S.sgFor) return loadSgm(); }
   // still reading the game, or the matchup grades: look again shortly, while the page is up
   if (S.sg && (S.sg.reading || S.sg.matchups === "reading")) S.sgTimer = setTimeout(() => { if (S.tab === "ladder" && S.playsSeg === "sgm" && !S.sgLoading) loadSgm(); }, S.sg.reading ? 2500 : 8000);
-  if (S.tab === "ladder" && S.playsSeg === "sgm"){ if (busyTyping() && document.activeElement && document.activeElement.id === "sgprice" && $("sgres")) drawSgm(); else if (!busyTyping()) renderLadder(); }
+  if (S.tab === "ladder" && S.playsSeg === "sgm"){ if (busyTyping() && document.activeElement && /^sg(price|pct)$/.test(document.activeElement.id) && $("sgres")) drawSgm(); else if (!busyTyping()) renderLadder(); }
 }
 function sgGame(M){ return (M.games || []).find(x => x.id === M.game) || {}; }
 function sgText(s, M){
@@ -20186,7 +20283,7 @@ function sgLeg(l, kept){
   return '<div class="smleg">' + avatarHtml(feedPick(who)) + '<div class="grow"><div class="l1">' + esc(w[0]) + injBadge(l.injury) + sgTier(l) + '</div>' + (w[1] ? '<div class="l2">' + esc(w[1]) + '</div>' : '') +
     (smLast(l) ? '<div class="why">' + esc(smLast(l)) + '</div>' : '') +
     '<div class="sgact"><button class="linkbtn' + (kept ? ' on' : '') + '" data-sglock="' + esc(l.id) + '">' + (kept ? '&#10003; Kept' : 'Keep') + '</button><button class="linkbtn" data-sgdrop="' + esc(l.id) + '">Swap out</button></div></div>' +
-    '<div class="r"><b' + (l.price ? tells("px", l.price) : "") + '>' + (l.price ? money(l.price) : l.est ? '~' + money(l.est) : '') + '</b><span class="exd"' + tellsLeg(l) + '>' + pct(l.p) + '</span></div></div>';
+    '<div class="r"><b' + (l.price ? tells("px", l.price) : "") + '>' + (l.price ? money(l.price) : l.est ? '~' + money(l.est) : '') + '</b><span class="exd"' + tellsLeg(l) + '>' + pct(l.p) + '</span>' + fairLeg(l.p, l.price) + '</div></div>';
 }
 function sgBoostText(s, v){
   if (!(v > 1)) return ["", ""];
@@ -20194,20 +20291,32 @@ function sgBoostText(s, v){
   return e >= 0 ? ["pos", "Value: +" + Math.round(e * 100) + "% by our numbers"] : ["neg", Math.round(-e * 100) + "% short of fair"];
 }
 function sgKey(s){ return s.legs.map(l => l.id).sort().join(","); }
+// a same game multi without its weakest leg: the rest go together in their own way, so the engine's asked (/api/together), once for each
+S.sgLess = {};
+function sgLess(s){
+  if (s.legs.length < 3) return null;
+  const x = weakest(s.legs, s.p * s.price < 0.99), rest = s.legs.filter(l => l !== x), k = rest.map(l => l.id).sort().join(","), had = S.sgLess[k];
+  if (had) return had.p ? {x, rest, p:had.p, price:had.price} : null;
+  S.sgLess[k] = {};
+  api("/api/together", {legs:rest.map(l => ({g:l.game_id, a:String(l.athlete_id), s:l.stat, l:l.line, d:l.side === "less" ? "less" : "more", p:l.price || l.est || 0, c:l.p || 0}))}).then(r => {
+    if (r && r.ok && r.p > 0 && r.price > 1){ S.sgLess[k] = {p:r.p, price:r.price}; if (S.tab === "ladder" && S.playsSeg === "sgm" && !S.sgLoading) drawSgm(); }
+  }).catch(() => { delete S.sgLess[k]; });
+  return null;
+}
 function sgCard(s, i, M){
   const done = s.legs.every(legTracked), kept = new Set(S.sgQ.lock || []), g = sgGame(M);
   // (PY-5: a leg nobody's priced has a price of ours, so there's no value to talk of: it said "already value, +17%" on a price it had made up)
   const made = s.legs.filter(l => !(l.price > 1)).length;
   let h = '<div class="card play sgb"><div class="top"><div><span class="badge best">' + esc(g.matchup || "") + ' · ' + s.n + ' legs</span>' +
-    '<div class="sgprice"><small>' + (i === 0 ? 'Likeliest at your price' : 'Another way there') + '</small>' + (s.about ? '<span style="font-size:15px;font-weight:700">about </span>' : '') + '<i class="exd"' + tells("px", s.price) + '>' + money(s.price) + '</i>' + (s.about ? '' : tenGets(s.price)) + '</div>' +
+    '<div class="sgprice"><small>' + (i === 0 ? (M.short ? 'As close as it gets' : 'Likeliest at your price') : M.short ? 'Another one' : 'Another way there') + '</small>' + (s.about ? '<span style="font-size:15px;font-weight:700">about </span>' : '') + '<i class="exd"' + tells("px", s.price) + '>' + money(s.price) + '</i>' + (s.about ? '' : tenGets(s.price)) + '</div>' +
     '<div class="kind">' + (s.cut ? 'The legs multiplied come to ' + money(s.product) + ', less for legs that go together' : s.about ? 'The fair prices less a typical margin' : 'The legs multiplied') + '</div></div>' +
     '<div class="chance"' + tells("all", pct1(s.p), s.n) + '>' + pct1(s.p) + '<small>chance all land</small></div></div>';
   h += s.legs.map(l => sgLeg(l, kept.has(l.id))).join("");
-  h += '<div class="sgval">Fair price <b class="exd"' + tells("fair", money(s.fair)) + '>' + money(s.fair) + '</b>, so it\'s worth it at that or more. ' + (made ? (made === s.legs.length ? 'No bookie has these up yet' : 'No bookie has ' + (made === 1 ? 'one' : made) + ' of these up yet') + ', so the price above is only our guess at it. Go by the one on your slip.' : s.edge < 0
-    ? 'At ' + (s.about ? 'about ' : '') + money(s.price) + ' it\'s ' + Math.max(1, Math.round(-s.edge * 100)) + '% short of fair: that\'s what a boost is for.'
-    : 'At ' + money(s.price) + ' it\'s already value, +' + Math.round(s.edge * 100) + '% by our numbers.') + '</div>';
+  h += made ? '<div class="sgval">Fair price <b class="exd"' + tells("fair", money(s.fair)) + '>' + money(s.fair) + '</b>, so it\'s worth it at that or more. ' + (made === s.legs.length ? 'No bookie has these up yet' : 'No bookie has ' + (made === 1 ? 'one' : made) + ' of these up yet') + ', so the price above is only our guess at it. Go by the one on your slip.</div>'
+    : paysHtml(s.p, s.price, true);
+  const less = sgLess(s); if (less) h += lessHtml(smWords(less.x).filter(Boolean).join(" "), less.p, less.price, true, i, made > 0);
   const b = S.sgBoost[sgKey(s)] || "", bt = sgBoostText(s, parseFloat(b));
-  h += '<div class="sgboost"><span>Your boosted price</span><input type="number" inputmode="decimal" step="0.01" min="1" placeholder="' + (+s.fair).toFixed(2) + '" value="' + esc(b) + '" data-sgboost="' + i + '"><span class="v ' + bt[0] + '" id="sgbv' + i + '">' + esc(bt[1]) + '</span></div>';
+  h += '<div class="sgboost"><span>Price on your slip</span><input type="number" inputmode="decimal" step="0.01" min="1" placeholder="' + (+s.fair).toFixed(2) + '" value="' + esc(b) + '" data-sgboost="' + i + '"><span class="v ' + bt[0] + '" id="sgbv' + i + '">' + esc(bt[1]) + '</span></div>';
   h += '<div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap"><button class="btn small' + (done ? '' : ' primary') + '" data-sgtrack="' + i + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Following all legs' : 'Track all ' + s.legs.length + ' legs') + '</button>' +
     '<button class="btn small" data-sgcopy="' + i + '">Copy legs</button><button class="btn small" data-sgshare="' + i + '">Share</button></div></div>';
   return h;
@@ -20231,14 +20340,15 @@ function renderSgm(el){
     games = games.filter(g => cur && g.league_short === cur.league_short);
   }
   if (games.length) h += '<div class="fchips sggames">' + games.map(g => '<button data-sgg="' + esc(g.id) + '" class="' + (M.game === g.id ? "on" : "") + '">' + esc(g.matchup) + '<small>' + esc((g.day || "").slice(0, 3) + " " + (g.time || "")) + '</small></button>').join("") + '</div>';
-  h += '<div class="card mkc">' + mkBox("sgprice", "Whole slip pays", q.target, "At least this, from $1.50 to $1,000") +
+  h += '<div class="card mkc">' + mkBox("sgprice", "Whole slip pays", q.target, "At least this, from $1.50 to $1,000") + mkPct("sgpct", "Each leg at least", q.pct, "By Overline's chance. Empty is any") +
     '<div class="mkrow"><span class="k">Legs</span>' + mkSeg("sgk", [[0, "Any"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]], +q.legs || 0, "How many legs") + '</div>' +
-    '<div class="mktog one">' + mkSeg("sgside", SIDE3, sideQ(q, k), "Overs or unders") + '</div></div><div id="sgres"></div>';
+    '<div class="mktog one">' + mkSeg("sgside", SIDE3, sideQ(q, k), "Overs or unders") + '</div></div>' + pctSay(k, +q.pct) + '<div id="sgres"></div>';
   el.innerHTML = h;
   bindSegs(el, "ps", setPlaysSeg);
   const upd = o => { Object.assign(S.sgQ, o); LS.set("sgQ", S.sgQ); S.sgErr = ""; loadSgm(); if (busyTyping()) drawSgm(); else renderLadder(); };
   S.sgUpd = upd;
   bindPrice("sgprice", 1.5, 1000, () => +S.sgQ.target || 10, v => upd({target:v}));
+  bindPct("sgpct", () => +S.sgQ.pct || 0, v => upd({pct:v}));
   el.querySelectorAll("[data-sgs]").forEach(b => b.onclick = () => { if (k !== b.dataset.sgs) upd({sport:b.dataset.sgs, game:"", lock:[], drop:[]}); });
   el.querySelectorAll("[data-sgl]").forEach(b => b.onclick = () => { const g = M.games.find(x => x.league_short === b.dataset.sgl); if (g && !(cur && cur.league_short === g.league_short)) upd({game:g.id, lock:[], drop:[]}); });
   el.querySelectorAll("[data-sgg]").forEach(b => b.onclick = () => { if (S.sgQ.game !== b.dataset.sgg) upd({game:b.dataset.sgg, lock:[], drop:[]}); });
@@ -20264,6 +20374,7 @@ function drawSgm(){
     if (keptN) h += '<div class="sgkept">' + pool.filter(l => (q.lock || []).includes(l.id)).map(l => '<button data-sglock="' + esc(l.id) + '">' + esc(smWords(l).filter(Boolean).join(" ")) + ' &#10005;</button>').join("") + '</div>';
     if (dropN) h += '<div class="small muted" style="margin:0 2px 10px">' + dropN + (dropN === 1 ? ' leg' : ' legs') + ' swapped out. <button class="linkbtn" id="sgundrop">Bring them back</button></div>';
     if (M.matchups === "reading") h += '<div class="small muted" style="margin:0 2px 10px">Every player\'s recent games are still loading, so the chances will sharpen in a moment.</div>';
+    if (M.short) h += '<div class="small muted mkn">' + esc(M.short) + '</div>';
     h += (M.sgms || []).map((s, i) => sgCard(s, i, M)).join("");
     if (pool.length){
       const all = S.sgPoolAll || pool.length <= 10, rows = all ? pool : pool.slice(0, 10);
@@ -20292,6 +20403,8 @@ function drawSgm(){
   });
   w.querySelectorAll("[data-sgshare]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.sgshare]; if (s) openShare(shareSgm(s, M)); });
   w.querySelectorAll("[data-sgcopy]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.sgcopy]; if (s) copyLegs(sgText(s, M), b); });
+  // (the rest are kept, at what they pay by themselves)
+  w.querySelectorAll("[data-less]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.less], x = s && sgLess(s); if (x) upd({lock:x.rest.map(l => l.id), drop:(S.sgQ.drop || []).concat([x.x.id]), legs:x.rest.length, target:Math.max(1.5, Math.floor(x.price * 100) / 100 - 0.02)}); });
   w.querySelectorAll("[data-sgtrack]").forEach(b => b.onclick = () => { const s = (M.sgms || [])[+b.dataset.sgtrack]; if (s) trackLegs(s.legs, b); });
 }
 // the sports the SGM does (Sgm.ALL_SPORTS)
@@ -20451,7 +20564,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.56";
+    s.src = "engine.js?v=8.6.57";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
