@@ -1268,6 +1268,7 @@ nav.tabs .in.seven{grid-template-columns:repeat(7,1fr)}
 .pays.no i{background:var(--red)} .pays.no b{color:var(--red)}
 .less .linkbtn{flex:none}
 .smleg .r small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap} .smleg .r small.ok{color:var(--green)}
+.cfull{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);line-height:1.45}
 .smsum{margin-bottom:8px}
 .smsum .mkseg{margin-top:12px}
 .smsum .smbtns{gap:7px;margin-top:11px;flex-wrap:wrap}
@@ -7926,8 +7927,9 @@ var HELP = {
     "The ticks and crosses are the last 20 picks marked, oldest first. Tap one to see which it was. The share button beside the day makes a picture of the picks with the words to go with it, for a post.",
     "Each player's best spot in a game counts once, at Sportsbet's line and price, so a pick is a bet you can place as written. If it has nothing up on a game with an hour and a half to go, it's another bookie's price, and the card says whose.",
     "One rule for players in every sport: a pick is a bet we make 66% or better, at a price that pays for it. Elite is 70% and up, Great is 66 to 70. The NHL only has Elite. The price is Sportsbet's, from $1.30 to $2.50, and our chance times that price has to come to at least a cent in the dollar over break even. The matchup, his form, his minutes, who's out, his side's chance and every bookie's line we have are all in the chance, so a soft defence on its own isn't a pick.",
-    "In basketball that's either side of points, rebounds, assists, threes and their combos, and Sportsbet's X+ lines, for anyone on 20 minutes a game or more. In the NBA those need five bookies' lines in the chance, so some come up once the others have theirs out. Steals and blocks are unders only, two a game at most, and have to be Elite: their overs have landed less often than priced all season.",
+    "In basketball that's either side of points, rebounds, assists, threes and their combos, and Sportsbet's X+ lines, for anyone on 20 minutes a game or more. In the NBA those need five bookies' lines in the chance, so some come up once the others have theirs out. Steals and blocks are unders only and have to be Elite: their overs have landed less often than priced all season.",
     "NFL picks are on quarterbacks' passing yards and on receiving yards, the over or an X+ line, as nothing else there has paid. NHL picks are overs on points, assists and shots on goal, and on blocked shots if Sportsbet puts them up.",
+    "Two picks at most from a game, the first two to go up. Players in one game rise and fall together, and since Christmas the third and later ones landed far less often than the first two. They still show, as ordinary spots, and the player's card says why. Basketball's steals and blocks have two of their own.",
     "Elite matches, under H2H, go on how likely they are: a side to win from 70%, over 2.5 goals and both teams to score from 70% (Great from 66%), and over 1.5, which lands in most games, from 85% (Great from 80%). They're mostly short favourites. They land often, but the price is usually a touch short of paying for it, so each card has what it needs beside our chance.",
     "Once a player's pick has gone up it counts, whatever happens to it before the game. If the bookie cuts its price till it stops paying, it's Elite still and says Price dropped, with what it went up at and what it's at now. Solid gold is one to get on now. Gold round the edge is one that's come off, and at the shorter price there's usually nothing left in it. One that came off for something else is under Came off early, with the reason: our chance slipped, its line came down, or a better pick on the same player took over. They're all followed through their games and counted with the rest.",
     "Overline's chance is one number everywhere: on these cards, on a player's own card and on your picks. It starts from the bookies' prices with their cut taken out, up to ten of them together in the NBA, NHL and NFL and every Australian one in the NBL (or his own games when nobody has a line on him), then moves with the matchup, his form and minutes, who's out and the game itself. Open a player and it moves as you move the line.",
@@ -8616,6 +8618,8 @@ function muMiss(x){
   // 8.6.29: a pick's price has to pay for its chance
   if (x.miss === "short") return x.p_low != null ? (x.mt === "elite" ? "Elite" : "Great") + " matchup, but " + money(x.price) + " is too short for a " + pct(x.p_low) + " chance"
     : (x.mt === "elite" ? "Elite" : "Great") + " matchup, but too short at " + money(x.price);
+  // 8.6.58: two from a game, the first two to go up (Dvp.roomFor)
+  if (x.miss === "game") return "Over " + fmt(x.miss_at) + " is a " + pct(x.p_low) + " chance at a price that pays for it, but two picks from this game have been up already, and that's the most it can have";
   if (x.miss === "few") return (x.mt === "elite" ? "Elite" : "Great") + " matchup, but he's only playing " + fmt(Math.round(x.p_low)) + " minutes a game, and it takes 20 to be picked";
   if (x.miss === "fav"){
     if (x.one_way) return "Great matchup, but the line's only priced one way so far";
@@ -10076,7 +10080,7 @@ function morningSettings(s){
   };
   // 8.6.53: what each takes from the games of 1 January 2027 on (Tips.fresh). Al, 30 and 31 Dec 2026: "I want to make these better. Not losing.", "I want NBA and NFL to run everyday", "Lets do multi from different games",
   // "Call them NBA Best Bets and NFL Best Bets". 8.6.55 (31 Dec): "I still want to track elite, NHL, best bets ... But nba and nfl stand alone and our mains", so the other three go up beside them, under a heading of their own
-  let h = '<div class="label" style="margin-top:16px">Daily posts</div><div class="small muted" style="margin:2px 0 8px">The two main ones are each one multi for 1 unit: the best 2 or 3 bets over all the day\'s games, each from a different game, with why it was picked. With only one good enough so far it looks for a second for two hours, then goes up by itself. With none there\'s no post, and Daily bets says so.' + ((S.state.ledger || {}).since ? '' : ' That\'s from the games of 1 January 2027 on, and the totals start again at 0 with them.') + '</div>' +
+  let h = '<div class="label" style="margin-top:16px">Daily posts</div><div class="small muted" style="margin:2px 0 8px">The two main ones are each one multi for 1 unit: the best 2 bets over all the day\'s games, each from a different game, with why it was picked. With only one good enough so far it looks for a second for two hours, then goes up by itself. With none there\'s no post, and Daily bets says so.' + ((S.state.ledger || {}).since ? '' : ' That\'s from the games of 1 January 2027 on, and the totals start again at 0 with them.') + '</div>' +
     kind("nba", "NBA Best Bets", "Goes up on the day of the games. Overs or unders, on a player's main line or an X+ one. Each leg is from $1.50, and we make it 64% or better at a price that pays for it. No steals or blocks. Only players on 22 minutes or more, over their games or their last 5.", s.morning_on, "mtime", s.morning_time || "05:00") +
     // 7.9.4: the NFL plays; 7.9.7: the night before, our time, once their lines are in
     '<div style="margin-top:12px">' + kind("nfl", "NFL Best Bets", (+String(s.nfl_time || "22:00").split(":")[0] >= 12 ? "Goes up the night before any day there's a game" : "Goes up on any day there's a game, for that day's games") + ", once every game's lines are in (it waits up to 2 hours for them). Passing yards, passing TDs and receiving yards, overs and X+. Each leg is from $1.50, and we make it 62% or better. On a day with one game it's a same game multi of the best 2, counted at about what a bookie pays for one.",
@@ -15093,6 +15097,9 @@ function oddsInner(x, pr){
   if (o && o.model && !live) h += '<div class="od-m">From the touchdown model: his side\'s points on the line, shared out by his targets, carries and looks near the line. No bookie has a price on him yet.</div>';
   else if (!live && !mc && o && last.length) h += odWhy(x, pr, o, c, from, more, last, line);
   h += live || mc ? "" : accTrust(g, more ? c : 1 - c, more);
+  // 8.6.58: a bet that'd be a pick if two from the game hadn't been up (Dvp.roomFor)
+  const MM = g.state === "pre" && !onBreak() ? (((sheetForm(x) || {}).dvp || {}).props || {})[pr.key] : null, full = !MM ? null : !more ? MM.full_less : MM.miss === "game" ? MM.miss_at : null;
+  if (full != null && Math.abs(full - line) < 1e-6) h += '<div class="small muted cfull">It isn\'t Elite or Great because two picks from this game have been up already, and that\'s the most it can have.</div>';
   return h ? '<div class="odds ' + odCls(c) + '">' + h + '</div>' : '';
 }
 // 8.6.45: a bet on the match's cards says our chance of it, what each side should get, and every other line on it
@@ -16754,6 +16761,13 @@ S.smQ = Object.assign({sport:"all", leg:2, each:1, side:{}, bets:{}, by:"price",
 // Every update, newest first (7.9.2, Al: "an update log in the app where people can read all updates done").
 // Each is [version, date, what it's called, what changed]; from the site's history (ClutchUp 4.2.1 on).
 const UPDATES = [
+  ["8.6.58", "2 Jan 2027", "Two picks from a game, and two legs in the main posts", [
+    "Elite and Great take two picks at most from a game: the first two to go up. The third and later ones from a game have landed far less often since Christmas, and a whole page of picks from one game wins or loses together",
+    "The ones past two aren't gold, and the player's card says why",
+    "A pick that's up is never pushed off by a later one. If one of the two is ruled out, there's room for another",
+    "Steals and blocks have two of their own, as they did, and head to heads aren't counted",
+    "NBA Best Bets and NFL Best Bets are the best 2 bets of the day now, in one multi. They were the best 2 or 3"
+  ]],
   ["8.6.57", "2 Jan 2027", "Multis by chance, and whether they pay enough", [
     "Type a percentage and every leg of a multi has to be at least that, by Overline's chance. It's in All sports, one sport and same game multis, and it says how often that sort of chance has landed in that sport",
     "One sport can pick its legs by chance in place of price: type 65% and it takes the best value in each game that's 65% or better",
@@ -20564,7 +20578,7 @@ document.addEventListener("visibilitychange", () => {
 (function(){
   function start(){
     var s = document.createElement("script");
-    s.src = "engine.js?v=8.6.57";
+    s.src = "engine.js?v=8.6.58";
     s.onload = function(){ try { window.main([]); } catch (e) { window.__engineFailed(); } };
     s.onerror = function(){ window.__engineFailed(); };
     document.body.appendChild(s);
